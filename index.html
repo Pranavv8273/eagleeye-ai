@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>EagleEye AI | Market Intelligence</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#e8edf7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:22px 18px;border-bottom:1px solid #202b3d}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.sub{color:#8d9bb1;font-size:12px;margin-top:5px}
+main{padding:16px;max-width:850px;margin:auto}
+.card{background:#111a2a;border:1px solid #243148;border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:15px;margin:0 0 13px}
+.status{color:#f5bd55;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{background:#182337;padding:13px;border-radius:10px}
+.metric small{color:#92a0b5}
+.metric strong{display:block;font-size:19px;margin-top:7px}
+input{width:100%;background:#080f1d;color:white;border:1px solid #34435a;border-radius:9px;padding:12px;font-size:15px}
+button{background:#8db7ff;color:#08111f;border:0;padding:12px 15px;border-radius:9px;font-weight:700;cursor:pointer}
+.add{display:flex;gap:8px;margin-top:10px}
+.add input{min-width:0}
+.stock{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #263247}
+.stock:last-child{border:0}
+.remove{background:#27344a;color:#d9e4f5;padding:7px 10px}
+.muted{color:#91a0b6;font-size:12px;line-height:1.6}
+footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">EAGLEEYE <span style="color:#8db7ff">AI</span></div>
+  <div class="sub">INTRADAY MARKET INTELLIGENCE SYSTEM</div>
+</header>
+<main>
+  <section class="card">
+    <h2>System status</h2>
+    <div class="status">● MARKET DATA NOT CONNECTED</div>
+    <p class="muted">No live or delayed market feed is connected. Prices and trading signals will not be invented. Data connection is our next engineering milestone.</p>
+  </section>
+
+  <div class="grid">
+    <section class="metric">
+      <small>Market feed</small>
+      <strong>Offline</strong>
+    </section>
+    <section class="metric">
+      <small>AI signals</small>
+      <strong>0</strong>
+    </section>
+    <section class="metric">
+      <small>Watchlist</small>
+      <strong id="count">0</strong>
+    </section>
+    <section class="metric">
+      <small>Trading mode</small>
+      <strong>Advisory</strong>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:14px">
+    <h2>My watchlist</h2>
+    <div class="add">
+      <input id="symbol" placeholder="Enter NSE symbol e.g. RELIANCE" maxlength="30">
+      <button onclick="addStock()">Add</button>
+    </div>
+    <div id="stocks" style="margin-top:12px"></div>
+    <p class="muted">Your watchlist is stored in this browser on this device. It is not yet synchronised with a server.</p>
+  </section>
+
+  <section class="card">
+    <h2>Market intelligence</h2>
+    <p class="muted">Live chart surveillance: awaiting data connection.</p>
+    <p class="muted">News monitoring: awaiting source integration.</p>
+    <p class="muted">Technical analysis: awaiting price history.</p>
+    <p class="muted">Prediction engine: disabled until validated data is available.</p>
+  </section>
+
+  <section class="card">
+    <h2>Decision centre</h2>
+    <div class="status">NO TRADE — INSUFFICIENT DATA</div>
+    <p class="muted">EagleEye will only produce a trade setup when market data, timestamps, evidence and risk conditions can be verified.</p>
+  </section>
+</main>
+<footer>EAGLEEYE AI · VERSION 0.1 · ADVISORY ONLY</footer>
+
+<script>
+let watchlist = [];
+try {
+  watchlist = JSON.parse(localStorage.getItem("eagleeye_watchlist") || "[]");
+  if (!Array.isArray(watchlist)) watchlist = [];
+} catch(e) { watchlist = []; }
+
+function save() {
+  localStorage.setItem("eagleeye_watchlist", JSON.stringify(watchlist));
+  render();
+}
+function addStock() {
+  const field = document.getElementById("symbol");
+  const symbol = field.value.trim().toUpperCase();
+  if (!/^[A-Z0-9&.-]{1,30}$/.test(symbol)) {
+    alert("Enter a valid stock symbol.");
+    return;
+  }
+  if (watchlist.includes(symbol)) {
+    alert("This stock is already in your watchlist.");
+    return;
+  }
+  watchlist.push(symbol);
+  field.value = "";
+  save();
+}
+function removeStock(symbol) {
+  watchlist = watchlist.filter(s => s !== symbol);
+  save();
+}
+function render() {
+  document.getElementById("count").textContent = watchlist.length;
+  const list = document.getElementById("stocks");
+  list.innerHTML = "";
+  if (!watchlist.length) {
+    list.innerHTML = '<p class="muted">No stocks added yet.</p>';
+    return;
+  }
+  watchlist.forEach(symbol => {
+    const row = document.createElement("div");
+    row.className = "stock";
+    const name = document.createElement("strong");
+    name.textContent = symbol;
+    const button = document.createElement("button");
+    button.className = "remove";
+    button.textContent = "Remove";
+    button.onclick = () => removeStock(symbol);
+    row.append(name, button);
+    list.appendChild(row);
+  });
+}
+document.getElementById("symbol").addEventListener("keydown", e => {
+  if (e.key === "Enter") addStock();
+});
+render();
+</script>
+</body>
+</html>
