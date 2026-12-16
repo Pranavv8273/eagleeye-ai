@@ -1,7 +1,26 @@
 """Unit tests for EagleEye's deterministic news enrichment."""
 import unittest
 
-from news_intelligence import enrich, source_verification
+from news_intelligence import enrich, parse_nse_equity_master, source_verification
+
+
+class NSEMasterTests(unittest.TestCase):
+    def test_eq_series_master_matching(self):
+        rows = ["SYMBOL,NAME OF COMPANY,SERIES,ISIN NUMBER"]
+        rows += [f"TEST{i},Test Listed Company Number {i} Limited,EQ,INE000A{i:05d}" for i in range(100)]
+        rows += ["ABCNEW,ABC New Industries Limited,EQ,INE000A01000",
+                 "ABCNEWBE,ABC New Industries Limited,BE,INE000A01001"]
+        master = parse_nse_equity_master("\\n".join(rows))
+        self.assertIn("ABCNEW", master)
+        self.assertNotIn("ABCNEWBE", master)
+        item = enrich({"headline": "ABC New Industries Limited announces quarterly results"}, master)
+        self.assertIn("ABCNEW", item["symbols"])
+
+    def test_rejects_bad_or_too_small_master(self):
+        with self.assertRaises(ValueError):
+            parse_nse_equity_master("ticker,name,series\\nABC,ABC Limited,EQ")
+        with self.assertRaises(ValueError):
+            parse_nse_equity_master("SYMBOL,NAME OF COMPANY,SERIES\\nABC,ABC Limited,EQ")
 
 
 class SourceVerificationTests(unittest.TestCase):
