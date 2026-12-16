@@ -36,3 +36,23 @@ CREATE TABLE IF NOT EXISTS collection_runs (
 );
 
 CREATE INDEX IF NOT EXISTS idx_collection_runs_started ON collection_runs(started_at DESC);
+
+
+-- Daily price history from Yahoo Finance's unofficial chart endpoint.
+-- This is historical daily data, not a live or exchange-licensed feed.
+CREATE TABLE IF NOT EXISTS price_bars (
+  symbol TEXT NOT NULL,
+  trading_date TEXT NOT NULL,
+  open REAL,
+  high REAL,
+  low REAL,
+  close REAL NOT NULL,
+  adjusted_close REAL NOT NULL,
+  volume INTEGER,
+  provider TEXT NOT NULL,
+  retrieved_at TEXT NOT NULL,
+  PRIMARY KEY (symbol, trading_date)
+);
+
+CREATE INDEX IF NOT EXISTS idx_price_bars_symbol_date
+ON price_bars(symbol, trading_date DESC);
