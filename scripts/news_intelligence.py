@@ -1,14 +1,12 @@
 """Deterministic, evidence-preserving enrichment for EagleEye RSS headlines.
 
-This module classifies headline topics and maps only explicitly curated company aliases.
-It does not verify claims, infer price direction, or generate trading signals.
+Classifies headline topics and maps curated company aliases. This is screening,
+not fact verification, materiality analysis, price prediction, or a trading signal.
 """
 from __future__ import annotations
 
 import re
 
-# Curated, high-confidence aliases only. Extend after validating against official
-# exchange security masters; never guess symbols from arbitrary headline words.
 COMPANIES = {
     "RELIANCE": {"aliases": ["Reliance Industries", "Reliance Jio", "Reliance Retail"], "sector": "Energy/Retail/Telecom"},
     "TCS": {"aliases": ["Tata Consultancy Services", "TCS"], "sector": "Information Technology"},
@@ -33,18 +31,18 @@ COMPANIES = {
 }
 
 EVENT_RULES = [
-    ("quarterly_results", ("quarterly results", "financial results", " Q1 results", " Q2 results", " Q3 results", " Q4 results", "earnings", "profit rises", "profit falls", "net profit")),
-    ("tender_or_procurement", ("tender", "request for proposal", "request for quotation", "e-tender", "procurement", "bid submission", "expression of interest")),
-    ("order_or_contract", ("order win", "bags order", " secures order", "receives order", "contract worth", "work order", "letter of award")),
-    ("macro_or_monetary_policy", ("repo rate", "monetary policy", "inflation", "cpi", "gdp", "fiscal deficit", "policy rate", "liquidity adjustment", "cash reserve ratio", "statutory liquidity ratio")),
-    ("regulatory_action", (" sebi ", " rbi ", "regulator", "regulatory", "penalty", "fine imposed", "show cause", "suspension", "restriction", "compliance")),
-    ("fundraising_or_debt", ("fund raise", "fundraising", "qualified institutional", " qip ", "preferential issue", "rights issue", "NCD", "debenture", "borrowing", "bond issue")),
+    ("quarterly_results", ("quarterly results", "financial results", " q1 results", " q2 results", " q3 results", " q4 results", "earnings", "net profit", "profit rises", "profit falls")),
+    ("order_or_contract", ("order win", "bags order", "secures order", "receives order", "contract worth", "work order", "letter of award")),
+    ("operational_disruption", ("fire at", "plant shutdown", "production halted", "outage", "accident", "operations disrupted", "force majeure")),
     ("merger_or_acquisition", ("acquisition", "acquires", "to acquire", "merger", "amalgamation", "stake sale", "divestment")),
+    ("fundraising_or_debt", ("fund raise", "fundraising", "qualified institutional", "qip", "preferential issue", "rights issue", "ncd", "debenture", "borrowing", "bond issue")),
     ("promoter_or_insider_activity", ("promoter stake", "promoter holding", "insider trading", "bulk deal", "block deal", "pledge", "shareholding pattern")),
     ("dividend_or_corporate_action", ("dividend", "bonus issue", "stock split", "buyback", "record date", "rights entitlement")),
     ("management_change", ("appointed as", "resigns", "resignation", "ceo", "chief executive", "managing director", "board approves appointment")),
-    ("operational_disruption", ("fire at", "plant shutdown", "production halted", "outage", "accident", "operations disrupted", "force majeure")),
     ("guidance_or_outlook", ("guidance", "outlook", "forecast", "raises its forecast", "cuts its forecast", "capex plan")),
+    ("macro_or_monetary_policy", ("repo rate", "monetary policy", "inflation", "consumer price index", "cpi", "gross domestic product", "gdp", "fiscal deficit", "policy rate", "liquidity adjustment", "cash reserve ratio", "crr", "statutory liquidity ratio", "slr")),
+    ("regulatory_action", (" sebi ", " rbi ", "regulator", "regulatory", "penalty", "fine imposed", "show cause", "suspension", "restriction", "compliance", "directions issued")),
+    ("tender_or_procurement", ("tender", "request for proposal", "request for quotation", "e-tender", "procurement", "bid submission", "expression of interest")),
 ]
 
 def _contains_phrase(text: str, phrase: str) -> bool:
@@ -63,9 +61,7 @@ def enrich(item: dict) -> dict:
             event_type = category
             break
 
-    symbols = []
-    companies = []
-    sectors = []
+    symbols, companies, sectors = [], [], []
     for symbol, info in COMPANIES.items():
         if any(_contains_phrase(headline, alias) for alias in info["aliases"]):
             symbols.append(symbol)
@@ -77,26 +73,17 @@ def enrich(item: dict) -> dict:
     official_feed = provider == "rss:official" and (
         source == "nse" or source == "sebi" or source.startswith("rbi ")
     )
-    if official_feed:
-        verification = "primary_source"
-    elif source:
-        verification = "secondary_only"
-    else:
-        verification = "unverified"
+    verification = "primary_source" if official_feed else ("secondary_only" if source else "unverified")
 
-    # RBI feeds are separated at source level. Use the feed category only as a
-    # fallback; headline keyword classification takes precedence.
     if event_type == "unclassified":
-        if source == "rbi tenders":
-            event_type = "tender_or_procurement"
-        elif source == "rbi notifications":
-            event_type = "regulatory_action"
-        elif source == "rbi speeches":
-            event_type = "central_bank_communication"
-        elif source == "rbi publications":
-            event_type = "economic_research_or_data"
-        elif source == "rbi press releases":
-            event_type = "central_bank_announcement"
+        feed_fallbacks = {
+            "rbi tenders": "tender_or_procurement",
+            "rbi notifications": "regulatory_action",
+            "rbi speeches": "central_bank_communication",
+            "rbi publications": "economic_research_or_data",
+            "rbi press releases": "central_bank_announcement",
+        }
+        event_type = feed_fallbacks.get(source, event_type)
 
     enriched = dict(item)
     enriched.update({
@@ -105,7 +92,6 @@ def enrich(item: dict) -> dict:
         "sectors": sorted(set(sectors)),
         "event_type": event_type,
         "verification_status": verification,
-        # Market impact is deliberately not inferred from headline keywords.
         "market_impact": "not_assessed",
     })
     return enriched
