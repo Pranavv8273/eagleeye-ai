@@ -1,20 +1,20 @@
 const ALLOWED_ORIGIN = "https://pranavv8273.github.io";
 
-function response(data, status = 200, origin = ALLOWED_ORIGIN) {
+function response(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
-      "Access-Control-Allow-Origin": origin,
+      "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
+      "Vary": "Origin",
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type, Authorization"
     }
   });
 }
 
-function authorized(request, env) {
-  const expected = env.EAGLEEYE_TOKEN;
+function hasBearer(request, expected) {
   const supplied = request.headers.get("Authorization") || "";
   return Boolean(expected && supplied === `Bearer ${expected}`);
 }
@@ -22,7 +22,6 @@ function authorized(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const origin = request.headers.get("Origin") || ALLOWED_ORIGIN;
 
     if (request.method === "OPTIONS") {
       return new Response(null, {
@@ -55,11 +54,10 @@ export default {
       }
     }
 
-    if (url.pathname === "/api/news" && !authorized(request, env)) {
-      return response({ error: "Unauthorized" }, 401);
-    }
-
     if (url.pathname === "/api/news" && request.method === "GET") {
+      if (!hasBearer(request, env.EAGLEEYE_DASHBOARD_TOKEN)) {
+        return response({ error: "Unauthorized" }, 401);
+      }
       const limit = Math.min(Math.max(Number(url.searchParams.get("limit") || 50), 1), 100);
       try {
         const result = await env.DB.prepare(
@@ -72,6 +70,9 @@ export default {
     }
 
     if (url.pathname === "/api/news" && request.method === "POST") {
+      if (!hasBearer(request, env.EAGLEEYE_TOKEN)) {
+        return response({ error: "Unauthorized" }, 401);
+      }
       let body;
       try {
         body = await request.json();
@@ -88,7 +89,6 @@ export default {
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(canonical_url) DO NOTHING`);
 
-      let inserted = 0;
       try {
         const statements = items.map(item => {
           if (!item || typeof item.headline !== "string" || !item.headline.trim() ||
@@ -116,7 +116,7 @@ export default {
           );
         });
         const results = await env.DB.batch(statements);
-        inserted = results.reduce((n, result) => n + (result.meta?.changes || 0), 0);
+        const inserted = results.reduce((n, result) => n + (result.meta?.changes || 0), 0);
         return response({ received: items.length, inserted, duplicates: items.length - inserted });
       } catch (error) {
         return response({ error: error.message || "Unable to store news batch" }, 400);
