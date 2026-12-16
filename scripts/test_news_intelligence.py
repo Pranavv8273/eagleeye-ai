@@ -1,7 +1,7 @@
 """Unit tests for EagleEye's deterministic news enrichment."""
 import unittest
 
-from news_intelligence import enrich, parse_nse_equity_master, source_verification
+from news_intelligence import enrich, parse_nifty500_industries, parse_nse_equity_master, source_verification
 
 
 class NSEMasterTests(unittest.TestCase):
@@ -15,6 +15,15 @@ class NSEMasterTests(unittest.TestCase):
         self.assertNotIn("ABCNEWBE", master)
         item = enrich({"headline": "ABC New Industries Limited announces quarterly results"}, master)
         self.assertIn("ABCNEW", item["symbols"])
+
+    def test_nifty500_industry_map(self):
+        rows = ["Company Name,Industry,Symbol,Series,ISIN Code"]
+        rows += [f"Test Company {i},Test Industry {i},TST{i},EQ,INE000A{i:05d}" for i in range(100)]
+        rows += ["Example Industries Limited,Industrial Manufacturing,EXAMPLE,EQ,INE000A99999",
+                 "Placeholder,Dummy Industry,DUMMYHEG,EQ,DUM545A01024"]
+        industries = parse_nifty500_industries("\\n".join(rows))
+        self.assertEqual(industries["EXAMPLE"], "Industrial Manufacturing")
+        self.assertNotIn("DUMMYHEG", industries)
 
     def test_rejects_bad_or_too_small_master(self):
         with self.assertRaises(ValueError):
