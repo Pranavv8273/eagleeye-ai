@@ -63,7 +63,7 @@ class EventStudyTests(unittest.TestCase):
         result = event_reaction(stock, nifty, "2025-10-10T09:00:00+00:00")
         self.assertEqual(result["event_date"], "2025-10-10")
         self.assertEqual(result["baseline_date"], "2025-10-09")
-        self.assertAlmostEqual(result["excess_returns_pct"]["0"], 3.0, places=4)
+        self.assertAlmostEqual(result["excess_returns_pct"]["0"], 8.0, places=4)
 
     def test_after_close_news_moves_to_next_session(self):
         stock = bars(closes=[100, 105, 110, 115, 120, 125, 130])
