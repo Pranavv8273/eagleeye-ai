@@ -32,6 +32,17 @@ class NSEMasterTests(unittest.TestCase):
             parse_nse_equity_master("SYMBOL,NAME OF COMPANY,SERIES\nABC,ABC Limited,EQ")
 
 
+class MacroSectorExposureTests(unittest.TestCase):
+    def test_crude_oil_headline_adds_labelled_potential_exposures(self):
+        item = enrich({"headline": "Brent crude oil prices rise sharply"})
+        self.assertIn("Potential exposure: Aviation", item["sectors"])
+        self.assertIn("Potential exposure: Oil & Gas", item["sectors"])
+
+    def test_unrelated_headline_does_not_invent_sector_exposure(self):
+        item = enrich({"headline": "Company announces board meeting"})
+        self.assertFalse(any(x.startswith("Potential exposure:") for x in item["sectors"]))
+
+
 class SourceVerificationTests(unittest.TestCase):
     def test_official_rbi_article_is_primary(self):
         item = {"source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx"}
