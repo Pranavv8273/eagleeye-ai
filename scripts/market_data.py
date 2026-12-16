@@ -136,7 +136,7 @@ def post_price_batch(items: list[dict], token: str) -> dict:
     except HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:300]
         raise RuntimeError(f"Price API rejected batch (HTTP {exc.code}): {detail}") from exc
-    if "inserted" not in result:
+    if "upserted" not in result:
         raise RuntimeError(f"Unexpected price API response: {result}")
     return result
 
@@ -164,13 +164,13 @@ def main() -> None:
         raise RuntimeError("NIFTY 50 benchmark history unavailable; refusing to store an unbenchmarked dataset")
     if len(successes) < 2:
         raise RuntimeError("No company price history could be collected")
-    totals = {"received": 0, "inserted": 0, "duplicates": 0}
+    totals = {"received": 0, "upserted": 0}
     for offset in range(0, len(all_bars), BATCH_SIZE):
         result = post_price_batch(all_bars[offset:offset + BATCH_SIZE], token)
         for key in totals:
             totals[key] += int(result.get(key, 0))
-    log.info("Price collection complete: symbols=%s bars=%s inserted=%s duplicates=%s",
-             len(successes), totals["received"], totals["inserted"], totals["duplicates"])
+    log.info("Price collection complete: symbols=%s bars=%s upserted=%s",
+             len(successes), totals["received"], totals["upserted"])
 
 
 if __name__ == "__main__":
