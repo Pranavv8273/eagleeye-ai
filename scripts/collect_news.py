@@ -20,7 +20,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
-from news_intelligence import NSE_EQUITY_MASTER_URL, enrich, parse_nse_equity_master
+from news_intelligence import NSE_EQUITY_MASTER_URLS, NSE_NIFTY500_URLS, enrich, parse_nifty500_industries, parse_nse_equity_master
 
 EAGLEEYE_API_URL = "https://eagleeye-api.pranavkangude07.workers.dev"
 USER_AGENT = "EagleEyeAI-NewsCollector/1.0 (+personal research)"
@@ -198,17 +198,42 @@ def main() -> None:
     all_items: list[dict] = []
     successful_feeds = 0
     company_master = {}
-    try:
-        request = Request(NSE_EQUITY_MASTER_URL, headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "text/csv,application/octet-stream,*/*",
-        })
-        with urlopen(request, timeout=REQUEST_TIMEOUT) as response:
-            raw_master = response.read(5_000_000).decode("utf-8-sig", errors="replace")
-        company_master = parse_nse_equity_master(raw_master)
-        log.info("NSE equity master loaded: %s EQ-series companies", len(company_master))
-    except (HTTPError, URLError, TimeoutError, OSError, ValueError, UnicodeError) as exc:
-        log.warning("NSE equity master unavailable; using curated aliases only: %s", exc)
+    for master_url in NSE_EQUITY_MASTER_URLS:
+        try:
+            request = Request(master_url, headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "text/csv,application/octet-stream,*/*",
+            })
+            with urlopen(request, timeout=REQUEST_TIMEOUT) as response:
+                raw_master = response.read(5_000_000).decode("utf-8-sig", errors="replace")
+            company_master = parse_nse_equity_master(raw_master)
+            log.info("NSE equity master loaded from %s: %s EQ-series companies",
+                     urlsplit(master_url).hostname, len(company_master))
+            break
+        except (HTTPError, URLError, TimeoutError, OSError, ValueError, UnicodeError) as exc:
+            log.warning("NSE equity master host failed (%s): %s",
+                        urlsplit(master_url).hostname, exc)
+
+    industry_map = {}
+    for industry_url in NSE_NIFTY500_URLS:
+        try:
+            request = Request(industry_url, headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "text/csv,application/octet-stream,*/*",
+            })
+            with urlopen(request, timeout=REQUEST_TIMEOUT) as response:
+                raw_industries = response.read(2_000_000).decode("utf-8-sig", errors="replace")
+            industry_map = parse_nifty500_industries(raw_industries)
+            log.info("NSE Nifty 500 industry map loaded: %s companies",
+                     len(industry_map))
+            break
+        except (HTTPError, URLError, TimeoutError, OSError, ValueError, UnicodeError) as exc:
+            log.warning("NSE Nifty 500 industry host failed (%s): %s",
+                        urlsplit(industry_url).hostname, exc)
+
+    for symbol, industry in industry_map.items():
+        if symbol in company_master:
+            company_master[symbol]["sector"] = industry
 
     for name, url, feed_type in FEEDS:
         try:
