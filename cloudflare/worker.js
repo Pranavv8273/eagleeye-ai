@@ -54,11 +54,73 @@ export default {
       }
     }
 
-    if (url.pathname === "/api/news" && request.method === "GET") {
+
+    if (url.pathname === "/api/prices" && request.method === "GET") {
       if (!hasBearer(request, env.EAGLEEYE_DASHBOARD_TOKEN)) {
         return response({ error: "Unauthorized" }, 401);
       }
-      const limit = Math.min(Math.max(Number(url.searchParams.get("limit") || 50), 1), 100);
+      const symbols = [...new Set((url.searchParams.get("symbols") || "").split(",")
+        .map(value => value.trim().toUpperCase())
+        .filter(value => /^[A-Z0-9&.-]{1,30}$/.test(value)))].slice(0, 31);
+      if (!symbols.length) return response({ error: "Provide at least one valid symbol" }, 400);
+      try {
+        const placeholders = symbols.map(() => "?").join(",");
+        const sql = "SELECT symbol, trading_date, open, high, low, close, adjusted_close, volume, provider, retrieved_at FROM price_bars WHERE symbol IN (" + placeholders + ") ORDER BY symbol ASC, trading_date ASC LIMIT 6000";
+        const result = await env.DB.prepare(sql).bind(...symbols).all();
+        return response({ items: result.results || [], count: (result.results || []).length });
+      } catch {
+        return response({ error: "Price database query failed" }, 500);
+      }
+    }
+
+    if (url.pathname === "/api/prices" && request.method === "POST") {
+      if (!hasBearer(request, env.EAGLEEYE_TOKEN)) {
+        return response({ error: "Unauthorized" }, 401);
+      }
+      let body;
+      try { body = await request.json(); }
+      catch { return response({ error: "Invalid JSON" }, 400); }
+      const items = Array.isArray(body?.items) ? body.items : [];
+      if (items.length < 1 || items.length > 100) {
+        return response({ error: "Send between 1 and 100 price bars per request" }, 400);
+      }
+      const insert = env.DB.prepare("INSERT INTO price_bars (symbol, trading_date, open, high, low, close, adjusted_close, volume, provider, retrieved_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(symbol, trading_date) DO UPDATE SET open = excluded.open, high = excluded.high, low = excluded.low, close = excluded.close, adjusted_close = excluded.adjusted_close, volume = excluded.volume, provider = excluded.provider, retrieved_at = excluded.retrieved_at");
+      try {
+        const statements = items.map(item => {
+          const symbol = String(item?.symbol || "").trim().toUpperCase();
+          const day = String(item?.trading_date || "");
+          const close = Number(item?.close);
+          const adjusted = item?.adjusted_close == null ? close : Number(item.adjusted_close);
+          if (!/^[A-Z0-9&.-]{1,30}$/.test(symbol) ||
+              !/^\d{4}-\d{2}-\d{2}$/.test(day) ||
+              new Date(day + "T00:00:00Z").toISOString().slice(0, 10) !== day ||
+              !Number.isFinite(close) || close <= 0 ||
+              !Number.isFinite(adjusted) || adjusted <= 0) {
+            throw new Error("Each price bar needs a valid symbol, date and positive close");
+          }
+          const optionalNumber = value => value == null ? null : Number.isFinite(Number(value)) ? Number(value) : null;
+          const volume = item.volume == null ? null : Number(item.volume);
+          if (volume != null && (!Number.isFinite(volume) || volume < 0)) {
+            throw new Error("Price volume must be a non-negative number");
+          }
+          return insert.bind(symbol, day, optionalNumber(item.open), optionalNumber(item.high),
+            optionalNumber(item.low), close, adjusted, volume == null ? null : Math.floor(volume),
+            String(item.provider || "unknown").slice(0, 100),
+            String(item.retrieved_at || new Date().toISOString()));
+        });
+        const results = await env.DB.batch(statements);
+        const inserted = results.reduce((n, result) => n + (result.meta?.changes || 0), 0);
+        return response({ received: items.length, inserted, duplicates: Math.max(0, items.length - inserted) });
+      } catch (error) {
+        return response({ error: error.message || "Unable to store price batch" }, 400);
+      }
+    }
+
+    if (url.pathname === "/api/news" && request.method === "GET") {
+      if (!hasBearer(request, env.EAGLEEYE_DASHBOARD_TOKEN) && !hasBearer(request, env.EAGLEEYE_TOKEN)) {
+        return response({ error: "Unauthorized" }, 401);
+      }
+      const limit = Math.min(Math.max(Number(url.searchParams.get("limit") || 50), 1), 500);
       try {
         const result = await env.DB.prepare(
           "SELECT id, headline, source_name, source_url, published_at, collected_at, company_names_json, symbols_json, sectors_json, event_type, verification_status, market_impact FROM news_items ORDER BY COALESCE(published_at, collected_at) DESC LIMIT ?"
