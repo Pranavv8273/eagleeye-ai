@@ -1,6 +1,10 @@
 name: EagleEye News Collector
 
 on:
+  push:
+    paths:
+      - "scripts/**"
+      - ".github/workflows/collect-news.yml"
   schedule:
     - cron: "*/30 3-10 * * 1-5"
   workflow_dispatch:
@@ -28,5 +32,5 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Collect and store news in private Cloudflare D1
+      - name: Collect, enrich and store news in private Cloudflare D1
         run: python scripts/collect_news.py
