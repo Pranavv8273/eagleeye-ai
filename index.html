@@ -263,7 +263,7 @@ async function loadNews() {
       const sectors = document.createElement("span");
       sectors.className = "pill";
       const sectorList = safeJsonArray(item.sectors_json);
-      sectors.textContent = sectorList.length ? "sector: " + sectorList.join(", ") : "sector: unassigned";
+      sectors.textContent = sectorList.length ? sectorList.map(value => value.startsWith("Potential exposure:") ? value.replace("Potential exposure:", "potential macro exposure:") : "company sector: " + value).join(", ") : "company sector: unassigned";
       const priority = document.createElement("span");
       priority.className = "pill";
       const screening = screeningAssessment(item);
