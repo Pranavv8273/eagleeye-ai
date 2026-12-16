@@ -29,7 +29,7 @@ button{background:#8db7ff;color:#08111f;border:0;padding:12px 15px;border-radius
 .remove{background:#27344a;color:#d9e4f5;padding:7px 10px}
 .muted{color:#91a0b6;font-size:12px;line-height:1.6}
 footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
-</style>
+.news-item{padding:13px 0;border-bottom:1px solid #263247}.news-item a{color:#e8edf7;text-decoration:none;font-weight:650;line-height:1.45}.news-meta{color:#91a0b6;font-size:11px;margin-top:7px;line-height:1.5}.pill{display:inline-block;border:1px solid #3a4a63;border-radius:20px;padding:3px 8px;color:#b9c9df;font-size:10px;margin:6px 5px 0 0}.action-row{display:flex;gap:8px;margin-top:10px}.action-row button{flex:1}@media(max-width:420px){.action-row{flex-direction:column}}\n</style>
 </head>
 <body>
 <header>
@@ -62,7 +62,19 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
     </section>
   </div>
 
-  <section class="card" style="margin-top:14px">
+  <section class="card">
+  <h2>Private news intelligence</h2>
+  <p class="muted">Enter your separate dashboard access token. It is held in memory only and is not saved to this website or browser storage.</p>
+  <input id="dashboardToken" type="password" autocomplete="off" placeholder="Dashboard access token">
+  <div class="action-row">
+    <button id="loadNews">Unlock and load news</button>
+    <button id="lockNews" type="button" style="background:#27344a;color:#e8edf7">Lock</button>
+  </div>
+  <p id="newsStatus" class="muted" role="status">News database is locked.</p>
+  <div id="newsList"></div>
+</section>
+
+<section class="card" style="margin-top:14px">
     <h2>My watchlist</h2>
     <div class="add">
       <input id="symbol" placeholder="Enter NSE symbol e.g. RELIANCE" maxlength="30">
@@ -165,6 +177,62 @@ function render() {
     list.appendChild(row);
   });
 }
+
+const API_BASE = "https://eagleeye-api.pranavkangude07.workers.dev";
+let dashboardToken = "";
+function formatNewsDate(value) {
+  if (!value) return "Publication time unavailable";
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? "Publication time unavailable" :
+    d.toLocaleString("en-IN", {timeZone:"Asia/Kolkata", dateStyle:"medium", timeStyle:"short"});
+}
+async function loadNews() {
+  const status = document.getElementById("newsStatus");
+  const list = document.getElementById("newsList");
+  const field = document.getElementById("dashboardToken");
+  if (field.value.trim()) dashboardToken = field.value.trim();
+  if (!dashboardToken) { status.textContent = "Enter your dashboard access token first."; return; }
+  status.textContent = "Connecting to private news database…";
+  list.replaceChildren();
+  try {
+    const res = await fetch(API_BASE + "/api/news?limit=50", {
+      headers: {"Authorization":"Bearer " + dashboardToken, "Accept":"application/json"},
+      cache:"no-store"
+    });
+    const data = await res.json();
+    if (res.status === 401) {
+      dashboardToken = ""; field.value = "";
+      throw new Error("Access denied. Check the dashboard token.");
+    }
+    if (!res.ok) throw new Error(data.error || "News service unavailable.");
+    status.textContent = "Loaded " + data.count + " stored headlines. These are discovery items, not verified signals.";
+    if (!data.items || !data.items.length) { list.textContent = "No headlines stored."; return; }
+    data.items.forEach(item => {
+      const article = document.createElement("article");
+      article.className = "news-item";
+      const a = document.createElement("a");
+      a.href = item.source_url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.textContent = item.headline || "Untitled headline";
+      const meta = document.createElement("div");
+      meta.className = "news-meta";
+      meta.textContent = (item.source_name || "Unknown source") + " · " + formatNewsDate(item.published_at || item.collected_at);
+      const verify = document.createElement("span");
+      verify.className = "pill"; verify.textContent = item.verification_status || "discovery_only";
+      const impact = document.createElement("span");
+      impact.className = "pill"; impact.textContent = item.market_impact || "not_assessed";
+      article.append(a, meta, verify, impact); list.appendChild(article);
+    });
+  } catch (err) { status.textContent = err.message || "Unable to connect."; }
+}
+function lockNews() {
+  dashboardToken = "";
+  document.getElementById("dashboardToken").value = "";
+  document.getElementById("newsList").replaceChildren();
+  document.getElementById("newsStatus").textContent = "News database is locked.";
+}
+document.getElementById("loadNews").addEventListener("click", loadNews);
+document.getElementById("lockNews").addEventListener("click", lockNews);
+
 document.getElementById("symbol").addEventListener("keydown", e => {
   if (e.key === "Enter") addStock();
 });
