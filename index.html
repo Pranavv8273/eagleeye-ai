@@ -220,7 +220,17 @@ async function loadNews() {
       verify.className = "pill"; verify.textContent = item.verification_status || "discovery_only";
       const impact = document.createElement("span");
       impact.className = "pill"; impact.textContent = item.market_impact || "not_assessed";
-      article.append(a, meta, verify, impact); list.appendChild(article);
+      const event = document.createElement("span");
+      event.className = "pill"; event.textContent = "event: " + (item.event_type || "unclassified");
+      const symbols = document.createElement("span");
+      symbols.className = "pill";
+      symbols.textContent = item.symbols_json && JSON.parse(item.symbols_json).length
+        ? "NSE: " + JSON.parse(item.symbols_json).join(", ") : "NSE symbol: unassigned";
+      const sectors = document.createElement("span");
+      sectors.className = "pill";
+      const sectorList = item.sectors_json ? JSON.parse(item.sectors_json) : [];
+      sectors.textContent = sectorList.length ? "sector: " + sectorList.join(", ") : "sector: unassigned";
+      article.append(a, meta, verify, impact, event, symbols, sectors); list.appendChild(article);
     });
   } catch (err) { status.textContent = err.message || "Unable to connect."; }
 }
