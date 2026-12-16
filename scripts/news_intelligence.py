@@ -5,6 +5,8 @@ not fact verification, materiality analysis, price prediction, or a trading sign
 """
 from __future__ import annotations
 
+import csv
+import io
 import re
 from urllib.parse import urlsplit
 
@@ -31,6 +33,8 @@ def source_verification(item: dict) -> str:
     if any(_is_domain_or_subdomain(host, domain) for domain in PRIMARY_SOURCE_DOMAINS):
         return "primary_source"
     return "secondary_only"
+
+NSE_EQUITY_MASTER_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
 
 COMPANIES = {
     "RELIANCE": {"aliases": ["Reliance Industries", "Reliance Jio", "Reliance Retail"], "sector": "Energy/Retail/Telecom"},
@@ -78,7 +82,30 @@ def _contains_phrase(text: str, phrase: str) -> bool:
         return re.search(r"(?<![A-Za-z0-9])" + re.escape(phrase) + r"(?![A-Za-z0-9])", text, re.I) is not None
     return phrase in text
 
-def enrich(item: dict) -> dict:
+def parse_nse_equity_master(csv_text: str) -> dict[str, dict]:
+    """Parse NSE's public equity list and retain ordinary EQ-series shares."""
+    reader = csv.DictReader(io.StringIO(csv_text))
+    if not reader.fieldnames:
+        raise ValueError("NSE equity master has no CSV header")
+    columns = {name.strip().upper(): name for name in reader.fieldnames if name}
+    symbol_col = columns.get("SYMBOL")
+    company_col = columns.get("NAME OF COMPANY") or columns.get("COMPANY NAME")
+    series_col = columns.get("SERIES")
+    if not symbol_col or not company_col or not series_col:
+        raise ValueError("NSE equity master schema is not recognised")
+    master = {}
+    for row in reader:
+        symbol = (row.get(symbol_col) or "").strip().upper()
+        company = " ".join((row.get(company_col) or "").strip().split())
+        series = (row.get(series_col) or "").strip().upper()
+        if symbol and company and series == "EQ":
+            master[symbol] = {"company_name": company, "sector": ""}
+    if len(master) < 100:
+        raise ValueError(f"NSE equity master unexpectedly small: {len(master)} rows")
+    return master
+
+
+def enrich(item: dict, company_master: dict[str, dict] | None = None) -> dict:
     headline = " " + " ".join(str(item.get("headline", "")).split()).lower() + " "
     event_type = "unclassified"
     for category, phrases in EVENT_RULES:
@@ -92,6 +119,17 @@ def enrich(item: dict) -> dict:
             symbols.append(symbol)
             companies.append(info["aliases"][0])
             sectors.append(info["sector"])
+
+    # Match full registered names from NSE's current EQ list; never match bare tickers.
+    for symbol, info in (company_master or {}).items():
+        if symbol in symbols:
+            continue
+        company_name = info.get("company_name", "")
+        if company_name and _contains_phrase(headline, company_name):
+            symbols.append(symbol)
+            companies.append(company_name)
+            if info.get("sector"):
+                sectors.append(info["sector"])
 
     source = str(item.get("source_name", "")).strip().lower()
     verification = source_verification(item)
