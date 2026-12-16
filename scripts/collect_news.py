@@ -20,7 +20,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
-from news_intelligence import enrich
+from news_intelligence import NSE_EQUITY_MASTER_URL, enrich, parse_nse_equity_master
 
 EAGLEEYE_API_URL = "https://eagleeye-api.pranavkangude07.workers.dev"
 USER_AGENT = "EagleEyeAI-NewsCollector/1.0 (+personal research)"
@@ -103,7 +103,7 @@ def parse_date(value: str) -> str | None:
             return None
 
 
-def fetch_feed(name: str, url: str, feed_type: str, collected_at: str) -> list[dict]:
+def fetch_feed(name: str, url: str, feed_type: str, collected_at: str, company_master: dict) -> list[dict]:
     request = Request(url, headers={
         "User-Agent": USER_AGENT,
         "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
@@ -150,7 +150,7 @@ def fetch_feed(name: str, url: str, feed_type: str, collected_at: str) -> list[d
             "market_impact": "not_assessed",
             "provider": f"RSS:{feed_type}",
         }
-        items.append(enrich(item))
+        items.append(enrich(item, company_master))
     return items
 
 
@@ -197,10 +197,22 @@ def main() -> None:
     collected_at = utc_now()
     all_items: list[dict] = []
     successful_feeds = 0
+    company_master = {}
+    try:
+        request = Request(NSE_EQUITY_MASTER_URL, headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "text/csv,application/octet-stream,*/*",
+        })
+        with urlopen(request, timeout=REQUEST_TIMEOUT) as response:
+            raw_master = response.read(5_000_000).decode("utf-8-sig", errors="replace")
+        company_master = parse_nse_equity_master(raw_master)
+        log.info("NSE equity master loaded: %s EQ-series companies", len(company_master))
+    except (HTTPError, URLError, TimeoutError, OSError, ValueError, UnicodeError) as exc:
+        log.warning("NSE equity master unavailable; using curated aliases only: %s", exc)
 
     for name, url, feed_type in FEEDS:
         try:
-            items = fetch_feed(name, url, feed_type, collected_at)
+            items = fetch_feed(name, url, feed_type, collected_at, company_master)
             successful_feeds += 1
             all_items.extend(items)
             log.info("%s feed: %s headlines", name, len(items))
