@@ -186,6 +186,21 @@ function formatNewsDate(value) {
   return Number.isNaN(d.getTime()) ? "Publication time unavailable" :
     d.toLocaleString("en-IN", {timeZone:"Asia/Kolkata", dateStyle:"medium", timeStyle:"short"});
 }
+function safeJsonArray(value) {
+  try { const parsed = JSON.parse(value || "[]"); return Array.isArray(parsed) ? parsed : []; }
+  catch (_) { return []; }
+}
+function screeningPriority(item) {
+  const symbols = safeJsonArray(item.symbols_json);
+  const event = String(item.event_type || "unclassified");
+  if (symbols.length) return "Company mention — review";
+  if (["macro_or_monetary_policy","regulatory_action","central_bank_announcement"].includes(event))
+    return "Macro / sector watch";
+  if (event === "central_bank_communication") return "Policy commentary";
+  if (event === "economic_research_or_data") return "Background data";
+  if (event === "tender_or_procurement") return "Procurement — low default priority";
+  return "Unclear — manual review";
+}
 async function loadNews() {
   const status = document.getElementById("newsStatus");
   const list = document.getElementById("newsList");
@@ -224,13 +239,17 @@ async function loadNews() {
       event.className = "pill"; event.textContent = "event: " + (item.event_type || "unclassified");
       const symbols = document.createElement("span");
       symbols.className = "pill";
-      symbols.textContent = item.symbols_json && JSON.parse(item.symbols_json).length
-        ? "NSE: " + JSON.parse(item.symbols_json).join(", ") : "NSE symbol: unassigned";
+      const symbolList = safeJsonArray(item.symbols_json);
+      symbols.textContent = symbolList.length
+        ? "NSE: " + symbolList.join(", ") : "NSE symbol: unassigned";
       const sectors = document.createElement("span");
       sectors.className = "pill";
-      const sectorList = item.sectors_json ? JSON.parse(item.sectors_json) : [];
+      const sectorList = safeJsonArray(item.sectors_json);
       sectors.textContent = sectorList.length ? "sector: " + sectorList.join(", ") : "sector: unassigned";
-      article.append(a, meta, verify, impact, event, symbols, sectors); list.appendChild(article);
+      const priority = document.createElement("span");
+      priority.className = "pill";
+      priority.textContent = "screening: " + screeningPriority(item);
+      article.append(a, meta, verify, impact, event, symbols, sectors, priority); list.appendChild(article);
     });
   } catch (err) { status.textContent = err.message || "Unable to connect."; }
 }
