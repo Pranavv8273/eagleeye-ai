@@ -87,7 +87,7 @@ export default {
       const insert = env.DB.prepare(`INSERT INTO news_items
         (id, headline, source_name, source_url, canonical_url, published_at, discovered_at, collected_at, company_names_json, symbols_json, sectors_json, event_type, verification_status, market_impact, provider)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT(canonical_url) DO NOTHING`);
+        ON CONFLICT(canonical_url) DO UPDATE SET\n          company_names_json = excluded.company_names_json,\n          symbols_json = excluded.symbols_json,\n          sectors_json = excluded.sectors_json,\n          event_type = excluded.event_type,\n          verification_status = excluded.verification_status,\n          market_impact = excluded.market_impact`);
 
       try {
         const statements = items.map(item => {
