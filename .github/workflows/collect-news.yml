@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "scripts/**"
+      - "index.html"
       - ".github/workflows/collect-news.yml"
   schedule:
     - cron: "*/30 3-10 * * 1-5"
