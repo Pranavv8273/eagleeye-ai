@@ -32,5 +32,8 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Run news intelligence unit tests
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
+
       - name: Collect, enrich and store news in private Cloudflare D1
         run: python scripts/collect_news.py
