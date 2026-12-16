@@ -66,6 +66,17 @@ COMPANIES = {
     "POWERGRID": {"aliases": ["Power Grid Corporation", "PowerGrid"], "sector": "Power"},
 }
 
+# Heuristic macro transmission channels; not measured exposures or price forecasts.
+MACRO_SECTOR_RULES = [
+    (("crude oil", "brent", "oil prices"), ("Potential exposure: Oil & Gas", "Potential exposure: Aviation", "Potential exposure: Paints & Chemicals")),
+    (("repo rate", "monetary policy", "cash reserve ratio", "crr"), ("Potential exposure: Banking", "Potential exposure: NBFC", "Potential exposure: Real Estate")),
+    (("rupee depreciation", "rupee weakens", "currency depreciation"), ("Potential exposure: IT Services", "Potential exposure: Pharmaceuticals", "Potential exposure: Oil & Gas")),
+    (("monsoon", "rainfall deficit", "drought"), ("Potential exposure: Agriculture", "Potential exposure: Fertilisers", "Potential exposure: Rural Consumption")),
+    (("government capex", "capital expenditure", "infrastructure spending"), ("Potential exposure: Capital Goods", "Potential exposure: Infrastructure", "Potential exposure: Cement & Steel")),
+    (("bond yields", "government bond yield", "g-sec yield"), ("Potential exposure: Banking", "Potential exposure: NBFC", "Potential exposure: Real Estate")),
+    (("cpi inflation", "consumer price inflation", "food inflation"), ("Potential exposure: Consumer Staples", "Potential exposure: Consumer Discretionary")),
+]
+
 EVENT_RULES = [
     ("quarterly_results", ("quarterly results", "financial results", " q1 results", " q2 results", " q3 results", " q4 results", "earnings", "net profit", "profit rises", "profit falls")),
     ("order_or_contract", ("order win", "bags order", "secures order", "receives order", "contract worth", "work order", "letter of award")),
@@ -158,6 +169,11 @@ def enrich(item: dict, company_master: dict[str, dict] | None = None) -> dict:
             companies.append(company_name)
             if info.get("sector"):
                 sectors.append(info["sector"])
+
+    # Labelled macro transmission channels; these are watchlist links only.
+    for phrases, labels in MACRO_SECTOR_RULES:
+        if any(_contains_phrase(headline, phrase) for phrase in phrases):
+            sectors.extend(labels)
 
     source = str(item.get("source_name", "")).strip().lower()
     verification = source_verification(item)
