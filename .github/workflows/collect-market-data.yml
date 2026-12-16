@@ -1,0 +1,31 @@
+name: EagleEye Historical Market Data
+
+on:
+  schedule:
+    - cron: "30 12 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eagleeye-market-data
+  cancel-in-progress: false
+
+jobs:
+  collect-market-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EAGLEEYE_TOKEN: ${{ secrets.EAGLEEYE_TOKEN }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run intelligence and market-data tests
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
+      - name: Collect daily stock and Nifty 50 history
+        run: python scripts/collect_market_data.py
