@@ -34,7 +34,14 @@ def source_verification(item: dict) -> str:
         return "primary_source"
     return "secondary_only"
 
-NSE_EQUITY_MASTER_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+NSE_EQUITY_MASTER_URLS = (
+    "https://archives.nseindia.com/content/equities/EQUITY_L.csv",
+    "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+)
+NSE_NIFTY500_URLS = (
+    "https://archives.nseindia.com/content/indices/ind_nifty500list.csv",
+    "https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv",
+)
 
 COMPANIES = {
     "RELIANCE": {"aliases": ["Reliance Industries", "Reliance Jio", "Reliance Retail"], "sector": "Energy/Retail/Telecom"},
@@ -103,6 +110,27 @@ def parse_nse_equity_master(csv_text: str) -> dict[str, dict]:
     if len(master) < 100:
         raise ValueError(f"NSE equity master unexpectedly small: {len(master)} rows")
     return master
+
+
+def parse_nifty500_industries(csv_text: str) -> dict[str, str]:
+    """Parse NSE Nifty 500 constituents and their published industry labels."""
+    reader = csv.DictReader(io.StringIO(csv_text))
+    if not reader.fieldnames:
+        raise ValueError("Nifty 500 file has no CSV header")
+    columns = {name.strip().upper(): name for name in reader.fieldnames if name}
+    symbol_col = columns.get("SYMBOL")
+    industry_col = columns.get("INDUSTRY")
+    if not symbol_col or not industry_col:
+        raise ValueError("Nifty 500 industry file schema is not recognised")
+    industries = {}
+    for row in reader:
+        symbol = (row.get(symbol_col) or "").strip().upper()
+        industry = " ".join((row.get(industry_col) or "").strip().split())
+        if symbol and industry and not symbol.startswith("DUMMY"):
+            industries[symbol] = industry
+    if len(industries) < 100:
+        raise ValueError(f"Nifty 500 industry file unexpectedly small: {len(industries)} rows")
+    return industries
 
 
 def enrich(item: dict, company_master: dict[str, dict] | None = None) -> dict:
