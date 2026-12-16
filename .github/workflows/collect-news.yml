@@ -1,4 +1,3 @@
-
 name: EagleEye News Collector
 
 on:
@@ -7,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: eagleeye-news-collector
@@ -16,32 +15,18 @@ concurrency:
 jobs:
   collect-news:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
+    env:
+      EAGLEEYE_TOKEN: ${{ secrets.EAGLEEYE_TOKEN }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Collect financial news
+      - name: Collect and store news in private Cloudflare D1
         run: python scripts/collect_news.py
-
-      - name: Save news archive
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add data/news.json
-
-          if ! git diff --cached --quiet; then
-            git commit -m "Update EagleEye news archive"
-            git push
-          else
-            echo "No archive changes to commit."
-          fi
