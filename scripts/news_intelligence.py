@@ -34,6 +34,7 @@ COMPANIES = {
 
 EVENT_RULES = [
     ("quarterly_results", ("quarterly results", "financial results", " Q1 results", " Q2 results", " Q3 results", " Q4 results", "earnings", "profit rises", "profit falls", "net profit")),
+    ("tender_or_procurement", ("tender", "request for proposal", "request for quotation", "e-tender", "procurement", "bid submission", "expression of interest")),
     ("order_or_contract", ("order win", "bags order", " secures order", "receives order", "contract worth", "work order", "letter of award")),
     ("regulatory_action", (" sebi ", " rbi ", "regulator", "regulatory", "penalty", "fine imposed", "show cause", "suspension", "restriction", "compliance")),
     ("fundraising_or_debt", ("fund raise", "fundraising", "qualified institutional", " qip ", "preferential issue", "rights issue", "NCD", "debenture", "borrowing", "bond issue")),
@@ -72,12 +73,30 @@ def enrich(item: dict) -> dict:
             sectors.append(info["sector"])
 
     source = str(item.get("source_name", "")).strip().lower()
-    if source in {"nse", "rbi", "sebi"}:
+    provider = str(item.get("provider", "")).strip().lower()
+    official_feed = provider == "rss:official" and (
+        source == "nse" or source == "sebi" or source.startswith("rbi ")
+    )
+    if official_feed:
         verification = "primary_source"
     elif source:
         verification = "secondary_only"
     else:
         verification = "unverified"
+
+    # RBI feeds are separated at source level. Use the feed category only as a
+    # fallback; headline keyword classification takes precedence.
+    if event_type == "unclassified":
+        if source == "rbi tenders":
+            event_type = "tender_or_procurement"
+        elif source == "rbi notifications":
+            event_type = "regulatory_action"
+        elif source == "rbi speeches":
+            event_type = "central_bank_communication"
+        elif source == "rbi publications":
+            event_type = "economic_research_or_data"
+        elif source == "rbi press releases":
+            event_type = "central_bank_announcement"
 
     enriched = dict(item)
     enriched.update({
