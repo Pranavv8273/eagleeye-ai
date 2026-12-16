@@ -27,9 +27,10 @@ def event_reaction(stock_bars: list[dict], benchmark_bars: list[dict], published
     stock = sorted(stock_bars, key=lambda row: row["trading_date"])
     benchmark = {row["trading_date"]: float(row.get("adjusted_close") or row["close"]) for row in benchmark_bars}
     target = event_time.date().isoformat()
-    event_index = next((i for i, row in enumerate(stock)
-                        if row["trading_date"] > target if after_close), None) if after_close else next(
-                            (i for i, row in enumerate(stock) if row["trading_date"] >= target), None)
+    if after_close:
+        event_index = next((i for i, row in enumerate(stock) if row["trading_date"] > target), None)
+    else:
+        event_index = next((i for i, row in enumerate(stock) if row["trading_date"] >= target), None)
     if event_index is None or event_index < 1:
         return None
     baseline_date = stock[event_index - 1]["trading_date"]
