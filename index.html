@@ -29,7 +29,7 @@ button{background:#8db7ff;color:#08111f;border:0;padding:12px 15px;border-radius
 .remove{background:#27344a;color:#d9e4f5;padding:7px 10px}
 .muted{color:#91a0b6;font-size:12px;line-height:1.6}
 footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
-.news-item{padding:13px 0;border-bottom:1px solid #263247}.news-item a{color:#e8edf7;text-decoration:none;font-weight:650;line-height:1.45}.news-meta{color:#91a0b6;font-size:11px;margin-top:7px;line-height:1.5}.pill{display:inline-block;border:1px solid #3a4a63;border-radius:20px;padding:3px 8px;color:#b9c9df;font-size:10px;margin:6px 5px 0 0}.action-row{display:flex;gap:8px;margin-top:10px}.action-row button{flex:1}@media(max-width:420px){.action-row{flex-direction:column}}\n</style>
+.news-item{padding:13px 0;border-bottom:1px solid #263247}.news-item a{color:#e8edf7;text-decoration:none;font-weight:650;line-height:1.45}.news-meta{color:#91a0b6;font-size:11px;margin-top:7px;line-height:1.5}.pill{display:inline-block;border:1px solid #3a4a63;border-radius:20px;padding:3px 8px;color:#b9c9df;font-size:10px;margin:6px 5px 0 0}.action-row{display:flex;gap:8px;margin-top:10px}.action-row button{flex:1}@media(max-width:420px){.action-row{flex-direction:column}}\n.cluster{padding:12px 0;border-bottom:1px solid #263247}.cluster:last-child{border:0}.cluster-title{font-size:13px;font-weight:700}.cluster-links{margin-top:7px}.cluster-links a{display:block;color:#b9c9df;font-size:12px;line-height:1.5;margin-top:5px;text-decoration:none}\n</style>
 </head>
 <body>
 <header>
@@ -71,7 +71,7 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
     <button id="lockNews" type="button" style="background:#27344a;color:#e8edf7">Lock</button>
   </div>
   <p id="newsStatus" class="muted" role="status">News database is locked.</p>
-  <div id="newsList"></div>
+  <div id="eventClusters"></div>\n  <div id="newsList"></div>
 </section>
 
 <section class="card" style="margin-top:14px">
@@ -219,6 +219,78 @@ function screeningAssessment(item) {
     return {label:"Unclear — corroborate source", reason:"No reliable event classification; check an original source."};
   return {label:"Unclear — manual review", reason:"Headline rules did not identify a material event."};
 }
+function headlineTokens(value) {
+  const stop = new Set(["the","and","for","with","from","that","this","after","before","into","over","under","says","said","will","has","have","its","are","was","were","company","limited","ltd","india"]);
+  return new Set((String(value || "").toLowerCase().match(/[a-z0-9]{3,}/g) || []).filter(token => !stop.has(token)));
+}
+function tokenSimilarity(a, b) {
+  const left = headlineTokens(a), right = headlineTokens(b);
+  if (!left.size || !right.size) return {score:0, common:0};
+  let common = 0;
+  left.forEach(token => { if (right.has(token)) common++; });
+  return {score:common / (left.size + right.size - common), common};
+}
+function eventClusters(items) {
+  const clusters = [];
+  const sorted = [...items].sort((a,b) => new Date(b.published_at || b.collected_at || 0) - new Date(a.published_at || a.collected_at || 0));
+  sorted.forEach(item => {
+    const type = String(item.event_type || "unclassified");
+    if (type === "unclassified") return;
+    const symbols = safeJsonArray(item.symbols_json);
+    const time = Date.parse(item.published_at || item.collected_at || "");
+    let match = null;
+    for (const cluster of clusters) {
+      if (cluster.type !== type) continue;
+      const other = cluster.items[0];
+      const otherSymbols = safeJsonArray(other.symbols_json);
+      const otherTime = Date.parse(other.published_at || other.collected_at || "");
+      if (Number.isFinite(time) && Number.isFinite(otherTime) && Math.abs(time - otherTime) > 72 * 60 * 60 * 1000) continue;
+      if (symbols.length || otherSymbols.length) {
+        if (!symbols.some(symbol => otherSymbols.includes(symbol))) continue;
+      } else {
+        const similarity = tokenSimilarity(item.headline, other.headline);
+        if (similarity.common < 2 || similarity.score < 0.22) continue;
+      }
+      match = cluster; break;
+    }
+    if (match) match.items.push(item);
+    else clusters.push({type, items:[item]});
+  });
+  return clusters.filter(cluster => cluster.items.length > 1).sort((a,b) => b.items.length - a.items.length);
+}
+function renderEventClusters(items) {
+  const root = document.getElementById("eventClusters");
+  root.replaceChildren();
+  const clusters = eventClusters(items);
+  const heading = document.createElement("h3");
+  heading.style.cssText = "font-size:13px;margin:14px 0 4px";
+  heading.textContent = "Related event coverage";
+  root.appendChild(heading);
+  const note = document.createElement("p");
+  note.className = "muted";
+  note.textContent = "Heuristic grouping across the latest 100 headlines only. Same event category, company overlap or similar wording, and a 72-hour window; not proof that reports describe the same event.";
+  root.appendChild(note);
+  if (!clusters.length) {
+    const empty = document.createElement("p"); empty.className = "muted";
+    empty.textContent = "No multi-article event clusters found in this batch.";
+    root.appendChild(empty); return;
+  }
+  clusters.slice(0,8).forEach(cluster => {
+    const card = document.createElement("div"); card.className = "cluster";
+    const title = document.createElement("div"); title.className = "cluster-title";
+    const symbols = [...new Set(cluster.items.flatMap(item => safeJsonArray(item.symbols_json)))];
+    title.textContent = cluster.type.replaceAll("_"," ") + " · " + cluster.items.length + " related reports" + (symbols.length ? " · " + symbols.join(", ") : "");
+    const links = document.createElement("div"); links.className = "cluster-links";
+    cluster.items.slice(0,4).forEach(item => {
+      const url = String(item.source_url || "");
+      if (!/^https?:\/\//i.test(url)) return;
+      const link = document.createElement("a"); link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer";
+      link.textContent = (item.source_name || "Source") + ": " + (item.headline || "Open report");
+      links.appendChild(link);
+    });
+    card.append(title, links); root.appendChild(card);
+  });
+}
 async function loadNews() {
   const status = document.getElementById("newsStatus");
   const list = document.getElementById("newsList");
@@ -228,7 +300,7 @@ async function loadNews() {
   status.textContent = "Connecting to private news database…";
   list.replaceChildren();
   try {
-    const res = await fetch(API_BASE + "/api/news?limit=50", {
+    const res = await fetch(API_BASE + "/api/news?limit=100", {
       headers: {"Authorization":"Bearer " + dashboardToken, "Accept":"application/json"},
       cache:"no-store"
     });
@@ -239,7 +311,7 @@ async function loadNews() {
     }
     if (!res.ok) throw new Error(data.error || "News service unavailable.");
     status.textContent = "Loaded " + data.count + " stored headlines. These are discovery items, not verified signals.";
-    if (!data.items || !data.items.length) { list.textContent = "No headlines stored."; return; }
+    if (!data.items || !data.items.length) { list.textContent = "No headlines stored."; document.getElementById("eventClusters").replaceChildren(); return; }\n    renderEventClusters(data.items);
     data.items.forEach(item => {
       const article = document.createElement("article");
       article.className = "news-item";
