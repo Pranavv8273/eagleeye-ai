@@ -1,6 +1,10 @@
 name: EagleEye Historical Market Data
 
 on:
+  push:
+    paths:
+      - "scripts/**"
+      - ".github/workflows/collect-market-data.yml"
   schedule:
     - cron: "30 12 * * 1-5"
   workflow_dispatch:
@@ -28,4 +32,5 @@ jobs:
       - name: Run intelligence and market-data tests
         run: python -m unittest discover -s scripts -p "test_*.py" -v
       - name: Collect daily stock and Nifty 50 history
+        if: github.event_name != 'push'
         run: python scripts/collect_market_data.py
