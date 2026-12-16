@@ -6,6 +6,31 @@ not fact verification, materiality analysis, price prediction, or a trading sign
 from __future__ import annotations
 
 import re
+from urllib.parse import urlsplit
+
+# A primary-source label is assigned only when the article URL itself is hosted
+# on an official exchange or regulator domain. Feed names alone are not proof.
+PRIMARY_SOURCE_DOMAINS = {
+    "nseindia.com",
+    "bseindia.com",
+    "sebi.gov.in",
+    "rbi.org.in",
+}
+
+def _is_domain_or_subdomain(host: str, domain: str) -> bool:
+    return host == domain or host.endswith("." + domain)
+
+def source_verification(item: dict) -> str:
+    raw_url = str(item.get("source_url", "")).strip()
+    try:
+        host = (urlsplit(raw_url).hostname or "").lower().rstrip(".")
+    except ValueError:
+        host = ""
+    if not host:
+        return "unverified"
+    if any(_is_domain_or_subdomain(host, domain) for domain in PRIMARY_SOURCE_DOMAINS):
+        return "primary_source"
+    return "secondary_only"
 
 COMPANIES = {
     "RELIANCE": {"aliases": ["Reliance Industries", "Reliance Jio", "Reliance Retail"], "sector": "Energy/Retail/Telecom"},
@@ -69,11 +94,7 @@ def enrich(item: dict) -> dict:
             sectors.append(info["sector"])
 
     source = str(item.get("source_name", "")).strip().lower()
-    provider = str(item.get("provider", "")).strip().lower()
-    official_feed = provider == "rss:official" and (
-        source == "nse" or source == "sebi" or source.startswith("rbi ")
-    )
-    verification = "primary_source" if official_feed else ("secondary_only" if source else "unverified")
+    verification = source_verification(item)
 
     if event_type == "unclassified":
         feed_fallbacks = {
