@@ -20,6 +20,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
+from news_intelligence import enrich
+
 EAGLEEYE_API_URL = "https://eagleeye-api.pranavkangude07.workers.dev"
 USER_AGENT = "EagleEyeAI-NewsCollector/1.0 (+personal research)"
 REQUEST_TIMEOUT = 20
@@ -127,7 +129,7 @@ def fetch_feed(name: str, url: str, feed_type: str, collected_at: str) -> list[d
 
         date_text = child_text(entry, "pubdate", "published", "updated", "date")
         published = parse_date(date_text)
-        items.append({
+        item = {
             "id": canonical,
             "headline": " ".join(title.split())[:1000],
             "source_name": name,
@@ -143,7 +145,8 @@ def fetch_feed(name: str, url: str, feed_type: str, collected_at: str) -> list[d
             "verification_status": "discovery_only",
             "market_impact": "not_assessed",
             "provider": f"RSS:{feed_type}",
-        })
+        }
+        items.append(enrich(item))
     return items
 
 
