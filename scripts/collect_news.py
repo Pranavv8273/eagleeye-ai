@@ -1,6 +1,9 @@
-
 #!/usr/bin/env python3
-"""EagleEye AI — persistent Indian-market news discovery collector."""
+"""EagleEye AI — discover public news headlines and store them in private Cloudflare D1.
+
+GDELT is a discovery source, not a complete or guaranteed real-time market feed.
+This script never writes collected headlines into the public GitHub repository.
+"""
 
 from __future__ import annotations
 
@@ -11,35 +14,29 @@ import re
 import sys
 import time
 from datetime import datetime, timezone
-from pathlib import Path
+from email.utils import parsedate_to_datetime
 from urllib.error import HTTPError, URLError
-from urllib.parse import (
-    parse_qsl,
-    urlencode,
-    urlsplit,
-    urlunsplit,
-)
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA_FILE = ROOT / "data" / "news.json"
+GDELT_URL = "https://api.gdeltproject.org/api/v2/doc/doc"
+EAGLEEYE_API_URL = "https://eagleeye-api.pranavkangude07.workers.dev"
+USER_AGENT = "EagleEyeAI-NewsCollector/1.0"
+MAX_RECORDS = 100
+BATCH_SIZE = 100
+REQUEST_TIMEOUT = 30
+MAX_RETRIES = 3
 
-API_URL = "https://api.gdeltproject.org/api/v2/doc/doc"
-USER_AGENT = "EagleEyeAI-NewsCollector/1.0 (public research project)"
-MAX_RECORDS = 250
-MAX_HISTORY = 5000
-REQUEST_TIMEOUT = 25
-MAX_RETRIES = 4
-
-QUERIES = [
-    '("NSE" OR "BSE" OR "Nifty" OR "Sensex" OR "Indian stocks" OR "Indian shares")',
-    '("SEBI" OR "RBI" OR "India corporate results" OR "India earnings" OR "India order win")',
-]
+# One combined query limits pressure on GDELT compared with multiple back-to-back calls.
+QUERY = (
+    '("NSE" OR "BSE" OR "Nifty" OR "Sensex" OR "Indian stocks" OR '
+    '"Indian shares" OR "SEBI" OR "RBI" OR "India corporate results" OR '
+    '"India earnings" OR "India order win")'
+)
 
 TRACKING_PARAMS = {
-    "fbclid", "gclid", "mc_cid", "mc_eid",
-    "ref", "source", "utm_campaign", "utm_medium",
-    "utm_source", "utm_term",
+    "fbclid", "gclid", "mc_cid", "mc_eid", "ref", "source",
+    "utm_campaign", "utm_medium", "utm_source", "utm_term",
 }
 
 logging.basicConfig(
@@ -53,11 +50,27 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def parse_gdelt_date(value: str | None) -> str | None:
-    """GDELT seendate is discovery/seen time, not publisher publication time."""
-    if not value:
+def canonicalize_url(value: str) -> str | None:
+    try:
+        parts = urlsplit(value.strip())
+        if parts.scheme not in {"http", "https"} or not parts.hostname:
+            return None
+        host = parts.hostname.lower()
+        if parts.port:
+            host = f"{host}:{parts.port}"
+        query = [
+            (key, val) for key, val in parse_qsl(parts.query, keep_blank_values=True)
+            if key.lower() not in TRACKING_PARAMS
+        ]
+        path = re.sub(r"/+$", "", parts.path) or "/"
+        return urlunsplit((parts.scheme.lower(), host, path, urlencode(sorted(query)), ""))
+    except (ValueError, AttributeError):
         return None
 
+
+def parse_gdelt_date(value: str | None) -> str | None:
+    if not value:
+        return None
     try:
         parsed = datetime.strptime(value, "%Y%m%dT%H%M%SZ")
         return parsed.replace(tzinfo=timezone.utc).isoformat()
@@ -65,134 +78,82 @@ def parse_gdelt_date(value: str | None) -> str | None:
         return None
 
 
-def canonicalize_url(value: str) -> str | None:
+def read_json_response(response) -> dict:
+    raw = response.read().decode("utf-8", errors="replace")
     try:
-        parts = urlsplit(value.strip())
-
-        if parts.scheme not in {"http", "https"} or not parts.hostname:
-            return None
-
-        host = parts.hostname.lower()
-        if parts.port:
-            host = f"{host}:{parts.port}"
-
-        query = [
-            (key, val)
-            for key, val in parse_qsl(parts.query, keep_blank_values=True)
-            if key.lower() not in TRACKING_PARAMS
-        ]
-
-        path = re.sub(r"/+$", "", parts.path) or "/"
-
-        return urlunsplit((
-            parts.scheme.lower(),
-            host,
-            path,
-            urlencode(sorted(query)),
-            "",
-        ))
-    except (ValueError, AttributeError):
-        return None
+        payload = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        preview = raw[:180].replace("\n", " ")
+        raise RuntimeError(f"Provider returned non-JSON response: {preview!r}") from exc
+    if not isinstance(payload, dict):
+        raise RuntimeError("Provider returned an unexpected JSON structure")
+    return payload
 
 
-def load_existing() -> dict:
-    if not DATA_FILE.exists():
-        return {
-            "schema_version": 1,
-            "generated_at": None,
-            "provider": "GDELT DOC 2.0",
-            "items": [],
-            "collection": {},
-        }
-
-    try:
-        data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-        if not isinstance(data, dict) or not isinstance(data.get("items"), list):
-            raise ValueError("Invalid news archive structure")
-        return data
-    except (OSError, json.JSONDecodeError, ValueError) as exc:
-        raise RuntimeError(f"Cannot safely read existing archive: {exc}") from exc
-
-
-def fetch_query(query: str) -> list[dict]:
-    from urllib.parse import urlencode
-
+def fetch_articles() -> list[dict]:
     params = {
-        "query": query,
+        "query": QUERY,
         "mode": "ArtList",
         "format": "json",
         "maxrecords": str(MAX_RECORDS),
         "timespan": "24h",
         "sort": "DateDesc",
     }
-
-    url = f"{API_URL}?{urlencode(params)}"
     request = Request(
-        url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "application/json",
-        },
+        f"{GDELT_URL}?{urlencode(params)}",
+        headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
     )
 
     for attempt in range(MAX_RETRIES):
         try:
             with urlopen(request, timeout=REQUEST_TIMEOUT) as response:
-                if response.status != 200:
-                    raise RuntimeError(f"GDELT HTTP status {response.status}")
-
-                payload = json.loads(response.read().decode("utf-8"))
-
+                payload = read_json_response(response)
             articles = payload.get("articles", [])
             if not isinstance(articles, list):
-                raise ValueError("Unexpected GDELT response structure")
-
-            return articles
+                raise RuntimeError("GDELT response did not contain an articles list")
+            return [item for item in articles if isinstance(item, dict)]
 
         except HTTPError as exc:
-            retryable = exc.code in {429, 500, 502, 503, 504}
-            if not retryable or attempt == MAX_RETRIES - 1:
+            # Do not hammer GDELT with repeated requests when it explicitly rate-limits us.
+            if exc.code == 429:
+                raise RuntimeError(
+                    "GDELT rate-limited this run (HTTP 429). Collector will try again "
+                    "on its next scheduled run; no data was written to the public repo."
+                ) from exc
+            if exc.code not in {500, 502, 503, 504} or attempt == MAX_RETRIES - 1:
                 raise
-
-            delay = min(60, 10 * (2 ** attempt))
+            delay = min(30, 5 * (2 ** attempt))
             log.warning("GDELT HTTP %s; retrying in %s seconds", exc.code, delay)
             time.sleep(delay)
-
-        except (URLError, TimeoutError, json.JSONDecodeError) as exc:
+        except (URLError, TimeoutError) as exc:
             if attempt == MAX_RETRIES - 1:
                 raise
-
-            delay = min(60, 5 * (2 ** attempt))
-            log.warning("GDELT request failed: %s; retrying in %s seconds", exc, delay)
+            delay = min(30, 5 * (2 ** attempt))
+            log.warning("GDELT connection error: %s; retrying in %s seconds", exc, delay)
             time.sleep(delay)
 
     raise RuntimeError("GDELT request exhausted retries")
 
 
 def normalize_article(article: dict, collected_at: str) -> dict | None:
-    title = " ".join(str(article.get("title") or "").split())
-    original_url = str(article.get("url") or "").strip()
-    canonical_url = canonicalize_url(original_url)
-
-    if not title or not canonical_url:
+    headline = " ".join(str(article.get("title") or "").split())
+    source_url = str(article.get("url") or "").strip()
+    canonical_url = canonicalize_url(source_url)
+    if not headline or not canonical_url:
         return None
 
     domain = str(article.get("domain") or "").strip().lower()
     seen_at = parse_gdelt_date(article.get("seendate"))
-
     return {
         "id": canonical_url,
-        "headline": title,
+        "headline": headline[:1000],
         "source_name": domain or "Unknown source",
-        "source_domain": domain or None,
-        "source_url": original_url,
+        "source_url": source_url,
         "canonical_url": canonical_url,
         "published_at": None,
-        "gdelt_seen_at": seen_at,
+        "discovered_at": seen_at,
         "collected_at": collected_at,
-        "language": article.get("language"),
-        "source_country": article.get("sourcecountry"),
-        "companies": [],
+        "company_names": [],
         "symbols": [],
         "sectors": [],
         "event_type": "unclassified",
@@ -202,108 +163,80 @@ def normalize_article(article: dict, collected_at: str) -> dict | None:
     }
 
 
-def collect() -> None:
-    started_at = utc_now()
-    archive = load_existing()
-
-    existing_items = archive.get("items", [])
-    by_id = {
-        item.get("id"): item
-        for item in existing_items
-        if isinstance(item, dict) and item.get("id")
-    }
-
-    errors = []
-    successful_queries = 0
-    discovered = 0
-
-    for index, query in enumerate(QUERIES):
-        if index:
-            # GDELT asks clients to avoid rapid repeated requests.
-            time.sleep(6)
-
-        try:
-            articles = fetch_query(query)
-            successful_queries += 1
-            log.info("Query %s returned %s articles", index + 1, len(articles))
-
-            for raw in articles:
-                if not isinstance(raw, dict):
-                    continue
-
-                item = normalize_article(raw, started_at)
-                if not item:
-                    continue
-
-                discovered += 1
-                key = item["id"]
-
-                if key in by_id:
-                    previous = by_id[key]
-                    previous["last_seen_at"] = started_at
-                    previous["headline"] = item["headline"]
-                else:
-                    item["first_seen_at"] = started_at
-                    item["last_seen_at"] = started_at
-                    by_id[key] = item
-
-        except Exception as exc:
-            message = f"Query {index + 1}: {type(exc).__name__}: {exc}"
-            errors.append(message)
-            log.exception(message)
-
-    if successful_queries == 0:
-        raise RuntimeError("All news queries failed; existing archive was not changed")
-
-    items = sorted(
-        by_id.values(),
-        key=lambda item: (
-            item.get("gdelt_seen_at") or "",
-            item.get("last_seen_at") or "",
-        ),
-        reverse=True,
-    )[:MAX_HISTORY]
-
-    result = {
-        "schema_version": 1,
-        "generated_at": utc_now(),
-        "provider": "GDELT DOC 2.0",
-        "coverage": {
-            "description": "News discovery only; not a complete market news feed.",
-            "queries_configured": len(QUERIES),
-            "queries_succeeded": successful_queries,
-            "history_limit": MAX_HISTORY,
+def post_batch(items: list[dict], token: str) -> dict:
+    body = json.dumps({"items": items}, ensure_ascii=False).encode("utf-8")
+    request = Request(
+        f"{EAGLEEYE_API_URL}/api/news",
+        data=body,
+        method="POST",
+        headers={
+            "User-Agent": USER_AGENT,
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "Authorization": f"Bearer {token}",
         },
-        "collection": {
-            "started_at": started_at,
-            "completed_at": utc_now(),
-            "new_discoveries": discovered,
-            "unique_articles": len(items),
-            "errors": errors,
-            "status": "partial" if errors else "success",
-        },
-        "items": items,
-    }
-
-    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
-    temporary_file = DATA_FILE.with_suffix(".json.tmp")
-
-    temporary_file.write_text(
-        json.dumps(result, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
     )
-    os.replace(temporary_file, DATA_FILE)
+
+    for attempt in range(MAX_RETRIES):
+        try:
+            with urlopen(request, timeout=REQUEST_TIMEOUT) as response:
+                result = read_json_response(response)
+            if "inserted" not in result:
+                raise RuntimeError(f"Cloudflare API returned an unexpected response: {result}")
+            return result
+        except HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")[:300]
+            if exc.code in {400, 401, 403, 404}:
+                raise RuntimeError(
+                    f"Cloudflare API rejected the batch (HTTP {exc.code}): {detail}"
+                ) from exc
+            if attempt == MAX_RETRIES - 1:
+                raise RuntimeError(
+                    f"Cloudflare API failed after retries (HTTP {exc.code}): {detail}"
+                ) from exc
+            time.sleep(3 * (attempt + 1))
+        except (URLError, TimeoutError) as exc:
+            if attempt == MAX_RETRIES - 1:
+                raise RuntimeError(f"Cloudflare API connection failed: {exc}") from exc
+            time.sleep(3 * (attempt + 1))
+
+    raise RuntimeError("Cloudflare API request exhausted retries")
+
+
+def main() -> None:
+    token = os.environ.get("EAGLEEYE_TOKEN", "").strip()
+    if not token:
+        raise RuntimeError("Missing EAGLEEYE_TOKEN GitHub Actions secret")
+
+    started_at = utc_now()
+    articles = fetch_articles()
+    normalized = []
+    seen = set()
+
+    for article in articles:
+        item = normalize_article(article, started_at)
+        if item and item["canonical_url"] not in seen:
+            seen.add(item["canonical_url"])
+            normalized.append(item)
+
+    log.info("GDELT returned %s articles; %s valid unique headlines", len(articles), len(normalized))
+
+    totals = {"received": 0, "inserted": 0, "duplicates": 0}
+    for offset in range(0, len(normalized), BATCH_SIZE):
+        result = post_batch(normalized[offset:offset + BATCH_SIZE], token)
+        for key in totals:
+            totals[key] += int(result.get(key, 0))
+        log.info("Cloudflare batch result: %s", result)
 
     log.info(
-        "Archive saved: %s unique articles; %s new discoveries",
-        len(items),
-        discovered,
+        "Collection complete: received=%s inserted=%s duplicates=%s",
+        totals["received"], totals["inserted"], totals["duplicates"],
     )
 
 
 if __name__ == "__main__":
     try:
-        collect()
+        main()
     except Exception as exc:
-        log.error("Collector stopped safely: %s", exc)
+        log.error("Collector stopped: %s", exc)
         sys.exit(1)
