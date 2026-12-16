@@ -313,7 +313,8 @@ async function loadNews() {
     }
     if (!res.ok) throw new Error(data.error || "News service unavailable.");
     status.textContent = "Loaded " + data.count + " stored headlines. These are discovery items, not verified signals.";
-    if (!data.items || !data.items.length) { list.textContent = "No headlines stored."; document.getElementById("eventClusters").replaceChildren(); return; }\n    renderEventClusters(data.items);
+    if (!data.items || !data.items.length) { list.textContent = "No headlines stored."; document.getElementById("eventClusters").replaceChildren(); return; }
+    renderEventClusters(data.items);
     data.items.forEach(item => {
       const article = document.createElement("article");
       article.className = "news-item";
