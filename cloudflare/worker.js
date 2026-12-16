@@ -109,8 +109,8 @@ export default {
             String(item.retrieved_at || new Date().toISOString()));
         });
         const results = await env.DB.batch(statements);
-        const inserted = results.reduce((n, result) => n + (result.meta?.changes || 0), 0);
-        return response({ received: items.length, inserted, duplicates: Math.max(0, items.length - inserted) });
+        const upserted = results.reduce((n, result) => n + (result.meta?.changes || 0), 0);
+        return response({ received: items.length, upserted });
       } catch (error) {
         return response({ error: error.message || "Unable to store price batch" }, 400);
       }
