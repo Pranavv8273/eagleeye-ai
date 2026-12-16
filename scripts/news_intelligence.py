@@ -36,6 +36,7 @@ EVENT_RULES = [
     ("quarterly_results", ("quarterly results", "financial results", " Q1 results", " Q2 results", " Q3 results", " Q4 results", "earnings", "profit rises", "profit falls", "net profit")),
     ("tender_or_procurement", ("tender", "request for proposal", "request for quotation", "e-tender", "procurement", "bid submission", "expression of interest")),
     ("order_or_contract", ("order win", "bags order", " secures order", "receives order", "contract worth", "work order", "letter of award")),
+    ("macro_or_monetary_policy", ("repo rate", "monetary policy", "inflation", "cpi", "gdp", "fiscal deficit", "policy rate", "liquidity adjustment", "cash reserve ratio", "statutory liquidity ratio")),
     ("regulatory_action", (" sebi ", " rbi ", "regulator", "regulatory", "penalty", "fine imposed", "show cause", "suspension", "restriction", "compliance")),
     ("fundraising_or_debt", ("fund raise", "fundraising", "qualified institutional", " qip ", "preferential issue", "rights issue", "NCD", "debenture", "borrowing", "bond issue")),
     ("merger_or_acquisition", ("acquisition", "acquires", "to acquire", "merger", "amalgamation", "stake sale", "divestment")),
@@ -44,7 +45,6 @@ EVENT_RULES = [
     ("management_change", ("appointed as", "resigns", "resignation", "ceo", "chief executive", "managing director", "board approves appointment")),
     ("operational_disruption", ("fire at", "plant shutdown", "production halted", "outage", "accident", "operations disrupted", "force majeure")),
     ("guidance_or_outlook", ("guidance", "outlook", "forecast", "raises its forecast", "cuts its forecast", "capex plan")),
-    ("macro_or_monetary_policy", ("repo rate", "monetary policy", "inflation", "cpi", "gdp", "fiscal deficit", "policy rate")),
 ]
 
 def _contains_phrase(text: str, phrase: str) -> bool:
