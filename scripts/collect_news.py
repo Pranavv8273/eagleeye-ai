@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """EagleEye AI — collect public Indian market/regulatory headlines into private Cloudflare D1.
 
-Uses publisher RSS feeds first. GDELT is deliberately not required because its DOC
-endpoint rate-limited the scheduled collector. Headlines remain discovery-only:
+Uses publisher RSS feeds first, plus NSE equity and Nifty 500 reference files when
+available. GDELT is deliberately not required because its DOC endpoint rate-limited
+the scheduled collector. Headlines remain discovery-only:
 they are not verified facts or trading signals.
 """
 
