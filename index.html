@@ -72,13 +72,39 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
     <p class="muted">Your watchlist is stored in this browser on this device. It is not yet synchronised with a server.</p>
   </section>
 
-  <section class="card">
-    <h2>Market intelligence</h2>
-    <p class="muted">Live chart surveillance: awaiting data connection.</p>
-    <p class="muted">News monitoring: awaiting source integration.</p>
-    <p class="muted">Technical analysis: awaiting price history.</p>
-    <p class="muted">Prediction engine: disabled until validated data is available.</p>
-  </section>
+ 
+<section class="card">
+  <h2>Live chart surveillance</h2>
+  <p class="muted">TradingView embedded chart · NSE:RELIANCE · 5-minute interval</p>
+
+  <div style="height:430px;width:100%">
+    <div class="tradingview-widget-container" style="height:100%;width:100%">
+      <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+      <script type="text/javascript"
+        src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js"
+        async>
+      {
+        "autosize": true,
+        "symbol": "NSE:RELIANCE",
+        "interval": "5",
+        "timezone": "Asia/Kolkata",
+        "theme": "dark",
+        "style": "1",
+        "locale": "en",
+        "allow_symbol_change": true,
+        "hide_side_toolbar": false,
+        "withdateranges": true,
+        "details": true,
+        "hotlist": false,
+        "calendar": false,
+        "hide_volume": false,
+        "support_host": "https://www.tradingview.com"
+      }
+      </script>
+    </div>
+  </div>
+</section>
+
 
   <section class="card">
     <h2>Decision centre</h2>
