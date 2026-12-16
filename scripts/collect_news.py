@@ -32,7 +32,11 @@ MAX_ITEMS_PER_FEED = 60
 # non-commercial reading. Feed failure is isolated; other feeds still run.
 FEEDS = [
     ("NSE", "https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml", "official"),
-    ("RBI", "https://www.rbi.org.in/pressreleases_rss.xml", "official"),
+    ("RBI Press Releases", "https://www.rbi.org.in/pressreleases_rss.xml", "official"),
+    ("RBI Notifications", "https://www.rbi.org.in/notifications_rss.xml", "official"),
+    ("RBI Speeches", "https://www.rbi.org.in/speeches_rss.xml", "official"),
+    ("RBI Tenders", "https://www.rbi.org.in/tenders_rss.xml", "official"),
+    ("RBI Publications", "https://www.rbi.org.in/Publication_rss.xml", "official"),
     ("SEBI", "https://www.sebi.gov.in/sebirss.xml", "official"),
     ("Economic Times Markets", "https://economictimes.indiatimes.com/markets/stocks/rssfeeds/2146842.cms", "publisher"),
     ("Mint Markets", "https://www.livemint.com/rss/markets", "publisher"),
