@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T19:18:47.594048+05:30",
+  "generated_at": "2026-12-19T19:23:20.400432+05:30",
   "mode": "HISTORICAL_RULE_STRATEGY_BACKTEST",
   "status": "RESEARCH_ONLY",
   "provider": "Yahoo Finance unofficial; not exchange-licensed",
@@ -129,6 +129,112 @@
       }
     }
   },
+  "sequential_holdout_folds": [
+    {
+      "fold": 1,
+      "training_sessions_available": 30,
+      "train_through": "2026-11-04",
+      "test_from": "2026-11-05",
+      "test_through": "2026-11-19",
+      "test_sessions": 10,
+      "candidate_events": 0,
+      "cost_eligible_candidate_events": 0,
+      "raw_selected_trades": 0,
+      "selected_trades": 0,
+      "pre_cost_gate": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "estimated_charges_inr": 0.0,
+        "net_pnl_inr": 0.0
+      },
+      "net_after_costs": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "estimated_charges_inr": 0.0,
+        "net_pnl_inr": 0.0
+      }
+    },
+    {
+      "fold": 2,
+      "training_sessions_available": 40,
+      "train_through": "2026-11-19",
+      "test_from": "2026-11-20",
+      "test_through": "2026-12-04",
+      "test_sessions": 10,
+      "candidate_events": 1,
+      "cost_eligible_candidate_events": 0,
+      "raw_selected_trades": 1,
+      "selected_trades": 0,
+      "pre_cost_gate": {
+        "trades": 1,
+        "status": "INITIAL_SAMPLE",
+        "wins": 0,
+        "losses": 1,
+        "win_rate_pct": 0.0,
+        "gross_pnl_inr": -2.52,
+        "estimated_charges_inr": 12.11,
+        "estimated_slippage_inr": 0.35,
+        "net_pnl_inr": -14.98,
+        "average_gross_pnl_per_trade_inr": -2.52,
+        "average_net_pnl_per_trade_inr": -14.98,
+        "average_net_r_multiple": -5.944,
+        "profit_factor": 0.0,
+        "max_drawdown_inr": 14.98,
+        "exit_reasons": {
+          "stop": 1
+        }
+      },
+      "net_after_costs": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "estimated_charges_inr": 0.0,
+        "net_pnl_inr": 0.0
+      }
+    },
+    {
+      "fold": 3,
+      "training_sessions_available": 50,
+      "train_through": "2026-12-04",
+      "test_from": "2026-12-07",
+      "test_through": "2026-12-18",
+      "test_sessions": 10,
+      "candidate_events": 2,
+      "cost_eligible_candidate_events": 0,
+      "raw_selected_trades": 2,
+      "selected_trades": 0,
+      "pre_cost_gate": {
+        "trades": 2,
+        "status": "INITIAL_SAMPLE",
+        "wins": 0,
+        "losses": 2,
+        "win_rate_pct": 0.0,
+        "gross_pnl_inr": 1.61,
+        "estimated_charges_inr": 24.22,
+        "estimated_slippage_inr": 0.7,
+        "net_pnl_inr": -23.31,
+        "average_gross_pnl_per_trade_inr": 0.8,
+        "average_net_pnl_per_trade_inr": -11.66,
+        "average_net_r_multiple": -6.455,
+        "profit_factor": 0.0,
+        "max_drawdown_inr": 23.31,
+        "exit_reasons": {
+          "stop": 1,
+          "target": 1
+        }
+      },
+      "net_after_costs": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "estimated_charges_inr": 0.0,
+        "net_pnl_inr": 0.0
+      }
+    }
+  ],
+  "walk_forward_method": "Fixed rule set; no parameter fitting. First 30 sessions are warm-up, followed by non-overlapping 10-session holdout windows.",
   "raw_trades": [
     {
       "symbol": "SBIN",
