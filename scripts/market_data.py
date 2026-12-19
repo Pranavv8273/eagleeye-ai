@@ -21,6 +21,17 @@ USER_AGENT = "Mozilla/5.0 (compatible; EagleEyeAI/1.0; personal research)"
 MAX_COMPANY_SYMBOLS = 30
 BATCH_SIZE = 100
 TIMEOUT = 20
+
+# Used when the private news GET route is unavailable. This is a collection
+# universe, not a recommendation or a live constituent list.
+FALLBACK_COMPANY_SYMBOLS = [
+    "RELIANCE", "TCS", "HDFCBANK", "ICICIBANK", "INFY",
+    "BHARTIARTL", "SBIN", "ITC", "LT", "AXISBANK",
+    "KOTAKBANK", "BAJFINANCE", "MARUTI", "TATAMOTORS", "SUNPHARMA",
+    "ONGC", "NTPC", "POWERGRID", "WIPRO", "HINDUNILVR",
+    "M&M", "ADANIENT", "ADANIPORTS", "ULTRACEMCO", "TITAN",
+    "ASIANPAINT", "JSWSTEEL", "TATASTEEL", "COALINDIA", "EICHERMOT",
+]
 log = logging.getLogger("eagleeye.market_data")
 
 
@@ -116,6 +127,23 @@ def fetch_recent_news_symbols(token: str) -> list[str]:
     ranked = sorted(counts, key=lambda symbol: (-counts[symbol], symbol))
     return ["NIFTY50", *ranked[:MAX_COMPANY_SYMBOLS]]
 
+
+
+def collection_symbols(token: str) -> list[str]:
+    """Prefer recent news mentions; fall back to a defined large-cap universe.
+
+    The news GET endpoint is not required for price collection. Price uploads
+    still use the authenticated EAGLEEYE_TOKEN endpoint.
+    """
+    try:
+        symbols = collection_symbols(token)
+        if len(symbols) > 1:
+            log.info("Using %s symbols selected from recent news", len(symbols))
+            return symbols
+        raise ValueError("News endpoint returned no company symbols")
+    except (HTTPError, URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError) as exc:
+        log.warning("News-driven symbol selection unavailable (%s); using fallback universe", exc)
+        return ["NIFTY50", *FALLBACK_COMPANY_SYMBOLS]
 
 def post_price_batch(items: list[dict], token: str) -> dict:
     body = json.dumps({"items": items}, ensure_ascii=False).encode("utf-8")
