@@ -1,0 +1,42 @@
+name: EagleEye Intraday Paper Monitor
+
+on:
+  schedule:
+    - cron: "*/5 3-10 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eagleeye-intraday-paper
+  cancel-in-progress: true
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run paper monitor tests
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
+      - name: Fetch unofficial intraday candles and evaluate paper setups
+        run: |
+          cd scripts
+          python run_intraday_paper.py
+      - name: Publish latest paper state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add intraday-state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update intraday paper state"
+            git push
+          fi
