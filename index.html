@@ -278,7 +278,7 @@ async function loadCandleResearch() {
    const contextTitle=document.createElement("strong");contextTitle.textContent="Context cohorts (pattern candles only)";card.appendChild(contextTitle);
    (item.research?.contextual_patterns||[]).forEach(p=>{
     const line=document.createElement("p");line.className="muted";
-    line.textContent=p.context.replaceAll("|"," · ")+" · Test n="+p.test_n+" · Positive outcomes "+(p.test_positive_rate_pct==null?"—":p.test_positive_rate_pct+"%")+" · Mean "+(p.test_mean_pct==null?"—":p.test_mean_pct+"%");
+    line.textContent=p.pattern_context.replaceAll("|"," · ")+" · Test n="+p.test_n+" · Positive outcomes "+(p.test_positive_rate_pct==null?"—":p.test_positive_rate_pct+"%")+" · Mean "+(p.test_mean_pct==null?"—":p.test_mean_pct+"%");
     card.appendChild(line);
    });
    if(item.error){const err=document.createElement("p");err.className="muted";err.textContent="Data retrieval unavailable: "+item.error;card.appendChild(err);}
