@@ -5,6 +5,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
 from statistics import mean, median, stdev
+from math import isfinite
 from zoneinfo import ZoneInfo
 from historical_intraday_data import fetch_historical_intraday_candles
 
@@ -79,9 +80,14 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
     parsed=[]
     for row in candles:
         try:
-            stamp=datetime.fromisoformat(str(row["timestamp"]).replace("Z","+00:00")).astimezone(IST)
+            stamp=datetime.fromisoformat(str(row["timestamp"]).replace("Z","+00:00"))
+            if stamp.tzinfo is None:
+                continue
+            stamp=stamp.astimezone(IST)
             values={k:float(row[k]) for k in ("open","high","low","close","volume")}
-            if values["close"]<=0 or values["volume"]<0 or values["high"]<max(values["open"],values["close"],values["low"]) or values["low"]>min(values["open"],values["close"]):
+            if not all(isfinite(value) for value in values.values()):
+                continue
+            if min(values["open"],values["high"],values["low"],values["close"])<=0 or values["volume"]<0 or values["high"]<max(values["open"],values["close"],values["low"]) or values["low"]>min(values["open"],values["close"]):
                 continue
             parsed.append((stamp,values))
         except (KeyError,TypeError,ValueError):
