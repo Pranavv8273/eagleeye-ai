@@ -1,6 +1,7 @@
 name: EagleEye News Collector
 
 on:
+  # Nine hourly runs; collector caps each run at 60 newest headlines to protect D1 free-tier writes.
   schedule:
     - cron: "0 3-11 * * 1-5"
   workflow_dispatch:
