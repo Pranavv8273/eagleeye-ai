@@ -36,20 +36,5 @@ jobs:
         run: |
           cd scripts
           python run_intraday_paper.py
-      - name: Publish latest paper state
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add intraday-state.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Update intraday paper state"
-            for attempt in 1 2 3 4 5; do
-              git pull --rebase origin main
-              if git push; then
-                exit 0
-              fi
-              sleep $((attempt * 2))
-            done
-            echo "Could not publish after five rebase-and-push attempts."
-            exit 1
-          fi
+      - name: Publish latest paper state to data-only branch
+        run: bash scripts/publish_data_branch.sh intraday-state.json
