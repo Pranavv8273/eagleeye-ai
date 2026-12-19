@@ -87,7 +87,7 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
 
 <section class="card" id="intelligenceEngineCard">
     <h2>Evidence intelligence engine</h2>
-    <p class="muted">Server-side evidence triage combines source provenance, event category, mapped NSE symbols, recency and available historical reaction versus NIFTY 50. Scores rank items for human review; they are not predictions or trade signals.</p>
+    <p class="muted">Browser-side evidence triage uses the existing private news and historical-price APIs. Scores rank items for human review; they are not predictions or trade signals.</p>
     <div class="action-row"><button id="runAnalysis" type="button">Run intelligence analysis</button></div>
     <p id="analysisStatus" class="muted" role="status">Engine not run.</p>
     <div id="analysisResults"></div>
@@ -408,15 +408,60 @@ async function loadPrices(){
 async function runAnalysis() {
  const status=document.getElementById("analysisStatus"),root=document.getElementById("analysisResults");
  if(!dashboardToken){status.textContent="Unlock private news first using your dashboard token.";return;}
- status.textContent="Running server-side evidence analysis…";root.replaceChildren();
+ status.textContent="Loading stored headlines and historical prices…";root.replaceChildren();
  try {
-  const res=await fetch(API_BASE+"/api/analysis?limit=100",{headers:{"Authorization":"Bearer "+dashboardToken,"Accept":"application/json"},cache:"no-store"});
-  const data=await res.json();
-  if(res.status===401)throw new Error("Analysis access denied. Unlock with the dashboard token.");
-  if(!res.ok)throw new Error(data.error||"Analysis service unavailable.");
-  status.textContent="Analysed "+data.count+" headlines · "+data.price_bar_count+" stored price bars · NIFTY 50 benchmark "+(data.benchmark_available?"available":"unavailable")+".";
-  const caveat=document.createElement("p");caveat.className="muted";caveat.textContent=(data.limitations||[]).join(" · ");root.appendChild(caveat);
-  const ranked=[...(data.items||[])].sort((a,b)=>b.score-a.score);
+  let items=window.latestNewsItems||[];
+  if(!items.length){
+   const nr=await fetch(API_BASE+"/api/news?limit=100",{headers:{"Authorization":"Bearer "+dashboardToken,"Accept":"application/json"},cache:"no-store"});
+   const nd=await nr.json();
+   if(nr.status===401)throw new Error("News access denied. Unlock with the dashboard token.");
+   if(!nr.ok)throw new Error(nd.error||"News service unavailable.");
+   items=nd.items||[];window.latestNewsItems=items;
+  }
+  const symbols=[...new Set(["NIFTY50",...items.flatMap(x=>safeJsonArray(x.symbols_json))])].slice(0,31);
+  const pr=await fetch(API_BASE+"/api/prices?symbols="+encodeURIComponent(symbols.join(",")),{headers:{"Authorization":"Bearer "+dashboardToken,"Accept":"application/json"},cache:"no-store"});
+  const pd=await pr.json();
+  if(pr.status===401)throw new Error("Price access denied. Check the dashboard token.");
+  if(!pr.ok)throw new Error(pd.error||"Historical price service unavailable.");
+  const by={};(pd.items||[]).forEach(b=>(by[b.symbol] ||= []).push(b));
+  Object.values(by).forEach(bars=>bars.sort((a,b)=>a.trading_date.localeCompare(b.trading_date)));
+  const nifty=by.NIFTY50||[],benchmark=new Map(nifty.map(b=>[b.trading_date,Number(b.adjusted_close||b.close)]));
+  const material=new Set(["quarterly_results","order_or_contract","regulatory_action","fundraising_or_debt","merger_or_acquisition","promoter_or_insider_activity","dividend_or_corporate_action","management_change","operational_disruption","guidance_or_outlook"]);
+  const ranked=items.map(item=>{
+   const mapped=safeJsonArray(item.symbols_json),event=String(item.event_type||"unclassified"),source=String(item.verification_status||"unverified");
+   let score=0;const reasons=[];
+   if(source==="primary_source"){score+=25;reasons.push("Exchange/regulator source provenance (+25)");}
+   else if(source==="secondary_only"){score+=10;reasons.push("Secondary source provenance (+10)");}
+   if(mapped.length){score+=20;reasons.push("Listed-company symbol mapped (+20)");}
+   if(material.has(event)){score+=25;reasons.push("Potentially material event category (+25)");}
+   else if(event!=="unclassified"){score+=10;reasons.push("Classified event category (+10)");}
+   const published=Date.parse(item.published_at||"");
+   const age=Number.isFinite(published)?(Date.now()-published)/3600000:Infinity;
+   if(age>=0&&age<=24){score+=15;reasons.push("Published within 24 hours (+15)");}
+   else if(age>24&&age<=72){score+=8;reasons.push("Published within 72 hours (+8)");}
+   if(!item.published_at)reasons.push("Publication timestamp missing");
+   score=Math.min(score,100);
+   const priority=score>=70?"P1 · review promptly":score>=45?"P2 · investigate":score>=25?"P3 · monitor":"P4 · low evidence";
+   let reaction=null;const symbol=mapped.find(s=>by[s]&&s!=="NIFTY50");
+   if(symbol&&item.published_at&&nifty.length){
+    try{
+     const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(item.published_at));
+     const get=t=>parts.find(p=>p.type===t)?.value||"";
+     const date=get("year")+"-"+get("month")+"-"+get("day"),minutes=Number(get("hour"))*60+Number(get("minute"));
+     const bars=by[symbol],idx=bars.findIndex(b=>minutes>930?b.trading_date>date:b.trading_date>=date);
+     if(idx>0){
+      const base=bars[idx-1],eventBar=bars[idx],baseStock=Number(base.adjusted_close||base.close),baseNifty=benchmark.get(base.trading_date),returns={};
+      if(baseStock>0&&baseNifty>0&&benchmark.has(eventBar.trading_date)){
+       for(const h of [0,1,3,5]){const bar=bars[idx+h];if(!bar)continue;const b=benchmark.get(bar.trading_date),s=Number(bar.adjusted_close||bar.close);if(b>0&&s>0)returns[String(h)]=Number((((s/baseStock-1)-(b/baseNifty-1))*100).toFixed(4));}
+       if(Object.prototype.hasOwnProperty.call(returns,"0"))reaction={symbol,event_date:eventBar.trading_date,baseline_date:base.trading_date,excess_returns_pct:returns,method:minutes>930?"Next available stock session (published after 15:30 IST)":"First stock session on/after publication date"};
+      }
+     }
+    }catch(_){}
+   }
+   return {...item,score,priority,reasons,mapped_symbols:mapped,historical_reaction:reaction};
+  }).sort((a,b)=>b.score-a.score);
+  status.textContent="Analysed "+items.length+" headlines · "+(pd.count||0)+" stored daily bars · "+(nifty.length?"NIFTY 50 benchmark available":"NIFTY 50 benchmark unavailable")+". Analysis runs in this browser using existing Worker APIs.";
+  const caveat=document.createElement("p");caveat.className="muted";caveat.textContent="Rule-based evidence triage only. Source scoring checks URL provenance, not article truth. Historical adjusted-close excess returns vs NIFTY 50 are descriptive, not causal or predictive. Yahoo Finance data is unofficial and daily; no live feed, sentiment model, forward probability or trade signal is produced.";root.appendChild(caveat);
   ranked.slice(0,30).forEach(item=>{
    const card=document.createElement("div");card.className="cluster";
    const title=document.createElement("div");title.className="cluster-title";title.textContent=item.priority+" · "+item.score+"/100 · "+(item.mapped_symbols||[]).join(", ");
@@ -429,8 +474,10 @@ async function runAnalysis() {
     const show=k=>ret[String(k)]==null?"—":(ret[String(k)]>0?"+":"")+ret[String(k)].toFixed(2)+"%";
     reaction.textContent="Observed "+h.symbol+" vs NIFTY 50 · "+h.event_date+" (baseline "+h.baseline_date+") · D0 "+show(0)+" · D1 "+show(1)+" · D3 "+show(3)+" · D5 "+show(5)+" · "+h.method;
     card.appendChild(reaction);
+   } else {
+    const noReaction=document.createElement("div");noReaction.className="news-meta";noReaction.textContent="Historical reaction unavailable: missing symbol, benchmark, baseline or aligned price bars.";card.appendChild(noReaction);
    }
-   const disclaimer=document.createElement("div");disclaimer.className="news-meta";disclaimer.textContent=item.interpretation||"Evidence triage only.";card.appendChild(disclaimer);
+   const disclaimer=document.createElement("div");disclaimer.className="news-meta";disclaimer.textContent="Evidence-triage score only; not sentiment, expected return, probability of price move or a trade signal.";card.appendChild(disclaimer);
    root.appendChild(card);
   });
   if(!ranked.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="No stored headlines available for analysis.";root.appendChild(empty);}
