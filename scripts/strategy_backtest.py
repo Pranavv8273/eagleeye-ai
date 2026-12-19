@@ -328,6 +328,8 @@ def main() -> None:
             continue
         candidates.extend(build_candidates(symbol, all_sessions[symbol], all_sessions["NIFTY50"],
                                             all_sessions[sector_index]))
+    for row in candidates:
+        row["split"] = "train" if row["date"] < cutoff else "test"
     raw_selected = select_portfolio_trades(candidates, require_cost_eligible=False)
     selected = select_portfolio_trades(candidates, require_cost_eligible=True)
     train = [row for row in selected if row["date"] < cutoff]
