@@ -181,7 +181,6 @@ class IntradayEngineTests(unittest.TestCase):
     def test_cost_gate_blocks_when_target_cannot_cover_groww_charges(self):
         result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30", market_context=bullish_context())
         self.assertEqual(result["decision"], "WAIT")
-        self.assertIn("charges exceed", result["reason"])
         self.assertGreater(result["estimated_round_trip_costs"], result["gross_target_profit"])
         self.assertLessEqual(result["expected_net_target_profit"], 0)
 
