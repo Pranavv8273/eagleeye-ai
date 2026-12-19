@@ -356,18 +356,24 @@ async function loadPaperMonitor() {
   root.replaceChildren();
   try {
     const state = await fetchDataSnapshot("intraday-state.json");
+    const journalState = getTodayPaperRiskState();
+    renderPaperJournal();
     const generated = new Date(state.generated_at);
     const scanAgeMs = Date.now() - generated.getTime();
     const staleScan = !Number.isFinite(generated.getTime()) || scanAgeMs > 7*60*1000 || scanAgeMs < -60*1000;
-    status.textContent = (staleScan ? "STALE SNAPSHOT · " : "Last scan: ") + (Number.isNaN(generated.getTime()) ? "unknown" : generated.toLocaleString("en-IN", {timeZone:"Asia/Kolkata"})) + " · " + (state.results || []).length + " symbols · NIFTY regime " + (state.market_regime?.regime || "UNAVAILABLE");
+    status.textContent = (staleScan ? "STALE SNAPSHOT · " : "Last scan: ") + (Number.isNaN(generated.getTime()) ? "unknown" : generated.toLocaleString("en-IN", {timeZone:"Asia/Kolkata"})) + " · " + (state.results || []).length + " symbols · NIFTY regime " + (state.market_regime?.regime || "UNAVAILABLE") + " · Journal " + journalState.count + "/2 · net ₹" + journalState.net.toFixed(2);
     (state.results || []).forEach(item => {
       const latest = item.latest_candle_at ? new Date(item.latest_candle_at) : null;
       const candleAgeMs = latest ? Date.now() - latest.getTime() : Infinity;
       const staleCandle = !latest || !Number.isFinite(latest.getTime()) || candleAgeMs > 7*60*1000 || candleAgeMs < -60*1000;
-      const forcedWait = staleScan || (item.decision === "LONG_CANDIDATE" && staleCandle);
+      const candidate = item.decision === "LONG_CANDIDATE";
+      const staleCandidate = candidate && staleCandle;
+      const riskBlocked = candidate && !!journalState.blockedReason;
+      const forcedWait = staleScan || staleCandidate || riskBlocked;
       const decision = forcedWait ? "WAIT" : (item.decision || "WAIT");
       const reason = staleScan ? "Published scan is older than 7 minutes; do not act on it." :
-        (forcedWait ? "Latest candle is stale or has an invalid timestamp; do not act on it." : (item.reason || "No valid setup."));
+        (staleCandidate ? "Latest candle is stale or has an invalid timestamp; do not act on it." :
+        (riskBlocked ? journalState.blockedReason : (item.reason || "No valid setup.")));
       const card = document.createElement("div");
       card.className = "news-item";
       const heading = document.createElement("strong");
@@ -383,6 +389,11 @@ async function loadPaperMonitor() {
         const costs=document.createElement("p");costs.className="muted";
         costs.textContent="Estimated Groww round-trip charges: ₹"+Number(item.estimated_round_trip_costs).toFixed(2)+" · 2 bps slippage: ₹"+Number(item.estimated_slippage_2bps??0).toFixed(2)+" · Gross 2R target: ₹"+Number(item.gross_target_profit??0).toFixed(2)+" · Expected net target: ₹"+Number(item.expected_net_target_profit??0).toFixed(2);
         card.appendChild(costs);
+      }
+      if(candidate&&!forcedWait){
+        const mark=document.createElement("button");mark.type="button";mark.textContent="Mark executed in Groww";
+        mark.addEventListener("click",()=>markPaperTradeTaken(item.symbol,item.latest_candle_at));
+        card.appendChild(mark);
       }
       root.appendChild(card);
     });
