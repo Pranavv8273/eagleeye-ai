@@ -65,7 +65,7 @@ def classify_candle_structure(bar: dict) -> str:
 def market_context(day_items: list[tuple], index: int) -> str:
     bars=[x[1] for x in day_items[:index+1]]
     closes=[float(x["close"]) for x in bars]
-    trend="trend_up" if len(closes)>=20 and ema(closes[-20:],9)>ema(closes[-20:],20) else "trend_down"
+    trend="trend_up" if len(closes)>=30 and ema(closes,9)>ema(closes,20) else "trend_down"
     volume=float(bars[-1]["volume"])
     prior_volumes=[float(x["volume"]) for x in bars[-21:-1]]
     avg_volume=mean(prior_volumes) if prior_volumes else 0
