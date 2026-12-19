@@ -65,6 +65,8 @@ def evaluate_market_regime(candles: list[dict], now: str | datetime) -> dict:
         if current - stamp > MAX_CANDLE_AGE or stamp > current:
             return {"regime": "UNAVAILABLE", "reason": "NIFTY benchmark candles are stale or future-dated."}
         closes = [value for _, value in parsed]
+        session_open = closes[0]
+        session_return = ((last_close / session_open) - 1) * 100 if session_open else 0.0
         fast, slow = _ema(closes, 9), _ema(closes, 20)
         if fast > slow and last_close > slow:
             regime = "BULLISH"
@@ -74,7 +76,8 @@ def evaluate_market_regime(candles: list[dict], now: str | datetime) -> dict:
             regime = "NEUTRAL"
         return {"regime": regime, "timestamp": stamp.isoformat(),
                 "metrics": {"nifty_close": round(last_close, 2),
-                            "ema9": round(fast, 2), "ema20": round(slow, 2)}}
+                            "ema9": round(fast, 2), "ema20": round(slow, 2),
+                            "session_return_pct": round(session_return, 3)}}
     except (KeyError, TypeError, ValueError, OverflowError):
         return {"regime": "UNAVAILABLE", "reason": "NIFTY benchmark data is malformed."}
 
@@ -143,8 +146,27 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
             return wait("NIFTY benchmark is stale; long setup blocked.")
     except (KeyError, TypeError, ValueError):
         return wait("NIFTY benchmark timestamp is missing or invalid.")
+    sector_context = market_context.get("sector") if isinstance(market_context, dict) else None
+    if not isinstance(sector_context, dict) or sector_context.get("regime") != "BULLISH":
+        sector_regime = sector_context.get("regime", "UNAVAILABLE") if isinstance(sector_context, dict) else "UNAVAILABLE"
+        return wait(f"Sector regime is {sector_regime}; stock setup blocked.")
+    try:
+        sector_time = datetime.fromisoformat(str(sector_context["timestamp"]).replace("Z", "+00:00"))
+        if sector_time.tzinfo is None or sector_time.astimezone(IST).date() != session_date:
+            return wait("Sector benchmark timestamp is invalid or from another session.")
+        sector_time = sector_time.astimezone(IST)
+        if current - sector_time > MAX_CANDLE_AGE or sector_time > current:
+            return wait("Sector benchmark is stale; stock setup blocked.")
+        nifty_return = float(market_context["metrics"]["session_return_pct"])
+    except (KeyError, TypeError, ValueError):
+        return wait("Sector or NIFTY relative-strength data is missing.")
     bars = [row for _, row in session]
     closes = [x["close"] for x in bars]
+    stock_session_return = ((last["close"] / bars[0]["open"]) - 1) * 100 if bars[0]["open"] else 0.0
+    relative_strength = stock_session_return - nifty_return
+    if relative_strength <= 0:
+        return wait("Stock is not outperforming NIFTY on the current session.")
+
     if len(closes) < 21:
         return wait("Insufficient candles for trend filters.")
 
@@ -185,7 +207,10 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
                 "signal_valid": False, "probability": None, "data_status": "timestamped_intraday_candles",
                 "metrics": {"close": round(last["close"], 2), "vwap": round(vwap, 2),
                             "ema9": round(ema9, 2), "ema20": round(ema20, 2),
-                            "relative_volume": round(relative_volume, 2), "atr14": round(atr, 2)}}
+                            "relative_volume": round(relative_volume, 2), "atr14": round(atr, 2),
+                            "stock_session_return_pct": round(stock_session_return, 3),
+                            "nifty_session_return_pct": round(nifty_return, 3),
+                            "relative_strength_vs_nifty_pct": round(relative_strength, 3)}}
 
     entry = last["close"]
     stop = entry - max(1.2 * atr, entry * 0.002)
@@ -204,6 +229,9 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
         "gross_target_profit": round(quantity * (target - entry), 2),
         "metrics": {"vwap": round(vwap, 2), "ema9": round(ema9, 2),
                     "ema20": round(ema20, 2), "relative_volume": round(relative_volume, 2),
-                    "atr14": round(atr, 2), "opening_range_high": round(opening_high, 2)},
+                    "atr14": round(atr, 2), "opening_range_high": round(opening_high, 2),
+                    "stock_session_return_pct": round(stock_session_return, 3),
+                    "nifty_session_return_pct": round(nifty_return, 3),
+                    "relative_strength_vs_nifty_pct": round(relative_strength, 3)},
         "disclaimer": "Not a probability or guaranteed outcome. Excludes charges, spread, slippage and gaps."
     }
