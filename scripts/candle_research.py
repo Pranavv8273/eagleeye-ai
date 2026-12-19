@@ -172,12 +172,15 @@ def summarize(observations: list[dict]) -> dict:
     baseline=baseline_summary[0] if baseline_summary else None
     patterns=summarize_groups(pattern_rows,"pattern",cutoff)
     contexts=summarize_groups(pattern_rows,"pattern_context",cutoff)
+    market_contexts=summarize_groups(baseline_rows,"context",cutoff)
     add_paired_baseline(patterns,"pattern",pattern_rows,baseline_rows,cutoff)
     add_paired_baseline(contexts,"pattern_context",pattern_rows,baseline_rows,cutoff)
+    add_paired_baseline(market_contexts,"context",baseline_rows,baseline_rows,cutoff)
     return {"status":"RESEARCH_ONLY","sessions":len(days),"train_through":days[split-1],"test_from":cutoff,
             "horizon":"next 3 consecutive 5-minute candles",
             "unconditional_baseline":baseline,
             "patterns":patterns,
+            "market_contexts":market_contexts,
             "contextual_patterns":contexts}
 
 
