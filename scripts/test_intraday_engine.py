@@ -61,6 +61,17 @@ class IntradayEngineTests(unittest.TestCase):
         self.assertEqual(result["decision"], "WAIT")
         self.assertIsNone(result["probability"])
 
+    def test_old_breakout_is_not_a_fresh_entry(self):
+        candles = sample_candles()
+        for row in candles[3:]:
+            row["open"] = 100.4
+            row["high"] = 101.1
+            row["low"] = 100.3
+            row["close"] = 101.0
+        result = evaluate_intraday(candles, "2026-12-19T11:45:00+05:30")
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("fresh 15-minute opening-range breakout", result["reason"])
+
 
 if __name__ == "__main__":
     unittest.main()
