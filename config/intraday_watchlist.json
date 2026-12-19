@@ -1,3 +1,9 @@
 {
-  "symbols": ["NIFTY50", "RELIANCE", "HDFCBANK", "ICICIBANK", "INFY", "SBIN"]
+  "symbols": [
+    "RELIANCE",
+    "HDFCBANK",
+    "ICICIBANK",
+    "INFY",
+    "SBIN"
+  ]
 }
