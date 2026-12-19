@@ -1,0 +1,277 @@
+"""Historical walk-forward backtest for the EagleEye rule-based intraday setup.
+
+Research only. Uses unofficial Yahoo 5-minute history, next-bar-open entries,
+conservative stop-first handling when stop and target are touched in one bar,
+and gross P&L before all trading costs.
+"""
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from datetime import datetime, timedelta
+from math import floor, isfinite
+from pathlib import Path
+from statistics import mean
+from zoneinfo import ZoneInfo
+
+from historical_intraday_data import fetch_historical_intraday_candles
+from intraday_engine import (
+    CAPITAL, DAILY_LOSS_LIMIT, MAX_TRADES_PER_DAY, RISK_PER_TRADE,
+    evaluate_intraday, evaluate_market_regime,
+)
+
+IST = ZoneInfo("Asia/Kolkata")
+ROOT = Path(__file__).resolve().parents[1]
+WATCHLIST = ROOT / "config" / "intraday_watchlist.json"
+OUTPUT = ROOT / "intraday-backtest.json"
+BAR = timedelta(minutes=5)
+
+
+def parse_sessions(candles: list[dict]) -> dict:
+    sessions = defaultdict(list)
+    for row in candles:
+        try:
+            stamp = datetime.fromisoformat(str(row["timestamp"]).replace("Z", "+00:00"))
+            if stamp.tzinfo is None:
+                continue
+            stamp = stamp.astimezone(IST)
+            values = {key: float(row[key]) for key in ("open", "high", "low", "close", "volume")}
+            if not all(isfinite(value) for value in values.values()):
+                continue
+            if min(values["open"], values["high"], values["low"], values["close"]) <= 0 or values["volume"] < 0:
+                continue
+            if values["high"] < max(values["open"], values["close"], values["low"]):
+                continue
+            if values["low"] > min(values["open"], values["close"]):
+                continue
+            if stamp.weekday() < 5 and (stamp.hour, stamp.minute) >= (9, 15) and (stamp.hour, stamp.minute) <= (15, 25):
+                sessions[stamp.date()].append({"timestamp": stamp, **values})
+        except (KeyError, TypeError, ValueError, OverflowError):
+            continue
+    for day in sessions:
+        sessions[day].sort(key=lambda item: item["timestamp"])
+    return dict(sessions)
+
+
+def size_position(entry: float, stop: float) -> int:
+    if not isfinite(entry) or not isfinite(stop) or entry <= stop or entry <= 0:
+        return 0
+    risk_per_share = entry - stop
+    return max(0, min(floor(RISK_PER_TRADE / risk_per_share), floor(CAPITAL / entry)))
+
+
+def simulate_exit(bars: list[dict], entry_index: int, stop: float, target: float) -> dict:
+    """Simulate exits; if stop and target hit in one candle, assume stop first."""
+    for index in range(entry_index, len(bars)):
+        bar = bars[index]
+        opening = float(bar["open"])
+        if opening <= stop:
+            return {"exit_index": index, "exit_price": opening, "exit_reason": "gap_through_stop"}
+        if opening >= target:
+            return {"exit_index": index, "exit_price": opening, "exit_reason": "gap_through_target"}
+        stop_hit = float(bar["low"]) <= stop
+        target_hit = float(bar["high"]) >= target
+        if stop_hit and target_hit:
+            return {"exit_index": index, "exit_price": stop, "exit_reason": "both_hit_stop_first"}
+        if stop_hit:
+            return {"exit_index": index, "exit_price": stop, "exit_reason": "stop"}
+        if target_hit:
+            return {"exit_index": index, "exit_price": target, "exit_reason": "target"}
+    last_index = len(bars) - 1
+    return {"exit_index": last_index, "exit_price": float(bars[last_index]["close"]), "exit_reason": "session_end"}
+
+
+def build_candidates(symbol: str, stock_sessions: dict, nifty_sessions: dict,
+                     sector_sessions: dict) -> list[dict]:
+    candidates = []
+    for day, bars in sorted(stock_sessions.items()):
+        nifty = nifty_sessions.get(day, [])
+        sector = sector_sessions.get(day, [])
+        nifty_by_time = {row["timestamp"]: index for index, row in enumerate(nifty)}
+        sector_by_time = {row["timestamp"]: index for index, row in enumerate(sector)}
+        last_signal_index = -10
+        for index in range(29, len(bars) - 1):
+            stamp = bars[index]["timestamp"]
+            nifty_index = nifty_by_time.get(stamp)
+            sector_index = sector_by_time.get(stamp)
+            if nifty_index is None or sector_index is None:
+                continue
+            now = stamp + BAR
+            nifty_context = evaluate_market_regime(nifty[:nifty_index + 1], now)
+            sector_context = evaluate_market_regime(sector[:sector_index + 1], now)
+            if nifty_context.get("regime") != "BULLISH" or sector_context.get("regime") != "BULLISH":
+                continue
+            market_context = dict(nifty_context)
+            market_context["sector"] = sector_context
+            result = evaluate_intraday(bars[:index + 1], now, market_context=market_context)
+            if result.get("decision") != "LONG_CANDIDATE":
+                continue
+            # The evaluator can remain eligible for three bars after one breakout.
+            # Count only the first eligible close in that breakout window.
+            if index - last_signal_index <= 2:
+                continue
+            last_signal_index = index
+            next_bar = bars[index + 1]
+            if next_bar["timestamp"] - stamp != BAR:
+                continue
+            signal_stop = float(result["stop_loss"])
+            signal_target = float(result["target_2R"])
+            entry = float(next_bar["open"])
+            # Do not chase a gap that has already crossed the stop or target.
+            if entry <= signal_stop or entry >= signal_target:
+                continue
+            quantity = size_position(entry, signal_stop)
+            if quantity < 1:
+                continue
+            exit_result = simulate_exit(bars, index + 1, signal_stop, signal_target)
+            exit_index = exit_result["exit_index"]
+            exit_price = float(exit_result["exit_price"])
+            risk = (entry - signal_stop) * quantity
+            pnl = (exit_price - entry) * quantity
+            candidates.append({
+                "symbol": symbol,
+                "date": day.isoformat(),
+                "signal_time": stamp.isoformat(),
+                "entry_time": next_bar["timestamp"].isoformat(),
+                "exit_time": bars[exit_index]["timestamp"].isoformat(),
+                "entry": round(entry, 4),
+                "stop": round(signal_stop, 4),
+                "target": round(signal_target, 4),
+                "exit": round(exit_price, 4),
+                "quantity": quantity,
+                "planned_risk": round(risk, 2),
+                "gross_pnl": round(pnl, 2),
+                "r_multiple": round(pnl / risk, 3) if risk > 0 else None,
+                "exit_reason": exit_result["exit_reason"],
+                "relative_strength_vs_nifty_pct": result.get("metrics", {}).get("relative_strength_vs_nifty_pct", 0),
+                "relative_volume": result.get("metrics", {}).get("relative_volume", 0),
+            })
+    return candidates
+
+
+def select_portfolio_trades(candidates: list[dict]) -> list[dict]:
+    """Apply one-position-at-a-time, two-trades/day and daily-loss controls."""
+    by_day = defaultdict(list)
+    for candidate in candidates:
+        by_day[candidate["date"]].append(candidate)
+    selected = []
+    for day, items in sorted(by_day.items()):
+        items.sort(key=lambda row: (row["signal_time"], -row["relative_strength_vs_nifty_pct"],
+                                    -row["relative_volume"], row["symbol"]))
+        daily_pnl = 0.0
+        trades = 0
+        available_at = None
+        seen_signal_times = set()
+        for trade in items:
+            if trades >= MAX_TRADES_PER_DAY or daily_pnl <= -DAILY_LOSS_LIMIT:
+                break
+            if trade["signal_time"] in seen_signal_times:
+                continue
+            seen_signal_times.add(trade["signal_time"])
+            if available_at is not None and trade["entry_time"] < available_at:
+                continue
+            selected.append(trade)
+            daily_pnl += trade["gross_pnl"]
+            trades += 1
+            available_at = trade["exit_time"]
+    return selected
+
+
+def metrics(trades: list[dict]) -> dict:
+    if not trades:
+        return {"trades": 0, "status": "NO_TRADES"}
+    pnls = [float(row["gross_pnl"]) for row in trades]
+    wins = [value for value in pnls if value > 0]
+    losses = [value for value in pnls if value < 0]
+    equity = 0.0
+    peak = 0.0
+    max_drawdown = 0.0
+    for value in pnls:
+        equity += value
+        peak = max(peak, equity)
+        max_drawdown = max(max_drawdown, peak - equity)
+    gross_profit = sum(wins)
+    gross_loss = abs(sum(losses))
+    return {
+        "trades": len(trades),
+        "status": "INITIAL_SAMPLE" if len(trades) < 30 else "RESEARCH_SAMPLE",
+        "wins": len(wins),
+        "losses": len(losses),
+        "win_rate_pct": round(len(wins) / len(trades) * 100, 2),
+        "gross_pnl_inr": round(sum(pnls), 2),
+        "average_pnl_per_trade_inr": round(mean(pnls), 2),
+        "average_r_multiple": round(mean([float(row["r_multiple"]) for row in trades]), 3),
+        "profit_factor": round(gross_profit / gross_loss, 3) if gross_loss else None,
+        "max_drawdown_inr": round(max_drawdown, 2),
+        "exit_reasons": {reason: sum(1 for row in trades if row["exit_reason"] == reason)
+                         for reason in sorted({row["exit_reason"] for row in trades})},
+    }
+
+
+def main() -> None:
+    config = json.loads(WATCHLIST.read_text())
+    entries = config.get("symbols", [])
+    symbols = [entry["symbol"] if isinstance(entry, dict) else entry for entry in entries]
+    sector_map = {entry["symbol"]: entry.get("sector_index") for entry in entries if isinstance(entry, dict)}
+    needed_indices = sorted({"NIFTY50"} | {value for value in sector_map.values() if value})
+    all_sessions = {}
+    errors = {}
+    for ticker in sorted(set(symbols) | set(needed_indices)):
+        try:
+            all_sessions[ticker] = parse_sessions(fetch_historical_intraday_candles(ticker))
+        except Exception as exc:
+            errors[ticker] = type(exc).__name__
+            all_sessions[ticker] = {}
+    dates = sorted({day for sessions in all_sessions.values() for day in sessions})
+    if len(dates) < 10:
+        OUTPUT.write_text(json.dumps({
+            "generated_at": datetime.now(IST).isoformat(),
+            "mode": "HISTORICAL_RULE_STRATEGY_BACKTEST",
+            "status": "INSUFFICIENT_HISTORY",
+            "sessions": len(dates),
+            "errors": errors,
+            "warning": "Unofficial Yahoo 5-minute data; no licensed live feed. No trades are recommended."
+        }, indent=2) + "\n")
+        return
+    cutoff = dates[max(1, min(len(dates) - 1, int(len(dates) * 0.7)))]
+    candidates = []
+    for symbol in symbols:
+        sector_index = sector_map.get(symbol)
+        if not sector_index or symbol not in all_sessions or sector_index not in all_sessions:
+            continue
+        candidates.extend(build_candidates(symbol, all_sessions[symbol], all_sessions["NIFTY50"],
+                                            all_sessions[sector_index]))
+    selected = select_portfolio_trades(candidates)
+    train = [row for row in selected if row["date"] < cutoff]
+    test = [row for row in selected if row["date"] >= cutoff]
+    OUTPUT.write_text(json.dumps({
+        "generated_at": datetime.now(IST).isoformat(),
+        "mode": "HISTORICAL_RULE_STRATEGY_BACKTEST",
+        "status": "RESEARCH_ONLY",
+        "provider": "Yahoo Finance unofficial; not exchange-licensed",
+        "symbols": symbols,
+        "sessions": len(dates),
+        "train_through": (datetime.fromisoformat(cutoff).date() - timedelta(days=1)).isoformat(),
+        "test_from": cutoff,
+        "candidate_events": len(candidates),
+        "selected_trades": len(selected),
+        "train": metrics(train),
+        "test": metrics(test),
+        "trades": selected[-100:],
+        "assumptions": {
+            "signal": "Existing EagleEye long-only rule engine; no parameter fitting",
+            "entry": "Next consecutive 5-minute candle open after a valid signal close",
+            "exit": "Stop, 2R target, or session-end close",
+            "intrabar_ambiguity": "If stop and target are both touched in one candle, stop is assumed first",
+            "portfolio": "One open position at a time; maximum two trades/day; stop new trades at -₹20 realised daily gross P&L",
+            "sizing": "₹1,000 capital; ₹10 planned risk/trade",
+            "costs": "Gross returns only; brokerage, taxes, spread, slippage and market impact are excluded",
+            "data": "Unofficial Yahoo 5-minute history; incomplete or delayed data may distort results"
+        },
+        "warning": "Historical paper backtest only. No predictive probability or profit guarantee. Gross results exclude all trading costs and do not establish a live edge. Multiple-testing and data-source risks remain.",
+        "errors": errors,
+    }, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()
