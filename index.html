@@ -376,11 +376,12 @@ async function loadPaperMonitor() {
       const candidate = item.decision === "LONG_CANDIDATE";
       const staleCandidate = candidate && staleCandle;
       const plannedRisk = Number(item.planned_risk ?? 10);
-      const projectedLossBlock = candidate && Number.isFinite(plannedRisk) && journalState.net - plannedRisk < -20;
+      const worstCaseStopLoss = Number(item.worst_case_stop_net_loss ?? (plannedRisk + Number(item.estimated_stop_round_trip_costs ?? item.estimated_round_trip_costs ?? 0) + Number(item.estimated_stop_slippage_2bps ?? item.estimated_slippage_2bps ?? 0)));
+      const projectedLossBlock = candidate && Number.isFinite(worstCaseStopLoss) && journalState.net - worstCaseStopLoss < -20;
       const riskBlocked = candidate && (!!journalState.blockedReason || projectedLossBlock);
       const forcedWait = staleScan || staleCandidate || riskBlocked;
       const decision = forcedWait ? "WAIT" : (item.decision || "WAIT");
-      const riskReason = journalState.blockedReason || (projectedLossBlock ? "The candidate's planned stop risk would breach the ₹20 daily loss limit based on the local journal." : "");
+      const riskReason = journalState.blockedReason || (projectedLossBlock ? "The candidate's worst-case stop loss including estimated charges and slippage would breach the ₹20 daily loss limit based on the local journal." : "");
       const reason = staleScan ? "Published scan is older than 7 minutes; do not act on it." :
         (staleCandidate ? "Latest candle is stale or has an invalid timestamp; do not act on it." :
         (riskBlocked ? riskReason : (item.reason || "No valid setup.")));
@@ -397,7 +398,7 @@ async function loadPaperMonitor() {
       card.append(heading, detail, provider);
       if(item.estimated_round_trip_costs!=null){
         const costs=document.createElement("p");costs.className="muted";
-        costs.textContent="Estimated Groww round-trip charges: ₹"+Number(item.estimated_round_trip_costs).toFixed(2)+" · 2 bps slippage: ₹"+Number(item.estimated_slippage_2bps??0).toFixed(2)+" · Gross 2R target: ₹"+Number(item.gross_target_profit??0).toFixed(2)+" · Expected net target: ₹"+Number(item.expected_net_target_profit??0).toFixed(2);
+        costs.textContent="Estimated Groww round-trip charges: ₹"+Number(item.estimated_round_trip_costs).toFixed(2)+" · 2 bps slippage: ₹"+Number(item.estimated_slippage_2bps??0).toFixed(2)+" · Gross 2R target: ₹"+Number(item.gross_target_profit??0).toFixed(2)+" · Expected net target: ₹"+Number(item.expected_net_target_profit??0).toFixed(2)+" · Worst-case stop incl. costs: ₹"+Number(item.worst_case_stop_net_loss??0).toFixed(2);
         card.appendChild(costs);
       }
       if(candidate&&!forcedWait){
