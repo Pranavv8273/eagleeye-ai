@@ -77,6 +77,14 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
   <div id="newsList"></div>
 </section>
 
+<section class="card" id="marketHistoryCard">
+    <h2>Historical market intelligence</h2>
+    <p class="muted">Daily historical bars from Yahoo Finance (unofficial, not live or exchange-licensed). Unlock with the dashboard token above to load your watchlist and NIFTY 50 history.</p>
+    <div class="action-row"><button id="loadPrices" type="button">Load market history</button></div>
+    <p id="priceStatus" class="muted" role="status">Market history not loaded.</p>
+    <div id="priceSummary"></div><div id="eventStudyResults"></div>
+  </section>
+
 <section class="card" style="margin-top:14px">
     <h2>My watchlist</h2>
     <div class="add">
@@ -314,6 +322,7 @@ async function loadNews() {
     }
     if (!res.ok) throw new Error(data.error || "News service unavailable.");
     status.textContent = "Loaded " + data.count + " stored headlines. These are discovery items, not verified signals.";
+    window.latestNewsItems = data.items || [];
     if (!data.items || !data.items.length) { list.textContent = "No headlines stored."; document.getElementById("eventClusters").replaceChildren(); return; }
     renderEventClusters(data.items);
     data.items.forEach(item => {
@@ -351,7 +360,44 @@ async function loadNews() {
     });
   } catch (err) { status.textContent = err.message || "Unable to connect."; }
 }
+function fmtPct(value){if(!Number.isFinite(value))return "—";return (value>0?"+":"")+value.toFixed(2)+"%";}
+function calcExcessReturn(stockBars,niftyBars,eventDate){
+ const stock=[...stockBars].sort((a,b)=>a.trading_date.localeCompare(b.trading_date));
+ const bench=new Map(niftyBars.map(b=>[b.trading_date,Number(b.adjusted_close||b.close)]));
+ const i=stock.findIndex(b=>b.trading_date>=eventDate);if(i<1)return null;
+ const base=stock[i-1],baseStock=Number(base.adjusted_close||base.close),baseBench=bench.get(base.trading_date);
+ if(!(baseStock>0)||!(baseBench>0))return null;const returns={};
+ for(const h of [0,1,3,5]){const bar=stock[i+h];if(!bar)continue;const b=bench.get(bar.trading_date),s=Number(bar.adjusted_close||bar.close);if(!(b>0))continue;returns[h]=((s/baseStock-1)-(b/baseBench-1))*100;}
+ return Object.prototype.hasOwnProperty.call(returns,"0")?{date:stock[i].trading_date,returns}:null;
+}
+async function loadPrices(){
+ const status=document.getElementById("priceStatus"),summary=document.getElementById("priceSummary"),studies=document.getElementById("eventStudyResults");
+ if(!dashboardToken){status.textContent="Unlock private news first using your dashboard token.";return;}
+ const symbols=[...new Set(["NIFTY50",...watchlist])].slice(0,31);status.textContent="Loading daily history…";summary.replaceChildren();studies.replaceChildren();
+ try{
+  const res=await fetch(API_BASE+"/api/prices?symbols="+encodeURIComponent(symbols.join(",")),{headers:{"Authorization":"Bearer "+dashboardToken,"Accept":"application/json"},cache:"no-store"});
+  const data=await res.json();if(res.status===401)throw new Error("Price access denied. Unlock with the correct dashboard token.");if(!res.ok)throw new Error(data.error||"Price history unavailable.");
+  const by={};(data.items||[]).forEach(b=>(by[b.symbol] ||= []).push(b));const nifty=by.NIFTY50||[];
+  const intro=document.createElement("p");intro.className="muted";intro.textContent="Stored daily bars: "+data.count+". Yahoo Finance unofficial historical data; not live market prices.";summary.appendChild(intro);
+  Object.keys(by).sort((a,b)=>a==="NIFTY50"?-1:b==="NIFTY50"?1:a.localeCompare(b)).forEach(symbol=>{
+   const bars=by[symbol].sort((a,b)=>a.trading_date.localeCompare(b.trading_date)),last=bars[bars.length-1],prev=bars[bars.length-2];
+   const row=document.createElement("div");row.className="stock";const left=document.createElement("div"),name=document.createElement("strong"),meta=document.createElement("div");name.textContent=symbol;meta.className="news-meta";meta.textContent=bars.length+" daily bars · "+last.trading_date+" · Close ₹"+Number(last.close).toFixed(2);left.append(name,meta);
+   const change=document.createElement("strong");change.textContent=prev?fmtPct((Number(last.close)/Number(prev.close)-1)*100):"—";row.append(left,change);summary.appendChild(row);
+  });
+  const title=document.createElement("h3");title.style.cssText="font-size:13px;margin:16px 0 6px";title.textContent="Observed news reaction vs NIFTY 50";studies.appendChild(title);
+  const note=document.createElement("p");note.className="muted";note.textContent="Historical adjusted-close excess returns, not predictions. Calendar-date alignment is approximate; event windows are not causal proof.";studies.appendChild(note);
+  let n=0;(window.latestNewsItems||[]).filter(x=>x.published_at).slice(0,50).forEach(item=>{
+   const symbol=safeJsonArray(item.symbols_json).find(s=>by[s]&&s!=="NIFTY50");if(!symbol)return;
+   const result=calcExcessReturn(by[symbol],nifty,String(item.published_at).slice(0,10));if(!result)return;n++;
+   const row=document.createElement("div");row.className="cluster";const h=document.createElement("div");h.className="cluster-title";h.textContent=symbol+" · "+(item.event_type||"event")+" · "+result.date;
+   const d=document.createElement("div");d.className="news-meta";d.textContent=(item.headline||"News event")+" | Excess vs NIFTY: D0 "+fmtPct(result.returns[0])+" · D1 "+fmtPct(result.returns[1])+" · D3 "+fmtPct(result.returns[3])+" · D5 "+fmtPct(result.returns[5]);row.append(h,d);studies.appendChild(row);
+  });
+  if(!n){const empty=document.createElement("p");empty.className="muted";empty.textContent="No matched events with sufficient price history. No result is not a zero return.";studies.appendChild(empty);}
+  status.textContent="Loaded "+data.count+" stored daily bars across "+Object.keys(by).length+" symbols.";
+ }catch(e){status.textContent=e.message||"Unable to load history.";}
+}
 function lockNews() {
+  window.latestNewsItems = [];
   dashboardToken = "";
   document.getElementById("dashboardToken").value = "";
   document.getElementById("newsList").replaceChildren();
@@ -359,6 +405,7 @@ function lockNews() {
   document.getElementById("newsStatus").textContent = "News database is locked.";
 }
 document.getElementById("loadNews").addEventListener("click", loadNews);
+document.getElementById("loadPrices").addEventListener("click", loadPrices);
 document.getElementById("lockNews").addEventListener("click", lockNews);
 
 document.getElementById("symbol").addEventListener("keydown", e => {
