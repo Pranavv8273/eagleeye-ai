@@ -1,0 +1,67 @@
+"""Scheduled paper-only intraday monitor. Yahoo data is unofficial, not licensed live."""
+from __future__ import annotations
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from intraday_data import fetch_intraday_candles
+from intraday_engine import evaluate_intraday
+
+ROOT = Path(__file__).resolve().parents[1]
+WATCHLIST = ROOT / "config" / "intraday_watchlist.json"
+OUTPUT = ROOT / "intraday-state.json"
+
+
+def main() -> None:
+    now = datetime.now(timezone.utc)
+    config = json.loads(WATCHLIST.read_text())
+    symbols = config.get("symbols", [])
+    results = []
+    for symbol in symbols:
+        item = {
+            "symbol": symbol,
+            "decision": "WAIT",
+            "reason": "No verified candle set available.",
+            "data_status": "unavailable",
+            "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+            "candles_received": 0,
+            "latest_candle_at": None,
+            "retrieved_at": now.isoformat(),
+            "probability": None,
+        }
+        try:
+            candles = fetch_intraday_candles(symbol)
+            item["candles_received"] = len(candles)
+            item["latest_candle_at"] = candles[-1]["timestamp"]
+            item["retrieved_at"] = candles[-1]["retrieved_at"]
+            item["provider"] = candles[-1]["provider"]
+            result = evaluate_intraday(candles, now)
+            item.update(result)
+            item["symbol"] = symbol
+            item["candles_received"] = len(candles)
+            item["latest_candle_at"] = candles[-1]["timestamp"]
+            item["retrieved_at"] = candles[-1]["retrieved_at"]
+            item["provider"] = candles[-1]["provider"]
+            if result.get("data_status") == "timestamped_intraday_candles":
+                item["data_status"] = "unofficial_intraday_candles"
+        except Exception as exc:
+            item["reason"] = f"Data unavailable: {type(exc).__name__}"
+            item["error_detail"] = str(exc)[:180]
+        results.append(item)
+
+    payload = {
+        "generated_at": now.isoformat(),
+        "market_session": "IST 09:15–15:30, weekdays",
+        "mode": "PAPER_ONLY",
+        "source_warning": "Yahoo Finance chart API is unofficial, may be delayed or rate-limited, and is not an exchange-licensed live feed.",
+        "automation_warning": "GitHub scheduled jobs can be delayed. This is not continuous surveillance or a real-time trading signal.",
+        "capital_model_inr": 1000,
+        "planned_daily_loss_limit_inr": 20,
+        "max_planned_risk_per_trade_inr": 10,
+        "max_trades_per_day": 2,
+        "results": results,
+    }
+    OUTPUT.write_text(json.dumps(payload, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()
