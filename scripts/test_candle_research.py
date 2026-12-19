@@ -1,5 +1,5 @@
 import unittest
-from candle_research import classify_candle, classify_candle_structure, build_observations, summarize, market_context
+from candle_research import classify_candle, classify_candle_structure, build_observations, summarize, market_context, sign_test_p_value, apply_benjamini_hochberg
 
 class CandleResearchTests(unittest.TestCase):
     def test_doji_classification(self):
@@ -186,5 +186,20 @@ class CandleResearchTests(unittest.TestCase):
             price=100+i*0.1
             rows.append((start+timedelta(minutes=5*i),{"open":price,"high":price+0.1,"low":price-0.1,"close":price,"volume":100}))
         self.assertIn("trend_unknown",market_context(rows,20))
+
+
+    def test_exact_session_sign_test(self):
+        self.assertAlmostEqual(sign_test_p_value([1.0]*10),2/1024)
+        self.assertAlmostEqual(sign_test_p_value([1.0,-1.0]),1.0)
+        self.assertIsNone(sign_test_p_value([0.0,0.0]))
+
+    def test_benjamini_hochberg_adjustment_is_monotone_and_global(self):
+        rows=[
+            {"research":{"patterns":[{"pattern":"a","test_sign_p_value":0.01},{"pattern":"b","test_sign_p_value":0.04}]}},
+            {"research":{"patterns":[{"pattern":"c","test_sign_p_value":0.03}]}}
+        ]
+        apply_benjamini_hochberg(rows)
+        values=[p["test_sign_fdr_q_value"] for result in rows for p in result["research"]["patterns"]]
+        self.assertEqual(values,[0.03,0.04,0.04])
 
 if __name__=="__main__": unittest.main()
