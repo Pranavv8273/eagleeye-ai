@@ -43,6 +43,19 @@ class IntradayEngineTests(unittest.TestCase):
         self.assertEqual(result["decision"], "WAIT")
         self.assertIn("trade limit", result["reason"])
 
+    def test_zero_volume_historical_bar_does_not_invalidate_entire_session(self):
+        candles = sample_candles()
+        candles[5]["volume"] = 0
+        result = evaluate_intraday(candles, "2026-12-19T11:45:00+05:30")
+        self.assertEqual(result["decision"], "LONG_CANDIDATE")
+
+    def test_zero_volume_latest_bar_is_rejected(self):
+        candles = sample_candles()
+        candles[-1]["volume"] = 0
+        result = evaluate_intraday(candles, "2026-12-19T11:45:00+05:30")
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("zero volume", result["reason"])
+
     def test_daily_bars_cannot_be_used_as_intraday_candles(self):
         result = evaluate_intraday([], "2026-12-19T11:45:00+05:30")
         self.assertEqual(result["decision"], "WAIT")
