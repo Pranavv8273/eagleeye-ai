@@ -324,7 +324,7 @@ async function loadStrategyBacktest() {
   const response=await fetch("./intraday-backtest.json?ts="+Date.now(),{cache:"no-store"});
   if(!response.ok)throw new Error("No historical strategy backtest has been published yet.");
   const report=await response.json();
-  status.textContent="Generated: "+new Date(report.generated_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" · "+(report.sessions??0)+" sessions · "+(report.candidate_events??0)+" candidate events · "+(report.selected_trades??0)+" selected trades";
+  status.textContent="Generated: "+new Date(report.generated_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" · "+(report.sessions??0)+" sessions · "+(report.candidate_events??0)+" raw candidates · "+(report.cost_eligible_candidate_events??0)+" cost-eligible · "+(report.cost_blocked_candidate_events??0)+" cost-blocked · "+(report.selected_trades??0)+" selected";
   const formatMoney=value=>value==null?"—":"₹"+Number(value).toFixed(2);
   const addMetrics=(title,data)=>{
    const heading=document.createElement("strong");heading.textContent=title+" · "+(data?.status||"NO SAMPLE");root.appendChild(heading);
@@ -332,14 +332,20 @@ async function loadStrategyBacktest() {
    line.textContent="Trades "+(data?.trades??0)+" · Net win rate "+(data?.win_rate_pct==null?"—":data.win_rate_pct+"%")+" · Gross "+formatMoney(data?.gross_pnl_inr)+" · Est. charges "+formatMoney(data?.estimated_charges_inr)+" · Net P&L "+formatMoney(data?.net_pnl_inr)+" · Avg net/trade "+formatMoney(data?.average_net_pnl_per_trade_inr)+" · Avg net R "+(data?.average_net_r_multiple??"—")+" · Profit factor "+(data?.profit_factor??"—")+" · Max net drawdown "+formatMoney(data?.max_drawdown_inr);
    root.appendChild(line);
   };
-  addMetrics("Training period · "+(report.train_through||"—"),report.train||{});
-  addMetrics("Unseen holdout · "+(report.test_from||"—"),report.test||{});
-  if((report.test?.trades??0)<30){
-   const note=document.createElement("p");note.className="muted";note.textContent="LOW SAMPLE: fewer than 30 holdout trades. This cannot establish a reliable edge.";
+  addMetrics("Raw rule signals · training · "+(report.train_through||"—")+" (diagnostic; cost gate bypassed)",report.pre_cost_gate_train||{});
+  addMetrics("Raw rule signals · unseen holdout · "+(report.test_from||"—")+" (diagnostic; cost gate bypassed)",report.pre_cost_gate_test||{});
+  addMetrics("Cost-aware engine · training",report.train||{});
+  addMetrics("Cost-aware engine · unseen holdout",report.test||{});
+  if((report.pre_cost_gate_test?.trades??0)<30){
+   const note=document.createElement("p");note.className="muted";note.textContent="LOW SAMPLE: raw holdout contains fewer than 30 trades. It cannot establish a reliable edge.";
    root.appendChild(note);
   }
-  if((report.test?.net_pnl_inr??0)<=0 && (report.test?.trades??0)>0){
-   const note=document.createElement("p");note.className="muted";note.textContent="HOLDOUT NET RESULT IS NON-POSITIVE after estimated Groww charges, before spread and slippage. The current rule set is not validated for live capital.";
+  if((report.cost_blocked_candidate_events??0)>0){
+   const note=document.createElement("p");note.className="muted";note.textContent="COST GATE: "+report.cost_blocked_candidate_events+" raw candidate(s) were blocked because estimated round-trip charges exceeded the 2R target reward.";
+   root.appendChild(note);
+  }
+  if((report.pre_cost_gate_test?.net_pnl_inr??0)<=0 && (report.pre_cost_gate_test?.trades??0)>0){
+   const note=document.createElement("p");note.className="muted";note.textContent="RAW HOLDOUT NET RESULT IS NON-POSITIVE after estimated Groww charges, before spread and slippage. The rule set has not demonstrated an edge.";
    root.appendChild(note);
   }
   if(Array.isArray(report.trades)&&report.trades.length){
