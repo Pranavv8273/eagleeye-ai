@@ -272,6 +272,83 @@ async function fetchDataSnapshot(filename) {
  return JSON.parse(new TextDecoder("utf-8").decode(bytes));
 }
 
+const PAPER_JOURNAL_KEY = "eagleeye_manual_groww_journal_v1";
+
+function paperJournalDateKey() {
+ const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+ const values=Object.fromEntries(parts.map(part=>[part.type,part.value]));
+ return values.year+"-"+values.month+"-"+values.day;
+}
+function readPaperJournal() {
+ try {
+  const value=JSON.parse(localStorage.getItem(PAPER_JOURNAL_KEY)||"[]");
+  return Array.isArray(value)?value:[];
+ } catch(error) { return []; }
+}
+function writePaperJournal(entries) {
+ try {
+  localStorage.setItem(PAPER_JOURNAL_KEY,JSON.stringify(entries));
+  return true;
+ } catch(error) {
+  const summary=document.getElementById("paperJournalSummary");
+  if(summary)summary.textContent="Local storage unavailable; journal entry was not saved.";
+  return false;
+ }
+}
+function getTodayPaperRiskState() {
+ const date=paperJournalDateKey();
+ const entries=readPaperJournal().filter(entry=>entry.date===date);
+ const open=entries.filter(entry=>entry.status==="OPEN");
+ const closed=entries.filter(entry=>entry.status==="CLOSED");
+ const net=closed.reduce((total,entry)=>total+Number(entry.net_pnl||0),0);
+ let blockedReason=null;
+ if(open.length)blockedReason="A trade is still open ("+open[0].symbol+"); close or cancel its journal mark before another entry.";
+ else if(entries.length>=2)blockedReason="The two-trade daily limit has been reached.";
+ else if(net<=-20)blockedReason="The local journal has reached the ₹20 daily net-loss limit.";
+ return {date,entries,open,closed,net,count:entries.length,blockedReason};
+}
+function renderPaperJournal() {
+ const summary=document.getElementById("paperJournalSummary");
+ const root=document.getElementById("paperJournalEntries");
+ if(!summary||!root)return;
+ const state=getTodayPaperRiskState();
+ summary.textContent="Today "+state.date+" · "+state.count+"/2 trades recorded · Closed-trade net P&L ₹"+state.net.toFixed(2)+" · "+(state.blockedReason?"UI GATE: "+state.blockedReason:"UI gate: available, subject to fresh signal and market filters.");
+ root.replaceChildren();
+ state.entries.slice().reverse().forEach(entry=>{
+  const line=document.createElement("p");line.className="muted";
+  const when=entry.closed_at||entry.marked_at;
+  line.textContent=entry.status+" · "+entry.symbol+" · "+(when?new Date(when).toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"}):"time unavailable")+(entry.status==="CLOSED"?" · Net ₹"+Number(entry.net_pnl||0).toFixed(2):" · awaiting close");
+  root.appendChild(line);
+ });
+}
+function markPaperTradeTaken(symbol,signalTime) {
+ const state=getTodayPaperRiskState();
+ if(state.blockedReason){renderPaperJournal();return;}
+ const entries=readPaperJournal();
+ entries.push({id:String(Date.now())+"-"+symbol,date:state.date,symbol,signal_time:signalTime||null,status:"OPEN",net_pnl:null,marked_at:new Date().toISOString()});
+ if(writePaperJournal(entries)){renderPaperJournal();loadPaperMonitor();}
+}
+function closeLatestPaperTrade() {
+ const input=document.getElementById("paperJournalNetPnl");
+ if(!input||input.value.trim()===""){const s=document.getElementById("paperJournalSummary");if(s)s.textContent="Enter the closed trade's net P&L from Groww first.";return;}
+ const net=Number(input.value);
+ if(!Number.isFinite(net)){const s=document.getElementById("paperJournalSummary");if(s)s.textContent="Enter a valid numeric net P&L.";return;}
+ const entries=readPaperJournal(),date=paperJournalDateKey();
+ let index=-1;
+ for(let i=entries.length-1;i>=0;i--)if(entries[i].date===date&&entries[i].status==="OPEN"){index=i;break;}
+ if(index<0){const s=document.getElementById("paperJournalSummary");if(s)s.textContent="No open trade mark exists for today.";return;}
+ entries[index].status="CLOSED";entries[index].net_pnl=net;entries[index].closed_at=new Date().toISOString();
+ if(writePaperJournal(entries)){input.value="";renderPaperJournal();loadPaperMonitor();}
+}
+function cancelLatestPaperTrade() {
+ const entries=readPaperJournal(),date=paperJournalDateKey();
+ let index=-1;
+ for(let i=entries.length-1;i>=0;i--)if(entries[i].date===date&&entries[i].status==="OPEN"){index=i;break;}
+ if(index<0){const s=document.getElementById("paperJournalSummary");if(s)s.textContent="No open trade mark exists to cancel.";return;}
+ entries.splice(index,1);
+ if(writePaperJournal(entries)){renderPaperJournal();loadPaperMonitor();}
+}
+
 async function loadPaperMonitor() {
   const status = document.getElementById("paperMonitorStatus");
   const root = document.getElementById("paperMonitorResults");
