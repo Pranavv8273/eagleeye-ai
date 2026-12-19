@@ -7,7 +7,7 @@ It emits candidates, never execution instructions or return probabilities.
 from __future__ import annotations
 
 from datetime import datetime, time, timedelta
-from math import floor
+from math import floor, isfinite
 from zoneinfo import ZoneInfo
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -54,8 +54,9 @@ def evaluate_market_regime(candles: list[dict], now: str | datetime) -> dict:
                 return {"regime": "UNAVAILABLE", "reason": "Benchmark candle timestamp has no timezone."}
             stamp = stamp.astimezone(IST)
             close = float(row["close"])
-            if close <= 0:
-                continue
+            open_price = float(row["open"])
+            if not isfinite(close) or not isfinite(open_price) or close <= 0 or open_price <= 0:
+                return {"regime": "UNAVAILABLE", "reason": "NIFTY benchmark contains non-finite or non-positive OHLC values."}
             if stamp.date() == current.date() and time(9, 15) <= stamp.time() <= time(15, 30):
                 parsed.append((stamp, close, float(row["open"])))
         parsed.sort(key=lambda item: item[0])
@@ -111,7 +112,9 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
                 return wait("Every candle timestamp must include a timezone.")
             stamp = stamp.astimezone(IST)
             values = {key: float(row[key]) for key in ("open", "high", "low", "close", "volume")}
-            if any(v < 0 for v in values.values()) or values["close"] <= 0:
+            if not all(isfinite(v) for v in values.values()):
+                return wait("Non-finite OHLCV value; refusing to evaluate.")
+            if any(v < 0 for v in values.values()) or values["close"] <= 0 or values["open"] <= 0:
                 return wait("Invalid negative or zero OHLCV value.")
             if values["high"] < max(values["open"], values["close"], values["low"]) or values["low"] > min(values["open"], values["close"]):
                 return wait("Malformed OHLC candle.")
