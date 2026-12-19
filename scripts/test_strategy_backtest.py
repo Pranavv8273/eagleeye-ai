@@ -13,6 +13,7 @@ def candidate(signal, entry, exit_time, pnl, strength=0.1):
         "gross_pnl": pnl,
         "net_pnl": pnl,
         "estimated_total_charges": 0.0,
+        "cost_gate_pass": True,
         "r_multiple": pnl / 10,
         "net_r_multiple": pnl / 10,
         "relative_strength_vs_nifty_pct": strength,
