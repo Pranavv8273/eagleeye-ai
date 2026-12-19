@@ -249,6 +249,7 @@ async function loadPaperMonitor() {
   }
 }
 document.getElementById("refreshPaperMonitor")?.addEventListener("click", loadPaperMonitor);
+loadPaperMonitor();
 
 function render() {
   document.getElementById("count").textContent = watchlist.length;
