@@ -233,7 +233,9 @@ def main() -> None:
             "warning": "Unofficial Yahoo 5-minute data; no licensed live feed. No trades are recommended."
         }, indent=2) + "\n")
         return
-    cutoff = dates[max(1, min(len(dates) - 1, int(len(dates) * 0.7)))]
+    split_index = max(1, min(len(dates) - 1, int(len(dates) * 0.7)))
+    train_through = dates[split_index - 1].isoformat()
+    cutoff = dates[split_index].isoformat()
     candidates = []
     for symbol in symbols:
         sector_index = sector_map.get(symbol)
@@ -251,7 +253,7 @@ def main() -> None:
         "provider": "Yahoo Finance unofficial; not exchange-licensed",
         "symbols": symbols,
         "sessions": len(dates),
-        "train_through": (datetime.fromisoformat(cutoff).date() - timedelta(days=1)).isoformat(),
+        "train_through": train_through,
         "test_from": cutoff,
         "candidate_events": len(candidates),
         "selected_trades": len(selected),
