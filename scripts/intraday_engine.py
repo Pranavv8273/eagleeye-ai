@@ -57,15 +57,15 @@ def evaluate_market_regime(candles: list[dict], now: str | datetime) -> dict:
             if close <= 0:
                 continue
             if stamp.date() == current.date() and time(9, 15) <= stamp.time() <= time(15, 30):
-                parsed.append((stamp, close))
+                parsed.append((stamp, close, float(row["open"])))
         parsed.sort(key=lambda item: item[0])
         if len(parsed) < 30:
             return {"regime": "UNAVAILABLE", "reason": "Insufficient current-session NIFTY candles."}
-        stamp, last_close = parsed[-1]
+        stamp, last_close, _ = parsed[-1]
         if current - stamp > MAX_CANDLE_AGE or stamp > current:
             return {"regime": "UNAVAILABLE", "reason": "NIFTY benchmark candles are stale or future-dated."}
-        closes = [value for _, value in parsed]
-        session_open = closes[0]
+        closes = [value for _, value, _ in parsed]
+        session_open = parsed[0][2]
         session_return = ((last_close / session_open) - 1) * 100 if session_open else 0.0
         fast, slow = _ema(closes, 9), _ema(closes, 20)
         if fast > slow and last_close > slow:
