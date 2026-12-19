@@ -1,13 +1,15 @@
 {
-  "generated_at": "2026-12-19T13:02:44.168195+00:00",
+  "generated_at": "2026-12-19T13:03:13.839467+00:00",
   "market_session": "IST 09:15\u201315:30, weekdays",
   "mode": "PAPER_ONLY",
   "source_warning": "Yahoo Finance chart API is unofficial, may be delayed or rate-limited, and is not an exchange-licensed live feed.",
-  "automation_warning": "GitHub scheduled jobs can be delayed. This is not continuous surveillance or a real-time trading signal.",
+  "automation_warning": "GitHub scheduled jobs can be delayed. This is not continuous surveillance or a real-time trading signal. Groww executions and realised P&L are not connected, so daily trade/loss limits are not enforced by this monitor.",
   "capital_model_inr": 1000,
   "planned_daily_loss_limit_inr": 20,
   "max_planned_risk_per_trade_inr": 10,
   "max_trades_per_day": 2,
+  "risk_controls_enforced": false,
+  "risk_control_limitation": "No Groww order or realised-P&L connection; the limits above are model defaults, not broker-enforced controls.",
   "market_regime": {
     "regime": "UNAVAILABLE",
     "reason": "Insufficient current-session NIFTY candles."
@@ -21,7 +23,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T13:02:44.743167+00:00",
+      "retrieved_at": "2026-12-19T13:03:14.438395+00:00",
       "probability": null,
       "signal_valid": false
     },
@@ -33,7 +35,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T13:02:44.850956+00:00",
+      "retrieved_at": "2026-12-19T13:03:14.545858+00:00",
       "probability": null,
       "signal_valid": false
     },
@@ -45,7 +47,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T13:02:44.964499+00:00",
+      "retrieved_at": "2026-12-19T13:03:14.658485+00:00",
       "probability": null,
       "signal_valid": false
     },
@@ -57,7 +59,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T13:02:45.075653+00:00",
+      "retrieved_at": "2026-12-19T13:03:14.768685+00:00",
       "probability": null,
       "signal_valid": false
     },
@@ -69,7 +71,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T13:02:45.247600+00:00",
+      "retrieved_at": "2026-12-19T13:03:14.878548+00:00",
       "probability": null,
       "signal_valid": false
     }
