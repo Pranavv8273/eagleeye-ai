@@ -11,6 +11,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 BASE = "https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=1d&interval=5m"
+INDEX_TICKERS = {"NIFTY50": "^NSEI", "NIFTYBANK": "^NSEBANK", "NIFTYIT": "^CNXIT", "NIFTYENERGY": "^CNXENERGY"}
 UA = "Mozilla/5.0 (compatible; EagleEyeAI/1.0; personal research)"
 
 
@@ -55,8 +56,8 @@ def parse_intraday_payload(payload: dict, symbol: str, retrieved_at: str) -> lis
 
 
 def fetch_intraday_candles(symbol: str) -> list[dict]:
-    if symbol == "NIFTY50":
-        ticker = "^NSEI"
+    if symbol in INDEX_TICKERS:
+        ticker = INDEX_TICKERS[symbol]
     else:
         if not re.fullmatch(r"[A-Z0-9&.-]{1,30}", symbol):
             raise ValueError("Invalid NSE symbol")
