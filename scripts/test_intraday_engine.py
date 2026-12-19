@@ -169,5 +169,19 @@ class IntradayEngineTests(unittest.TestCase):
         self.assertLessEqual(result["expected_net_target_profit"], 0)
 
 
+    def test_new_entries_stop_before_broker_squareoff_cutoff(self):
+        candles = sample_candles()
+        shift = timedelta(hours=3, minutes=30)
+        for row in candles:
+            row["timestamp"] = (datetime.fromisoformat(row["timestamp"]) + shift).isoformat()
+        context = {"regime":"BULLISH","timestamp":"2026-12-19T15:10:00+05:30",
+                   "metrics":{"session_return_pct":0.0},
+                   "sector":{"regime":"BULLISH","timestamp":"2026-12-19T15:10:00+05:30"}}
+        result = evaluate_intraday(candles, "2026-12-19T15:15:00+05:30",
+                                   market_context=context, enforce_cost_gate=False)
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("15:10", result["reason"])
+
+
 if __name__ == "__main__":
     unittest.main()
