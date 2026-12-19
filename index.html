@@ -283,6 +283,12 @@ async function loadCandleResearch() {
     line.textContent=p.context.replaceAll("|"," · ")+" · Train n="+p.train_n+" · Test n="+p.test_n+" / "+p.test_sessions_n+" sessions · Positive "+(p.test_positive_rate_pct==null?"—":p.test_positive_rate_pct+"%")+" · Mean "+(p.test_mean_pct==null?"—":p.test_mean_pct+"%")+" · Train paired excess "+(p.train_paired_excess_mean_pct==null?"—":p.train_paired_excess_mean_pct+"%")+" · Test paired excess "+(p.test_paired_excess_mean_pct==null?"—":p.test_paired_excess_mean_pct+"%")+" / "+(p.test_paired_excess_sessions_n??0)+" sessions · Paired CI95 "+(p.test_paired_excess_ci95_low_pct==null?"—":p.test_paired_excess_ci95_low_pct+"% to "+p.test_paired_excess_ci95_high_pct+"%");
     card.appendChild(line);
    });
+   const structureTitle=document.createElement("strong");structureTitle.textContent="Candle structure (body size + close location; independent of named patterns)";card.appendChild(structureTitle);
+   (item.research?.candle_structures||[]).filter(p=>p.test_sample_quality!=="LOW").forEach(p=>{
+    const line=document.createElement("p");line.className="muted";
+    line.textContent=p.candle_structure.replaceAll("_"," ")+" · Train n="+p.train_n+" · Test n="+p.test_n+" / "+p.test_sessions_n+" sessions · Mean "+(p.test_mean_pct==null?"—":p.test_mean_pct+"%")+" · Train paired excess "+(p.train_paired_excess_mean_pct==null?"—":p.train_paired_excess_mean_pct+"%")+" · Test paired excess "+(p.test_paired_excess_mean_pct==null?"—":p.test_paired_excess_mean_pct+"%")+" · Paired CI95 "+(p.test_paired_excess_ci95_low_pct==null?"—":p.test_paired_excess_ci95_low_pct+"% to "+p.test_paired_excess_ci95_high_pct+"%");
+    card.appendChild(line);
+   });
    const contextTitle=document.createElement("strong");contextTitle.textContent="Context cohorts (pattern + trend/VWAP/relative volume; only groups with ≥30 test events across ≥5 sessions)";card.appendChild(contextTitle);
    (item.research?.contextual_patterns||[]).filter(p=>p.test_sample_quality!=="LOW").forEach(p=>{
     const line=document.createElement("p");line.className="muted";
