@@ -172,6 +172,7 @@ def build_candidates(symbol: str, stock_sessions: dict, nifty_sessions: dict,
                 "estimated_total_charges": charges["total"],
                 "estimated_slippage_1bps": round(slippage_1bps, 4),
                 "estimated_slippage_2bps": round(slippage_2bps, 4),
+                "estimated_slippage_inr": round(slippage_2bps, 4),
                 "estimated_slippage_5bps": round(slippage_5bps, 4),
                 "net_pnl_1bps": round(pnl - charges["total"] - slippage_1bps, 2),
                 "net_pnl": round(net_pnl, 2),
@@ -232,7 +233,7 @@ def metrics(trades: list[dict]) -> dict:
     gross = [float(row["gross_pnl"]) for row in trades]
     net = [float(row["net_pnl"]) for row in trades]
     charges = [float(row["estimated_total_charges"]) for row in trades]
-    slippage = [float(row.get("estimated_slippage_2bps", 0.0)) for row in trades]
+    slippage = [float(row.get("estimated_slippage_inr", row.get("estimated_slippage_2bps", 0.0))) for row in trades]
     wins = [value for value in net if value > 0]
     losses = [value for value in net if value < 0]
     equity = 0.0
@@ -252,7 +253,7 @@ def metrics(trades: list[dict]) -> dict:
         "win_rate_pct": round(len(wins) / len(trades) * 100, 2),
         "gross_pnl_inr": round(sum(gross), 2),
         "estimated_charges_inr": round(sum(charges), 2),
-        "estimated_slippage_2bps_inr": round(sum(slippage), 2),
+        "estimated_slippage_inr": round(sum(slippage), 2),
         "net_pnl_inr": round(sum(net), 2),
         "average_gross_pnl_per_trade_inr": round(mean(gross), 2),
         "average_net_pnl_per_trade_inr": round(mean(net), 2),
@@ -280,7 +281,7 @@ def slippage_sensitivity(candidates: list[dict], cutoff: str) -> dict:
             stop_cost = estimate_slippage(entry, stop, quantity, float(bps))
             row["net_pnl"] = round(float(row["gross_pnl"]) - float(row["estimated_total_charges"]) - realised, 2)
             row["net_r_multiple"] = round(row["net_pnl"] / float(row["planned_risk"]), 3) if row["planned_risk"] else None
-            row["estimated_slippage_2bps"] = round(realised, 4)
+            row["estimated_slippage_inr"] = round(realised, 4)
             row["worst_case_stop_net_loss"] = round(
                 (entry - stop) * quantity + float(row["stop_total_charges"]) + stop_cost, 2
             )
