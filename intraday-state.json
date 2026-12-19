@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T12:11:39.806514+00:00",
+  "generated_at": "2026-12-19T12:24:00.324373+00:00",
   "market_session": "IST 09:15\u201315:30, weekdays",
   "mode": "PAPER_ONLY",
   "source_warning": "Yahoo Finance chart API is unofficial, may be delayed or rate-limited, and is not an exchange-licensed live feed.",
@@ -8,6 +8,10 @@
   "planned_daily_loss_limit_inr": 20,
   "max_planned_risk_per_trade_inr": 10,
   "max_trades_per_day": 2,
+  "market_regime": {
+    "regime": "UNAVAILABLE",
+    "reason": "Insufficient current-session NIFTY candles."
+  },
   "results": [
     {
       "symbol": "RELIANCE",
@@ -17,7 +21,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T12:11:40.053132+00:00",
+      "retrieved_at": "2026-12-19T12:24:00.486223+00:00",
       "probability": null,
       "signal_valid": false
     },
@@ -29,7 +33,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T12:11:40.167799+00:00",
+      "retrieved_at": "2026-12-19T12:24:00.544659+00:00",
       "probability": null,
       "signal_valid": false
     },
@@ -41,7 +45,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T12:11:40.276710+00:00",
+      "retrieved_at": "2026-12-19T12:24:00.600518+00:00",
       "probability": null,
       "signal_valid": false
     },
@@ -53,7 +57,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T12:11:40.389837+00:00",
+      "retrieved_at": "2026-12-19T12:24:00.664487+00:00",
       "probability": null,
       "signal_valid": false
     },
@@ -65,7 +69,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T12:11:40.503152+00:00",
+      "retrieved_at": "2026-12-19T12:24:00.727152+00:00",
       "probability": null,
       "signal_valid": false
     }
