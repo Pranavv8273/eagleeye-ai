@@ -279,6 +279,7 @@ async function loadCandleResearch() {
   if(!response.ok)throw new Error("No historical candle research snapshot is published yet.");
   const report=await response.json();
   status.textContent="Generated: "+new Date(report.generated_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" · Historical 5-minute data · "+(report.results||[]).length+" symbols";
+  if(report.multiple_testing){const correction=document.createElement("p");correction.className="muted";correction.textContent=report.multiple_testing;root.appendChild(correction);}
   (report.results||[]).forEach(item=>{
    const card=document.createElement("div");card.className="news-item";
    const heading=document.createElement("strong");heading.textContent=item.symbol+" · "+(item.research?.status||"UNAVAILABLE");
@@ -288,7 +289,7 @@ async function loadCandleResearch() {
    if(baseline){const baseLine=document.createElement("p");baseLine.className="muted";baseLine.textContent="Unconditional baseline · Test n="+baseline.test_n+" / "+baseline.test_sessions_n+" sessions · Positive "+(baseline.test_positive_rate_pct??"—")+"% · Mean "+(baseline.test_mean_pct??"—")+"%";card.appendChild(baseLine);}
    (item.research?.patterns||[]).forEach(p=>{
     const line=document.createElement("p");line.className="muted";
-    line.textContent=p.pattern+" · Train n="+p.train_n+" · Test n="+p.test_n+" across "+(p.test_sessions_n??"—")+" sessions · Positive "+(p.test_positive_rate_pct==null?"—":p.test_positive_rate_pct+"%")+" · Mean "+(p.test_mean_pct==null?"—":p.test_mean_pct+"%")+" · Train paired excess "+(p.train_paired_excess_mean_pct==null?"—":p.train_paired_excess_mean_pct+"%")+" · Test paired excess "+(p.test_paired_excess_mean_pct==null?"—":p.test_paired_excess_mean_pct+"%")+" / "+(p.test_paired_excess_sessions_n??0)+" sessions · Paired CI95 "+(p.test_paired_excess_ci95_low_pct==null?"—":p.test_paired_excess_ci95_low_pct+"% to "+p.test_paired_excess_ci95_high_pct+"%")+" · Session CI95 "+(p.test_session_ci95_low_pct==null?"—":p.test_session_ci95_low_pct+"% to "+p.test_session_ci95_high_pct+"%");
+    line.textContent=p.pattern+" · Train n="+p.train_n+" · Test n="+p.test_n+" across "+(p.test_sessions_n??"—")+" sessions · Positive "+(p.test_positive_rate_pct==null?"—":p.test_positive_rate_pct+"%")+" · Mean "+(p.test_mean_pct==null?"—":p.test_mean_pct+"%")+" · Train paired excess "+(p.train_paired_excess_mean_pct==null?"—":p.train_paired_excess_mean_pct+"%")+" · Test paired excess "+(p.test_paired_excess_mean_pct==null?"—":p.test_paired_excess_mean_pct+"%")+" / "+(p.test_paired_excess_sessions_n??0)+" sessions · Paired CI95 "+(p.test_paired_excess_ci95_low_pct==null?"—":p.test_paired_excess_ci95_low_pct+"% to "+p.test_paired_excess_ci95_high_pct+"%")+" · Session CI95 "+(p.test_session_ci95_low_pct==null?"—":p.test_session_ci95_low_pct+"% to "+p.test_session_ci95_high_pct+"%")+" · Positive/negative paired sessions "+(p.test_paired_positive_sessions_n??"—")+"/"+(p.test_paired_negative_sessions_n??"—")+" · Sign-test p "+(p.test_sign_p_value??"—")+" · FDR q "+(p.test_sign_fdr_q_value??"pending");
     card.appendChild(line);
    });
    const marketContextTitle=document.createElement("strong");marketContextTitle.textContent="Market context alone (trend + VWAP + relative volume; compared with same-session baseline)";card.appendChild(marketContextTitle);
