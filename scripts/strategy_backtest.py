@@ -2,7 +2,7 @@
 
 Research only. Uses unofficial Yahoo 5-minute history, next-bar-open entries,
 conservative stop-first handling when stop and target are touched in one bar,
-and gross P&L before all trading costs.
+and indicative Groww brokerage/statutory charges deducted; spread, slippage and market impact remain excluded.
 """
 from __future__ import annotations
 
@@ -308,7 +308,7 @@ def main() -> None:
             "costs": "Indicative Groww standard NSE intraday brokerage and statutory charges are estimated; spread, slippage and market impact remain excluded",
             "data": "Unofficial Yahoo 5-minute history; incomplete or delayed data may distort results"
         },
-        "warning": "Historical paper backtest only. No predictive probability or profit guarantee. Gross results exclude all trading costs and do not establish a live edge. Multiple-testing and data-source risks remain.",
+        "warning": "Historical paper backtest only. No predictive probability or profit guarantee. Estimated Groww standard NSE intraday charges are deducted, but spread, slippage and market impact remain excluded. The estimate may differ from the contract note. Multiple-testing and data-source risks remain.",
         "errors": errors,
     }, indent=2) + "\n")
 
