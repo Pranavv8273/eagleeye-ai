@@ -242,7 +242,7 @@ function removeStock(symbol) {
   watchlist = watchlist.filter(s => s !== symbol);
   save();
 }
-async async function fetchDataSnapshot(filename) {
+async function fetchDataSnapshot(filename) {
  const rawUrl="https://raw.githubusercontent.com/Pranavv8273/eagleeye-ai/intraday-data/"+encodeURIComponent(filename)+"?ts="+Date.now();
  try {
   const rawResponse=await fetch(rawUrl,{cache:"no-store"});
