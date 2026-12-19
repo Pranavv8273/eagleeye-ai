@@ -1,9 +1,24 @@
 {
   "symbols": [
-    "RELIANCE",
-    "HDFCBANK",
-    "ICICIBANK",
-    "INFY",
-    "SBIN"
+    {
+      "symbol": "RELIANCE",
+      "sector_index": "NIFTYENERGY"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "sector_index": "NIFTYBANK"
+    },
+    {
+      "symbol": "ICICIBANK",
+      "sector_index": "NIFTYBANK"
+    },
+    {
+      "symbol": "INFY",
+      "sector_index": "NIFTYIT"
+    },
+    {
+      "symbol": "SBIN",
+      "sector_index": "NIFTYBANK"
+    }
   ]
 }
