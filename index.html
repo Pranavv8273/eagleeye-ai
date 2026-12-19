@@ -316,6 +316,46 @@ loadCandleResearch();
 document.getElementById("refreshPaperMonitor")?.addEventListener("click", loadPaperMonitor);
 loadPaperMonitor();
 
+async function loadStrategyBacktest() {
+ const status=document.getElementById("strategyBacktestStatus"),root=document.getElementById("strategyBacktestResults");
+ if(!status||!root)return;
+ status.textContent="Loading historical strategy backtest…";root.replaceChildren();
+ try {
+  const response=await fetch("./intraday-backtest.json?ts="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("No historical strategy backtest has been published yet.");
+  const report=await response.json();
+  status.textContent="Generated: "+new Date(report.generated_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" · "+(report.sessions??0)+" sessions · "+(report.candidate_events??0)+" candidate events · "+(report.selected_trades??0)+" selected trades";
+  const formatMoney=value=>value==null?"—":"₹"+Number(value).toFixed(2);
+  const addMetrics=(title,data)=>{
+   const heading=document.createElement("strong");heading.textContent=title;root.appendChild(heading);
+   const line=document.createElement("p");line.className="muted";
+   line.textContent="Trades "+(data?.trades??0)+" · Win rate "+(data?.win_rate_pct==null?"—":data.win_rate_pct+"%")+" · Gross P&L "+formatMoney(data?.gross_pnl_inr)+" · Avg/trade "+formatMoney(data?.average_pnl_per_trade_inr)+" · Avg R "+(data?.average_r_multiple??"—")+" · Profit factor "+(data?.profit_factor??"—")+" · Max drawdown "+formatMoney(data?.max_drawdown_inr);
+   root.appendChild(line);
+  };
+  addMetrics("Training period · "+(report.train_through||"—"),report.train||{});
+  addMetrics("Unseen holdout · "+(report.test_from||"—"),report.test||{});
+  if(Array.isArray(report.trades)&&report.trades.length){
+   const heading=document.createElement("strong");heading.textContent="Recent simulated trades";root.appendChild(heading);
+   report.trades.slice(-10).reverse().forEach(trade=>{
+    const line=document.createElement("p");line.className="muted";
+    line.textContent=trade.symbol+" · "+trade.signal_time+" · Entry "+trade.entry+" · Exit "+trade.exit+" · Qty "+trade.quantity+" · Gross "+formatMoney(trade.gross_pnl)+" · "+trade.exit_reason;
+    root.appendChild(line);
+   });
+  }
+  if(report.assumptions){
+   const assumptions=document.createElement("p");assumptions.className="muted";
+   assumptions.textContent="Execution assumptions: "+Object.entries(report.assumptions).map(([key,value])=>key.replaceAll("_"," ")+": "+value).join(" · ");
+   root.appendChild(assumptions);
+  }
+  const warning=document.createElement("p");warning.className="muted";warning.textContent=report.warning||"Historical gross backtest only; not a live trading signal.";root.appendChild(warning);
+  if(report.errors&&Object.keys(report.errors).length){
+   const errors=document.createElement("p");errors.className="muted";errors.textContent="Data retrieval issues: "+Object.entries(report.errors).map(([key,value])=>key+": "+value).join(" · ");root.appendChild(errors);
+  }
+ } catch(error){status.textContent=error.message||"Historical strategy backtest unavailable.";}
+}
+document.getElementById("refreshStrategyBacktest")?.addEventListener("click",loadStrategyBacktest);
+loadStrategyBacktest();
+
 function render() {
   document.getElementById("count").textContent = watchlist.length;
   const list = document.getElementById("stocks");
