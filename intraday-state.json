@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T13:54:46.442897+00:00",
+  "generated_at": "2026-12-19T14:02:08.429293+00:00",
   "market_session": "IST 09:15\u201315:30, weekdays",
   "mode": "PAPER_ONLY",
   "source_warning": "Yahoo Finance chart API is unofficial, may be delayed or rate-limited, and is not an exchange-licensed live feed.",
@@ -23,9 +23,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T13:54:46.722236+00:00",
+      "retrieved_at": "2026-12-19T14:02:09.264117+00:00",
       "probability": null,
-      "signal_valid": false
+      "signal_valid": false,
+      "latest_price": 1246.0,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
     },
     {
       "symbol": "HDFCBANK",
@@ -35,9 +39,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T13:54:46.776870+00:00",
+      "retrieved_at": "2026-12-19T14:02:09.405391+00:00",
       "probability": null,
-      "signal_valid": false
+      "signal_valid": false,
+      "latest_price": 876.45,
+      "max_quantity_by_capital": 1,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
     },
     {
       "symbol": "ICICIBANK",
@@ -47,9 +55,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T13:54:46.832541+00:00",
+      "retrieved_at": "2026-12-19T14:02:09.582639+00:00",
       "probability": null,
-      "signal_valid": false
+      "signal_valid": false,
+      "latest_price": 1636.3,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
     },
     {
       "symbol": "INFY",
@@ -59,9 +71,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T13:54:46.886220+00:00",
+      "retrieved_at": "2026-12-19T14:02:09.746554+00:00",
       "probability": null,
-      "signal_valid": false
+      "signal_valid": false,
+      "latest_price": 1098.9,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
     },
     {
       "symbol": "SBIN",
@@ -71,9 +87,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T13:54:46.948178+00:00",
+      "retrieved_at": "2026-12-19T14:02:09.882127+00:00",
       "probability": null,
-      "signal_valid": false
+      "signal_valid": false,
+      "latest_price": 1112.0,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
     }
   ]
 }
