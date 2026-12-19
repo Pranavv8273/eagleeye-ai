@@ -353,7 +353,7 @@ function closeLatestPaperTrade() {
 function cancelLatestPaperTrade() {
  const entries=readPaperJournal(),date=paperJournalDateKey();
  let index=-1;
- for(let i=entries.length-1;i>=0;i--)if(entries[i].date===date&&entries[i].status==="OPEN"){index=i;break;}
+ for(let i=entries.length-1;i>=0;i--)if(entries[i].status==="OPEN"){index=i;break;}
  if(index<0){const s=document.getElementById("paperJournalSummary");if(s)s.textContent="No open trade mark exists to cancel.";return;}
  entries.splice(index,1);
  if(writePaperJournal(entries)){renderPaperJournal();loadPaperMonitor();}
