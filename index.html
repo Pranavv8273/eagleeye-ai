@@ -186,6 +186,15 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
     <div id="candleResearchResults"></div>
   </section>
 
+  <section class="card" id="strategyBacktestCard">
+    <h2>Historical rule-engine backtest</h2>
+    <div class="status">● WALK-FORWARD HOLDOUT · PAPER RESEARCH ONLY</div>
+    <p class="muted">Tests the existing long-only setup on historical 5-minute candles. Entries use the next bar open; ambiguous stop/target bars assume the stop first. Results are gross before brokerage, taxes, spread, slippage and market impact. This is not a live signal.</p>
+    <div class="action-row"><button id="refreshStrategyBacktest" type="button">Refresh strategy backtest</button></div>
+    <p id="strategyBacktestStatus" class="muted" role="status">Loading historical strategy test…</p>
+    <div id="strategyBacktestResults"></div>
+  </section>
+
   <section class="card">
     <h2>Decision centre</h2>
     <div class="status">NO TRADE — INSUFFICIENT DATA</div>
