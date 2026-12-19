@@ -46,9 +46,9 @@ class CandleResearchTests(unittest.TestCase):
     def test_contextual_groups_are_kept_separate_from_pattern_groups(self):
         obs=[]
         for day in range(1,11):
-            obs.append({"date":f"2026-12-{day:02d}","pattern":"hammer","context":"trend_up|above_vwap|relvol_high","forward_3bar_return_pct":float(day-5)})
+            obs.append({"date":f"2026-12-{day:02d}","pattern":"hammer","context":"trend_up|above_vwap|relvol_high","pattern_context":"hammer|trend_up|above_vwap|relvol_high","forward_3bar_return_pct":float(day-5)})
         result=summarize(obs)
-        self.assertEqual(result["contextual_patterns"][0]["context"],"trend_up|above_vwap|relvol_high")
+        self.assertEqual(result["contextual_patterns"][0]["pattern_context"],"trend_up|above_vwap|relvol_high")
         self.assertEqual(result["contextual_patterns"][0]["test_n"],3)
 
 if __name__=="__main__": unittest.main()
