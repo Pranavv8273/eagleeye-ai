@@ -120,6 +120,9 @@ class IntradayEngineTests(unittest.TestCase):
 
     def test_missing_five_minute_candle_interval_blocks_signal(self):
         candles = sample_candles()
+        extra = dict(candles[-1])
+        extra["timestamp"] = (datetime.fromisoformat(extra["timestamp"]) + timedelta(minutes=5)).isoformat()
+        candles.append(extra)
         del candles[12]
         result = evaluate_intraday(candles, "2026-12-19T11:45:00+05:30", market_context=bullish_context())
         self.assertEqual(result["decision"], "WAIT")
@@ -134,6 +137,9 @@ class IntradayEngineTests(unittest.TestCase):
 
     def test_missing_benchmark_interval_makes_market_regime_unavailable(self):
         rows = sample_candles()
+        extra = dict(rows[-1])
+        extra["timestamp"] = (datetime.fromisoformat(extra["timestamp"]) + timedelta(minutes=5)).isoformat()
+        rows.append(extra)
         del rows[12]
         result = evaluate_market_regime(rows, "2026-12-19T11:45:00+05:30")
         self.assertEqual(result["regime"], "UNAVAILABLE")
