@@ -178,6 +178,8 @@ def build_candidates(symbol: str, stock_sessions: dict, nifty_sessions: dict,
                 "net_pnl_5bps": round(pnl - charges["total"] - slippage_5bps, 2),
                 "worst_case_stop_net_loss": round(worst_case_stop_net_loss, 2),
                 "expected_net_target_profit": round(expected_net_target_profit, 2),
+                "target_total_charges": round(target_charges["total"], 4),
+                "stop_total_charges": round(stop_charges["total"], 4),
                 "cost_gate_pass": expected_net_target_profit > 0,
                 "cost_gate_slippage_assumption_bps": 2.0,
                 "gross_r_multiple": round(pnl / risk, 3) if risk > 0 else None,
@@ -262,6 +264,41 @@ def metrics(trades: list[dict]) -> dict:
     }
 
 
+
+def slippage_sensitivity(candidates: list[dict], cutoff: str) -> dict:
+    """Re-run portfolio selection at 1/2/5 bps per-side slippage without refitting rules."""
+    output = {}
+    for bps in (1, 2, 5):
+        scenario = []
+        for original in candidates:
+            row = dict(original)
+            entry, exit_price = float(row["entry"]), float(row["exit"])
+            target, stop = float(row["target"]), float(row["stop"])
+            quantity = int(row["quantity"])
+            realised = estimate_slippage(entry, exit_price, quantity, float(bps))
+            target_cost = estimate_slippage(entry, target, quantity, float(bps))
+            stop_cost = estimate_slippage(entry, stop, quantity, float(bps))
+            row["net_pnl"] = round(float(row["gross_pnl"]) - float(row["estimated_total_charges"]) - realised, 2)
+            row["net_r_multiple"] = round(row["net_pnl"] / float(row["planned_risk"]), 3) if row["planned_risk"] else None
+            row["estimated_slippage_2bps"] = round(realised, 4)
+            row["worst_case_stop_net_loss"] = round(
+                (entry - stop) * quantity + float(row["stop_total_charges"]) + stop_cost, 2
+            )
+            row["expected_net_target_profit"] = round(
+                (target - entry) * quantity - float(row["target_total_charges"]) - target_cost, 2
+            )
+            row["cost_gate_pass"] = row["expected_net_target_profit"] > 0
+            scenario.append(row)
+        selected = select_portfolio_trades(scenario, require_cost_eligible=True)
+        output[f"{bps}bps_per_side"] = {
+            "cost_eligible_candidate_events": sum(1 for row in scenario if row["cost_gate_pass"]),
+            "selected_trades": len(selected),
+            "train": metrics([row for row in selected if row["date"] < cutoff]),
+            "test": metrics([row for row in selected if row["date"] >= cutoff]),
+        }
+    return output
+
+
 def main() -> None:
     config = json.loads(WATCHLIST.read_text())
     entries = config.get("symbols", [])
@@ -321,6 +358,7 @@ def main() -> None:
         "pre_cost_gate_test": metrics(raw_test),
         "train": metrics(train),
         "test": metrics(test),
+        "slippage_sensitivity": slippage_sensitivity(candidates, cutoff),
         "trades": selected[-100:],
         "assumptions": {
             "signal": "Existing EagleEye long-only rule engine; no parameter fitting",
