@@ -1,6 +1,6 @@
 import unittest
 
-from strategy_backtest import size_position, simulate_exit, metrics, select_portfolio_trades, slippage_sensitivity
+from strategy_backtest import size_position, simulate_exit, metrics, select_portfolio_trades, slippage_sensitivity, sequential_holdout_folds
 from trading_costs import estimate_groww_intraday_charges, estimate_slippage
 
 
@@ -26,6 +26,18 @@ def candidate(signal, entry, exit_time, pnl, strength=0.1):
 
 
 class StrategyBacktestTests(unittest.TestCase):
+    def test_sequential_holdout_folds_are_non_overlapping_and_chronological(self):
+        from datetime import date, timedelta
+        dates = [date(2026, 1, 1) + timedelta(days=index) for index in range(60)]
+        folds = sequential_holdout_folds([], dates, warmup_sessions=30, fold_sessions=10)
+        self.assertEqual(len(folds), 3)
+        self.assertEqual(folds[0]["train_through"], dates[29].isoformat())
+        self.assertEqual(folds[0]["test_from"], dates[30].isoformat())
+        self.assertEqual(folds[0]["test_sessions"], 10)
+        self.assertEqual(folds[1]["test_from"], dates[40].isoformat())
+        self.assertEqual(folds[2]["test_from"], dates[50].isoformat())
+        self.assertEqual(folds[2]["selected_trades"], 0)
+
     def test_position_size_respects_risk_and_cash_limits(self):
         self.assertEqual(size_position(100, 98), 5)
         self.assertEqual(size_position(2000, 1990), 0)
