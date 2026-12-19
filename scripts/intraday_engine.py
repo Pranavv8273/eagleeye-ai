@@ -142,8 +142,8 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
         return wait("Intraday candles are stale or from the future; no live hint issued.")
     if last["volume"] <= 0:
         return wait("Latest candle has zero volume; refusing to evaluate.")
-    if not (time(9, 30) <= current.time() <= time(15, 15)):
-        return wait("Outside the permitted signal window (09:30–15:15 IST).")
+    if not (time(9, 30) <= current.time() <= time(15, 10)):
+        return wait("Outside the permitted signal window (09:30–15:10 IST); new entries stop before Groww's 15:20 square-off threshold.")
     if realised_pnl <= -DAILY_LOSS_LIMIT:
         return wait("Daily loss limit reached; stop for the day.")
     if trades_taken >= MAX_TRADES_PER_DAY:
