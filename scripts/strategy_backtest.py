@@ -309,8 +309,8 @@ def sequential_holdout_folds(candidates: list[dict], dates: list, warmup_session
         selected = select_portfolio_trades(fold_candidates, require_cost_eligible=True)
         folds.append({
             "fold": len(folds) + 1,
-            "training_sessions_available": start,
-            "train_through": dates[start - 1].isoformat(),
+            "prior_sessions_available": start,
+            "prior_history_through": dates[start - 1].isoformat(),
             "test_from": window[0].isoformat(),
             "test_through": window[-1].isoformat(),
             "test_sessions": len(window),
@@ -387,7 +387,7 @@ def main() -> None:
         "test": metrics(test),
         "slippage_sensitivity": slippage_sensitivity(candidates, cutoff),
         "sequential_holdout_folds": sequential_holdout_folds(candidates, dates),
-        "walk_forward_method": "Fixed rule set; no parameter fitting. First 30 sessions are warm-up, followed by non-overlapping 10-session holdout windows.",
+        "walk_forward_method": "Fixed rule set; no parameter fitting. First 30 sessions provide initial history context, followed by non-overlapping 10-session holdout windows.",
         "raw_trades": raw_selected[-100:],
         "trades": selected[-100:],
         "assumptions": {
