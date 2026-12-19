@@ -293,6 +293,37 @@ def slippage_sensitivity(candidates: list[dict], cutoff: str) -> dict:
     return output
 
 
+def sequential_holdout_folds(candidates: list[dict], dates: list, warmup_sessions: int = 30,
+                           fold_sessions: int = 10) -> list[dict]:
+    """Evaluate the unchanged rule set on sequential, non-overlapping holdout windows."""
+    folds = []
+    if fold_sessions < 1 or len(dates) <= warmup_sessions:
+        return folds
+    for start in range(warmup_sessions, len(dates), fold_sessions):
+        window = dates[start:start + fold_sessions]
+        if not window:
+            break
+        date_keys = {day.isoformat() for day in window}
+        fold_candidates = [row for row in candidates if row["date"] in date_keys]
+        raw = select_portfolio_trades(fold_candidates, require_cost_eligible=False)
+        selected = select_portfolio_trades(fold_candidates, require_cost_eligible=True)
+        folds.append({
+            "fold": len(folds) + 1,
+            "training_sessions_available": start,
+            "train_through": dates[start - 1].isoformat(),
+            "test_from": window[0].isoformat(),
+            "test_through": window[-1].isoformat(),
+            "test_sessions": len(window),
+            "candidate_events": len(fold_candidates),
+            "cost_eligible_candidate_events": sum(1 for row in fold_candidates if row.get("cost_gate_pass", False)),
+            "raw_selected_trades": len(raw),
+            "selected_trades": len(selected),
+            "pre_cost_gate": metrics(raw),
+            "net_after_costs": metrics(selected),
+        })
+    return folds
+
+
 def main() -> None:
     config = json.loads(WATCHLIST.read_text())
     entries = config.get("symbols", [])
@@ -355,6 +386,8 @@ def main() -> None:
         "train": metrics(train),
         "test": metrics(test),
         "slippage_sensitivity": slippage_sensitivity(candidates, cutoff),
+        "sequential_holdout_folds": sequential_holdout_folds(candidates, dates),
+        "walk_forward_method": "Fixed rule set; no parameter fitting. First 30 sessions are warm-up, followed by non-overlapping 10-session holdout windows.",
         "raw_trades": raw_selected[-100:],
         "trades": selected[-100:],
         "assumptions": {
