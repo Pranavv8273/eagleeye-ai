@@ -83,9 +83,9 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
             if future[0].date()!=day or bar["close"]<=0: continue
             prev=items[i-1][1]
             labels=classify_candle(prev,bar,[x[1] for x in items[max(0,i-5):i]])
-            if not labels: continue
             ret=(future[1]["close"]/bar["close"]-1)*100
             context=market_context(items,i)
+            observations.append({"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"pattern":"__baseline__","context":context,"forward_3bar_return_pct":ret})
             for label in labels:
                 observations.append({"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"pattern":label,"context":context,"pattern_context":label+"|"+context,"forward_3bar_return_pct":ret})
     return observations
@@ -131,10 +131,21 @@ def summarize(observations: list[dict]) -> dict:
         return {"status":"INSUFFICIENT_HISTORY","sessions":len(days),"patterns":[],"contextual_patterns":[]}
     split=max(1,min(len(days)-1,int(len(days)*0.7)))
     cutoff=days[split]
+    baseline_rows=[x for x in observations if x.get("pattern")=="__baseline__"]
+    pattern_rows=[x for x in observations if x.get("pattern")!="__baseline__"]
+    baseline_summary=summarize_groups(baseline_rows,"pattern",cutoff)
+    baseline=baseline_summary[0] if baseline_summary else None
+    patterns=summarize_groups(pattern_rows,"pattern",cutoff)
+    contexts=summarize_groups(pattern_rows,"pattern_context",cutoff)
+    if baseline:
+        for row in patterns+contexts:
+            if row.get("test_mean_pct") is not None and baseline.get("test_mean_pct") is not None:
+                row["test_excess_vs_baseline_pct"]=round(row["test_mean_pct"]-baseline["test_mean_pct"],4)
     return {"status":"RESEARCH_ONLY","sessions":len(days),"train_through":days[split-1],"test_from":cutoff,
             "horizon":"next 3 consecutive 5-minute candles",
-            "patterns":summarize_groups(observations,"pattern",cutoff),
-            "contextual_patterns":summarize_groups(observations,"pattern_context",cutoff)}
+            "unconditional_baseline":baseline,
+            "patterns":patterns,
+            "contextual_patterns":contexts}
 
 
 def main():
@@ -145,7 +156,7 @@ def main():
         try:
             candles=fetch_historical_intraday_candles(symbol)
             obs=build_observations(candles,symbol)
-            all_results.append({"symbol":symbol,"provider":"Yahoo Finance unofficial; not exchange-licensed","candles":len(candles),"observations":len(obs),"research":summarize(obs)})
+            all_results.append({"symbol":symbol,"provider":"Yahoo Finance unofficial; not exchange-licensed","candles":len(candles),"observations":sum(1 for row in obs if row.get("pattern")!="__baseline__"),"baseline_observations":sum(1 for row in obs if row.get("pattern")=="__baseline__"),"research":summarize(obs)})
         except Exception as exc:
             all_results.append({"symbol":symbol,"provider":"Yahoo Finance unofficial; not exchange-licensed","error":type(exc).__name__,"research":{"status":"UNAVAILABLE","patterns":[],"contextual_patterns":[]}})
     OUTPUT.write_text(json.dumps({"generated_at":datetime.now(IST).isoformat(),"mode":"HISTORICAL_CANDLE_CONTEXT_RESEARCH","warning":"Descriptive historical cohorts, not predictive probabilities. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Confidence intervals use session-level mean returns to reduce within-session dependence; they are approximate, not formal proof. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.","results":all_results},indent=2)+"\n")
