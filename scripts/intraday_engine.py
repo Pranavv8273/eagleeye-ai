@@ -10,6 +10,8 @@ from datetime import datetime, time, timedelta
 from math import floor, isfinite
 from zoneinfo import ZoneInfo
 
+from trading_costs import estimate_groww_intraday_charges
+
 IST = ZoneInfo("Asia/Kolkata")
 CAPITAL = 1000.0
 DAILY_LOSS_LIMIT = 20.0
@@ -88,7 +90,8 @@ def evaluate_market_regime(candles: list[dict], now: str | datetime) -> dict:
 
 def evaluate_intraday(candles: list[dict], now: str | datetime,
                       realised_pnl: float = 0.0, trades_taken: int = 0,
-                      market_context: dict | None = None) -> dict:
+                      market_context: dict | None = None,
+                      enforce_cost_gate: bool = True) -> dict:
     """Evaluate the latest session using a strict breakout + trend + VWAP filter.
 
     Candle schema: timestamp (ISO-8601 with offset), open, high, low, close, volume.
@@ -230,19 +233,30 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
     if quantity < 1:
         return wait("NO TRADE: one share exceeds the ₹10 planned risk or ₹1,000 cash limit.")
     target = entry + 2 * risk_per_share
+    estimated_costs = estimate_groww_intraday_charges(entry, target, quantity)
+    gross_target_profit = quantity * (target - entry)
+    expected_net_target_profit = gross_target_profit - estimated_costs["total"]
+    if enforce_cost_gate and expected_net_target_profit <= 0:
+        result = wait("Estimated Groww round-trip charges exceed the 2R target reward; no cost-positive setup.")
+        result.update({"estimated_round_trip_costs": estimated_costs["total"],
+                       "gross_target_profit": round(gross_target_profit, 2),
+                       "expected_net_target_profit": round(expected_net_target_profit, 2)})
+        return result
     return {
-        "decision": "LONG_CANDIDATE", "reason": "All rule-based filters passed; paper trade only.",
+        "decision": "LONG_CANDIDATE", "reason": "All rule-based filters and estimated cost gate passed; paper trade only.",
         "signal_valid": True, "probability": None, "data_status": "timestamped_intraday_candles",
         "entry_reference": round(entry, 2), "stop_loss": round(stop, 2),
         "target_2R": round(target, 2), "quantity": quantity,
         "capital_required": round(quantity * entry, 2),
         "planned_risk": round(quantity * risk_per_share, 2),
-        "gross_target_profit": round(quantity * (target - entry), 2),
+        "gross_target_profit": round(gross_target_profit, 2),
+        "estimated_round_trip_costs": estimated_costs["total"],
+        "expected_net_target_profit": round(expected_net_target_profit, 2),
         "metrics": {"vwap": round(vwap, 2), "ema9": round(ema9, 2),
                     "ema20": round(ema20, 2), "relative_volume": round(relative_volume, 2),
                     "atr14": round(atr, 2), "opening_range_high": round(opening_high, 2),
                     "stock_session_return_pct": round(stock_session_return, 3),
                     "nifty_session_return_pct": round(nifty_return, 3),
                     "relative_strength_vs_nifty_pct": round(relative_strength, 3)},
-        "disclaimer": "Not a probability or guaranteed outcome. Excludes charges, spread, slippage and gaps."
+        "disclaimer": "Not a probability or guaranteed outcome. Estimated Groww standard-balance charges are deducted; spread, slippage and gaps remain."
     }
