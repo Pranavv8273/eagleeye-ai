@@ -35,10 +35,10 @@ class CandleResearchTests(unittest.TestCase):
         from datetime import datetime, timedelta
         rows=[]
         start=datetime.fromisoformat("2026-12-01T09:15:00+05:30")
-        for i in range(25):
+        for i in range(35):
             price=100+i*0.2
             rows.append((start+timedelta(minutes=5*i),{"open":price-0.05,"high":price+0.1,"low":price-0.1,"close":price,"volume":100}))
-        context=market_context(rows,24)
+        context=market_context(rows,34)
         self.assertIn("trend_up",context)
         self.assertIn("above_vwap",context)
         self.assertIn("relvol_normal",context)
