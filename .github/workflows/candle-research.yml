@@ -14,6 +14,7 @@ on:
       - "scripts/trading_costs.py"
       - "scripts/strategy_backtest.py"
       - "scripts/test_strategy_backtest.py"
+      - "scripts/publish_data_branch.sh"
       - ".github/workflows/candle-research.yml"
       - "config/intraday_watchlist.json"
 
