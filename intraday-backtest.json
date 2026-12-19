@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T18:48:46.536085+05:30",
+  "generated_at": "2026-12-19T19:10:53.777939+05:30",
   "mode": "HISTORICAL_RULE_STRATEGY_BACKTEST",
   "status": "RESEARCH_ONLY",
   "provider": "Yahoo Finance unofficial; not exchange-licensed",
@@ -171,7 +171,8 @@
       "net_r_multiple": -8.118,
       "exit_reason": "manual_squareoff_15_15",
       "relative_strength_vs_nifty_pct": 0.583,
-      "relative_volume": 2.6
+      "relative_volume": 2.6,
+      "split": "train"
     },
     {
       "symbol": "SBIN",
@@ -214,7 +215,8 @@
       "net_r_multiple": -8.206,
       "exit_reason": "stop",
       "relative_strength_vs_nifty_pct": 0.124,
-      "relative_volume": 3.09
+      "relative_volume": 3.09,
+      "split": "train"
     },
     {
       "symbol": "HDFCBANK",
@@ -257,7 +259,8 @@
       "net_r_multiple": -5.695,
       "exit_reason": "manual_squareoff_15_15",
       "relative_strength_vs_nifty_pct": 2.324,
-      "relative_volume": 2.12
+      "relative_volume": 2.12,
+      "split": "train"
     },
     {
       "symbol": "SBIN",
@@ -300,7 +303,8 @@
       "net_r_multiple": -4.219,
       "exit_reason": "target",
       "relative_strength_vs_nifty_pct": 0.891,
-      "relative_volume": 1.74
+      "relative_volume": 1.74,
+      "split": "train"
     },
     {
       "symbol": "SBIN",
@@ -343,7 +347,8 @@
       "net_r_multiple": -6.772,
       "exit_reason": "stop",
       "relative_strength_vs_nifty_pct": 0.011,
-      "relative_volume": 2.48
+      "relative_volume": 2.48,
+      "split": "train"
     },
     {
       "symbol": "SBIN",
@@ -386,7 +391,8 @@
       "net_r_multiple": -8.555,
       "exit_reason": "stop",
       "relative_strength_vs_nifty_pct": 0.767,
-      "relative_volume": 1.8
+      "relative_volume": 1.8,
+      "split": "train"
     },
     {
       "symbol": "HDFCBANK",
@@ -429,7 +435,8 @@
       "net_r_multiple": -5.944,
       "exit_reason": "stop",
       "relative_strength_vs_nifty_pct": 0.147,
-      "relative_volume": 1.57
+      "relative_volume": 1.57,
+      "split": "test"
     },
     {
       "symbol": "HDFCBANK",
@@ -472,7 +479,8 @@
       "net_r_multiple": -8.12,
       "exit_reason": "stop",
       "relative_strength_vs_nifty_pct": 0.038,
-      "relative_volume": 2.4
+      "relative_volume": 2.4,
+      "split": "test"
     },
     {
       "symbol": "HDFCBANK",
@@ -515,7 +523,8 @@
       "net_r_multiple": -4.79,
       "exit_reason": "target",
       "relative_strength_vs_nifty_pct": 0.036,
-      "relative_volume": 1.56
+      "relative_volume": 1.56,
+      "split": "test"
     }
   ],
   "trades": [],
