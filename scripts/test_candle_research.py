@@ -88,7 +88,10 @@ class CandleResearchTests(unittest.TestCase):
         self.assertEqual(result["unconditional_baseline"]["test_mean_pct"],0.0)
         self.assertEqual(result["unconditional_baseline"]["test_sessions_n"],3)
         self.assertEqual(result["patterns"][0]["test_sessions_n"],3)
-        self.assertEqual(result["patterns"][0]["test_excess_vs_baseline_pct"],4.0)
+        self.assertEqual(result["patterns"][0]["test_paired_excess_mean_pct"],4.0)
+        self.assertEqual(result["patterns"][0]["test_paired_excess_sessions_n"],3)
+        self.assertIn("test_paired_excess_ci95_low_pct",result["patterns"][0])
+        self.assertIn("test_paired_excess_ci95_high_pct",result["patterns"][0])
 
 
     def test_context_is_rejected_when_recent_history_has_a_gap(self):
