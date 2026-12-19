@@ -349,6 +349,21 @@ async function loadStrategyBacktest() {
    const note=document.createElement("p");note.className="muted";note.textContent="COST GATE: "+report.cost_blocked_candidate_events+" raw candidate(s) were blocked because estimated round-trip charges plus a 2 bps per-side slippage haircut exceeded the 2R target reward.";
    root.appendChild(note);
   }
+  if(report.slippage_sensitivity){
+   const heading=document.createElement("strong");heading.textContent="Execution-cost sensitivity · 1 / 2 / 5 bps per side";root.appendChild(heading);
+   const table=document.createElement("table");table.className="data-table";
+   const header=document.createElement("tr");
+   ["Slippage","Eligible","Selected","Train net","Holdout net"].forEach(label=>{const cell=document.createElement("th");cell.textContent=label;header.appendChild(cell);});
+   table.appendChild(header);
+   Object.entries(report.slippage_sensitivity).forEach(([label,data])=>{
+    const row=document.createElement("tr");
+    [label,String(data.cost_eligible_candidate_events??0),String(data.selected_trades??0),formatMoney(data.train?.net_pnl_inr),formatMoney(data.test?.net_pnl_inr)].forEach(value=>{const cell=document.createElement("td");cell.textContent=value;row.appendChild(cell);});
+    table.appendChild(row);
+   });
+   root.appendChild(table);
+   const note=document.createElement("p");note.className="muted";note.textContent="Sensitivity changes execution-cost assumptions only; it does not change strategy rules. Zero eligible setups across all three assumptions means the current cost gate still rejects every candidate.";
+   root.appendChild(note);
+  }
   if((report.pre_cost_gate_test?.net_pnl_inr??0)<=0 && (report.pre_cost_gate_test?.trades??0)>0){
    const note=document.createElement("p");note.className="muted";note.textContent="RAW HOLDOUT NET RESULT IS NON-POSITIVE after estimated Groww charges and an assumed 2 bps per-side slippage haircut; actual spread and market impact remain unmodelled. The rule set has not demonstrated an edge.";
    root.appendChild(note);
