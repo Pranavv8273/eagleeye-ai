@@ -88,6 +88,8 @@ class CandleResearchTests(unittest.TestCase):
         self.assertEqual(result["unconditional_baseline"]["test_mean_pct"],0.0)
         self.assertEqual(result["unconditional_baseline"]["test_sessions_n"],3)
         self.assertEqual(result["patterns"][0]["test_sessions_n"],3)
+        self.assertEqual(result["patterns"][0]["train_paired_excess_mean_pct"],-1.0)
+        self.assertEqual(result["patterns"][0]["train_paired_excess_sessions_n"],7)
         self.assertEqual(result["patterns"][0]["test_paired_excess_mean_pct"],4.0)
         self.assertEqual(result["patterns"][0]["test_paired_excess_sessions_n"],3)
         self.assertIn("test_paired_excess_ci95_low_pct",result["patterns"][0])
