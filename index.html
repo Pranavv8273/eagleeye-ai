@@ -186,6 +186,19 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
     <div id="paperMonitorResults"></div>
   </section>
 
+  <section class="card" id="paperJournalCard">
+    <h2>Manual Groww trade journal</h2>
+    <p class="muted">Local to this browser only; not connected to Groww and cannot verify fills. After you execute a paper-monitor candidate manually, mark it taken here. Keep one open trade at a time; record the net P&L shown by Groww after closing.</p>
+    <p id="paperJournalSummary" class="muted" role="status">Loading local journal…</p>
+    <div class="action-row">
+      <label for="paperJournalNetPnl">Closed trade net P&L (₹)</label>
+      <input id="paperJournalNetPnl" type="number" step="0.01" inputmode="decimal" placeholder="e.g. -10.50">
+      <button id="closePaperTrade" type="button">Close latest open trade</button>
+      <button id="cancelPaperTrade" type="button">Cancel latest mark</button>
+    </div>
+    <div id="paperJournalEntries"></div>
+  </section>
+
   <section class="card" id="candleResearchCard">
     <h2>Historical candle research</h2>
     <div class="status">● HISTORICAL STUDY · CHRONOLOGICAL HOLDOUT · NOT A SIGNAL</div>
