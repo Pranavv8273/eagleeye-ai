@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T19:16:53.504274+05:30",
+  "generated_at": "2026-12-19T19:17:31.971711+05:30",
   "mode": "HISTORICAL_CANDLE_CONTEXT_RESEARCH",
   "multiple_testing": "Exact two-sided session-level sign tests; Benjamini-Hochberg FDR applied across all available stock x candle-pattern holdout tests. Screening correction, not proof of predictability.",
   "warning": "Descriptive historical cohorts, not predictive probabilities. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Approximate 95% intervals use session-level means and a small-sample t critical value to reduce within-session dependence. Paired excess compares each event with other unconditional baseline observations in the same session and 30-minute time-of-day bucket, explicitly excluding the event itself; if no same-bucket controls remain, it falls back to other observations in that session. These are not formal proof. Many patterns and contexts are tested, so multiple-comparison bias is possible. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.",
