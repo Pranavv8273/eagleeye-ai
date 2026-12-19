@@ -463,6 +463,9 @@ async function loadCandleResearch() {
 document.getElementById("refreshCandleResearch")?.addEventListener("click",loadCandleResearch);
 loadCandleResearch();
 
+document.getElementById("closePaperTrade")?.addEventListener("click", closeLatestPaperTrade);
+document.getElementById("cancelPaperTrade")?.addEventListener("click", cancelLatestPaperTrade);
+renderPaperJournal();
 document.getElementById("refreshPaperMonitor")?.addEventListener("click", loadPaperMonitor);
 loadPaperMonitor();
 
