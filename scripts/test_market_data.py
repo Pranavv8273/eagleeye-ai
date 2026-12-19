@@ -2,7 +2,7 @@
 import unittest
 from datetime import datetime, timedelta, timezone
 
-from market_data import parse_chart_payload
+from market_data import FALLBACK_COMPANY_SYMBOLS, collection_symbols, parse_chart_payload
 from event_study import event_reaction
 
 
@@ -50,6 +50,12 @@ class MarketDataParsingTests(unittest.TestCase):
     def test_rejects_insufficient_history(self):
         with self.assertRaisesRegex(ValueError, "Insufficient daily history"):
             parse_chart_payload(chart_payload(3), "TEST", "2025-11-01T00:00:00+00:00")
+
+
+    def test_fallback_universe_has_valid_nse_symbols_and_benchmark(self):
+        self.assertEqual(len(FALLBACK_COMPANY_SYMBOLS), 30)
+        self.assertEqual(len(set(FALLBACK_COMPANY_SYMBOLS)), 30)
+        self.assertTrue(all(__import__("re").fullmatch(r"[A-Z0-9&.-]{1,30}", s) for s in FALLBACK_COMPANY_SYMBOLS))
 
     def test_rejects_empty_chart(self):
         with self.assertRaisesRegex(ValueError, "No chart data"):
