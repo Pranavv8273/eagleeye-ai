@@ -1,0 +1,83 @@
+import unittest
+
+from strategy_backtest import size_position, simulate_exit, metrics, select_portfolio_trades
+
+
+def candidate(signal, entry, exit_time, pnl, strength=0.1):
+    return {
+        "symbol": "TEST",
+        "date": "2026-12-01",
+        "signal_time": signal,
+        "entry_time": entry,
+        "exit_time": exit_time,
+        "gross_pnl": pnl,
+        "r_multiple": pnl / 10,
+        "relative_strength_vs_nifty_pct": strength,
+        "relative_volume": 2.0,
+    }
+
+
+class StrategyBacktestTests(unittest.TestCase):
+    def test_position_size_respects_risk_and_cash_limits(self):
+        self.assertEqual(size_position(100, 98), 5)
+        self.assertEqual(size_position(2000, 1990), 0)
+        self.assertEqual(size_position(100, 100), 0)
+
+    def test_stop_is_assumed_first_when_both_levels_hit(self):
+        bars = [{"open":100,"high":105,"low":95,"close":101}]
+        result = simulate_exit(bars, 0, 98, 104)
+        self.assertEqual(result["exit_reason"], "both_hit_stop_first")
+        self.assertEqual(result["exit_price"], 98)
+
+    def test_gap_through_stop_exits_at_open(self):
+        bars = [{"open":97,"high":99,"low":96,"close":98}]
+        result = simulate_exit(bars, 0, 98, 104)
+        self.assertEqual(result["exit_reason"], "gap_through_stop")
+        self.assertEqual(result["exit_price"], 97)
+
+    def test_target_hit_exits_at_target(self):
+        bars = [{"open":100,"high":105,"low":99,"close":104}]
+        result = simulate_exit(bars, 0, 98, 104)
+        self.assertEqual(result["exit_reason"], "target")
+        self.assertEqual(result["exit_price"], 104)
+
+    def test_unclosed_trade_exits_at_session_end(self):
+        bars = [{"open":100,"high":102,"low":99,"close":101}]
+        result = simulate_exit(bars, 0, 98, 104)
+        self.assertEqual(result["exit_reason"], "session_end")
+        self.assertEqual(result["exit_price"], 101)
+
+    def test_portfolio_allows_one_open_position_at_a_time(self):
+        trades = [
+            candidate("09:30","09:35","09:50",-2),
+            candidate("09:35","09:40","10:00",5),
+            candidate("09:50","09:55","10:10",3),
+        ]
+        selected = select_portfolio_trades(trades)
+        self.assertEqual(len(selected), 2)
+        self.assertEqual([x["entry_time"] for x in selected],["09:35","09:55"])
+
+    def test_daily_loss_limit_blocks_trades_after_minus_twenty(self):
+        trades = [
+            candidate("09:30","09:35","09:45",-10),
+            candidate("09:45","09:50","10:00",-10),
+            candidate("10:00","10:05","10:15",8),
+        ]
+        selected = select_portfolio_trades(trades)
+        self.assertEqual(len(selected), 2)
+        self.assertEqual(sum(x["gross_pnl"] for x in selected),-20)
+
+    def test_metrics_report_gross_performance_and_drawdown(self):
+        result = metrics([
+            {"gross_pnl":10,"r_multiple":1.0,"exit_reason":"target"},
+            {"gross_pnl":-5,"r_multiple":-0.5,"exit_reason":"stop"},
+            {"gross_pnl":5,"r_multiple":0.5,"exit_reason":"target"},
+        ])
+        self.assertEqual(result["trades"],3)
+        self.assertEqual(result["win_rate_pct"],66.67)
+        self.assertEqual(result["gross_pnl_inr"],10)
+        self.assertEqual(result["max_drawdown_inr"],5)
+
+
+if __name__ == "__main__":
+    unittest.main()
