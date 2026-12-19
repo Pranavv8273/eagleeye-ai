@@ -396,9 +396,9 @@ async function loadPaperMonitor() {
       provider.className = "muted";
       provider.textContent = item.provider || "Provider unavailable";
       card.append(heading, detail, provider);
-      if(item.estimated_round_trip_costs!=null){
+      if(item.estimated_round_trip_costs!=null||item.worst_case_stop_net_loss!=null){
         const costs=document.createElement("p");costs.className="muted";
-        costs.textContent="Estimated Groww round-trip charges: ₹"+Number(item.estimated_round_trip_costs).toFixed(2)+" · 2 bps slippage: ₹"+Number(item.estimated_slippage_2bps??0).toFixed(2)+" · Gross 2R target: ₹"+Number(item.gross_target_profit??0).toFixed(2)+" · Expected net target: ₹"+Number(item.expected_net_target_profit??0).toFixed(2)+" · Worst-case stop incl. costs: ₹"+Number(item.worst_case_stop_net_loss??0).toFixed(2);
+        costs.textContent="Estimated Groww target round-trip charges: ₹"+Number(item.estimated_round_trip_costs??0).toFixed(2)+" · Target slippage: ₹"+Number(item.estimated_slippage_2bps??0).toFixed(2)+" · Gross 2R target: ₹"+Number(item.gross_target_profit??0).toFixed(2)+" · Expected net target: ₹"+Number(item.expected_net_target_profit??0).toFixed(2)+" · Stop charges: ₹"+Number(item.estimated_stop_round_trip_costs??0).toFixed(2)+" · Stop slippage: ₹"+Number(item.estimated_stop_slippage_2bps??0).toFixed(2)+" · Worst-case stop loss: ₹"+Number(item.worst_case_stop_net_loss??0).toFixed(2);
         card.appendChild(costs);
       }
       if(candidate&&!forcedWait){
