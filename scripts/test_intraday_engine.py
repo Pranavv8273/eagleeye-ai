@@ -118,5 +118,27 @@ class IntradayEngineTests(unittest.TestCase):
         self.assertIn("Sector benchmark is stale", result["reason"])
 
 
+    def test_missing_five_minute_candle_interval_blocks_signal(self):
+        candles = sample_candles()
+        del candles[12]
+        result = evaluate_intraday(candles, "2026-12-19T11:45:00+05:30", market_context=bullish_context())
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("Missing five-minute candle intervals", result["reason"])
+
+    def test_duplicate_five_minute_timestamp_blocks_signal(self):
+        candles = sample_candles()
+        candles.insert(15, dict(candles[14]))
+        result = evaluate_intraday(candles, "2026-12-19T11:45:00+05:30", market_context=bullish_context())
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("Duplicate five-minute candle timestamps", result["reason"])
+
+    def test_missing_benchmark_interval_makes_market_regime_unavailable(self):
+        rows = sample_candles()
+        del rows[12]
+        result = evaluate_market_regime(rows, "2026-12-19T11:45:00+05:30")
+        self.assertEqual(result["regime"], "UNAVAILABLE")
+        self.assertIn("missing five-minute intervals", result["reason"])
+
+
 if __name__ == "__main__":
     unittest.main()
