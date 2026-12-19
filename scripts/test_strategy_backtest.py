@@ -1,6 +1,6 @@
 import unittest
 
-from strategy_backtest import size_position, simulate_exit, metrics, select_portfolio_trades
+from strategy_backtest import size_position, simulate_exit, metrics, select_portfolio_trades, estimate_groww_intraday_charges
 
 
 def candidate(signal, entry, exit_time, pnl, strength=0.1):
@@ -11,7 +11,10 @@ def candidate(signal, entry, exit_time, pnl, strength=0.1):
         "entry_time": entry,
         "exit_time": exit_time,
         "gross_pnl": pnl,
+        "net_pnl": pnl,
+        "estimated_total_charges": 0.0,
         "r_multiple": pnl / 10,
+        "net_r_multiple": pnl / 10,
         "relative_strength_vs_nifty_pct": strength,
         "relative_volume": 2.0,
     }
@@ -69,14 +72,23 @@ class StrategyBacktestTests(unittest.TestCase):
 
     def test_metrics_report_gross_performance_and_drawdown(self):
         result = metrics([
-            {"gross_pnl":10,"r_multiple":1.0,"exit_reason":"target"},
-            {"gross_pnl":-5,"r_multiple":-0.5,"exit_reason":"stop"},
-            {"gross_pnl":5,"r_multiple":0.5,"exit_reason":"target"},
+            {"gross_pnl":20,"net_pnl":10,"estimated_total_charges":10,"net_r_multiple":1.0,"exit_reason":"target"},
+            {"gross_pnl":-5,"net_pnl":-15,"estimated_total_charges":10,"net_r_multiple":-1.5,"exit_reason":"stop"},
+            {"gross_pnl":10,"net_pnl":0,"estimated_total_charges":10,"net_r_multiple":0.0,"exit_reason":"target"},
         ])
         self.assertEqual(result["trades"],3)
-        self.assertEqual(result["win_rate_pct"],66.67)
-        self.assertEqual(result["gross_pnl_inr"],10)
-        self.assertEqual(result["max_drawdown_inr"],5)
+        self.assertEqual(result["win_rate_pct"],33.33)
+        self.assertEqual(result["gross_pnl_inr"],25)
+        self.assertEqual(result["estimated_charges_inr"],30)
+        self.assertEqual(result["net_pnl_inr"],-5)
+        self.assertEqual(result["max_drawdown_inr"],15)
+
+
+    def test_groww_intraday_minimum_brokerage_is_charged_per_order(self):
+        charges = estimate_groww_intraday_charges(876.95, 880.31, 1)
+        self.assertEqual(charges["brokerage"],10.0)
+        self.assertGreater(charges["total"],10.0)
+        self.assertLess(charges["total"],13.0)
 
 
 if __name__ == "__main__":
