@@ -168,6 +168,15 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
     <p class="muted">No current-session intraday feed is connected. Stored Yahoo Finance data is daily and cannot power this engine. The engine rejects stale, incomplete or malformed candles. A candidate is not a recommendation or guaranteed profit; charges, spread, slippage and gaps can change outcomes.</p>
   </section>
 
+  <section class="card" id="systemReadinessCard">
+    <h2>System readiness and boundaries</h2>
+    <p class="muted">Licensed live market feed: NOT CONNECTED. Historical 5-minute research uses unofficial Yahoo data and is not suitable as a live execution feed.</p>
+    <p class="muted">Continuous surveillance: NOT AVAILABLE. GitHub Actions runs on a schedule and can be delayed.</p>
+    <p class="muted">Calibrated forward-return probabilities: NOT AVAILABLE. Candle and context studies are descriptive; no reliable predictive edge has been established.</p>
+    <p class="muted">Video intelligence and transcript verification: NOT CONNECTED.</p>
+    <p class="muted">Groww order/fill synchronisation: NOT CONNECTED. Execution is manual; daily loss/trade limits are not enforced against actual broker activity.</p>
+  </section>
+
   <section class="card" id="paperMonitorCard">
     <h2>Automated intraday paper monitor</h2>
     <div class="status">● SCHEDULED · UNOFFICIAL DATA · PAPER ONLY</div>
