@@ -78,6 +78,8 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
         for i in range(20,len(items)-HORIZON):
             stamp,bar=items[i]
             future=items[i+HORIZON]
+            if any((items[j+1][0]-items[j][0])!=timedelta(minutes=5) for j in range(i-20,i)):
+                continue
             if any((items[j+1][0]-items[j][0])!=timedelta(minutes=5) for j in range(i,i+HORIZON)):
                 continue
             if future[0].date()!=day or bar["close"]<=0: continue
