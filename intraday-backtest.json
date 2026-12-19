@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T18:33:43.608165+05:30",
+  "generated_at": "2026-12-19T18:35:52.782116+05:30",
   "mode": "HISTORICAL_RULE_STRATEGY_BACKTEST",
   "status": "RESEARCH_ONLY",
   "provider": "Yahoo Finance unofficial; not exchange-licensed",
@@ -72,6 +72,62 @@
     "gross_pnl_inr": 0.0,
     "estimated_charges_inr": 0.0,
     "net_pnl_inr": 0.0
+  },
+  "slippage_sensitivity": {
+    "1bps_per_side": {
+      "cost_eligible_candidate_events": 0,
+      "selected_trades": 0,
+      "train": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "estimated_charges_inr": 0.0,
+        "net_pnl_inr": 0.0
+      },
+      "test": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "estimated_charges_inr": 0.0,
+        "net_pnl_inr": 0.0
+      }
+    },
+    "2bps_per_side": {
+      "cost_eligible_candidate_events": 0,
+      "selected_trades": 0,
+      "train": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "estimated_charges_inr": 0.0,
+        "net_pnl_inr": 0.0
+      },
+      "test": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "estimated_charges_inr": 0.0,
+        "net_pnl_inr": 0.0
+      }
+    },
+    "5bps_per_side": {
+      "cost_eligible_candidate_events": 0,
+      "selected_trades": 0,
+      "train": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "estimated_charges_inr": 0.0,
+        "net_pnl_inr": 0.0
+      },
+      "test": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "estimated_charges_inr": 0.0,
+        "net_pnl_inr": 0.0
+      }
+    }
   },
   "trades": [],
   "assumptions": {
