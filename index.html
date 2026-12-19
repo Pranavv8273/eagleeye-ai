@@ -299,12 +299,13 @@ function writePaperJournal(entries) {
 }
 function getTodayPaperRiskState() {
  const date=paperJournalDateKey();
- const entries=readPaperJournal().filter(entry=>entry.date===date);
- const open=entries.filter(entry=>entry.status==="OPEN");
+ const allEntries=readPaperJournal();
+ const entries=allEntries.filter(entry=>entry.date===date);
+ const open=allEntries.filter(entry=>entry.status==="OPEN");
  const closed=entries.filter(entry=>entry.status==="CLOSED");
  const net=closed.reduce((total,entry)=>total+Number(entry.net_pnl||0),0);
  let blockedReason=null;
- if(open.length)blockedReason="A trade is still open ("+open[0].symbol+"); close or cancel its journal mark before another entry.";
+ if(open.length)blockedReason="An unresolved trade mark is still open ("+open[0].symbol+", "+open[0].date+"); close or undo it before another entry.";
  else if(entries.length>=PAPER_MAX_TRADES_PER_DAY)blockedReason="The "+PAPER_MAX_TRADES_PER_DAY+"-trade daily limit has been reached.";
  else if(net<=-PAPER_DAILY_LOSS_LIMIT)blockedReason="The local journal has reached the ₹"+PAPER_DAILY_LOSS_LIMIT+" daily net-loss limit.";
  return {date,entries,open,closed,net,count:entries.length,blockedReason};
@@ -316,7 +317,7 @@ function renderPaperJournal() {
  const state=getTodayPaperRiskState();
  summary.textContent="Today "+state.date+" · "+state.count+"/"+PAPER_MAX_TRADES_PER_DAY+" trades recorded · Closed-trade net P&L ₹"+state.net.toFixed(2)+" · "+(state.blockedReason?"UI GATE: "+state.blockedReason:"UI gate: available, subject to fresh signal and market filters.");
  root.replaceChildren();
- state.entries.slice().reverse().forEach(entry=>{
+ [...state.open.filter(entry=>entry.date!==state.date),...state.entries].slice().reverse().forEach(entry=>{
   const line=document.createElement("p");line.className="muted";
   const when=entry.closed_at||entry.marked_at;
   line.textContent=entry.status+" · "+entry.symbol+" · "+(when?new Date(when).toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"}):"time unavailable")+(entry.status==="CLOSED"?" · Net ₹"+Number(entry.net_pnl||0).toFixed(2):" · awaiting close");
@@ -344,7 +345,7 @@ function closeLatestPaperTrade() {
  if(!Number.isFinite(net)){const s=document.getElementById("paperJournalSummary");if(s)s.textContent="Enter a valid numeric net P&L.";return;}
  const entries=readPaperJournal(),date=paperJournalDateKey();
  let index=-1;
- for(let i=entries.length-1;i>=0;i--)if(entries[i].date===date&&entries[i].status==="OPEN"){index=i;break;}
+ for(let i=entries.length-1;i>=0;i--)if(entries[i].status==="OPEN"){index=i;break;}
  if(index<0){const s=document.getElementById("paperJournalSummary");if(s)s.textContent="No open trade mark exists for today.";return;}
  entries[index].status="CLOSED";entries[index].net_pnl=net;entries[index].closed_at=new Date().toISOString();
  if(writePaperJournal(entries)){input.value="";renderPaperJournal();loadPaperMonitor();}
