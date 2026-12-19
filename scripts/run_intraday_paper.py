@@ -4,7 +4,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 from intraday_data import fetch_intraday_candles
-from intraday_engine import evaluate_intraday
+from intraday_engine import evaluate_intraday, evaluate_market_regime
 
 ROOT = Path(__file__).resolve().parents[1]
 WATCHLIST = ROOT / "config" / "intraday_watchlist.json"
@@ -16,6 +16,11 @@ def main() -> None:
     config = json.loads(WATCHLIST.read_text())
     symbols = config.get("symbols", [])
     results = []
+    market_context = None
+    try:
+        market_context = evaluate_market_regime(fetch_intraday_candles("NIFTY50"), now)
+    except Exception as exc:
+        market_context = {"regime": "UNAVAILABLE", "reason": f"Benchmark unavailable: {type(exc).__name__}"}
     for symbol in symbols:
         item = {
             "symbol": symbol,
@@ -34,7 +39,7 @@ def main() -> None:
             item["latest_candle_at"] = candles[-1]["timestamp"]
             item["retrieved_at"] = candles[-1]["retrieved_at"]
             item["provider"] = candles[-1]["provider"]
-            result = evaluate_intraday(candles, now)
+            result = evaluate_intraday(candles, now, market_context=market_context)
             item.update(result)
             item["symbol"] = symbol
             item["candles_received"] = len(candles)
@@ -58,6 +63,7 @@ def main() -> None:
         "planned_daily_loss_limit_inr": 20,
         "max_planned_risk_per_trade_inr": 10,
         "max_trades_per_day": 2,
+        "market_regime": market_context,
         "results": results,
     }
     OUTPUT.write_text(json.dumps(payload, indent=2) + "\n")
