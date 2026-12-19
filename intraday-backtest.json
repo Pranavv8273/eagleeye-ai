@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T19:23:20.400432+05:30",
+  "generated_at": "2026-12-19T19:25:08.571171+05:30",
   "mode": "HISTORICAL_RULE_STRATEGY_BACKTEST",
   "status": "RESEARCH_ONLY",
   "provider": "Yahoo Finance unofficial; not exchange-licensed",
@@ -132,8 +132,8 @@
   "sequential_holdout_folds": [
     {
       "fold": 1,
-      "training_sessions_available": 30,
-      "train_through": "2026-11-04",
+      "prior_sessions_available": 30,
+      "prior_history_through": "2026-11-04",
       "test_from": "2026-11-05",
       "test_through": "2026-11-19",
       "test_sessions": 10,
@@ -158,8 +158,8 @@
     },
     {
       "fold": 2,
-      "training_sessions_available": 40,
-      "train_through": "2026-11-19",
+      "prior_sessions_available": 40,
+      "prior_history_through": "2026-11-19",
       "test_from": "2026-11-20",
       "test_through": "2026-12-04",
       "test_sessions": 10,
@@ -196,8 +196,8 @@
     },
     {
       "fold": 3,
-      "training_sessions_available": 50,
-      "train_through": "2026-12-04",
+      "prior_sessions_available": 50,
+      "prior_history_through": "2026-12-04",
       "test_from": "2026-12-07",
       "test_through": "2026-12-18",
       "test_sessions": 10,
@@ -234,7 +234,7 @@
       }
     }
   ],
-  "walk_forward_method": "Fixed rule set; no parameter fitting. First 30 sessions are warm-up, followed by non-overlapping 10-session holdout windows.",
+  "walk_forward_method": "Fixed rule set; no parameter fitting. First 30 sessions provide initial history context, followed by non-overlapping 10-session holdout windows.",
   "raw_trades": [
     {
       "symbol": "SBIN",
@@ -496,7 +496,7 @@
       "gross_r_multiple": -1.0,
       "net_r_multiple": -8.555,
       "exit_reason": "stop",
-      "relative_strength_vs_nifty_pct": 0.693,
+      "relative_strength_vs_nifty_pct": 0.767,
       "relative_volume": 1.8,
       "split": "train"
     },
