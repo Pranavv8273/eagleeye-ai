@@ -394,7 +394,7 @@ async function loadPaperMonitor() {
       heading.textContent = item.symbol + " · " + decision;
       const detail = document.createElement("p");
       detail.className = "muted";
-      const affordability = item.latest_price!=null ? " Price ₹"+Number(item.latest_price).toFixed(2)+" · Max whole-share quantity at ₹1,000: "+Number(item.max_quantity_by_capital??0)+(item.capital_affordable_whole_share?"":" · not affordable with current capital") : "";
+      const affordability = item.latest_price!=null ? " Price ₹"+Number(item.latest_price).toFixed(2)+" · Max whole-share quantity before fees: "+Number(item.max_quantity_by_capital??0)+(item.capital_affordable_whole_share?"":" · not affordable with current capital") : "";
       detail.textContent = reason + " Candles: " + (item.candles_received ?? 0) + ". Latest: " + (item.latest_candle_at || "unavailable") + "." + affordability;
       const provider = document.createElement("p");
       provider.className = "muted";
