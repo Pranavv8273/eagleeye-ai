@@ -242,15 +242,30 @@ function removeStock(symbol) {
   watchlist = watchlist.filter(s => s !== symbol);
   save();
 }
-async function loadPaperMonitor() {
+async async function fetchDataSnapshot(filename) {
+ const rawUrl="https://raw.githubusercontent.com/Pranavv8273/eagleeye-ai/intraday-data/"+encodeURIComponent(filename)+"?ts="+Date.now();
+ try {
+  const rawResponse=await fetch(rawUrl,{cache:"no-store"});
+  if(rawResponse.ok)return await rawResponse.json();
+ } catch(error) {
+  // Fall through to the GitHub Contents API.
+ }
+ const apiUrl="https://api.github.com/repos/Pranavv8273/eagleeye-ai/contents/"+encodeURIComponent(filename)+"?ref=intraday-data&ts="+Date.now();
+ const apiResponse=await fetch(apiUrl,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
+ if(!apiResponse.ok)throw new Error("Data snapshot unavailable: "+filename);
+ const file=await apiResponse.json();
+ const binary=atob(String(file.content||"").replace(/\\s/g,""));
+ const bytes=Uint8Array.from(binary,character=>character.charCodeAt(0));
+ return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+}
+
+function loadPaperMonitor() {
   const status = document.getElementById("paperMonitorStatus");
   const root = document.getElementById("paperMonitorResults");
   status.textContent = "Checking latest published scan…";
   root.replaceChildren();
   try {
-    const response = await fetch("https://raw.githubusercontent.com/Pranavv8273/eagleeye-ai/intraday-data/intraday-state.json?ts=" + Date.now(), {cache:"no-store"});
-    if (!response.ok) throw new Error("No published scan is available yet.");
-    const state = await response.json();
+    const state = await fetchDataSnapshot("intraday-state.json");
     const generated = new Date(state.generated_at);
     status.textContent = "Last scan: " + (Number.isNaN(generated.getTime()) ? "unknown" : generated.toLocaleString("en-IN", {timeZone:"Asia/Kolkata"})) + " · " + (state.results || []).length + " symbols";
     (state.results || []).forEach(item => {
@@ -284,9 +299,7 @@ async function loadCandleResearch() {
  const status=document.getElementById("candleResearchStatus"),root=document.getElementById("candleResearchResults");
  status.textContent="Loading historical candle study…";root.replaceChildren();
  try {
-  const response=await fetch("https://raw.githubusercontent.com/Pranavv8273/eagleeye-ai/intraday-data/intraday-research.json?ts="+Date.now(),{cache:"no-store"});
-  if(!response.ok)throw new Error("No historical candle research snapshot is published yet.");
-  const report=await response.json();
+  const report=await fetchDataSnapshot("intraday-research.json");
   status.textContent="Generated: "+new Date(report.generated_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" · Historical 5-minute data · "+(report.results||[]).length+" symbols";
   if(report.multiple_testing){const correction=document.createElement("p");correction.className="muted";correction.textContent=report.multiple_testing;root.appendChild(correction);}
   (report.results||[]).forEach(item=>{
@@ -336,9 +349,7 @@ async function loadStrategyBacktest() {
  if(!status||!root)return;
  status.textContent="Loading historical strategy backtest…";root.replaceChildren();
  try {
-  const response=await fetch("https://raw.githubusercontent.com/Pranavv8273/eagleeye-ai/intraday-data/intraday-backtest.json?ts="+Date.now(),{cache:"no-store"});
-  if(!response.ok)throw new Error("No historical strategy backtest has been published yet.");
-  const report=await response.json();
+  const report=await fetchDataSnapshot("intraday-backtest.json");
   status.textContent="Generated: "+new Date(report.generated_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" · "+(report.sessions??0)+" sessions · "+(report.candidate_events??0)+" raw candidates · "+(report.cost_eligible_candidate_events??0)+" cost-eligible · "+(report.cost_blocked_candidate_events??0)+" cost-blocked · "+(report.selected_trades??0)+" selected";
   const formatMoney=value=>value==null?"—":"₹"+Number(value).toFixed(2);
   const addMetrics=(title,data)=>{
