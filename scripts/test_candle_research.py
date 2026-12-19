@@ -178,6 +178,24 @@ class CandleResearchTests(unittest.TestCase):
         self.assertAlmostEqual(row["train_paired_excess_mean_pct"],1.0)
         self.assertAlmostEqual(row["test_paired_excess_mean_pct"],1.0)
 
+    def test_paired_baseline_excludes_the_pattern_event_itself(self):
+        obs=[]
+        for day in range(1,11):
+            date=f"2026-12-{day:02d}"
+            stamp=f"{date}T10:00:00+05:30"
+            # The pattern event's own return is deliberately extreme and must not
+            # enter its control mean. The other same-bucket observation is the control.
+            obs.extend([
+                {"date":date,"timestamp":stamp,"time_bucket":"01","pattern":"__baseline__",
+                 "forward_3bar_return_pct":10.0},
+                {"date":date,"timestamp":f"{date}T10:05:00+05:30","time_bucket":"01",
+                 "pattern":"__baseline__","forward_3bar_return_pct":1.0},
+                {"date":date,"timestamp":stamp,"time_bucket":"01","pattern":"hammer",
+                 "forward_3bar_return_pct":10.0},
+            ])
+        row=summarize(obs)["patterns"][0]
+        self.assertAlmostEqual(row["test_paired_excess_mean_pct"],9.0)
+
     def test_market_context_does_not_invent_downtrend_before_30_bars(self):
         from datetime import datetime, timedelta
         rows=[]
