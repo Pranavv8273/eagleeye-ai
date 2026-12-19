@@ -1,6 +1,6 @@
 import unittest
 
-from strategy_backtest import size_position, simulate_exit, metrics, select_portfolio_trades
+from strategy_backtest import size_position, simulate_exit, metrics, select_portfolio_trades, slippage_sensitivity
 from trading_costs import estimate_groww_intraday_charges
 
 
@@ -115,6 +115,22 @@ class StrategyBacktestTests(unittest.TestCase):
         result = simulate_exit(bars, 0, 98, 104)
         self.assertEqual(result["exit_reason"], "manual_squareoff_15_15")
         self.assertEqual(result["exit_price"], 100.5)
+
+
+    def test_slippage_sensitivity_recalculates_cost_gate_and_holdout(self):
+        row = candidate("09:30", "09:35", "09:45", 5)
+        row.update({
+            "entry": 100.0, "exit": 105.0, "stop": 98.0, "target": 104.0,
+            "quantity": 1, "planned_risk": 2.0,
+            "target_total_charges": 0.0, "stop_total_charges": 0.0,
+        })
+        result = slippage_sensitivity([row], "2026-12-02")
+        self.assertEqual(set(result), {"1bps_per_side", "2bps_per_side", "5bps_per_side"})
+        for scenario in result.values():
+            self.assertEqual(scenario["cost_eligible_candidate_events"], 1)
+            self.assertEqual(scenario["selected_trades"], 1)
+            self.assertEqual(scenario["train"]["trades"], 1)
+            self.assertEqual(scenario["test"]["trades"], 0)
 
 
 if __name__ == "__main__":
