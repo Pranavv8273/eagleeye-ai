@@ -53,6 +53,32 @@ def parse_sessions(candles: list[dict]) -> dict:
     return dict(sessions)
 
 
+def estimate_groww_intraday_charges(entry: float, exit_price: float, quantity: int) -> dict:
+    """Indicative standard Groww/NSE equity intraday charges; verify contract note."""
+    buy_value = entry * quantity
+    sell_value = exit_price * quantity
+    turnover = buy_value + sell_value
+    brokerage_buy = min(20.0, max(5.0, buy_value * 0.001), buy_value * 0.025)
+    brokerage_sell = min(20.0, max(5.0, sell_value * 0.001), sell_value * 0.025)
+    stt = sell_value * 0.00025
+    stamp_duty = buy_value * 0.00003
+    exchange = turnover * 0.0000307
+    sebi = turnover * 0.000001
+    ipft = turnover * 0.000001
+    gst = 0.18 * (brokerage_buy + brokerage_sell + exchange + sebi + ipft)
+    total = brokerage_buy + brokerage_sell + stt + stamp_duty + exchange + sebi + ipft + gst
+    return {
+        "brokerage": round(brokerage_buy + brokerage_sell, 2),
+        "stt": round(stt, 2),
+        "stamp_duty": round(stamp_duty, 2),
+        "exchange": round(exchange, 2),
+        "sebi": round(sebi, 2),
+        "ipft": round(ipft, 2),
+        "gst": round(gst, 2),
+        "total": round(total, 2),
+    }
+
+
 def size_position(entry: float, stop: float) -> int:
     if not isfinite(entry) or not isfinite(stop) or entry <= stop or entry <= 0:
         return 0
@@ -128,6 +154,8 @@ def build_candidates(symbol: str, stock_sessions: dict, nifty_sessions: dict,
             exit_price = float(exit_result["exit_price"])
             risk = (entry - signal_stop) * quantity
             pnl = (exit_price - entry) * quantity
+            charges = estimate_groww_intraday_charges(entry, exit_price, quantity)
+            net_pnl = pnl - charges["total"]
             candidates.append({
                 "symbol": symbol,
                 "date": day.isoformat(),
@@ -141,7 +169,11 @@ def build_candidates(symbol: str, stock_sessions: dict, nifty_sessions: dict,
                 "quantity": quantity,
                 "planned_risk": round(risk, 2),
                 "gross_pnl": round(pnl, 2),
-                "r_multiple": round(pnl / risk, 3) if risk > 0 else None,
+                "estimated_charges": charges,
+                "estimated_total_charges": charges["total"],
+                "net_pnl": round(net_pnl, 2),
+                "gross_r_multiple": round(pnl / risk, 3) if risk > 0 else None,
+                "net_r_multiple": round(net_pnl / risk, 3) if risk > 0 else None,
                 "exit_reason": exit_result["exit_reason"],
                 "relative_strength_vs_nifty_pct": result.get("metrics", {}).get("relative_strength_vs_nifty_pct", 0),
                 "relative_volume": result.get("metrics", {}).get("relative_volume", 0),
@@ -171,7 +203,7 @@ def select_portfolio_trades(candidates: list[dict]) -> list[dict]:
             if available_at is not None and trade["entry_time"] < available_at:
                 continue
             selected.append(trade)
-            daily_pnl += trade["gross_pnl"]
+            daily_pnl += trade["net_pnl"]
             trades += 1
             available_at = trade["exit_time"]
     return selected
@@ -179,29 +211,35 @@ def select_portfolio_trades(candidates: list[dict]) -> list[dict]:
 
 def metrics(trades: list[dict]) -> dict:
     if not trades:
-        return {"trades": 0, "status": "NO_TRADES"}
-    pnls = [float(row["gross_pnl"]) for row in trades]
-    wins = [value for value in pnls if value > 0]
-    losses = [value for value in pnls if value < 0]
+        return {"trades": 0, "status": "NO_TRADES", "gross_pnl_inr": 0.0,
+                "estimated_charges_inr": 0.0, "net_pnl_inr": 0.0}
+    gross = [float(row["gross_pnl"]) for row in trades]
+    net = [float(row["net_pnl"]) for row in trades]
+    charges = [float(row["estimated_total_charges"]) for row in trades]
+    wins = [value for value in net if value > 0]
+    losses = [value for value in net if value < 0]
     equity = 0.0
     peak = 0.0
     max_drawdown = 0.0
-    for value in pnls:
+    for value in net:
         equity += value
         peak = max(peak, equity)
         max_drawdown = max(max_drawdown, peak - equity)
-    gross_profit = sum(wins)
-    gross_loss = abs(sum(losses))
+    net_profit = sum(wins)
+    net_loss = abs(sum(losses))
     return {
         "trades": len(trades),
         "status": "INITIAL_SAMPLE" if len(trades) < 30 else "RESEARCH_SAMPLE",
         "wins": len(wins),
         "losses": len(losses),
         "win_rate_pct": round(len(wins) / len(trades) * 100, 2),
-        "gross_pnl_inr": round(sum(pnls), 2),
-        "average_pnl_per_trade_inr": round(mean(pnls), 2),
-        "average_r_multiple": round(mean([float(row["r_multiple"]) for row in trades]), 3),
-        "profit_factor": round(gross_profit / gross_loss, 3) if gross_loss else None,
+        "gross_pnl_inr": round(sum(gross), 2),
+        "estimated_charges_inr": round(sum(charges), 2),
+        "net_pnl_inr": round(sum(net), 2),
+        "average_gross_pnl_per_trade_inr": round(mean(gross), 2),
+        "average_net_pnl_per_trade_inr": round(mean(net), 2),
+        "average_net_r_multiple": round(mean([float(row["net_r_multiple"]) for row in trades]), 3),
+        "profit_factor": round(net_profit / net_loss, 3) if net_loss else None,
         "max_drawdown_inr": round(max_drawdown, 2),
         "exit_reasons": {reason: sum(1 for row in trades if row["exit_reason"] == reason)
                          for reason in sorted({row["exit_reason"] for row in trades})},
@@ -265,9 +303,9 @@ def main() -> None:
             "entry": "Next consecutive 5-minute candle open after a valid signal close",
             "exit": "Stop, 2R target, or session-end close",
             "intrabar_ambiguity": "If stop and target are both touched in one candle, stop is assumed first",
-            "portfolio": "One open position at a time; maximum two trades/day; stop new trades at -₹20 realised daily gross P&L",
+            "portfolio": "One open position at a time; maximum two trades/day; stop new trades at -₹20 realised daily net P&L",
             "sizing": "₹1,000 capital; ₹10 planned risk/trade",
-            "costs": "Gross returns only; brokerage, taxes, spread, slippage and market impact are excluded",
+            "costs": "Indicative Groww standard NSE intraday brokerage and statutory charges are estimated; spread, slippage and market impact remain excluded",
             "data": "Unofficial Yahoo 5-minute history; incomplete or delayed data may distort results"
         },
         "warning": "Historical paper backtest only. No predictive probability or profit guarantee. Gross results exclude all trading costs and do not establish a live edge. Multiple-testing and data-source risks remain.",
