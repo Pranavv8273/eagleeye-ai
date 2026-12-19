@@ -26,7 +26,8 @@ from news_intelligence import NSE_EQUITY_MASTER_URLS, NSE_NIFTY500_URLS, enrich,
 EAGLEEYE_API_URL = "https://eagleeye-api.pranavkangude07.workers.dev"
 USER_AGENT = "EagleEyeAI-NewsCollector/1.0 (+personal research)"
 REQUEST_TIMEOUT = 20
-BATCH_SIZE = 100
+BATCH_SIZE = 80
+MAX_ITEMS_PER_RUN = 80
 MAX_ITEMS_PER_FEED = 60
 
 # Official feeds first, followed by publishers that provide RSS for personal,
@@ -252,12 +253,24 @@ def main() -> None:
     for item in all_items:
         unique.setdefault(item["canonical_url"], item)
     items = list(unique.values())
-    log.info("RSS collection: feeds_ok=%s headlines=%s unique=%s",
-             successful_feeds, len(all_items), len(items))
+    source_priority = {"RSS:official": 3, "RSS:publisher": 2, "RSS:aggregator": 1}
+    items.sort(
+        key=lambda item: (item.get("published_at") or "", source_priority.get(item.get("provider"), 0)),
+        reverse=True,
+    )
+    selected = items[:MAX_ITEMS_PER_RUN]
+    log.info("RSS collection: feeds_ok=%s headlines=%s unique=%s selected=%s omitted=%s",
+             successful_feeds, len(all_items), len(items), len(selected), max(0, len(items) - len(selected)))
 
     totals = {"received": 0, "inserted": 0, "duplicates": 0}
-    for offset in range(0, len(items), BATCH_SIZE):
-        result = post_batch(items[offset:offset + BATCH_SIZE], token)
+    for offset in range(0, len(selected), BATCH_SIZE):
+        try:
+            result = post_batch(selected[offset:offset + BATCH_SIZE], token)
+        except RuntimeError as exc:
+            if "exceeded D1's free tier daily row write limit" in str(exc):
+                log.warning("Cloudflare D1 free-tier daily write quota reached; stopping this run gracefully.")
+                break
+            raise
         for key in totals:
             totals[key] += int(result.get(key, 0))
         log.info("Cloudflare batch result: %s", result)
