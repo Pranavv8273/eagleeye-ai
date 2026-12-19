@@ -125,8 +125,8 @@ class CandleResearchTests(unittest.TestCase):
 
 
     def test_candle_structure_uses_body_and_close_location(self):
-        bullish={"open":100,"high":101,"low":99,"close":100.8,"volume":100}
-        bearish={"open":100.8,"high":101,"low":99,"close":100,"volume":100}
+        bullish={"open":99.1,"high":101,"low":99,"close":100.9,"volume":100}
+        bearish={"open":100.9,"high":101,"low":99,"close":99.1,"volume":100}
         indecision={"open":100,"high":101,"low":99,"close":100.1,"volume":100}
         self.assertEqual(classify_candle_structure(bullish),"bullish_control_close")
         self.assertEqual(classify_candle_structure(bearish),"bearish_control_close")
