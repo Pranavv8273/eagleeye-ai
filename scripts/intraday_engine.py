@@ -61,6 +61,10 @@ def evaluate_market_regime(candles: list[dict], now: str | datetime) -> dict:
         parsed.sort(key=lambda item: item[0])
         if len(parsed) < 30:
             return {"regime": "UNAVAILABLE", "reason": "Insufficient current-session NIFTY candles."}
+        if any(parsed[i][0] == parsed[i-1][0] for i in range(1, len(parsed))):
+            return {"regime": "UNAVAILABLE", "reason": "NIFTY benchmark contains duplicate five-minute timestamps."}
+        if any(parsed[i][0] - parsed[i-1][0] != timedelta(minutes=5) for i in range(1, len(parsed))):
+            return {"regime": "UNAVAILABLE", "reason": "NIFTY benchmark has missing five-minute intervals."}
         stamp, last_close, _ = parsed[-1]
         if current - stamp > MAX_CANDLE_AGE or stamp > current:
             return {"regime": "UNAVAILABLE", "reason": "NIFTY benchmark candles are stale or future-dated."}
@@ -123,6 +127,10 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
                if stamp.date() == session_date and time(9, 15) <= stamp.time() <= time(15, 30)]
     if len(session) < 30:
         return wait("Insufficient current-session candles; historical daily bars cannot substitute.")
+    if any(session[i][0] == session[i-1][0] for i in range(1, len(session))):
+        return wait("Duplicate five-minute candle timestamps; refusing to evaluate.")
+    if any(session[i][0] - session[i-1][0] != timedelta(minutes=5) for i in range(1, len(session))):
+        return wait("Missing five-minute candle intervals; refusing to evaluate.")
     last_time, last = session[-1]
     if current - last_time > MAX_CANDLE_AGE or last_time > current:
         return wait("Intraday candles are stale or from the future; no live hint issued.")
