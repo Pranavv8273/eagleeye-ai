@@ -375,12 +375,15 @@ async function loadPaperMonitor() {
       const staleCandle = !latest || !Number.isFinite(latest.getTime()) || candleAgeMs > 7*60*1000 || candleAgeMs < -60*1000;
       const candidate = item.decision === "LONG_CANDIDATE";
       const staleCandidate = candidate && staleCandle;
-      const riskBlocked = candidate && !!journalState.blockedReason;
+      const plannedRisk = Number(item.planned_risk ?? 10);
+      const projectedLossBlock = candidate && Number.isFinite(plannedRisk) && journalState.net - plannedRisk < -20;
+      const riskBlocked = candidate && (!!journalState.blockedReason || projectedLossBlock);
       const forcedWait = staleScan || staleCandidate || riskBlocked;
       const decision = forcedWait ? "WAIT" : (item.decision || "WAIT");
+      const riskReason = journalState.blockedReason || (projectedLossBlock ? "The candidate's planned stop risk would breach the ₹20 daily loss limit based on the local journal." : "");
       const reason = staleScan ? "Published scan is older than 7 minutes; do not act on it." :
         (staleCandidate ? "Latest candle is stale or has an invalid timestamp; do not act on it." :
-        (riskBlocked ? journalState.blockedReason : (item.reason || "No valid setup.")));
+        (riskBlocked ? riskReason : (item.reason || "No valid setup.")));
       const card = document.createElement("div");
       card.className = "news-item";
       const heading = document.createElement("strong");
