@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import datetime, time, timedelta
 from math import floor, isfinite
 from pathlib import Path
 from statistics import mean
@@ -78,6 +78,10 @@ def simulate_exit(bars: list[dict], entry_index: int, stop: float, target: float
             return {"exit_index": index, "exit_price": stop, "exit_reason": "stop"}
         if target_hit:
             return {"exit_index": index, "exit_price": target, "exit_reason": "target"}
+        stamp = bar.get("timestamp")
+        if stamp is not None and stamp.time() >= time(15, 10):
+            return {"exit_index": index, "exit_price": float(bar["close"]),
+                    "exit_reason": "manual_squareoff_15_15"}
     last_index = len(bars) - 1
     return {"exit_index": last_index, "exit_price": float(bars[last_index]["close"]), "exit_reason": "session_end"}
 
@@ -291,7 +295,7 @@ def main() -> None:
         "assumptions": {
             "signal": "Existing EagleEye long-only rule engine; no parameter fitting",
             "entry": "Next consecutive 5-minute candle open after a valid signal close",
-            "exit": "Stop, 2R target, or session-end close",
+            "exit": "Stop, 2R target, or manual square-off by 15:15 IST to stay ahead of Groww's 15:20 auto-square-off threshold",
             "intrabar_ambiguity": "If stop and target are both touched in one candle, stop is assumed first",
             "portfolio": "One open position at a time; maximum two trades/day; stop new trades at -₹20 realised daily net P&L",
             "sizing": "₹1,000 capital; ₹10 planned risk/trade",
