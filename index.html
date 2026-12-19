@@ -329,7 +329,7 @@ async function loadStrategyBacktest() {
   const addMetrics=(title,data)=>{
    const heading=document.createElement("strong");heading.textContent=title+" · "+(data?.status||"NO SAMPLE");root.appendChild(heading);
    const line=document.createElement("p");line.className="muted";
-   line.textContent="Trades "+(data?.trades??0)+" · Win rate "+(data?.win_rate_pct==null?"—":data.win_rate_pct+"%")+" · Gross P&L "+formatMoney(data?.gross_pnl_inr)+" · Avg/trade "+formatMoney(data?.average_pnl_per_trade_inr)+" · Avg R "+(data?.average_r_multiple??"—")+" · Profit factor "+(data?.profit_factor??"—")+" · Max drawdown "+formatMoney(data?.max_drawdown_inr);
+   line.textContent="Trades "+(data?.trades??0)+" · Net win rate "+(data?.win_rate_pct==null?"—":data.win_rate_pct+"%")+" · Gross "+formatMoney(data?.gross_pnl_inr)+" · Est. charges "+formatMoney(data?.estimated_charges_inr)+" · Net P&L "+formatMoney(data?.net_pnl_inr)+" · Avg net/trade "+formatMoney(data?.average_net_pnl_per_trade_inr)+" · Avg net R "+(data?.average_net_r_multiple??"—")+" · Profit factor "+(data?.profit_factor??"—")+" · Max net drawdown "+formatMoney(data?.max_drawdown_inr);
    root.appendChild(line);
   };
   addMetrics("Training period · "+(report.train_through||"—"),report.train||{});
@@ -338,15 +338,15 @@ async function loadStrategyBacktest() {
    const note=document.createElement("p");note.className="muted";note.textContent="LOW SAMPLE: fewer than 30 holdout trades. This cannot establish a reliable edge.";
    root.appendChild(note);
   }
-  if((report.test?.gross_pnl_inr??0)<=0 && (report.test?.trades??0)>0){
-   const note=document.createElement("p");note.className="muted";note.textContent="HOLDOUT RESULT IS NON-POSITIVE BEFORE COSTS. The current rule set is not validated for live capital.";
+  if((report.test?.net_pnl_inr??0)<=0 && (report.test?.trades??0)>0){
+   const note=document.createElement("p");note.className="muted";note.textContent="HOLDOUT NET RESULT IS NON-POSITIVE after estimated Groww charges, before spread and slippage. The current rule set is not validated for live capital.";
    root.appendChild(note);
   }
   if(Array.isArray(report.trades)&&report.trades.length){
    const heading=document.createElement("strong");heading.textContent="Recent simulated trades";root.appendChild(heading);
    report.trades.slice(-10).reverse().forEach(trade=>{
     const line=document.createElement("p");line.className="muted";
-    line.textContent=trade.symbol+" · "+trade.signal_time+" · Entry "+trade.entry+" · Exit "+trade.exit+" · Qty "+trade.quantity+" · Gross "+formatMoney(trade.gross_pnl)+" · "+trade.exit_reason;
+    line.textContent=trade.symbol+" · "+trade.signal_time+" · Entry "+trade.entry+" · Exit "+trade.exit+" · Qty "+trade.quantity+" · Gross "+formatMoney(trade.gross_pnl)+" · Est. charges "+formatMoney(trade.estimated_total_charges)+" · Net "+formatMoney(trade.net_pnl)+" · "+trade.exit_reason;
     root.appendChild(line);
    });
   }
