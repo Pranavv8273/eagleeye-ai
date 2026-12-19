@@ -21,6 +21,7 @@ YAHOO_CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=
 USER_AGENT = "Mozilla/5.0 (compatible; EagleEyeAI/1.0; personal research)"
 MAX_COMPANY_SYMBOLS = 30
 BATCH_SIZE = 100
+MAX_UPSERTS_PER_RUN = 400
 TIMEOUT = 20
 
 # Used when the private news GET route is unavailable. This is a collection
@@ -252,8 +253,15 @@ def main() -> None:
         raise RuntimeError("No company price history could be collected")
     existing = fetch_existing_price_rows(successes, dashboard_token)
     pending_bars = bars_requiring_upsert(all_bars, existing)
-    log.info("D1 comparison: existing=%s fetched=%s new_or_changed=%s",
-             len(existing), len(all_bars), len(pending_bars))
+    pending_bars.sort(
+        key=lambda bar: (bar.get("trading_date", ""), bar.get("symbol", "")),
+        reverse=True,
+    )
+    pending_count = len(pending_bars)
+    pending_bars = pending_bars[:MAX_UPSERTS_PER_RUN]
+    log.info("D1 comparison: existing=%s fetched=%s new_or_changed=%s selected=%s deferred=%s",
+             len(existing), len(all_bars), pending_count, len(pending_bars),
+             max(0, pending_count - len(pending_bars)))
     totals = {"received": 0, "upserted": 0}
     quota_exhausted = False
     for offset in range(0, len(pending_bars), BATCH_SIZE):
