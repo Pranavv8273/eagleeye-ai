@@ -239,7 +239,7 @@ async function loadPaperMonitor() {
   status.textContent = "Checking latest published scan…";
   root.replaceChildren();
   try {
-    const response = await fetch("./intraday-state.json?ts=" + Date.now(), {cache:"no-store"});
+    const response = await fetch("https://raw.githubusercontent.com/Pranavv8273/eagleeye-ai/intraday-data/intraday-state.json?ts=" + Date.now(), {cache:"no-store"});
     if (!response.ok) throw new Error("No published scan is available yet.");
     const state = await response.json();
     const generated = new Date(state.generated_at);
@@ -275,7 +275,7 @@ async function loadCandleResearch() {
  const status=document.getElementById("candleResearchStatus"),root=document.getElementById("candleResearchResults");
  status.textContent="Loading historical candle study…";root.replaceChildren();
  try {
-  const response=await fetch("./intraday-research.json?ts="+Date.now(),{cache:"no-store"});
+  const response=await fetch("https://raw.githubusercontent.com/Pranavv8273/eagleeye-ai/intraday-data/intraday-research.json?ts="+Date.now(),{cache:"no-store"});
   if(!response.ok)throw new Error("No historical candle research snapshot is published yet.");
   const report=await response.json();
   status.textContent="Generated: "+new Date(report.generated_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" · Historical 5-minute data · "+(report.results||[]).length+" symbols";
@@ -327,7 +327,7 @@ async function loadStrategyBacktest() {
  if(!status||!root)return;
  status.textContent="Loading historical strategy backtest…";root.replaceChildren();
  try {
-  const response=await fetch("./intraday-backtest.json?ts="+Date.now(),{cache:"no-store"});
+  const response=await fetch("https://raw.githubusercontent.com/Pranavv8273/eagleeye-ai/intraday-data/intraday-backtest.json?ts="+Date.now(),{cache:"no-store"});
   if(!response.ok)throw new Error("No historical strategy backtest has been published yet.");
   const report=await response.json();
   status.textContent="Generated: "+new Date(report.generated_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" · "+(report.sessions??0)+" sessions · "+(report.candidate_events??0)+" raw candidates · "+(report.cost_eligible_candidate_events??0)+" cost-eligible · "+(report.cost_blocked_candidate_events??0)+" cost-blocked · "+(report.selected_trades??0)+" selected";
