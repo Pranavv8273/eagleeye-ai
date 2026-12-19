@@ -1,6 +1,7 @@
 import unittest
 
-from strategy_backtest import size_position, simulate_exit, metrics, select_portfolio_trades, estimate_groww_intraday_charges
+from strategy_backtest import size_position, simulate_exit, metrics, select_portfolio_trades
+from trading_costs import estimate_groww_intraday_charges
 
 
 def candidate(signal, entry, exit_time, pnl, strength=0.1):
