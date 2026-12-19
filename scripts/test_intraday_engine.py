@@ -1,0 +1,53 @@
+"""Unit tests for the rule-based intraday engine."""
+import unittest
+from datetime import datetime, timedelta
+from intraday_engine import evaluate_intraday
+
+
+def sample_candles():
+    start = datetime.fromisoformat("2026-12-19T09:15:00+05:30")
+    rows = []
+    for i in range(30):
+        close = 100.0 if i < 3 else 100.8 + i * 0.12
+        rows.append({
+            "timestamp": (start + timedelta(minutes=5 * i)).isoformat(),
+            "open": close - 0.1, "high": close + 0.2,
+            "low": close - 0.2, "close": close,
+            "volume": 200 if i == 29 else 100,
+        })
+    return rows
+
+
+class IntradayEngineTests(unittest.TestCase):
+    def test_emits_candidate_only_when_all_filters_pass(self):
+        result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30")
+        self.assertEqual(result["decision"], "LONG_CANDIDATE")
+        self.assertTrue(result["signal_valid"])
+        self.assertIsNone(result["probability"])
+        self.assertLessEqual(result["planned_risk"], 10.0)
+        self.assertLessEqual(result["capital_required"], 1000.0)
+        self.assertGreater(result["target_2R"], result["entry_reference"])
+
+    def test_stale_candles_are_rejected(self):
+        result = evaluate_intraday(sample_candles(), "2026-12-19T12:00:00+05:30")
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("stale", result["reason"])
+
+    def test_daily_loss_limit_blocks_new_trade(self):
+        result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30", realised_pnl=-20)
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("loss limit", result["reason"])
+
+    def test_daily_trade_limit_blocks_new_trade(self):
+        result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30", trades_taken=2)
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("trade limit", result["reason"])
+
+    def test_daily_bars_cannot_be_used_as_intraday_candles(self):
+        result = evaluate_intraday([], "2026-12-19T11:45:00+05:30")
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIsNone(result["probability"])
+
+
+if __name__ == "__main__":
+    unittest.main()
