@@ -87,7 +87,7 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
             ret=(future[1]["close"]/bar["close"]-1)*100
             context=market_context(items,i)
             for label in labels:
-                observations.append({"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"pattern":label,"context":context,"forward_3bar_return_pct":ret})
+                observations.append({"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"pattern":label,"context":context,"pattern_context":label+"|"+context,"forward_3bar_return_pct":ret})
     return observations
 
 
@@ -117,7 +117,7 @@ def summarize(observations: list[dict]) -> dict:
     return {"status":"RESEARCH_ONLY","sessions":len(days),"train_through":days[split-1],"test_from":cutoff,
             "horizon":"next 3 consecutive 5-minute candles",
             "patterns":summarize_groups(observations,"pattern",cutoff),
-            "contextual_patterns":summarize_groups(observations,"context",cutoff)}
+            "contextual_patterns":summarize_groups(observations,"pattern_context",cutoff)}
 
 
 def main():
