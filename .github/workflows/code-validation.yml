@@ -39,5 +39,15 @@ jobs:
       - name: Validate Cloudflare Worker JavaScript
         run: node --input-type=module --check < cloudflare/worker.js
 
+      - name: Check D1 read-token configuration without exposing its value
+        env:
+          D1_READ_TOKEN: ${{ secrets.EAGLEEYE_DASHBOARD_TOKEN }}
+        run: |
+          if [[ -n "$D1_READ_TOKEN" ]]; then
+            echo "D1 read token is configured."
+          else
+            echo "::warning::EAGLEEYE_DASHBOARD_TOKEN is not configured in GitHub Actions; daily delta sync will fail closed."
+          fi
+
       - name: Validate data snapshot publisher
         run: bash -n scripts/publish_data_branch.sh
