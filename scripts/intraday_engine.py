@@ -112,12 +112,11 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
 
     # Long-only cash candidate. No probability is inferred from these rules.
     trend_ok = ema9 > ema20 and last["close"] > vwap
-    breakout = last["close"] > opening_high
-    volume_ok = relative_volume >= 1.5
+    # Require a recent crossing, not merely a price that remains above the opening range\n    # long after the initial move. This reduces late, chase-prone entries.\n    recent_bars = bars[-3:]\n    prior_to_recent = bars[-4]["close"] if len(bars) >= 4 else bars[0]["close"]\n    crossed_recently = any(\n        recent_bars[i - 1]["close"] <= opening_high and recent_bars[i]["close"] > opening_high\n        for i in range(1, len(recent_bars))\n    ) or (prior_to_recent <= opening_high and recent_bars[0]["close"] > opening_high)\n    breakout = last["close"] > opening_high and crossed_recently\n    volume_ok = relative_volume >= 1.5
     momentum_ok = last["close"] > bars[-2]["close"]
     if not all((trend_ok, breakout, volume_ok, momentum_ok)):
         failed = [name for name, ok in (
-            ("EMA/VWAP trend", trend_ok), ("15-minute opening-range breakout", breakout),
+            ("EMA/VWAP trend", trend_ok), ("fresh 15-minute opening-range breakout (within last 3 candles)", breakout),
             ("relative volume >= 1.5x", volume_ok), ("positive candle momentum", momentum_ok)
         ) if not ok]
         return {"decision": "WAIT", "reason": "Filters not satisfied: " + ", ".join(failed),
