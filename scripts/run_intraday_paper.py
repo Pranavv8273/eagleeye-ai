@@ -16,12 +16,19 @@ def main() -> None:
     config = json.loads(WATCHLIST.read_text())
     symbols = config.get("symbols", [])
     results = []
-    market_context = None
     try:
-        market_context = evaluate_market_regime(fetch_intraday_candles("NIFTY50"), now)
+        nifty_context = evaluate_market_regime(fetch_intraday_candles("NIFTY50"), now)
     except Exception as exc:
-        market_context = {"regime": "UNAVAILABLE", "reason": f"Benchmark unavailable: {type(exc).__name__}"}
-    for symbol in symbols:
+        nifty_context = {"regime": "UNAVAILABLE", "reason": f"Benchmark unavailable: {type(exc).__name__}"}
+    for entry in symbols:
+        symbol = entry["symbol"] if isinstance(entry, dict) else entry
+        sector_index = entry.get("sector_index") if isinstance(entry, dict) else None
+        try:
+            sector_context = evaluate_market_regime(fetch_intraday_candles(sector_index), now) if sector_index else {"regime": "UNAVAILABLE", "reason": "No sector index configured."}
+        except Exception as exc:
+            sector_context = {"regime": "UNAVAILABLE", "reason": f"Sector benchmark unavailable: {type(exc).__name__}"}
+        market_context = dict(nifty_context)
+        market_context["sector"] = sector_context
         item = {
             "symbol": symbol,
             "decision": "WAIT",
@@ -63,7 +70,7 @@ def main() -> None:
         "planned_daily_loss_limit_inr": 20,
         "max_planned_risk_per_trade_inr": 10,
         "max_trades_per_day": 2,
-        "market_regime": market_context,
+        "market_regime": nifty_context,
         "results": results,
     }
     OUTPUT.write_text(json.dumps(payload, indent=2) + "\n")
