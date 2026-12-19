@@ -334,7 +334,7 @@ async function loadStrategyBacktest() {
   const addMetrics=(title,data)=>{
    const heading=document.createElement("strong");heading.textContent=title+" · "+(data?.status||"NO SAMPLE");root.appendChild(heading);
    const line=document.createElement("p");line.className="muted";
-   line.textContent="Trades "+(data?.trades??0)+" · Net win rate "+(data?.win_rate_pct==null?"—":data.win_rate_pct+"%")+" · Gross "+formatMoney(data?.gross_pnl_inr)+" · Est. charges "+formatMoney(data?.estimated_charges_inr)+" · Net P&L "+formatMoney(data?.net_pnl_inr)+" · Avg net/trade "+formatMoney(data?.average_net_pnl_per_trade_inr)+" · Avg net R "+(data?.average_net_r_multiple??"—")+" · Profit factor "+(data?.profit_factor??"—")+" · Max net drawdown "+formatMoney(data?.max_drawdown_inr);
+   line.textContent="Trades "+(data?.trades??0)+" · Net win rate "+(data?.win_rate_pct==null?"—":data.win_rate_pct+"%")+" · Gross "+formatMoney(data?.gross_pnl_inr)+" · Est. charges "+formatMoney(data?.estimated_charges_inr)+" · 2 bps slippage "+formatMoney(data?.estimated_slippage_2bps_inr)+" · Net P&L "+formatMoney(data?.net_pnl_inr)+" · Avg net/trade "+formatMoney(data?.average_net_pnl_per_trade_inr)+" · Avg net R "+(data?.average_net_r_multiple??"—")+" · Profit factor "+(data?.profit_factor??"—")+" · Max net drawdown "+formatMoney(data?.max_drawdown_inr);
    root.appendChild(line);
   };
   addMetrics("Raw rule signals · training · "+(report.train_through||"—")+" (diagnostic; cost gate bypassed)",report.pre_cost_gate_train||{});
@@ -346,18 +346,18 @@ async function loadStrategyBacktest() {
    root.appendChild(note);
   }
   if((report.cost_blocked_candidate_events??0)>0){
-   const note=document.createElement("p");note.className="muted";note.textContent="COST GATE: "+report.cost_blocked_candidate_events+" raw candidate(s) were blocked because estimated round-trip charges exceeded the 2R target reward.";
+   const note=document.createElement("p");note.className="muted";note.textContent="COST GATE: "+report.cost_blocked_candidate_events+" raw candidate(s) were blocked because estimated round-trip charges plus a 2 bps per-side slippage haircut exceeded the 2R target reward.";
    root.appendChild(note);
   }
   if((report.pre_cost_gate_test?.net_pnl_inr??0)<=0 && (report.pre_cost_gate_test?.trades??0)>0){
-   const note=document.createElement("p");note.className="muted";note.textContent="RAW HOLDOUT NET RESULT IS NON-POSITIVE after estimated Groww charges, before spread and slippage. The rule set has not demonstrated an edge.";
+   const note=document.createElement("p");note.className="muted";note.textContent="RAW HOLDOUT NET RESULT IS NON-POSITIVE after estimated Groww charges and an assumed 2 bps per-side slippage haircut; actual spread and market impact remain unmodelled. The rule set has not demonstrated an edge.";
    root.appendChild(note);
   }
   if(Array.isArray(report.trades)&&report.trades.length){
    const heading=document.createElement("strong");heading.textContent="Recent simulated trades";root.appendChild(heading);
    report.trades.slice(-10).reverse().forEach(trade=>{
     const line=document.createElement("p");line.className="muted";
-    line.textContent=trade.symbol+" · "+trade.signal_time+" · Entry "+trade.entry+" · Exit "+trade.exit+" · Qty "+trade.quantity+" · Gross "+formatMoney(trade.gross_pnl)+" · Est. charges "+formatMoney(trade.estimated_total_charges)+" · Net "+formatMoney(trade.net_pnl)+" · "+trade.exit_reason;
+    line.textContent=trade.symbol+" · "+trade.signal_time+" · Entry "+trade.entry+" · Exit "+trade.exit+" · Qty "+trade.quantity+" · Gross "+formatMoney(trade.gross_pnl)+" · Est. charges "+formatMoney(trade.estimated_total_charges)+" · 2 bps slippage "+formatMoney(trade.estimated_slippage_2bps)+" · Net "+formatMoney(trade.net_pnl)+" · "+trade.exit_reason;
     root.appendChild(line);
    });
   }
