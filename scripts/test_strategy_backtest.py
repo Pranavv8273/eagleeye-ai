@@ -49,8 +49,8 @@ class StrategyBacktestTests(unittest.TestCase):
 
     def test_portfolio_allows_one_open_position_at_a_time(self):
         trades = [
-            candidate("09:30","09:35","09:50",-2),
-            candidate("09:35","09:40","10:00",5),
+            candidate("09:30","09:35","09:55",-2),
+            candidate("09:45","09:50","10:00",5),
             candidate("09:50","09:55","10:10",3),
         ]
         selected = select_portfolio_trades(trades)
