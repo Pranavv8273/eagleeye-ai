@@ -8,7 +8,7 @@ def sample_candles():
     start = datetime.fromisoformat("2026-12-19T09:15:00+05:30")
     rows = []
     for i in range(30):
-        close = 100.0 if i < 3 else 100.8 + i * 0.12
+        close = 100.0 if i < 26 else 100.3 + (i - 26) * 0.1
         rows.append({
             "timestamp": (start + timedelta(minutes=5 * i)).isoformat(),
             "open": close - 0.1, "high": close + 0.2,
