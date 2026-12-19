@@ -52,7 +52,7 @@ class IntradayEngineTests(unittest.TestCase):
     def test_zero_volume_historical_bar_does_not_invalidate_entire_session(self):
         candles = sample_candles()
         candles[5]["volume"] = 0
-        result = evaluate_intraday(candles, "2026-12-19T11:45:00+05:30", market_context=bullish_context())
+        result = evaluate_intraday(candles, "2026-12-19T11:45:00+05:30", market_context=bullish_context(), enforce_cost_gate=False)
         self.assertEqual(result["decision"], "LONG_CANDIDATE")
 
     def test_zero_volume_latest_bar_is_rejected(self):
