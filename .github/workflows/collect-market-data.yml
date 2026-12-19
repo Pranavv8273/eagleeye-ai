@@ -1,6 +1,7 @@
 name: EagleEye Historical Market Data
 
 on:
+  # Daily price upserts are delta-only and capped at 400 rows to share the D1 free-tier budget.
   schedule:
     - cron: "30 12 * * 1-5"
   workflow_dispatch:
