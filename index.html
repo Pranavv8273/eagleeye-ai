@@ -168,6 +168,15 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
     <p class="muted">No current-session intraday feed is connected. Stored Yahoo Finance data is daily and cannot power this engine. The engine rejects stale, incomplete or malformed candles. A candidate is not a recommendation or guaranteed profit; charges, spread, slippage and gaps can change outcomes.</p>
   </section>
 
+  <section class="card" id="paperMonitorCard">
+    <h2>Automated intraday paper monitor</h2>
+    <div class="status">● SCHEDULED · UNOFFICIAL DATA · PAPER ONLY</div>
+    <p class="muted">Latest published scan from GitHub Actions. Scheduled jobs may be delayed; this is not a live feed. WAIT is the default when data is missing, stale or filters fail.</p>
+    <div class="action-row"><button id="refreshPaperMonitor" type="button">Refresh paper monitor</button></div>
+    <p id="paperMonitorStatus" class="muted" role="status">Loading latest paper scan…</p>
+    <div id="paperMonitorResults"></div>
+  </section>
+
   <section class="card">
     <h2>Decision centre</h2>
     <div class="status">NO TRADE — INSUFFICIENT DATA</div>
@@ -206,6 +215,41 @@ function removeStock(symbol) {
   watchlist = watchlist.filter(s => s !== symbol);
   save();
 }
+async function loadPaperMonitor() {
+  const status = document.getElementById("paperMonitorStatus");
+  const root = document.getElementById("paperMonitorResults");
+  status.textContent = "Checking latest published scan…";
+  root.replaceChildren();
+  try {
+    const response = await fetch("./intraday-state.json?ts=" + Date.now(), {cache:"no-store"});
+    if (!response.ok) throw new Error("No published scan is available yet.");
+    const state = await response.json();
+    const generated = new Date(state.generated_at);
+    status.textContent = "Last scan: " + (Number.isNaN(generated.getTime()) ? "unknown" : generated.toLocaleString("en-IN", {timeZone:"Asia/Kolkata"})) + " · " + (state.results || []).length + " symbols";
+    (state.results || []).forEach(item => {
+      const card = document.createElement("div");
+      card.className = "news-item";
+      const heading = document.createElement("strong");
+      heading.textContent = item.symbol + " · " + (item.decision || "WAIT");
+      const detail = document.createElement("p");
+      detail.className = "muted";
+      detail.textContent = (item.reason || "No valid setup.") + " Candles: " + (item.candles_received ?? 0) + ". Latest: " + (item.latest_candle_at || "unavailable") + ".";
+      const provider = document.createElement("p");
+      provider.className = "muted";
+      provider.textContent = item.provider || "Provider unavailable";
+      card.append(heading, detail, provider);
+      root.appendChild(card);
+    });
+    const warning = document.createElement("p");
+    warning.className = "muted";
+    warning.textContent = state.source_warning + " " + state.automation_warning;
+    root.appendChild(warning);
+  } catch (error) {
+    status.textContent = error.message || "Paper monitor unavailable.";
+  }
+}
+document.getElementById("refreshPaperMonitor")?.addEventListener("click", loadPaperMonitor);
+
 function render() {
   document.getElementById("count").textContent = watchlist.length;
   const list = document.getElementById("stocks");
