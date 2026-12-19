@@ -1,10 +1,6 @@
 name: EagleEye Historical Market Data
 
 on:
-  push:
-    paths:
-      - "scripts/**"
-      - ".github/workflows/collect-market-data.yml"
   schedule:
     - cron: "30 12 * * 1-5"
   workflow_dispatch:
