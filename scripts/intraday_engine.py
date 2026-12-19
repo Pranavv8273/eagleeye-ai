@@ -1,0 +1,146 @@
+"""Rule-based, long-only intraday setup evaluator for 5-minute OHLCV candles.
+
+This module does not fetch data and does not claim to provide a live feed.
+Only call it with timestamped, validated candles from an authorised provider.
+It emits candidates, never execution instructions or return probabilities.
+"""
+from __future__ import annotations
+
+from datetime import datetime, time, timedelta
+from math import floor
+from zoneinfo import ZoneInfo
+
+IST = ZoneInfo("Asia/Kolkata")
+CAPITAL = 1000.0
+DAILY_LOSS_LIMIT = 20.0
+RISK_PER_TRADE = 10.0
+MAX_TRADES_PER_DAY = 2
+MAX_CANDLE_AGE = timedelta(minutes=7)
+
+
+def _ema(values: list[float], period: int) -> float:
+    if len(values) < period:
+        raise ValueError("Insufficient values for EMA")
+    alpha = 2.0 / (period + 1)
+    value = sum(values[:period]) / period
+    for item in values[period:]:
+        value = alpha * item + (1 - alpha) * value
+    return value
+
+
+def _true_ranges(candles: list[dict]) -> list[float]:
+    ranges = []
+    previous_close = None
+    for candle in candles:
+        high, low, close = (float(candle[k]) for k in ("high", "low", "close"))
+        ranges.append(high - low if previous_close is None else
+                      max(high - low, abs(high - previous_close), abs(low - previous_close)))
+        previous_close = close
+    return ranges
+
+
+def evaluate_intraday(candles: list[dict], now: str | datetime,
+                      realised_pnl: float = 0.0, trades_taken: int = 0) -> dict:
+    """Evaluate the latest session using a strict breakout + trend + VWAP filter.
+
+    Candle schema: timestamp (ISO-8601 with offset), open, high, low, close, volume.
+    Expected interval: 5 minutes. Timestamps must be in IST session.
+    """
+    def wait(reason: str) -> dict:
+        return {"decision": "WAIT", "reason": reason, "signal_valid": False,
+                "probability": None, "data_status": "unverified_until_validated"}
+
+    if not isinstance(candles, list) or len(candles) < 30:
+        return wait("Need at least 30 valid five-minute candles from the current session.")
+    try:
+        current = now if isinstance(now, datetime) else datetime.fromisoformat(now.replace("Z", "+00:00"))
+        if current.tzinfo is None:
+            return wait("Current timestamp must include a timezone.")
+        current = current.astimezone(IST)
+        parsed = []
+        for row in candles:
+            stamp = datetime.fromisoformat(str(row["timestamp"]).replace("Z", "+00:00"))
+            if stamp.tzinfo is None:
+                return wait("Every candle timestamp must include a timezone.")
+            stamp = stamp.astimezone(IST)
+            values = {key: float(row[key]) for key in ("open", "high", "low", "close", "volume")}
+            if any(v < 0 for v in values.values()) or values["close"] <= 0:
+                return wait("Invalid negative or zero OHLCV value.")
+            if values["high"] < max(values["open"], values["close"], values["low"]) or values["low"] > min(values["open"], values["close"]):
+                return wait("Malformed OHLC candle.")
+            if values["volume"] <= 0:
+                return wait("Zero-volume candle; refusing to evaluate.")
+            parsed.append((stamp, values))
+        parsed.sort(key=lambda item: item[0])
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return wait("Candle data is malformed or timestamps are invalid.")
+
+    session_date = current.date()
+    session = [(stamp, values) for stamp, values in parsed
+               if stamp.date() == session_date and time(9, 15) <= stamp.time() <= time(15, 30)]
+    if len(session) < 30:
+        return wait("Insufficient current-session candles; historical daily bars cannot substitute.")
+    last_time, last = session[-1]
+    if current - last_time > MAX_CANDLE_AGE or last_time > current:
+        return wait("Intraday candles are stale or from the future; no live hint issued.")
+    if not (time(9, 30) <= current.time() <= time(15, 15)):
+        return wait("Outside the permitted signal window (09:30–15:15 IST).")
+    if realised_pnl <= -DAILY_LOSS_LIMIT:
+        return wait("Daily loss limit reached; stop for the day.")
+    if trades_taken >= MAX_TRADES_PER_DAY:
+        return wait("Daily trade limit reached; no further setup.")
+    bars = [row for _, row in session]
+    closes = [x["close"] for x in bars]
+    if len(closes) < 21:
+        return wait("Insufficient candles for trend filters.")
+
+    ema9, ema20 = _ema(closes, 9), _ema(closes, 20)
+    typical = [(x["high"] + x["low"] + x["close"]) / 3 for x in bars]
+    total_volume = sum(x["volume"] for x in bars)
+    vwap = sum(p * x["volume"] for p, x in zip(typical, bars)) / total_volume
+    opening_range = bars[:3]
+    opening_high = max(x["high"] for x in opening_range)
+    prior_volumes = [x["volume"] for x in bars[-21:-1]]
+    avg_volume = sum(prior_volumes) / len(prior_volumes)
+    relative_volume = last["volume"] / avg_volume if avg_volume else 0.0
+    atr_values = _true_ranges(bars[-15:])
+    atr = sum(atr_values[-14:]) / 14
+    if atr <= 0:
+        return wait("Volatility estimate is invalid.")
+
+    # Long-only cash candidate. No probability is inferred from these rules.
+    trend_ok = ema9 > ema20 and last["close"] > vwap
+    breakout = last["close"] > opening_high
+    volume_ok = relative_volume >= 1.5
+    momentum_ok = last["close"] > bars[-2]["close"]
+    if not all((trend_ok, breakout, volume_ok, momentum_ok)):
+        failed = [name for name, ok in (
+            ("EMA/VWAP trend", trend_ok), ("15-minute opening-range breakout", breakout),
+            ("relative volume >= 1.5x", volume_ok), ("positive candle momentum", momentum_ok)
+        ) if not ok]
+        return {"decision": "WAIT", "reason": "Filters not satisfied: " + ", ".join(failed),
+                "signal_valid": False, "probability": None, "data_status": "timestamped_intraday_candles",
+                "metrics": {"close": round(last["close"], 2), "vwap": round(vwap, 2),
+                            "ema9": round(ema9, 2), "ema20": round(ema20, 2),
+                            "relative_volume": round(relative_volume, 2), "atr14": round(atr, 2)}}
+
+    entry = last["close"]
+    stop = entry - max(1.2 * atr, entry * 0.002)
+    risk_per_share = entry - stop
+    quantity = min(floor(RISK_PER_TRADE / risk_per_share), floor(CAPITAL / entry))
+    if quantity < 1:
+        return wait("NO TRADE: one share exceeds the ₹10 planned risk or ₹1,000 cash limit.")
+    target = entry + 2 * risk_per_share
+    return {
+        "decision": "LONG_CANDIDATE", "reason": "All rule-based filters passed; paper trade only.",
+        "signal_valid": True, "probability": None, "data_status": "timestamped_intraday_candles",
+        "entry_reference": round(entry, 2), "stop_loss": round(stop, 2),
+        "target_2R": round(target, 2), "quantity": quantity,
+        "capital_required": round(quantity * entry, 2),
+        "planned_risk": round(quantity * risk_per_share, 2),
+        "gross_target_profit": round(quantity * (target - entry), 2),
+        "metrics": {"vwap": round(vwap, 2), "ema9": round(ema9, 2),
+                    "ema20": round(ema20, 2), "relative_volume": round(relative_volume, 2),
+                    "atr14": round(atr, 2), "opening_range_high": round(opening_high, 2)},
+        "disclaimer": "Not a probability or guaranteed outcome. Excludes charges, spread, slippage and gaps."
+    }
