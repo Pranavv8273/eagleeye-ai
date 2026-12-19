@@ -47,6 +47,20 @@ def ema(values: list[float], period: int) -> float:
     return result
 
 
+def classify_candle_structure(bar: dict) -> str:
+    o,h,l,c=(float(bar[k]) for k in ("open","high","low","close"))
+    span=max(h-l,1e-9)
+    body_ratio=abs(c-o)/span
+    close_location=(c-l)/span
+    if body_ratio<=0.20:
+        return "indecision_small_body"
+    if c>o and body_ratio>=0.50 and close_location>=0.75:
+        return "bullish_control_close"
+    if c<o and body_ratio>=0.50 and close_location<=0.25:
+        return "bearish_control_close"
+    return "mixed_structure"
+
+
 def market_context(day_items: list[tuple], index: int) -> str:
     bars=[x[1] for x in day_items[:index+1]]
     closes=[float(x["close"]) for x in bars]
@@ -91,7 +105,7 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
             labels=classify_candle(prev,bar,[x[1] for x in items[max(0,i-5):i]])
             ret=(future[1]["close"]/bar["close"]-1)*100
             context=market_context(items,i)
-            observations.append({"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"pattern":"__baseline__","context":context,"forward_3bar_return_pct":ret})
+            observations.append({"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"pattern":"__baseline__","context":context,"candle_structure":classify_candle_structure(bar),"forward_3bar_return_pct":ret})
             for label in labels:
                 observations.append({"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"pattern":label,"context":context,"pattern_context":label+"|"+context,"forward_3bar_return_pct":ret})
     return observations
@@ -174,14 +188,17 @@ def summarize(observations: list[dict]) -> dict:
     patterns=summarize_groups(pattern_rows,"pattern",cutoff)
     contexts=summarize_groups(pattern_rows,"pattern_context",cutoff)
     market_contexts=summarize_groups(baseline_rows,"context",cutoff)
+    candle_structures=summarize_groups(baseline_rows,"candle_structure",cutoff)
     add_paired_baseline(patterns,"pattern",pattern_rows,baseline_rows,cutoff)
     add_paired_baseline(contexts,"pattern_context",pattern_rows,baseline_rows,cutoff)
     add_paired_baseline(market_contexts,"context",baseline_rows,baseline_rows,cutoff)
+    add_paired_baseline(candle_structures,"candle_structure",baseline_rows,baseline_rows,cutoff)
     return {"status":"RESEARCH_ONLY","sessions":len(days),"train_through":days[split-1],"test_from":cutoff,
             "horizon":"next 3 consecutive 5-minute candles",
             "unconditional_baseline":baseline,
             "patterns":patterns,
             "market_contexts":market_contexts,
+            "candle_structures":candle_structures,
             "contextual_patterns":contexts}
 
 
