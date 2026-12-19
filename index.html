@@ -259,7 +259,7 @@ async function fetchDataSnapshot(filename) {
  return JSON.parse(new TextDecoder("utf-8").decode(bytes));
 }
 
-async function loadPaperMonitor() {
+async async function loadPaperMonitor() {
   const status = document.getElementById("paperMonitorStatus");
   const root = document.getElementById("paperMonitorResults");
   status.textContent = "Checking latest published scan…";
@@ -267,15 +267,24 @@ async function loadPaperMonitor() {
   try {
     const state = await fetchDataSnapshot("intraday-state.json");
     const generated = new Date(state.generated_at);
-    status.textContent = "Last scan: " + (Number.isNaN(generated.getTime()) ? "unknown" : generated.toLocaleString("en-IN", {timeZone:"Asia/Kolkata"})) + " · " + (state.results || []).length + " symbols";
+    const scanAgeMs = Date.now() - generated.getTime();
+    const staleScan = !Number.isFinite(generated.getTime()) || scanAgeMs > 7*60*1000 || scanAgeMs < -60*1000;
+    status.textContent = (staleScan ? "STALE SNAPSHOT · " : "Last scan: ") + (Number.isNaN(generated.getTime()) ? "unknown" : generated.toLocaleString("en-IN", {timeZone:"Asia/Kolkata"})) + " · " + (state.results || []).length + " symbols";
     (state.results || []).forEach(item => {
+      const latest = item.latest_candle_at ? new Date(item.latest_candle_at) : null;
+      const candleAgeMs = latest ? Date.now() - latest.getTime() : Infinity;
+      const staleCandle = !latest || !Number.isFinite(latest.getTime()) || candleAgeMs > 7*60*1000 || candleAgeMs < -60*1000;
+      const forcedWait = staleScan || (item.decision === "LONG_CANDIDATE" && staleCandle);
+      const decision = forcedWait ? "WAIT" : (item.decision || "WAIT");
+      const reason = staleScan ? "Published scan is older than 7 minutes; do not act on it." :
+        (forcedWait ? "Latest candle is stale or has an invalid timestamp; do not act on it." : (item.reason || "No valid setup."));
       const card = document.createElement("div");
       card.className = "news-item";
       const heading = document.createElement("strong");
-      heading.textContent = item.symbol + " · " + (item.decision || "WAIT");
+      heading.textContent = item.symbol + " · " + decision;
       const detail = document.createElement("p");
       detail.className = "muted";
-      detail.textContent = (item.reason || "No valid setup.") + " Candles: " + (item.candles_received ?? 0) + ". Latest: " + (item.latest_candle_at || "unavailable") + ".";
+      detail.textContent = reason + " Candles: " + (item.candles_received ?? 0) + ". Latest: " + (item.latest_candle_at || "unavailable") + ".";
       const provider = document.createElement("p");
       provider.className = "muted";
       provider.textContent = item.provider || "Provider unavailable";
