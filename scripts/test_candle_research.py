@@ -63,4 +63,27 @@ class CandleResearchTests(unittest.TestCase):
         self.assertIn("test_session_ci95_high_pct",row)
         self.assertLess(row["test_session_ci95_low_pct"],row["test_session_ci95_high_pct"])
 
+    def test_build_observations_keeps_unconditional_baseline_rows(self):
+        from datetime import datetime, timedelta
+        rows=[]
+        start=datetime.fromisoformat("2026-12-01T09:15:00+05:30")
+        for i in range(25):
+            stamp=start+timedelta(minutes=5*i)
+            price=100+(i%3)*0.01
+            rows.append({"timestamp":stamp.isoformat(),"open":price,"high":price+0.5,
+                         "low":price-0.5,"close":price+0.01,"volume":100})
+        obs=build_observations(rows,"TEST")
+        baseline=[x for x in obs if x["pattern"]=="__baseline__"]
+        self.assertEqual(len(baseline),2)
+
+    def test_pattern_results_are_compared_with_unconditional_baseline(self):
+        obs=[]
+        for day in range(1,11):
+            value=float(day-5)
+            obs.append({"date":f"2026-12-{day:02d}","pattern":"__baseline__","forward_3bar_return_pct":0.0})
+            obs.append({"date":f"2026-12-{day:02d}","pattern":"hammer","forward_3bar_return_pct":value})
+        result=summarize(obs)
+        self.assertEqual(result["unconditional_baseline"]["test_mean_pct"],0.0)
+        self.assertEqual(result["patterns"][0]["test_excess_vs_baseline_pct"],2.0)
+
 if __name__=="__main__": unittest.main()
