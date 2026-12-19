@@ -1,0 +1,47 @@
+name: EagleEye Historical Candle Research
+
+on:
+  schedule:
+    - cron: "15 12 * * 1-5"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/candle_research.py"
+      - "scripts/historical_intraday_data.py"
+      - "scripts/test_candle_research.py"
+      - ".github/workflows/candle-research.yml"
+      - "config/intraday_watchlist.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eagleeye-candle-research
+  cancel-in-progress: true
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run full test suite
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
+      - name: Build historical candle-pattern research
+        run: |
+          cd scripts
+          python candle_research.py
+      - name: Publish research snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add intraday-research.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update historical candle research"
+            git push
+          fi
