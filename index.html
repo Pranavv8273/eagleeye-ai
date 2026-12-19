@@ -414,7 +414,7 @@ async function loadStrategyBacktest() {
    const heading=document.createElement("strong");heading.textContent="Raw signals blocked by cost gate · diagnostic only";root.appendChild(heading);
    report.raw_trades.slice(-10).reverse().forEach(trade=>{
     const line=document.createElement("p");line.className="muted";
-    line.textContent=trade.symbol+" · "+trade.signal_time+" · Gross outcome "+formatMoney(trade.gross_pnl)+" · Est. charges "+formatMoney(trade.estimated_total_charges)+" · 2 bps slippage "+formatMoney(trade.estimated_slippage_2bps)+" · Net outcome "+formatMoney(trade.net_pnl)+" · Expected net 2R target "+formatMoney(trade.expected_net_target_profit);
+    line.textContent=(trade.split||"SPLIT UNKNOWN").toUpperCase()+" · "+trade.symbol+" · "+trade.signal_time+" · Gross outcome "+formatMoney(trade.gross_pnl)+" · Est. charges "+formatMoney(trade.estimated_total_charges)+" · 2 bps slippage "+formatMoney(trade.estimated_slippage_2bps)+" · Net outcome "+formatMoney(trade.net_pnl)+" · Expected net 2R target "+formatMoney(trade.expected_net_target_profit);
     root.appendChild(line);
    });
   }
