@@ -103,13 +103,16 @@ class CandleResearchTests(unittest.TestCase):
             obs.append({"date":f"2026-12-{day:02d}","pattern":"__baseline__",
                         "context":"trend_up|above_vwap|relvol_high",
                         "forward_3bar_return_pct":float(day-5)})
+            obs.append({"date":f"2026-12-{day:02d}","pattern":"__baseline__",
+                        "context":"trend_up|above_vwap|relvol_high",
+                        "forward_3bar_return_pct":float(day-3)})
             obs.append({"date":f"2026-12-{day:02d}","pattern":"hammer",
                         "context":"trend_up|above_vwap|relvol_high",
                         "pattern_context":"hammer|trend_up|above_vwap|relvol_high",
                         "forward_3bar_return_pct":float(day-4)})
         result=summarize(obs)
         self.assertEqual(result["market_contexts"][0]["context"],"trend_up|above_vwap|relvol_high")
-        self.assertEqual(result["market_contexts"][0]["test_n"],3)
+        self.assertEqual(result["market_contexts"][0]["test_n"],6)
         # A one-observation-per-day fixture has no independent same-session control
         # after the event itself is excluded; do not manufacture a zero excess.
         self.assertNotIn("test_paired_excess_mean_pct",result["market_contexts"][0])
