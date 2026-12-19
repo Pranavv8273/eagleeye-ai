@@ -62,6 +62,8 @@ class CandleResearchTests(unittest.TestCase):
         self.assertIn("test_session_ci95_low_pct",row)
         self.assertIn("test_session_ci95_high_pct",row)
         self.assertLess(row["test_session_ci95_low_pct"],row["test_session_ci95_high_pct"])
+        half_width=(row["test_session_ci95_high_pct"]-row["test_session_ci95_low_pct"])/2
+        self.assertGreater(half_width,1.96/(3**0.5))
 
     def test_build_observations_keeps_unconditional_baseline_rows(self):
         from datetime import datetime, timedelta
