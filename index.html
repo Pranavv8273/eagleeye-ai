@@ -321,8 +321,15 @@ function renderPaperJournal() {
   root.appendChild(line);
  });
 }
-function markPaperTradeTaken(symbol,signalTime) {
+function markPaperTradeTaken(symbol,signalTime,scanGeneratedAt) {
  const state=getTodayPaperRiskState();
+ const scanAge=Date.now()-new Date(scanGeneratedAt||"").getTime();
+ const candleAge=Date.now()-new Date(signalTime||"").getTime();
+ if(!Number.isFinite(scanAge)||!Number.isFinite(candleAge)||scanAge>7*60*1000||scanAge< -60*1000||candleAge>7*60*1000||candleAge< -60*1000){
+  const summary=document.getElementById("paperJournalSummary");
+  if(summary)summary.textContent="Signal expired: scan or candle is stale. Refresh before considering any entry.";
+  loadPaperMonitor();return;
+ }
  if(state.blockedReason){renderPaperJournal();return;}
  const entries=readPaperJournal();
  entries.push({id:String(Date.now())+"-"+symbol,date:state.date,symbol,signal_time:signalTime||null,status:"OPEN",net_pnl:null,marked_at:new Date().toISOString()});
@@ -392,7 +399,7 @@ async function loadPaperMonitor() {
       }
       if(candidate&&!forcedWait){
         const mark=document.createElement("button");mark.type="button";mark.textContent="Mark executed in Groww";
-        mark.addEventListener("click",()=>markPaperTradeTaken(item.symbol,item.latest_candle_at));
+        mark.addEventListener("click",()=>markPaperTradeTaken(item.symbol,item.latest_candle_at,state.generated_at));
         card.appendChild(mark);
       }
       root.appendChild(card);
