@@ -13,6 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 WATCHLIST = ROOT / "config" / "intraday_watchlist.json"
 OUTPUT = ROOT / "intraday-research.json"
 HORIZON = 3
+T_CRITICAL_95 = {1:12.706,2:4.303,3:3.182,4:2.776,5:2.571,6:2.447,7:2.365,8:2.306,
+                 9:2.262,10:2.228,11:2.201,12:2.179,13:2.160,14:2.145,15:2.131,
+                 16:2.120,17:2.110,18:2.101,19:2.093,20:2.086,21:2.080,22:2.074,
+                 23:2.069,24:2.064,25:2.060,26:2.056,27:2.052,28:2.048,29:2.045}
 
 
 def classify_candle(prev: dict | None, bar: dict, prior_bars: list[dict]) -> list[str]:
@@ -120,7 +124,9 @@ def summarize_groups(observations: list[dict], key: str, cutoff: str) -> list[di
             row["test_session_mean_pct"]=round(mean(test_session_means),4)
         if len(test_session_means)>=2:
             session_mean=mean(test_session_means)
-            margin=1.96*stdev(test_session_means)/(len(test_session_means)**0.5)
+            degrees_freedom=len(test_session_means)-1
+            critical=T_CRITICAL_95.get(degrees_freedom,1.96)
+            margin=critical*stdev(test_session_means)/(len(test_session_means)**0.5)
             row["test_session_ci95_low_pct"]=round(session_mean-margin,4)
             row["test_session_ci95_high_pct"]=round(session_mean+margin,4)
         output.append(row)
@@ -161,6 +167,6 @@ def main():
             all_results.append({"symbol":symbol,"provider":"Yahoo Finance unofficial; not exchange-licensed","candles":len(candles),"observations":sum(1 for row in obs if row.get("pattern")!="__baseline__"),"baseline_observations":sum(1 for row in obs if row.get("pattern")=="__baseline__"),"research":summarize(obs)})
         except Exception as exc:
             all_results.append({"symbol":symbol,"provider":"Yahoo Finance unofficial; not exchange-licensed","error":type(exc).__name__,"research":{"status":"UNAVAILABLE","patterns":[],"contextual_patterns":[]}})
-    OUTPUT.write_text(json.dumps({"generated_at":datetime.now(IST).isoformat(),"mode":"HISTORICAL_CANDLE_CONTEXT_RESEARCH","warning":"Descriptive historical cohorts, not predictive probabilities. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Confidence intervals use session-level mean returns to reduce within-session dependence; they are approximate, not formal proof. Many patterns and contexts are tested, so multiple-comparison bias is possible. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.","results":all_results},indent=2)+"\n")
+    OUTPUT.write_text(json.dumps({"generated_at":datetime.now(IST).isoformat(),"mode":"HISTORICAL_CANDLE_CONTEXT_RESEARCH","warning":"Descriptive historical cohorts, not predictive probabilities. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Approximate 95% intervals use session-level means and a small-sample t critical value to reduce within-session dependence; they are not formal proof. Many patterns and contexts are tested, so multiple-comparison bias is possible. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.","results":all_results},indent=2)+"\n")
 
 if __name__=="__main__": main()
