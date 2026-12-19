@@ -57,6 +57,12 @@ def main() -> None:
             result = evaluate_intraday(candles, now, market_context=market_context)
             item.update(result)
             item["symbol"] = symbol
+            last_price = float(candles[-1]["close"])
+            max_quantity_by_capital = max(0, int(1000 // last_price)) if last_price > 0 else 0
+            item["latest_price"] = round(last_price, 2) if last_price > 0 else None
+            item["max_quantity_by_capital"] = max_quantity_by_capital
+            item["capital_affordable_whole_share"] = max_quantity_by_capital > 0
+            item["capital_note"] = None if max_quantity_by_capital > 0 else "One whole share exceeds the ₹1,000 cash-capital limit."
             item["candles_received"] = len(candles)
             item["latest_candle_at"] = candles[-1]["timestamp"]
             item["retrieved_at"] = candles[-1]["retrieved_at"]
