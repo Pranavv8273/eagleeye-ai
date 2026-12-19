@@ -180,7 +180,7 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
   <section class="card" id="candleResearchCard">
     <h2>Historical candle research</h2>
     <div class="status">● HISTORICAL STUDY · CHRONOLOGICAL HOLDOUT · NOT A SIGNAL</div>
-    <p class="muted">Studies doji, hammer, engulfing, shooting-star, high-volume and momentum candles against subsequent three-candle returns. The latest 30% of dates are held out from the earlier training sample. Results are descriptive, not guaranteed predictive edges.</p>
+    <p class="muted">Studies candle formations and conditions around them: trailing EMA trend, session VWAP position and relative volume versus the prior 20 bars. The latest 30% of dates are held out chronologically. Results are descriptive cohorts, not calibrated probabilities or trade signals.</p>
     <div class="action-row"><button id="refreshCandleResearch" type="button">Refresh candle research</button></div>
     <p id="candleResearchStatus" class="muted" role="status">Loading historical candle study…</p>
     <div id="candleResearchResults"></div>
@@ -273,6 +273,12 @@ async function loadCandleResearch() {
    (item.research?.patterns||[]).forEach(p=>{
     const line=document.createElement("p");line.className="muted";
     line.textContent=p.pattern+" · Train n="+p.train_n+" · Test n="+p.test_n+" · Test positive outcomes "+(p.test_positive_rate_pct==null?"not enough samples":p.test_positive_rate_pct+"%")+" · Test mean "+(p.test_mean_pct==null?"—":p.test_mean_pct+"%");
+    card.appendChild(line);
+   });
+   const contextTitle=document.createElement("strong");contextTitle.textContent="Context cohorts (pattern candles only)";card.appendChild(contextTitle);
+   (item.research?.contextual_patterns||[]).forEach(p=>{
+    const line=document.createElement("p");line.className="muted";
+    line.textContent=p.context.replaceAll("|"," · ")+" · Test n="+p.test_n+" · Positive outcomes "+(p.test_positive_rate_pct==null?"—":p.test_positive_rate_pct+"%")+" · Mean "+(p.test_mean_pct==null?"—":p.test_mean_pct+"%");
     card.appendChild(line);
    });
    if(item.error){const err=document.createElement("p");err.className="muted";err.textContent="Data retrieval unavailable: "+item.error;card.appendChild(err);}
