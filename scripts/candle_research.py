@@ -186,34 +186,40 @@ def apply_benjamini_hochberg(result_rows: list[dict]) -> None:
 
 def add_paired_baseline(rows: list[dict], group_key: str, pattern_rows: list[dict],
                        baseline_rows: list[dict], cutoff: str) -> None:
+    """Compare each event with same-session/time-bucket controls, excluding itself."""
     for split_name, is_train in (("train", True), ("test", False)):
-        baseline_by_day=defaultdict(list)
         baseline_by_day_bucket=defaultdict(list)
+        baseline_by_day=defaultdict(list)
         for item in baseline_rows:
             if (item["date"]<cutoff) == is_train:
-                baseline_by_day[item["date"]].append(item["forward_3bar_return_pct"])
+                baseline_by_day[item["date"]].append(item)
                 if item.get("time_bucket") is not None:
-                    baseline_by_day_bucket[(item["date"],item["time_bucket"])].append(item["forward_3bar_return_pct"])
+                    baseline_by_day_bucket[(item["date"],item["time_bucket"])].append(item)
         for row in rows:
-            pattern_by_day=defaultdict(list)
-            pattern_by_day_bucket=defaultdict(list)
+            matched_by_day=defaultdict(list)
             for item in pattern_rows:
-                if item.get(group_key)==row[group_key] and (item["date"]<cutoff) == is_train:
-                    pattern_by_day[item["date"]].append(item["forward_3bar_return_pct"])
-                    if item.get("time_bucket") is not None:
-                        pattern_by_day_bucket[(item["date"],item["time_bucket"])].append(item["forward_3bar_return_pct"])
-            if baseline_by_day_bucket and pattern_by_day_bucket:
-                matched_by_day=defaultdict(list)
-                for (day,bucket),values in pattern_by_day_bucket.items():
-                    baseline_values=baseline_by_day_bucket.get((day,bucket))
-                    if baseline_values:
-                        matched_by_day[day].append(mean(values)-mean(baseline_values))
-                paired_differences=[mean(values) for values in matched_by_day.values() if values]
-            else:
-                paired_differences=[
-                    mean(values)-mean(baseline_by_day[day])
-                    for day,values in pattern_by_day.items() if baseline_by_day.get(day)
-                ]
+                if item.get(group_key)!=row[group_key] or ((item["date"]<cutoff) != is_train):
+                    continue
+                day=item["date"]
+                if item.get("time_bucket") is not None:
+                    controls=baseline_by_day_bucket.get((day,item["time_bucket"]),[])
+                else:
+                    controls=baseline_by_day.get(day,[])
+                # Exclude the exact event observation. Timestamp is the stable event key;
+                # object identity is a safe fallback for in-memory baseline cohorts.
+                event_stamp=item.get("timestamp")
+                controls=[control for control in controls
+                          if not ((event_stamp is not None and control.get("timestamp")==event_stamp)
+                                  or (event_stamp is None and control is item))]
+                if not controls and item.get("time_bucket") is not None:
+                    controls=baseline_by_day.get(day,[])
+                    controls=[control for control in controls
+                              if not ((event_stamp is not None and control.get("timestamp")==event_stamp)
+                                      or (event_stamp is None and control is item))]
+                if controls:
+                    control_mean=mean(x["forward_3bar_return_pct"] for x in controls)
+                    matched_by_day[day].append(item["forward_3bar_return_pct"]-control_mean)
+            paired_differences=[mean(values) for values in matched_by_day.values() if values]
             row[split_name+"_paired_excess_sessions_n"]=len(paired_differences)
             if split_name=="test":
                 nonzero=[value for value in paired_differences if abs(value)>1e-12]
@@ -270,6 +276,6 @@ def main():
         except Exception as exc:
             all_results.append({"symbol":symbol,"provider":"Yahoo Finance unofficial; not exchange-licensed","error":type(exc).__name__,"research":{"status":"UNAVAILABLE","patterns":[],"contextual_patterns":[]}})
     apply_benjamini_hochberg(all_results)
-    OUTPUT.write_text(json.dumps({"generated_at":datetime.now(IST).isoformat(),"mode":"HISTORICAL_CANDLE_CONTEXT_RESEARCH","multiple_testing":"Exact two-sided session-level sign tests; Benjamini-Hochberg FDR applied across all available stock x candle-pattern holdout tests. Screening correction, not proof of predictability.","warning":"Descriptive historical cohorts, not predictive probabilities. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Approximate 95% intervals use session-level means and a small-sample t critical value to reduce within-session dependence. Paired excess compares pattern returns with unconditional baseline returns matched within the same session and 30-minute time-of-day bucket when available. These are not formal proof. Many patterns and contexts are tested, so multiple-comparison bias is possible. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.","results":all_results},indent=2)+"\n")
+    OUTPUT.write_text(json.dumps({"generated_at":datetime.now(IST).isoformat(),"mode":"HISTORICAL_CANDLE_CONTEXT_RESEARCH","multiple_testing":"Exact two-sided session-level sign tests; Benjamini-Hochberg FDR applied across all available stock x candle-pattern holdout tests. Screening correction, not proof of predictability.","warning":"Descriptive historical cohorts, not predictive probabilities. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Approximate 95% intervals use session-level means and a small-sample t critical value to reduce within-session dependence. Paired excess compares each event with other unconditional baseline observations in the same session and 30-minute time-of-day bucket, explicitly excluding the event itself; if no same-bucket controls remain, it falls back to other observations in that session. These are not formal proof. Many patterns and contexts are tested, so multiple-comparison bias is possible. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.","results":all_results},indent=2)+"\n")
 
 if __name__=="__main__": main()
