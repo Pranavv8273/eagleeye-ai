@@ -12,7 +12,7 @@ def sample_candles():
     start = datetime.fromisoformat("2026-12-19T09:15:00+05:30")
     rows = []
     for i in range(30):
-        close = 100.0 if i < 26 else 100.3 + (i - 26) * 0.1
+        close = 100.0 if i < 27 else 100.3 + (i - 27) * 0.1
         rows.append({
             "timestamp": (start + timedelta(minutes=5 * i)).isoformat(),
             "open": close - 0.1, "high": close + 0.2,
@@ -72,7 +72,7 @@ class IntradayEngineTests(unittest.TestCase):
             row["high"] = 101.1
             row["low"] = 100.3
             row["close"] = 101.0
-        result = evaluate_intraday(candles, "2026-12-19T11:45:00+05:30")
+        result = evaluate_intraday(candles, "2026-12-19T11:45:00+05:30", market_context=bullish_context())
         self.assertEqual(result["decision"], "WAIT")
         self.assertIn("fresh 15-minute opening-range breakout", result["reason"])
 
