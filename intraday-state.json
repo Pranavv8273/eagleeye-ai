@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T13:03:28.672434+00:00",
+  "generated_at": "2026-12-19T13:10:17.590107+00:00",
   "market_session": "IST 09:15\u201315:30, weekdays",
   "mode": "PAPER_ONLY",
   "source_warning": "Yahoo Finance chart API is unofficial, may be delayed or rate-limited, and is not an exchange-licensed live feed.",
@@ -23,7 +23,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T13:03:29.147731+00:00",
+      "retrieved_at": "2026-12-19T13:10:18.431071+00:00",
       "probability": null,
       "signal_valid": false
     },
@@ -35,7 +35,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T13:03:29.226797+00:00",
+      "retrieved_at": "2026-12-19T13:10:18.604360+00:00",
       "probability": null,
       "signal_valid": false
     },
@@ -47,7 +47,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T13:03:29.326279+00:00",
+      "retrieved_at": "2026-12-19T13:10:18.761783+00:00",
       "probability": null,
       "signal_valid": false
     },
@@ -59,7 +59,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T13:03:29.397321+00:00",
+      "retrieved_at": "2026-12-19T13:10:18.905677+00:00",
       "probability": null,
       "signal_valid": false
     },
@@ -71,7 +71,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-19T13:03:29.469986+00:00",
+      "retrieved_at": "2026-12-19T13:10:19.079105+00:00",
       "probability": null,
       "signal_valid": false
     }
