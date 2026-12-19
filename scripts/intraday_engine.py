@@ -39,6 +39,45 @@ def _true_ranges(candles: list[dict]) -> list[float]:
     return ranges
 
 
+
+def evaluate_market_regime(candles: list[dict], now: str | datetime) -> dict:
+    """Classify NIFTY regime from fresh current-session 5-minute closes."""
+    try:
+        current = now if isinstance(now, datetime) else datetime.fromisoformat(now.replace("Z", "+00:00"))
+        if current.tzinfo is None:
+            return {"regime": "UNAVAILABLE", "reason": "Benchmark clock has no timezone."}
+        current = current.astimezone(IST)
+        parsed = []
+        for row in candles:
+            stamp = datetime.fromisoformat(str(row["timestamp"]).replace("Z", "+00:00"))
+            if stamp.tzinfo is None:
+                return {"regime": "UNAVAILABLE", "reason": "Benchmark candle timestamp has no timezone."}
+            stamp = stamp.astimezone(IST)
+            close = float(row["close"])
+            if close <= 0:
+                continue
+            if stamp.date() == current.date() and time(9, 15) <= stamp.time() <= time(15, 30):
+                parsed.append((stamp, close))
+        parsed.sort(key=lambda item: item[0])
+        if len(parsed) < 30:
+            return {"regime": "UNAVAILABLE", "reason": "Insufficient current-session NIFTY candles."}
+        stamp, last_close = parsed[-1]
+        if current - stamp > MAX_CANDLE_AGE or stamp > current:
+            return {"regime": "UNAVAILABLE", "reason": "NIFTY benchmark candles are stale or future-dated."}
+        closes = [value for _, value in parsed]
+        fast, slow = _ema(closes, 9), _ema(closes, 20)
+        if fast > slow and last_close > slow:
+            regime = "BULLISH"
+        elif fast < slow and last_close < slow:
+            regime = "BEARISH"
+        else:
+            regime = "NEUTRAL"
+        return {"regime": regime, "timestamp": stamp.isoformat(),
+                "metrics": {"nifty_close": round(last_close, 2),
+                            "ema9": round(fast, 2), "ema20": round(slow, 2)}}
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return {"regime": "UNAVAILABLE", "reason": "NIFTY benchmark data is malformed."}
+
 def evaluate_intraday(candles: list[dict], now: str | datetime,
                       realised_pnl: float = 0.0, trades_taken: int = 0) -> dict:
     """Evaluate the latest session using a strict breakout + trend + VWAP filter.
@@ -91,6 +130,18 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
         return wait("Daily loss limit reached; stop for the day.")
     if trades_taken >= MAX_TRADES_PER_DAY:
         return wait("Daily trade limit reached; no further setup.")
+    if not isinstance(market_context, dict) or market_context.get("regime") != "BULLISH":
+        regime = market_context.get("regime", "UNAVAILABLE") if isinstance(market_context, dict) else "UNAVAILABLE"
+        return wait(f"NIFTY market regime is {regime}; long setup blocked.")
+    try:
+        benchmark_time = datetime.fromisoformat(str(market_context["timestamp"]).replace("Z", "+00:00"))
+        if benchmark_time.tzinfo is None or benchmark_time.astimezone(IST).date() != session_date:
+            return wait("NIFTY benchmark timestamp is invalid or from another session.")
+        benchmark_time = benchmark_time.astimezone(IST)
+        if current - benchmark_time > MAX_CANDLE_AGE or benchmark_time > current:
+            return wait("NIFTY benchmark is stale; long setup blocked.")
+    except (KeyError, TypeError, ValueError):
+        return wait("NIFTY benchmark timestamp is missing or invalid.")
     bars = [row for _, row in session]
     closes = [x["close"] for x in bars]
     if len(closes) < 21:
