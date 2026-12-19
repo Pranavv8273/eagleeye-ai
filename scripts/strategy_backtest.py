@@ -19,7 +19,7 @@ from intraday_engine import (
     CAPITAL, DAILY_LOSS_LIMIT, MAX_TRADES_PER_DAY, RISK_PER_TRADE,
     evaluate_intraday, evaluate_market_regime,
 )
-from trading_costs import estimate_groww_intraday_charges
+from trading_costs import estimate_groww_intraday_charges, estimate_slippage
 
 IST = ZoneInfo("Asia/Kolkata")
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,13 +85,6 @@ def simulate_exit(bars: list[dict], entry_index: int, stop: float, target: float
     last_index = len(bars) - 1
     return {"exit_index": last_index, "exit_price": float(bars[last_index]["close"]), "exit_reason": "session_end"}
 
-
-
-def estimate_slippage(entry: float, exit_price: float, quantity: int, basis_points: float) -> float:
-    """Adverse two-sided execution haircut on entry and exit turnover."""
-    if quantity < 0 or basis_points < 0:
-        raise ValueError("Quantity and slippage basis points must be non-negative")
-    return (entry + exit_price) * quantity * basis_points / 10000.0
 
 
 def build_candidates(symbol: str, stock_sessions: dict, nifty_sessions: dict,
