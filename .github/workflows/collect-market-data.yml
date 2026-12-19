@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 15
     env:
       EAGLEEYE_TOKEN: ${{ secrets.EAGLEEYE_TOKEN }}
+      EAGLEEYE_DASHBOARD_TOKEN: ${{ secrets.EAGLEEYE_DASHBOARD_TOKEN }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
