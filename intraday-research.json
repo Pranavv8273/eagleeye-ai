@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T18:23:11.375205+05:30",
+  "generated_at": "2026-12-19T18:24:15.961742+05:30",
   "mode": "HISTORICAL_CANDLE_CONTEXT_RESEARCH",
   "warning": "Descriptive historical cohorts, not predictive probabilities. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Approximate 95% intervals use session-level means and a small-sample t critical value to reduce within-session dependence. Paired excess compares pattern-session returns with the unconditional same-session baseline. These are not formal proof. Many patterns and contexts are tested, so multiple-comparison bias is possible. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.",
   "results": [
