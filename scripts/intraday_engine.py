@@ -68,8 +68,8 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
                 return wait("Invalid negative or zero OHLCV value.")
             if values["high"] < max(values["open"], values["close"], values["low"]) or values["low"] > min(values["open"], values["close"]):
                 return wait("Malformed OHLC candle.")
-            if values["volume"] <= 0:
-                return wait("Zero-volume candle; refusing to evaluate.")
+            if values["volume"] < 0:
+                return wait("Invalid negative candle volume.")
             parsed.append((stamp, values))
         parsed.sort(key=lambda item: item[0])
     except (KeyError, TypeError, ValueError, OverflowError):
@@ -83,6 +83,8 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
     last_time, last = session[-1]
     if current - last_time > MAX_CANDLE_AGE or last_time > current:
         return wait("Intraday candles are stale or from the future; no live hint issued.")
+    if last["volume"] <= 0:
+        return wait("Latest candle has zero volume; refusing to evaluate.")
     if not (time(9, 30) <= current.time() <= time(15, 15)):
         return wait("Outside the permitted signal window (09:30–15:15 IST).")
     if realised_pnl <= -DAILY_LOSS_LIMIT:
