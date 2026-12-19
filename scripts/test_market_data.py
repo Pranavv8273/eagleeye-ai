@@ -2,7 +2,7 @@
 import unittest
 from datetime import datetime, timedelta, timezone
 
-from market_data import FALLBACK_COMPANY_SYMBOLS, collection_symbols, parse_chart_payload
+from market_data import FALLBACK_COMPANY_SYMBOLS, collection_symbols, parse_chart_payload, bars_requiring_upsert
 from event_study import event_reaction
 
 
@@ -60,6 +60,19 @@ class MarketDataParsingTests(unittest.TestCase):
     def test_rejects_empty_chart(self):
         with self.assertRaisesRegex(ValueError, "No chart data"):
             parse_chart_payload({"chart": {"result": [], "error": None}}, "TEST", "now")
+
+
+    def test_only_new_or_corrected_price_rows_are_upserted(self):
+        base = {"symbol":"SBIN","trading_date":"2026-12-18","open":100.0,"high":102.0,
+                "low":99.0,"close":101.0,"adjusted_close":100.5,"volume":1000}
+        existing = {("SBIN","2026-12-18"):dict(base)}
+        unchanged = dict(base, retrieved_at="later")
+        corrected = dict(base, close=101.5)
+        new_bar = dict(base, trading_date="2026-12-19")
+        pending = bars_requiring_upsert([unchanged, corrected, new_bar], existing)
+        self.assertEqual(len(pending), 2)
+        self.assertEqual([row["trading_date"] for row in pending],
+                         ["2026-12-18","2026-12-19"])
 
 
 class EventStudyTests(unittest.TestCase):
