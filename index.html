@@ -137,6 +137,24 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
 </section>
 
 
+  <section class="card" id="riskGuardrailsCard">
+    <h2>Intraday risk controls · paper mode</h2>
+    <div class="grid">
+      <div class="metric"><small>Starting capital</small><strong>₹1,000</strong></div>
+      <div class="metric"><small>Daily loss stop</small><strong>₹20</strong></div>
+      <div class="metric"><small>Risk budget / trade</small><strong>₹10</strong></div>
+      <div class="metric"><small>Maximum trades / day</small><strong>2</strong></div>
+    </div>
+    <p class="muted">These are planning limits, not guaranteed loss caps. Gaps, slippage, charges or execution errors can cause a larger loss. No leverage; no automatic orders. Paper mode remains active until a verified intraday data source is connected.</p>
+    <h3 style="font-size:13px;margin:16px 0 8px">Position-size calculator</h3>
+    <label class="muted" for="riskEntryPrice">Planned entry price (₹)</label>
+    <input id="riskEntryPrice" type="number" min="0.01" step="0.01" placeholder="e.g. 250">
+    <label class="muted" for="riskStopPrice" style="display:block;margin-top:9px">Stop-loss price (₹)</label>
+    <input id="riskStopPrice" type="number" min="0.01" step="0.01" placeholder="e.g. 248">
+    <div class="action-row"><button id="calculatePosition" type="button">Calculate safe quantity</button></div>
+    <p id="positionResult" class="muted" role="status">Enter an entry and stop-loss to calculate quantity using ₹10 planned risk and ₹1,000 capital.</p>
+  </section>
+
   <section class="card">
     <h2>Decision centre</h2>
     <div class="status">NO TRADE — INSUFFICIENT DATA</div>
@@ -483,6 +501,28 @@ async function runAnalysis() {
   if(!ranked.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="No stored headlines available for analysis.";root.appendChild(empty);}
  } catch(error){status.textContent=error.message||"Analysis failed.";}
 }
+function calculatePositionSize() {
+  const entry = Number(document.getElementById("riskEntryPrice").value);
+  const stop = Number(document.getElementById("riskStopPrice").value);
+  const output = document.getElementById("positionResult");
+  if (!(entry > 0) || !(stop > 0) || stop >= entry) {
+    output.textContent = "Enter valid prices. For a long position, stop-loss must be below entry.";
+    return;
+  }
+  const riskPerShare = entry - stop;
+  const byRisk = Math.floor(10 / riskPerShare);
+  const byCapital = Math.floor(1000 / entry);
+  const quantity = Math.max(0, Math.min(byRisk, byCapital));
+  if (!quantity) {
+    output.textContent = "NO TRADE: one share would exceed the ₹10 planned risk or ₹1,000 capital limit.";
+    return;
+  }
+  const plannedRisk = quantity * riskPerShare;
+  const capitalUsed = quantity * entry;
+  output.textContent = "Paper position only: " + quantity + " share(s) · capital ₹" +
+    capitalUsed.toFixed(2) + " · planned stop risk ₹" + plannedRisk.toFixed(2) +
+    ". Charges, slippage and gaps are excluded; actual loss can exceed this amount.";
+}
 function lockNews() {
   window.latestNewsItems = [];
   dashboardToken = "";
@@ -495,6 +535,7 @@ document.getElementById("loadNews").addEventListener("click", loadNews);
 document.getElementById("loadPrices").addEventListener("click", loadPrices);
 document.getElementById("runAnalysis").addEventListener("click", runAnalysis);
 document.getElementById("lockNews").addEventListener("click", lockNews);
+document.getElementById("calculatePosition").addEventListener("click", calculatePositionSize);
 
 document.getElementById("symbol").addEventListener("keydown", e => {
   if (e.key === "Enter") addStock();
