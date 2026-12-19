@@ -305,7 +305,7 @@ def main() -> None:
             "intrabar_ambiguity": "If stop and target are both touched in one candle, stop is assumed first",
             "portfolio": "One open position at a time; maximum two trades/day; stop new trades at -₹20 realised daily net P&L",
             "sizing": "₹1,000 capital; ₹10 planned risk/trade",
-            "costs": "Indicative Groww standard NSE intraday brokerage and statutory charges are estimated; spread, slippage and market impact remain excluded",
+            "costs": "Indicative Groww standard-balance NSE intraday brokerage and statutory charges are estimated; UPI-mandate pricing may differ; spread, slippage and market impact remain excluded",
             "data": "Unofficial Yahoo 5-minute history; incomplete or delayed data may distort results"
         },
         "warning": "Historical paper backtest only. No predictive probability or profit guarantee. Estimated Groww standard NSE intraday charges are deducted, but spread, slippage and market impact remain excluded. The estimate may differ from the contract note. Multiple-testing and data-source risks remain.",
