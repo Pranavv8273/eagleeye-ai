@@ -156,6 +156,22 @@ def fetch_feed(name: str, url: str, feed_type: str, collected_at: str, company_m
     return items
 
 
+def select_items_for_storage(items: list[dict], limit: int = MAX_ITEMS_PER_RUN) -> tuple[list[dict], int]:
+    """Deduplicate, then prioritize newest headlines with official-source tie breaks."""
+    unique: dict[str, dict] = {}
+    for item in items:
+        canonical = item.get("canonical_url")
+        if canonical:
+            unique.setdefault(canonical, item)
+    selected = list(unique.values())
+    source_priority = {"RSS:official": 3, "RSS:publisher": 2, "RSS:aggregator": 1}
+    selected.sort(
+        key=lambda item: (item.get("published_at") or "", source_priority.get(item.get("provider"), 0)),
+        reverse=True,
+    )
+    return selected[:max(0, limit)], len(selected)
+
+
 def read_json_response(response) -> dict:
     raw = response.read().decode("utf-8", errors="replace")
     try:
@@ -249,18 +265,9 @@ def main() -> None:
     if successful_feeds == 0:
         raise RuntimeError("Every RSS source failed; nothing was sent to Cloudflare")
 
-    unique: dict[str, dict] = {}
-    for item in all_items:
-        unique.setdefault(item["canonical_url"], item)
-    items = list(unique.values())
-    source_priority = {"RSS:official": 3, "RSS:publisher": 2, "RSS:aggregator": 1}
-    items.sort(
-        key=lambda item: (item.get("published_at") or "", source_priority.get(item.get("provider"), 0)),
-        reverse=True,
-    )
-    selected = items[:MAX_ITEMS_PER_RUN]
+    selected, unique_count = select_items_for_storage(all_items)
     log.info("RSS collection: feeds_ok=%s headlines=%s unique=%s selected=%s omitted=%s",
-             successful_feeds, len(all_items), len(items), len(selected), max(0, len(items) - len(selected)))
+             successful_feeds, len(all_items), unique_count, len(selected), max(0, unique_count - len(selected)))
 
     totals = {"received": 0, "inserted": 0, "duplicates": 0}
     for offset in range(0, len(selected), BATCH_SIZE):
