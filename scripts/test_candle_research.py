@@ -94,6 +94,22 @@ class CandleResearchTests(unittest.TestCase):
         self.assertIn("test_paired_excess_ci95_high_pct",result["patterns"][0])
 
 
+
+    def test_market_context_cohorts_are_summarized_independently(self):
+        obs=[]
+        for day in range(1,11):
+            obs.append({"date":f"2026-12-{day:02d}","pattern":"__baseline__",
+                        "context":"trend_up|above_vwap|relvol_high",
+                        "forward_3bar_return_pct":float(day-5)})
+            obs.append({"date":f"2026-12-{day:02d}","pattern":"hammer",
+                        "context":"trend_up|above_vwap|relvol_high",
+                        "pattern_context":"hammer|trend_up|above_vwap|relvol_high",
+                        "forward_3bar_return_pct":float(day-4)})
+        result=summarize(obs)
+        self.assertEqual(result["market_contexts"][0]["context"],"trend_up|above_vwap|relvol_high")
+        self.assertEqual(result["market_contexts"][0]["test_n"],3)
+        self.assertEqual(result["market_contexts"][0]["test_paired_excess_mean_pct"],0.0)
+
     def test_context_is_rejected_when_recent_history_has_a_gap(self):
         from datetime import datetime, timedelta
         rows=[]
