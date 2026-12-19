@@ -44,6 +44,23 @@ class IntradayEngineTests(unittest.TestCase):
         self.assertEqual(result["decision"], "WAIT")
         self.assertIn("loss limit", result["reason"])
 
+    def test_cost_inclusive_worst_case_stop_respects_remaining_daily_loss(self):
+        result = evaluate_intraday(
+            sample_candles(), "2026-12-19T11:45:00+05:30",
+            market_context=bullish_context(), realised_pnl=-19,
+        )
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("remaining daily loss budget", result["reason"])
+        self.assertGreater(result["worst_case_stop_net_loss"], result["remaining_daily_loss_budget"])
+
+    def test_diagnostic_backtest_can_still_observe_candidate_before_risk_gate(self):
+        result = evaluate_intraday(
+            sample_candles(), "2026-12-19T11:45:00+05:30",
+            market_context=bullish_context(), realised_pnl=-19,
+            enforce_cost_gate=False,
+        )
+        self.assertEqual(result["decision"], "LONG_CANDIDATE")
+
     def test_daily_trade_limit_blocks_new_trade(self):
         result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30", trades_taken=2)
         self.assertEqual(result["decision"], "WAIT")
