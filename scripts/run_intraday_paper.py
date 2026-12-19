@@ -20,13 +20,21 @@ def main() -> None:
         nifty_context = evaluate_market_regime(fetch_intraday_candles("NIFTY50"), now)
     except Exception as exc:
         nifty_context = {"regime": "UNAVAILABLE", "reason": f"Benchmark unavailable: {type(exc).__name__}"}
+    sector_indices = sorted({entry.get("sector_index") for entry in symbols
+                             if isinstance(entry, dict) and entry.get("sector_index")})
+    sector_contexts = {}
+    for sector_index in sector_indices:
+        try:
+            sector_contexts[sector_index] = evaluate_market_regime(fetch_intraday_candles(sector_index), now)
+        except Exception as exc:
+            sector_contexts[sector_index] = {"regime": "UNAVAILABLE",
+                                             "reason": f"Sector benchmark unavailable: {type(exc).__name__}"}
     for entry in symbols:
         symbol = entry["symbol"] if isinstance(entry, dict) else entry
         sector_index = entry.get("sector_index") if isinstance(entry, dict) else None
-        try:
-            sector_context = evaluate_market_regime(fetch_intraday_candles(sector_index), now) if sector_index else {"regime": "UNAVAILABLE", "reason": "No sector index configured."}
-        except Exception as exc:
-            sector_context = {"regime": "UNAVAILABLE", "reason": f"Sector benchmark unavailable: {type(exc).__name__}"}
+        sector_context = sector_contexts.get(
+            sector_index, {"regime": "UNAVAILABLE", "reason": "No sector index configured."}
+        )
         market_context = dict(nifty_context)
         market_context["sector"] = sector_context
         item = {
