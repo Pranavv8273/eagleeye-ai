@@ -1,5 +1,5 @@
 import unittest
-from candle_research import classify_candle, build_observations, summarize, market_context
+from candle_research import classify_candle, classify_candle_structure, build_observations, summarize, market_context
 
 class CandleResearchTests(unittest.TestCase):
     def test_doji_classification(self):
@@ -122,5 +122,24 @@ class CandleResearchTests(unittest.TestCase):
         del rows[10]
         obs=build_observations(rows,"TEST")
         self.assertFalse([x for x in obs if x["pattern"]=="__baseline__"])
+
+
+    def test_candle_structure_uses_body_and_close_location(self):
+        bullish={"open":100,"high":101,"low":99,"close":100.8,"volume":100}
+        bearish={"open":100.8,"high":101,"low":99,"close":100,"volume":100}
+        indecision={"open":100,"high":101,"low":99,"close":100.1,"volume":100}
+        self.assertEqual(classify_candle_structure(bullish),"bullish_control_close")
+        self.assertEqual(classify_candle_structure(bearish),"bearish_control_close")
+        self.assertEqual(classify_candle_structure(indecision),"indecision_small_body")
+
+    def test_candle_structure_cohorts_are_reported_separately(self):
+        obs=[]
+        for day in range(1,11):
+            obs.append({"date":f"2026-12-{day:02d}","pattern":"__baseline__",
+                        "candle_structure":"bullish_control_close",
+                        "forward_3bar_return_pct":float(day-5)})
+        result=summarize(obs)
+        self.assertEqual(result["candle_structures"][0]["candle_structure"],"bullish_control_close")
+        self.assertEqual(result["candle_structures"][0]["test_n"],3)
 
 if __name__=="__main__": unittest.main()
