@@ -245,8 +245,12 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
     if enforce_cost_gate and worst_case_stop_net_loss > remaining_daily_loss:
         result = wait("Worst-case stop loss including estimated charges and slippage exceeds the remaining daily loss budget.")
         result.update({"planned_risk": round(planned_risk, 2),
+                       "estimated_round_trip_costs": estimated_costs["total"],
+                       "estimated_slippage_2bps": round(estimated_slippage, 2),
                        "estimated_stop_round_trip_costs": stop_costs["total"],
                        "estimated_stop_slippage_2bps": round(stop_slippage, 2),
+                       "gross_target_profit": round(gross_target_profit, 2),
+                       "expected_net_target_profit": round(expected_net_target_profit, 2),
                        "worst_case_stop_net_loss": round(worst_case_stop_net_loss, 2),
                        "remaining_daily_loss_budget": round(remaining_daily_loss, 2)})
         return result
