@@ -1,0 +1,43 @@
+name: EagleEye Code Validation
+
+on:
+  push:
+    paths:
+      - "scripts/**"
+      - "cloudflare/**"
+      - "index.html"
+      - "config/**"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eagleeye-code-validation
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run full unit test suite
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
+
+      - name: Validate dashboard JavaScript
+        run: python scripts/check_dashboard.py
+
+      - name: Validate Cloudflare Worker JavaScript
+        run: node --input-type=module --check < cloudflare/worker.js
+
+      - name: Validate data snapshot publisher
+        run: bash -n scripts/publish_data_branch.sh
