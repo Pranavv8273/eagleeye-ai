@@ -272,13 +272,13 @@ async function loadCandleResearch() {
    card.append(heading,meta);
    (item.research?.patterns||[]).forEach(p=>{
     const line=document.createElement("p");line.className="muted";
-    line.textContent=p.pattern+" · Train n="+p.train_n+" · Test n="+p.test_n+" · Test positive outcomes "+(p.test_positive_rate_pct==null?"not enough samples":p.test_positive_rate_pct+"%")+" · Test mean "+(p.test_mean_pct==null?"—":p.test_mean_pct+"%");
+    line.textContent=p.pattern+" · Train n="+p.train_n+" · Test n="+p.test_n+" across "+(p.test_sessions_n??"—")+" sessions · Positive "+(p.test_positive_rate_pct==null?"—":p.test_positive_rate_pct+"%")+" · Mean "+(p.test_mean_pct==null?"—":p.test_mean_pct+"%")+" · Session CI95 "+(p.test_session_ci95_low_pct==null?"—":p.test_session_ci95_low_pct+"% to "+p.test_session_ci95_high_pct+"%");
     card.appendChild(line);
    });
-   const contextTitle=document.createElement("strong");contextTitle.textContent="Context cohorts (pattern candles only)";card.appendChild(contextTitle);
-   (item.research?.contextual_patterns||[]).forEach(p=>{
+   const contextTitle=document.createElement("strong");contextTitle.textContent="Context cohorts (pattern + trend/VWAP/relative volume; only groups with ≥30 test events across ≥5 sessions)";card.appendChild(contextTitle);
+   (item.research?.contextual_patterns||[]).filter(p=>p.test_sample_quality!=="LOW").forEach(p=>{
     const line=document.createElement("p");line.className="muted";
-    line.textContent=p.pattern_context.replaceAll("|"," · ")+" · Test n="+p.test_n+" · Positive outcomes "+(p.test_positive_rate_pct==null?"—":p.test_positive_rate_pct+"%")+" · Mean "+(p.test_mean_pct==null?"—":p.test_mean_pct+"%");
+    line.textContent=p.pattern_context.replaceAll("|"," · ")+" · Train n="+p.train_n+" · Test n="+p.test_n+" / "+p.test_sessions_n+" sessions · Positive "+(p.test_positive_rate_pct==null?"—":p.test_positive_rate_pct+"%")+" · Mean "+(p.test_mean_pct==null?"—":p.test_mean_pct+"%")+" · Session CI95 "+(p.test_session_ci95_low_pct==null?"—":p.test_session_ci95_low_pct+"% to "+p.test_session_ci95_high_pct+"%");
     card.appendChild(line);
    });
    if(item.error){const err=document.createElement("p");err.className="muted";err.textContent="Data retrieval unavailable: "+item.error;card.appendChild(err);}
