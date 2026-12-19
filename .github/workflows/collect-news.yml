@@ -1,14 +1,8 @@
 name: EagleEye News Collector
 
 on:
-  push:
-    paths:
-      - "scripts/**"
-      - "cloudflare/**"
-      - "index.html"
-      - ".github/workflows/collect-news.yml"
   schedule:
-    - cron: "*/30 3-10 * * 1-5"
+    - cron: "0 3-10 * * 1-5"
   workflow_dispatch:
 
 permissions:
