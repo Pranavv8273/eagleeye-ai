@@ -92,5 +92,14 @@ class StrategyBacktestTests(unittest.TestCase):
         self.assertLess(charges["total"],13.0)
 
 
+    def test_position_is_manually_squared_off_before_broker_cutoff(self):
+        from datetime import datetime
+        bars = [{"timestamp":datetime.fromisoformat("2026-12-01T15:10:00+05:30"),
+                 "open":100,"high":101,"low":99,"close":100.5}]
+        result = simulate_exit(bars, 0, 98, 104)
+        self.assertEqual(result["exit_reason"], "manual_squareoff_15_15")
+        self.assertEqual(result["exit_price"], 100.5)
+
+
 if __name__ == "__main__":
     unittest.main()
