@@ -269,7 +269,7 @@ async function loadPaperMonitor() {
     const generated = new Date(state.generated_at);
     const scanAgeMs = Date.now() - generated.getTime();
     const staleScan = !Number.isFinite(generated.getTime()) || scanAgeMs > 7*60*1000 || scanAgeMs < -60*1000;
-    status.textContent = (staleScan ? "STALE SNAPSHOT · " : "Last scan: ") + (Number.isNaN(generated.getTime()) ? "unknown" : generated.toLocaleString("en-IN", {timeZone:"Asia/Kolkata"})) + " · " + (state.results || []).length + " symbols";
+    status.textContent = (staleScan ? "STALE SNAPSHOT · " : "Last scan: ") + (Number.isNaN(generated.getTime()) ? "unknown" : generated.toLocaleString("en-IN", {timeZone:"Asia/Kolkata"})) + " · " + (state.results || []).length + " symbols · NIFTY regime " + (state.market_regime?.regime || "UNAVAILABLE");
     (state.results || []).forEach(item => {
       const latest = item.latest_candle_at ? new Date(item.latest_candle_at) : null;
       const candleAgeMs = latest ? Date.now() - latest.getTime() : Infinity;
