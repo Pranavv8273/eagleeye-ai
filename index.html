@@ -41,17 +41,17 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
 <main>
   <section class="card">
     <h2>System status</h2>
-    <div class="status">● MARKET DATA NOT CONNECTED</div>
-    <p class="muted">No live or delayed market feed is connected. Prices and trading signals will not be invented. Data connection is our next engineering milestone.</p>
+    <div class="status">● HISTORICAL DATA STORED · LIVE FEED NOT CONNECTED</div>
+    <p class="muted">Historical daily bars are stored in private Cloudflare D1 and can be loaded on demand. Source: Yahoo Finance unofficial chart endpoint. No exchange-licensed live/intraday feed is connected; no live signals are generated.</p>
   </section>
 
   <div class="grid">
     <section class="metric">
-      <small>Market feed</small>
-      <strong>Offline</strong>
+      <small>Historical data</small>
+      <strong>Stored</strong>
     </section>
     <section class="metric">
-      <small>AI signals</small>
+      <small>Validated live signals</small>
       <strong>0</strong>
     </section>
     <section class="metric">
@@ -135,7 +135,7 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
     <p class="muted">EagleEye will only produce a trade setup when market data, timestamps, evidence and risk conditions can be verified.</p>
   </section>
 </main>
-<footer>EAGLEEYE AI · VERSION 0.1 · ADVISORY ONLY</footer>
+<footer>EAGLEEYE AI · HISTORICAL INTELLIGENCE · ADVISORY ONLY</footer>
 
 <script>
 let watchlist = [];
