@@ -14,10 +14,11 @@ class CandleResearchTests(unittest.TestCase):
         from datetime import datetime,timedelta
         rows=[]
         start=datetime.fromisoformat("2026-12-01T09:15:00+05:30")
-        for i in range(12):
+        for i in range(25):
             stamp=start+timedelta(minutes=5*i)
             rows.append({"timestamp":stamp.isoformat(),"open":100,"high":101,"low":99,"close":100.01,"volume":100})
         obs=build_observations(rows,"TEST")
+        self.assertTrue(obs)
         self.assertTrue(all(x["date"]=="2026-12-01" for x in obs))
 
     def test_summarize_uses_chronological_holdout(self):
