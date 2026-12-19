@@ -146,5 +146,20 @@ class IntradayEngineTests(unittest.TestCase):
         self.assertIn("missing five-minute intervals", result["reason"])
 
 
+    def test_non_finite_ohlcv_blocks_intraday_evaluation(self):
+        candles = sample_candles()
+        candles[10]["close"] = float("nan")
+        result = evaluate_intraday(candles, "2026-12-19T11:45:00+05:30", market_context=bullish_context())
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("Non-finite OHLCV", result["reason"])
+
+    def test_non_finite_benchmark_value_makes_regime_unavailable(self):
+        rows = sample_candles()
+        rows[10]["close"] = float("nan")
+        result = evaluate_market_regime(rows, "2026-12-19T11:45:00+05:30")
+        self.assertEqual(result["regime"], "UNAVAILABLE")
+        self.assertIn("non-finite", result["reason"])
+
+
 if __name__ == "__main__":
     unittest.main()
