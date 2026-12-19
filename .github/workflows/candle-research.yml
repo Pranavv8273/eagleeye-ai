@@ -21,8 +21,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: eagleeye-candle-research-v2
-  cancel-in-progress: true
+  group: eagleeye-data-publisher
+  cancel-in-progress: false
 
 jobs:
   research:
