@@ -43,5 +43,6 @@ jobs:
           git add intraday-state.json
           if ! git diff --cached --quiet; then
             git commit -m "Update intraday paper state"
+            git pull --rebase origin main
             git push
           fi
