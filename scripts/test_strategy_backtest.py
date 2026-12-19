@@ -1,7 +1,7 @@
 import unittest
 
 from strategy_backtest import size_position, simulate_exit, metrics, select_portfolio_trades, slippage_sensitivity
-from trading_costs import estimate_groww_intraday_charges
+from trading_costs import estimate_groww_intraday_charges, estimate_slippage
 
 
 def candidate(signal, entry, exit_time, pnl, strength=0.1):
@@ -131,6 +131,10 @@ class StrategyBacktestTests(unittest.TestCase):
             self.assertEqual(scenario["selected_trades"], 1)
             self.assertEqual(scenario["train"]["trades"], 1)
             self.assertEqual(scenario["test"]["trades"], 0)
+
+
+    def test_two_sided_slippage_haircut_is_applied(self):
+        self.assertAlmostEqual(estimate_slippage(100, 102, 1, 2), 0.0404)
 
 
 if __name__ == "__main__":
