@@ -85,7 +85,15 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
     <div id="priceSummary"></div><div id="eventStudyResults"></div>
   </section>
 
-<section class="card" style="margin-top:14px">
+<section class="card" id="intelligenceEngineCard">
+    <h2>Evidence intelligence engine</h2>
+    <p class="muted">Server-side evidence triage combines source provenance, event category, mapped NSE symbols, recency and available historical reaction versus NIFTY 50. Scores rank items for human review; they are not predictions or trade signals.</p>
+    <div class="action-row"><button id="runAnalysis" type="button">Run intelligence analysis</button></div>
+    <p id="analysisStatus" class="muted" role="status">Engine not run.</p>
+    <div id="analysisResults"></div>
+  </section>
+
+  <section class="card" style="margin-top:14px">
     <h2>My watchlist</h2>
     <div class="add">
       <input id="symbol" placeholder="Enter NSE symbol e.g. RELIANCE" maxlength="30">
@@ -396,6 +404,38 @@ async function loadPrices(){
   status.textContent="Loaded "+data.count+" stored daily bars across "+Object.keys(by).length+" symbols.";
  }catch(e){status.textContent=e.message||"Unable to load history.";}
 }
+
+async function runAnalysis() {
+ const status=document.getElementById("analysisStatus"),root=document.getElementById("analysisResults");
+ if(!dashboardToken){status.textContent="Unlock private news first using your dashboard token.";return;}
+ status.textContent="Running server-side evidence analysis…";root.replaceChildren();
+ try {
+  const res=await fetch(API_BASE+"/api/analysis?limit=100",{headers:{"Authorization":"Bearer "+dashboardToken,"Accept":"application/json"},cache:"no-store"});
+  const data=await res.json();
+  if(res.status===401)throw new Error("Analysis access denied. Unlock with the dashboard token.");
+  if(!res.ok)throw new Error(data.error||"Analysis service unavailable.");
+  status.textContent="Analysed "+data.count+" headlines · "+data.price_bar_count+" stored price bars · NIFTY 50 benchmark "+(data.benchmark_available?"available":"unavailable")+".";
+  const caveat=document.createElement("p");caveat.className="muted";caveat.textContent=(data.limitations||[]).join(" · ");root.appendChild(caveat);
+  const ranked=[...(data.items||[])].sort((a,b)=>b.score-a.score);
+  ranked.slice(0,30).forEach(item=>{
+   const card=document.createElement("div");card.className="cluster";
+   const title=document.createElement("div");title.className="cluster-title";title.textContent=item.priority+" · "+item.score+"/100 · "+(item.mapped_symbols||[]).join(", ");
+   const headline=document.createElement("div");headline.className="news-meta";headline.textContent=item.headline||"Untitled headline";
+   const why=document.createElement("div");why.className="news-meta";why.textContent=(item.reasons||[]).join(" | ");
+   card.append(title,headline,why);
+   if(item.historical_reaction){
+    const h=item.historical_reaction,ret=h.excess_returns_pct||{};
+    const reaction=document.createElement("div");reaction.className="news-meta";
+    const show=k=>ret[String(k)]==null?"—":(ret[String(k)]>0?"+":"")+ret[String(k)].toFixed(2)+"%";
+    reaction.textContent="Observed "+h.symbol+" vs NIFTY 50 · "+h.event_date+" (baseline "+h.baseline_date+") · D0 "+show(0)+" · D1 "+show(1)+" · D3 "+show(3)+" · D5 "+show(5)+" · "+h.method;
+    card.appendChild(reaction);
+   }
+   const disclaimer=document.createElement("div");disclaimer.className="news-meta";disclaimer.textContent=item.interpretation||"Evidence triage only.";card.appendChild(disclaimer);
+   root.appendChild(card);
+  });
+  if(!ranked.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="No stored headlines available for analysis.";root.appendChild(empty);}
+ } catch(error){status.textContent=error.message||"Analysis failed.";}
+}
 function lockNews() {
   window.latestNewsItems = [];
   dashboardToken = "";
@@ -406,6 +446,7 @@ function lockNews() {
 }
 document.getElementById("loadNews").addEventListener("click", loadNews);
 document.getElementById("loadPrices").addEventListener("click", loadPrices);
+document.getElementById("runAnalysis").addEventListener("click", runAnalysis);
 document.getElementById("lockNews").addEventListener("click", lockNews);
 
 document.getElementById("symbol").addEventListener("keydown", e => {
