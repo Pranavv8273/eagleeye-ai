@@ -2,7 +2,7 @@
 
 Research only. Uses unofficial Yahoo 5-minute history, next-bar-open entries,
 conservative stop-first handling when stop and target are touched in one bar,
-and indicative Groww brokerage/statutory charges deducted; spread, slippage and market impact remain excluded.
+and indicative Groww brokerage/statutory charges plus a 2 bps per-side slippage haircut.
 """
 from __future__ import annotations
 
@@ -86,6 +86,14 @@ def simulate_exit(bars: list[dict], entry_index: int, stop: float, target: float
     return {"exit_index": last_index, "exit_price": float(bars[last_index]["close"]), "exit_reason": "session_end"}
 
 
+
+def estimate_slippage(entry: float, exit_price: float, quantity: int, basis_points: float) -> float:
+    """Adverse two-sided execution haircut on entry and exit turnover."""
+    if quantity < 0 or basis_points < 0:
+        raise ValueError("Quantity and slippage basis points must be non-negative")
+    return (entry + exit_price) * quantity * basis_points / 10000.0
+
+
 def build_candidates(symbol: str, stock_sessions: dict, nifty_sessions: dict,
                      sector_sessions: dict) -> list[dict]:
     candidates = []
@@ -136,8 +144,17 @@ def build_candidates(symbol: str, stock_sessions: dict, nifty_sessions: dict,
             pnl = (exit_price - entry) * quantity
             charges = estimate_groww_intraday_charges(entry, exit_price, quantity)
             target_charges = estimate_groww_intraday_charges(entry, signal_target, quantity)
-            expected_net_target_profit = (signal_target - entry) * quantity - target_charges["total"]
-            net_pnl = pnl - charges["total"]
+            stop_charges = estimate_groww_intraday_charges(entry, signal_stop, quantity)
+            slippage_1bps = estimate_slippage(entry, exit_price, quantity, 1.0)
+            slippage_2bps = estimate_slippage(entry, exit_price, quantity, 2.0)
+            slippage_5bps = estimate_slippage(entry, exit_price, quantity, 5.0)
+            target_slippage_2bps = estimate_slippage(entry, signal_target, quantity, 2.0)
+            stop_slippage_2bps = estimate_slippage(entry, signal_stop, quantity, 2.0)
+            expected_net_target_profit = ((signal_target - entry) * quantity
+                                          - target_charges["total"] - target_slippage_2bps)
+            net_pnl = pnl - charges["total"] - slippage_2bps
+            worst_case_stop_net_loss = ((entry - signal_stop) * quantity
+                                        + stop_charges["total"] + stop_slippage_2bps)
             candidates.append({
                 "symbol": symbol,
                 "date": day.isoformat(),
@@ -153,9 +170,16 @@ def build_candidates(symbol: str, stock_sessions: dict, nifty_sessions: dict,
                 "gross_pnl": round(pnl, 2),
                 "estimated_charges": charges,
                 "estimated_total_charges": charges["total"],
+                "estimated_slippage_1bps": round(slippage_1bps, 4),
+                "estimated_slippage_2bps": round(slippage_2bps, 4),
+                "estimated_slippage_5bps": round(slippage_5bps, 4),
+                "net_pnl_1bps": round(pnl - charges["total"] - slippage_1bps, 2),
                 "net_pnl": round(net_pnl, 2),
+                "net_pnl_5bps": round(pnl - charges["total"] - slippage_5bps, 2),
+                "worst_case_stop_net_loss": round(worst_case_stop_net_loss, 2),
                 "expected_net_target_profit": round(expected_net_target_profit, 2),
                 "cost_gate_pass": expected_net_target_profit > 0,
+                "cost_gate_slippage_assumption_bps": 2.0,
                 "gross_r_multiple": round(pnl / risk, 3) if risk > 0 else None,
                 "net_r_multiple": round(net_pnl / risk, 3) if risk > 0 else None,
                 "exit_reason": exit_result["exit_reason"],
@@ -188,6 +212,10 @@ def select_portfolio_trades(candidates: list[dict], require_cost_eligible: bool 
             seen_signal_times.add(trade["signal_time"])
             if available_at is not None and trade["entry_time"] < available_at:
                 continue
+            worst_case = float(trade.get("worst_case_stop_net_loss", 0.0))
+            # Preserve a buffer so the next planned stop does not knowingly breach the daily loss budget.
+            if daily_pnl - worst_case < -DAILY_LOSS_LIMIT:
+                continue
             selected.append(trade)
             daily_pnl += trade["net_pnl"]
             trades += 1
@@ -202,6 +230,7 @@ def metrics(trades: list[dict]) -> dict:
     gross = [float(row["gross_pnl"]) for row in trades]
     net = [float(row["net_pnl"]) for row in trades]
     charges = [float(row["estimated_total_charges"]) for row in trades]
+    slippage = [float(row.get("estimated_slippage_2bps", 0.0)) for row in trades]
     wins = [value for value in net if value > 0]
     losses = [value for value in net if value < 0]
     equity = 0.0
@@ -221,6 +250,7 @@ def metrics(trades: list[dict]) -> dict:
         "win_rate_pct": round(len(wins) / len(trades) * 100, 2),
         "gross_pnl_inr": round(sum(gross), 2),
         "estimated_charges_inr": round(sum(charges), 2),
+        "estimated_slippage_2bps_inr": round(sum(slippage), 2),
         "net_pnl_inr": round(sum(net), 2),
         "average_gross_pnl_per_trade_inr": round(mean(gross), 2),
         "average_net_pnl_per_trade_inr": round(mean(net), 2),
@@ -299,11 +329,13 @@ def main() -> None:
             "intrabar_ambiguity": "If stop and target are both touched in one candle, stop is assumed first",
             "portfolio": "One open position at a time; maximum two trades/day; stop new trades at -₹20 realised daily net P&L",
             "sizing": "₹1,000 capital; ₹10 planned risk/trade",
-            "costs": "Indicative Groww standard-balance NSE intraday brokerage and statutory charges are estimated; UPI-mandate pricing may differ; spread, slippage and market impact remain excluded",
-            "cost_gate": "A setup is blocked when the gross 2R target reward does not exceed estimated round-trip charges",
+            "costs": "Indicative Groww standard-balance NSE intraday brokerage and statutory charges plus a 2 bps per-side slippage haircut are deducted; UPI-mandate pricing may differ; spread and market impact remain unmodelled",
+            "slippage_sensitivity": "Each trade also records 1 bps and 5 bps per-side execution-cost scenarios; the 2 bps scenario is used for net P&L and selection",
+            "cost_gate": "A setup is blocked when the 2R target reward does not exceed estimated round-trip charges plus 2 bps per-side slippage",
+            "daily_loss_guard": "Before selecting a trade, block it if its planned stop plus estimated charges and 2 bps slippage would push realised daily net P&L below -₹20; gaps can still exceed this limit",
             "data": "Unofficial Yahoo 5-minute history; incomplete or delayed data may distort results"
         },
-        "warning": "Historical paper backtest only. No predictive probability or profit guarantee. Estimated Groww standard NSE intraday charges are deducted, but spread, slippage and market impact remain excluded. The estimate may differ from the contract note. Multiple-testing and data-source risks remain.",
+        "warning": "Historical paper backtest only. No predictive probability or profit guarantee. Net P&L includes indicative Groww charges and an assumed 2 bps per-side slippage haircut; actual spread, slippage and market impact can be worse. The estimate may differ from the contract note. Multiple-testing and data-source risks remain.",
         "errors": errors,
     }, indent=2) + "\n")
 
