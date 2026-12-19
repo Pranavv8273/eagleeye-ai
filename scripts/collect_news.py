@@ -26,8 +26,8 @@ from news_intelligence import NSE_EQUITY_MASTER_URLS, NSE_NIFTY500_URLS, enrich,
 EAGLEEYE_API_URL = "https://eagleeye-api.pranavkangude07.workers.dev"
 USER_AGENT = "EagleEyeAI-NewsCollector/1.0 (+personal research)"
 REQUEST_TIMEOUT = 20
-BATCH_SIZE = 80
-MAX_ITEMS_PER_RUN = 80
+BATCH_SIZE = 60
+MAX_ITEMS_PER_RUN = 60
 MAX_ITEMS_PER_FEED = 60
 
 # Official feeds first, followed by publishers that provide RSS for personal,
