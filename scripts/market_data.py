@@ -193,12 +193,20 @@ def main() -> None:
     if len(successes) < 2:
         raise RuntimeError("No company price history could be collected")
     totals = {"received": 0, "upserted": 0}
+    quota_exhausted = False
     for offset in range(0, len(all_bars), BATCH_SIZE):
-        result = post_price_batch(all_bars[offset:offset + BATCH_SIZE], token)
+        try:
+            result = post_price_batch(all_bars[offset:offset + BATCH_SIZE], token)
+        except RuntimeError as exc:
+            if "exceeded D1's free tier daily row write limit" in str(exc):
+                log.warning("Cloudflare D1 free-tier daily write quota reached; remaining price batches deferred.")
+                quota_exhausted = True
+                break
+            raise
         for key in totals:
             totals[key] += int(result.get(key, 0))
-    log.info("Price collection complete: symbols=%s bars=%s upserted=%s",
-             len(successes), totals["received"], totals["upserted"])
+    log.info("Price collection complete: symbols=%s bars_received=%s upserted=%s quota_exhausted=%s",
+             len(successes), totals["received"], totals["upserted"], quota_exhausted)
 
 
 if __name__ == "__main__":
