@@ -4,7 +4,7 @@ import json
 from collections import defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
-from statistics import mean, median
+from statistics import mean, median, stdev
 from zoneinfo import ZoneInfo
 from historical_intraday_data import fetch_historical_intraday_candles
 
@@ -98,12 +98,29 @@ def summarize_groups(observations: list[dict], key: str, cutoff: str) -> list[di
         train=[x["forward_3bar_return_pct"] for x in eligible if x[key]==group and x["date"]<cutoff]
         test=[x["forward_3bar_return_pct"] for x in eligible if x[key]==group and x["date"]>=cutoff]
         if not train and not test: continue
-        row={key:group,"train_n":len(train),"test_n":len(test),"test_sample_quality":"LOW" if len(test)<30 else "INITIAL"}
+        train_by_day=defaultdict(list)
+        test_by_day=defaultdict(list)
+        for item in eligible:
+            if item[key]==group:
+                target=train_by_day if item["date"]<cutoff else test_by_day
+                target[item["date"]].append(item["forward_3bar_return_pct"])
+        train_session_means=[mean(values) for values in train_by_day.values()]
+        test_session_means=[mean(values) for values in test_by_day.values()]
+        row={key:group,"train_n":len(train),"test_n":len(test),
+             "train_sessions_n":len(train_session_means),"test_sessions_n":len(test_session_means),
+             "test_sample_quality":"LOW" if len(test)<30 or len(test_session_means)<5 else "INITIAL"}
         for name,vals in (("train",train),("test",test)):
             if vals:
                 row[name+"_mean_pct"]=round(mean(vals),4)
                 row[name+"_median_pct"]=round(median(vals),4)
                 row[name+"_positive_rate_pct"]=round(sum(v>0 for v in vals)/len(vals)*100,2)
+        if test_session_means:
+            row["test_session_mean_pct"]=round(mean(test_session_means),4)
+        if len(test_session_means)>=2:
+            session_mean=mean(test_session_means)
+            margin=1.96*stdev(test_session_means)/(len(test_session_means)**0.5)
+            row["test_session_ci95_low_pct"]=round(session_mean-margin,4)
+            row["test_session_ci95_high_pct"]=round(session_mean+margin,4)
         output.append(row)
     return output
 
@@ -131,6 +148,6 @@ def main():
             all_results.append({"symbol":symbol,"provider":"Yahoo Finance unofficial; not exchange-licensed","candles":len(candles),"observations":len(obs),"research":summarize(obs)})
         except Exception as exc:
             all_results.append({"symbol":symbol,"provider":"Yahoo Finance unofficial; not exchange-licensed","error":type(exc).__name__,"research":{"status":"UNAVAILABLE","patterns":[],"contextual_patterns":[]}})
-    OUTPUT.write_text(json.dumps({"generated_at":datetime.now(IST).isoformat(),"mode":"HISTORICAL_CANDLE_CONTEXT_RESEARCH","warning":"Descriptive historical cohorts, not predictive probabilities. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.","results":all_results},indent=2)+"\n")
+    OUTPUT.write_text(json.dumps({"generated_at":datetime.now(IST).isoformat(),"mode":"HISTORICAL_CANDLE_CONTEXT_RESEARCH","warning":"Descriptive historical cohorts, not predictive probabilities. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Confidence intervals use session-level mean returns to reduce within-session dependence; they are approximate, not formal proof. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.","results":all_results},indent=2)+"\n")
 
 if __name__=="__main__": main()
