@@ -1,4 +1,4 @@
-"""Candle-pattern cohort research with chronological holdout; not a trading signal."""
+"""Candle-pattern and market-context cohort research; never a trading signal."""
 from __future__ import annotations
 import json
 from collections import defaultdict
@@ -35,6 +35,28 @@ def classify_candle(prev: dict | None, bar: dict, prior_bars: list[dict]) -> lis
     return list(dict.fromkeys(labels))
 
 
+def ema(values: list[float], period: int) -> float:
+    alpha=2/(period+1)
+    result=values[0]
+    for value in values[1:]:
+        result=alpha*value+(1-alpha)*result
+    return result
+
+
+def market_context(day_items: list[tuple], index: int) -> str:
+    bars=[x[1] for x in day_items[:index+1]]
+    closes=[float(x["close"]) for x in bars]
+    trend="trend_up" if len(closes)>=20 and ema(closes[-20:],9)>ema(closes[-20:],20) else "trend_down"
+    volume=float(bars[-1]["volume"])
+    prior_volumes=[float(x["volume"]) for x in bars[-21:-1]]
+    avg_volume=mean(prior_volumes) if prior_volumes else 0
+    relative="relvol_high" if avg_volume>0 and volume/avg_volume>=1.5 else "relvol_normal"
+    total_volume=sum(float(x["volume"]) for x in bars)
+    vwap=(sum(((float(x["high"])+float(x["low"])+float(x["close"]))/3)*float(x["volume"]) for x in bars)/total_volume) if total_volume>0 else closes[-1]
+    vwap_side="above_vwap" if closes[-1]>vwap else "below_vwap"
+    return "|".join((trend,vwap_side,relative))
+
+
 def build_observations(candles: list[dict], symbol: str) -> list[dict]:
     parsed=[]
     for row in candles:
@@ -53,10 +75,9 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
             by_day[stamp.date()].append((stamp,bar))
     observations=[]
     for day,items in sorted(by_day.items()):
-        for i in range(5,len(items)-HORIZON):
+        for i in range(20,len(items)-HORIZON):
             stamp,bar=items[i]
             future=items[i+HORIZON]
-            # Never bridge overnight, missing bars, or a malformed time sequence.
             if any((items[j+1][0]-items[j][0])!=timedelta(minutes=5) for j in range(i,i+HORIZON)):
                 continue
             if future[0].date()!=day or bar["close"]<=0: continue
@@ -64,30 +85,38 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
             labels=classify_candle(prev,bar,[x[1] for x in items[max(0,i-5):i]])
             if not labels: continue
             ret=(future[1]["close"]/bar["close"]-1)*100
+            context=market_context(items,i)
             for label in labels:
-                observations.append({"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"pattern":label,"forward_3bar_return_pct":ret})
+                observations.append({"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"pattern":label,"context":context,"forward_3bar_return_pct":ret})
     return observations
 
 
-def summarize(observations: list[dict]) -> dict:
-    days=sorted({x["date"] for x in observations})
-    if len(days)<5:
-        return {"status":"INSUFFICIENT_HISTORY","sessions":len(days),"patterns":[]}
-    split=max(1,min(len(days)-1,int(len(days)*0.7)))
-    cutoff=days[split]
+def summarize_groups(observations: list[dict], key: str, cutoff: str) -> list[dict]:
     output=[]
-    for pattern in sorted({x["pattern"] for x in observations}):
-        train=[x["forward_3bar_return_pct"] for x in observations if x["pattern"]==pattern and x["date"]<cutoff]
-        test=[x["forward_3bar_return_pct"] for x in observations if x["pattern"]==pattern and x["date"]>=cutoff]
+    for group in sorted({x[key] for x in observations}):
+        train=[x["forward_3bar_return_pct"] for x in observations if x[key]==group and x["date"]<cutoff]
+        test=[x["forward_3bar_return_pct"] for x in observations if x[key]==group and x["date"]>=cutoff]
         if not train and not test: continue
-        row={"pattern":pattern,"train_n":len(train),"test_n":len(test)}
+        row={key:group,"train_n":len(train),"test_n":len(test),"test_sample_quality":"LOW" if len(test)<30 else "INITIAL"}
         for name,vals in (("train",train),("test",test)):
             if vals:
                 row[name+"_mean_pct"]=round(mean(vals),4)
                 row[name+"_median_pct"]=round(median(vals),4)
                 row[name+"_positive_rate_pct"]=round(sum(v>0 for v in vals)/len(vals)*100,2)
         output.append(row)
-    return {"status":"RESEARCH_ONLY","sessions":len(days),"train_through":days[split-1],"test_from":cutoff,"horizon":"next 3 consecutive 5-minute candles","patterns":output}
+    return output
+
+
+def summarize(observations: list[dict]) -> dict:
+    days=sorted({x["date"] for x in observations})
+    if len(days)<5:
+        return {"status":"INSUFFICIENT_HISTORY","sessions":len(days),"patterns":[],"contextual_patterns":[]}
+    split=max(1,min(len(days)-1,int(len(days)*0.7)))
+    cutoff=days[split]
+    return {"status":"RESEARCH_ONLY","sessions":len(days),"train_through":days[split-1],"test_from":cutoff,
+            "horizon":"next 3 consecutive 5-minute candles",
+            "patterns":summarize_groups(observations,"pattern",cutoff),
+            "contextual_patterns":summarize_groups(observations,"context",cutoff)}
 
 
 def main():
@@ -100,7 +129,7 @@ def main():
             obs=build_observations(candles,symbol)
             all_results.append({"symbol":symbol,"provider":"Yahoo Finance unofficial; not exchange-licensed","candles":len(candles),"observations":len(obs),"research":summarize(obs)})
         except Exception as exc:
-            all_results.append({"symbol":symbol,"provider":"Yahoo Finance unofficial; not exchange-licensed","error":type(exc).__name__,"research":{"status":"UNAVAILABLE","patterns":[]}})
-    OUTPUT.write_text(json.dumps({"generated_at":datetime.now(IST).isoformat(),"mode":"HISTORICAL_CANDLE_RESEARCH","warning":"Descriptive historical cohorts, not predictive probabilities. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact.","results":all_results},indent=2)+"\n")
+            all_results.append({"symbol":symbol,"provider":"Yahoo Finance unofficial; not exchange-licensed","error":type(exc).__name__,"research":{"status":"UNAVAILABLE","patterns":[],"contextual_patterns":[]}})
+    OUTPUT.write_text(json.dumps({"generated_at":datetime.now(IST).isoformat(),"mode":"HISTORICAL_CANDLE_CONTEXT_RESEARCH","warning":"Descriptive historical cohorts, not predictive probabilities. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.","results":all_results},indent=2)+"\\n")
 
 if __name__=="__main__": main()
