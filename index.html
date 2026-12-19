@@ -310,6 +310,16 @@ async function loadCandleResearch() {
  try {
   const report=await fetchDataSnapshot("intraday-research.json");
   status.textContent="Generated: "+new Date(report.generated_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" · Historical 5-minute data · "+(report.results||[]).length+" symbols";
+  const patternRows=(report.results||[]).flatMap(item=>(item.research?.patterns||[]).map(pattern=>({...pattern,symbol:item.symbol})));
+  const significant=patternRows.filter(pattern=>pattern.test_sign_fdr_q_value!=null&&Number(pattern.test_sign_fdr_q_value)<0.05&&pattern.test_paired_excess_mean_pct!=null&&Number.isFinite(Number(pattern.test_paired_excess_mean_pct)));
+  if(significant.length){
+   const sameDirection=significant.filter(pattern=>Math.sign(Number(pattern.train_paired_excess_mean_pct||0))===Math.sign(Number(pattern.test_paired_excess_mean_pct))).length;
+   const magnitudes=significant.map(pattern=>Math.abs(Number(pattern.test_paired_excess_mean_pct)));
+   const minimum=Math.min(...magnitudes),maximum=Math.max(...magnitudes);
+   const economics=document.createElement("p");economics.className="muted";
+   economics.textContent="Research screen: "+significant.length+"/"+patternRows.length+" pattern cohorts pass holdout BH-FDR q<0.05; "+sameDirection+"/"+significant.length+" keep the same direction in train and holdout. Paired excess magnitude: "+minimum.toFixed(3)+"–"+maximum.toFixed(3)+"% (about ₹"+(minimum*10).toFixed(2)+"–₹"+(maximum*10).toFixed(2)+" per ₹1,000 notional before costs). Historical association only—not a forecast or executable signal; fees, spread and slippage can overwhelm it.";
+   root.appendChild(economics);
+  }
   if(report.multiple_testing){const correction=document.createElement("p");correction.className="muted";correction.textContent=report.multiple_testing;root.appendChild(correction);}
   (report.results||[]).forEach(item=>{
    const card=document.createElement("div");card.className="news-item";
