@@ -1,6 +1,11 @@
 name: EagleEye Intraday Paper Monitor
 
 on:
+  push:
+    paths:
+      - "scripts/**"
+      - "config/**"
+      - ".github/workflows/intraday-paper-monitor.yml"
   schedule:
     - cron: "*/5 3-10 * * 1-5"
   workflow_dispatch:
