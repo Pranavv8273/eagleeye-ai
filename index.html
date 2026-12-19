@@ -273,6 +273,8 @@ async function fetchDataSnapshot(filename) {
 }
 
 const PAPER_JOURNAL_KEY = "eagleeye_manual_groww_journal_v1";
+const PAPER_DAILY_LOSS_LIMIT = 20;
+const PAPER_MAX_TRADES_PER_DAY = 2;
 
 function paperJournalDateKey() {
  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
@@ -303,8 +305,8 @@ function getTodayPaperRiskState() {
  const net=closed.reduce((total,entry)=>total+Number(entry.net_pnl||0),0);
  let blockedReason=null;
  if(open.length)blockedReason="A trade is still open ("+open[0].symbol+"); close or cancel its journal mark before another entry.";
- else if(entries.length>=2)blockedReason="The two-trade daily limit has been reached.";
- else if(net<=-20)blockedReason="The local journal has reached the ₹20 daily net-loss limit.";
+ else if(entries.length>=PAPER_MAX_TRADES_PER_DAY)blockedReason="The "+PAPER_MAX_TRADES_PER_DAY+"-trade daily limit has been reached.";
+ else if(net<=-PAPER_DAILY_LOSS_LIMIT)blockedReason="The local journal has reached the ₹"+PAPER_DAILY_LOSS_LIMIT+" daily net-loss limit.";
  return {date,entries,open,closed,net,count:entries.length,blockedReason};
 }
 function renderPaperJournal() {
@@ -312,7 +314,7 @@ function renderPaperJournal() {
  const root=document.getElementById("paperJournalEntries");
  if(!summary||!root)return;
  const state=getTodayPaperRiskState();
- summary.textContent="Today "+state.date+" · "+state.count+"/2 trades recorded · Closed-trade net P&L ₹"+state.net.toFixed(2)+" · "+(state.blockedReason?"UI GATE: "+state.blockedReason:"UI gate: available, subject to fresh signal and market filters.");
+ summary.textContent="Today "+state.date+" · "+state.count+"/"+PAPER_MAX_TRADES_PER_DAY+" trades recorded · Closed-trade net P&L ₹"+state.net.toFixed(2)+" · "+(state.blockedReason?"UI GATE: "+state.blockedReason:"UI gate: available, subject to fresh signal and market filters.");
  root.replaceChildren();
  state.entries.slice().reverse().forEach(entry=>{
   const line=document.createElement("p");line.className="muted";
@@ -377,7 +379,7 @@ async function loadPaperMonitor() {
       const staleCandidate = candidate && staleCandle;
       const plannedRisk = Number(item.planned_risk ?? 10);
       const worstCaseStopLoss = Number(item.worst_case_stop_net_loss ?? (plannedRisk + Number(item.estimated_stop_round_trip_costs ?? item.estimated_round_trip_costs ?? 0) + Number(item.estimated_stop_slippage_2bps ?? item.estimated_slippage_2bps ?? 0)));
-      const projectedLossBlock = candidate && Number.isFinite(worstCaseStopLoss) && journalState.net - worstCaseStopLoss < -20;
+      const projectedLossBlock = candidate && Number.isFinite(worstCaseStopLoss) && journalState.net - worstCaseStopLoss < -PAPER_DAILY_LOSS_LIMIT;
       const riskBlocked = candidate && (!!journalState.blockedReason || projectedLossBlock);
       const forcedWait = staleScan || staleCandidate || riskBlocked;
       const decision = forcedWait ? "WAIT" : (item.decision || "WAIT");
