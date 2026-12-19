@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: eagleeye-candle-research
+  group: eagleeye-candle-research-v2
   cancel-in-progress: true
 
 jobs:
