@@ -14,6 +14,8 @@ def candidate(signal, entry, exit_time, pnl, strength=0.1):
         "gross_pnl": pnl,
         "net_pnl": pnl,
         "estimated_total_charges": 0.0,
+        "estimated_slippage_2bps": 0.0,
+        "worst_case_stop_net_loss": 0.0,
         "cost_gate_pass": True,
         "r_multiple": pnl / 10,
         "net_r_multiple": pnl / 10,
@@ -71,6 +73,19 @@ class StrategyBacktestTests(unittest.TestCase):
         selected = select_portfolio_trades(trades)
         self.assertEqual(len(selected), 2)
         self.assertEqual(sum(x["gross_pnl"] for x in selected),-20)
+
+
+    def test_two_sided_slippage_haircut_scales_with_turnover(self):
+        from strategy_backtest import estimate_slippage
+        self.assertAlmostEqual(estimate_slippage(100, 101, 2, 2), 0.0804)
+
+    def test_daily_loss_guard_blocks_trade_whose_planned_stop_breaks_budget(self):
+        first = candidate("09:30", "09:35", "09:45", -12)
+        first["worst_case_stop_net_loss"] = 9
+        second = candidate("09:45", "09:50", "10:00", 5)
+        second["worst_case_stop_net_loss"] = 9
+        selected = select_portfolio_trades([first, second])
+        self.assertEqual(len(selected), 1)
 
     def test_metrics_report_gross_performance_and_drawdown(self):
         result = metrics([
