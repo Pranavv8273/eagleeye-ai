@@ -369,6 +369,14 @@ async function loadStrategyBacktest() {
    const note=document.createElement("p");note.className="muted";note.textContent="RAW HOLDOUT NET RESULT IS NON-POSITIVE after estimated Groww charges and an assumed 2 bps per-side slippage haircut; actual spread and market impact remain unmodelled. The rule set has not demonstrated an edge.";
    root.appendChild(note);
   }
+  if(Array.isArray(report.raw_trades)&&report.raw_trades.length){
+   const heading=document.createElement("strong");heading.textContent="Raw signals blocked by cost gate · diagnostic only";root.appendChild(heading);
+   report.raw_trades.slice(-10).reverse().forEach(trade=>{
+    const line=document.createElement("p");line.className="muted";
+    line.textContent=trade.symbol+" · "+trade.signal_time+" · Gross outcome "+formatMoney(trade.gross_pnl)+" · Est. charges "+formatMoney(trade.estimated_total_charges)+" · 2 bps slippage "+formatMoney(trade.estimated_slippage_2bps)+" · Net outcome "+formatMoney(trade.net_pnl)+" · Expected net 2R target "+formatMoney(trade.expected_net_target_profit);
+    root.appendChild(line);
+   });
+  }
   if(Array.isArray(report.trades)&&report.trades.length){
    const heading=document.createElement("strong");heading.textContent="Recent simulated trades";root.appendChild(heading);
    report.trades.slice(-10).reverse().forEach(trade=>{
