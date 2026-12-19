@@ -353,6 +353,7 @@ def main() -> None:
         "train": metrics(train),
         "test": metrics(test),
         "slippage_sensitivity": slippage_sensitivity(candidates, cutoff),
+        "raw_trades": raw_selected[-100:],
         "trades": selected[-100:],
         "assumptions": {
             "signal": "Existing EagleEye long-only rule engine; no parameter fitting",
