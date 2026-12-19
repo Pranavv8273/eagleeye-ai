@@ -142,4 +142,26 @@ class CandleResearchTests(unittest.TestCase):
         self.assertEqual(result["candle_structures"][0]["candle_structure"],"bullish_control_close")
         self.assertEqual(result["candle_structures"][0]["test_n"],3)
 
+
+    def test_historical_research_discards_non_finite_candles(self):
+        from datetime import datetime, timedelta
+        rows=[]
+        start=datetime.fromisoformat("2026-12-01T09:15:00+05:30")
+        for i in range(25):
+            stamp=start+timedelta(minutes=5*i)
+            rows.append({"timestamp":stamp.isoformat(),"open":100,"high":101,"low":99,"close":100.01,"volume":100})
+        rows[10]["close"]=float("nan")
+        obs=build_observations(rows,"TEST")
+        self.assertFalse([x for x in obs if x["pattern"]=="__baseline__"])
+
+    def test_historical_research_rejects_timezone_naive_timestamps(self):
+        from datetime import datetime, timedelta
+        rows=[]
+        start=datetime(2026,12,1,9,15)
+        for i in range(25):
+            stamp=start+timedelta(minutes=5*i)
+            rows.append({"timestamp":stamp.isoformat(),"open":100,"high":101,"low":99,"close":100.01,"volume":100})
+        obs=build_observations(rows,"TEST")
+        self.assertFalse(obs)
+
 if __name__=="__main__": unittest.main()
