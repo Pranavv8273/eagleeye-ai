@@ -5,7 +5,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
 from statistics import mean, median, stdev
-from math import isfinite
+from math import isfinite, comb
 from zoneinfo import ZoneInfo
 from historical_intraday_data import fetch_historical_intraday_candles
 
@@ -155,6 +155,35 @@ def summarize_groups(observations: list[dict], key: str, cutoff: str) -> list[di
     return output
 
 
+def sign_test_p_value(differences: list[float]) -> float | None:
+    nonzero=[value for value in differences if abs(value)>1e-12]
+    n=len(nonzero)
+    if n==0:
+        return None
+    positives=sum(value>0 for value in nonzero)
+    tail=min(positives,n-positives)
+    probability=sum(comb(n,k) for k in range(tail+1))/(2**n)
+    return min(1.0,2*probability)
+
+
+def apply_benjamini_hochberg(result_rows: list[dict]) -> None:
+    """Apply BH correction across all stock x candle-pattern holdout hypotheses."""
+    hypotheses=[]
+    for result in result_rows:
+        research=result.get("research",{})
+        for row in research.get("patterns",[]):
+            p=row.get("test_sign_p_value")
+            if p is not None:
+                hypotheses.append((p,row))
+    hypotheses.sort(key=lambda item:item[0])
+    total=len(hypotheses)
+    running=1.0
+    for rank in range(total,0,-1):
+        p,row=hypotheses[rank-1]
+        running=min(running,p*total/rank)
+        row["test_sign_fdr_q_value"]=round(min(1.0,running),6)
+
+
 def add_paired_baseline(rows: list[dict], group_key: str, pattern_rows: list[dict],
                        baseline_rows: list[dict], cutoff: str) -> None:
     for split_name, is_train in (("train", True), ("test", False)):
@@ -186,6 +215,11 @@ def add_paired_baseline(rows: list[dict], group_key: str, pattern_rows: list[dic
                     for day,values in pattern_by_day.items() if baseline_by_day.get(day)
                 ]
             row[split_name+"_paired_excess_sessions_n"]=len(paired_differences)
+            if split_name=="test":
+                nonzero=[value for value in paired_differences if abs(value)>1e-12]
+                row["test_paired_positive_sessions_n"]=sum(value>0 for value in nonzero)
+                row["test_paired_negative_sessions_n"]=sum(value<0 for value in nonzero)
+                row["test_sign_p_value"]=round(sign_test_p_value(paired_differences),6) if nonzero else None
             if paired_differences:
                 row[split_name+"_paired_excess_mean_pct"]=round(mean(paired_differences),4)
             if split_name=="test" and len(paired_differences)>=2:
@@ -235,6 +269,7 @@ def main():
             all_results.append({"symbol":symbol,"provider":"Yahoo Finance unofficial; not exchange-licensed","candles":len(candles),"observations":sum(1 for row in obs if row.get("pattern")!="__baseline__"),"baseline_observations":sum(1 for row in obs if row.get("pattern")=="__baseline__"),"research":summarize(obs)})
         except Exception as exc:
             all_results.append({"symbol":symbol,"provider":"Yahoo Finance unofficial; not exchange-licensed","error":type(exc).__name__,"research":{"status":"UNAVAILABLE","patterns":[],"contextual_patterns":[]}})
-    OUTPUT.write_text(json.dumps({"generated_at":datetime.now(IST).isoformat(),"mode":"HISTORICAL_CANDLE_CONTEXT_RESEARCH","warning":"Descriptive historical cohorts, not predictive probabilities. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Approximate 95% intervals use session-level means and a small-sample t critical value to reduce within-session dependence. Paired excess compares pattern returns with unconditional baseline returns matched within the same session and 30-minute time-of-day bucket when available. These are not formal proof. Many patterns and contexts are tested, so multiple-comparison bias is possible. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.","results":all_results},indent=2)+"\n")
+    apply_benjamini_hochberg(all_results)
+    OUTPUT.write_text(json.dumps({"generated_at":datetime.now(IST).isoformat(),"mode":"HISTORICAL_CANDLE_CONTEXT_RESEARCH","multiple_testing":"Exact two-sided session-level sign tests; Benjamini-Hochberg FDR applied across all available stock x candle-pattern holdout tests. Screening correction, not proof of predictability.","warning":"Descriptive historical cohorts, not predictive probabilities. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Approximate 95% intervals use session-level means and a small-sample t critical value to reduce within-session dependence. Paired excess compares pattern returns with unconditional baseline returns matched within the same session and 30-minute time-of-day bucket when available. These are not formal proof. Many patterns and contexts are tested, so multiple-comparison bias is possible. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.","results":all_results},indent=2)+"\n")
 
 if __name__=="__main__": main()
