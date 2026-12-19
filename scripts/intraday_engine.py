@@ -79,7 +79,8 @@ def evaluate_market_regime(candles: list[dict], now: str | datetime) -> dict:
         return {"regime": "UNAVAILABLE", "reason": "NIFTY benchmark data is malformed."}
 
 def evaluate_intraday(candles: list[dict], now: str | datetime,
-                      realised_pnl: float = 0.0, trades_taken: int = 0) -> dict:
+                      realised_pnl: float = 0.0, trades_taken: int = 0,
+                      market_context: dict | None = None) -> dict:
     """Evaluate the latest session using a strict breakout + trend + VWAP filter.
 
     Candle schema: timestamp (ISO-8601 with offset), open, high, low, close, volume.
