@@ -171,7 +171,7 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
   <section class="card" id="paperMonitorCard">
     <h2>Automated intraday paper monitor</h2>
     <div class="status">● SCHEDULED · UNOFFICIAL DATA · PAPER ONLY</div>
-    <p class="muted">Latest published scan from GitHub Actions. Scheduled jobs may be delayed; this is not a live feed. WAIT is the default when data is missing, stale or filters fail. Groww executions and realised P&L are not connected, so daily trade/loss limits are not enforced.</p>
+    <p class="muted">Latest published scan from GitHub Actions. Scheduled jobs may be delayed; this is not a live feed. WAIT is the default when data is missing, stale or filters fail. New entries stop at 15:10 IST; the backtest squares off by 15:15 to stay ahead of Groww's 15:20 auto-square-off fee. Groww executions and realised P&L are not connected, so daily trade/loss limits are not enforced.</p>
     <div class="action-row"><button id="refreshPaperMonitor" type="button">Refresh paper monitor</button></div>
     <p id="paperMonitorStatus" class="muted" role="status">Loading latest paper scan…</p>
     <div id="paperMonitorResults"></div>
