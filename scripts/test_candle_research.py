@@ -51,4 +51,16 @@ class CandleResearchTests(unittest.TestCase):
         self.assertEqual(result["contextual_patterns"][0]["pattern_context"],"hammer|trend_up|above_vwap|relvol_high")
         self.assertEqual(result["contextual_patterns"][0]["test_n"],3)
 
+    def test_summary_reports_session_clustered_uncertainty(self):
+        obs=[]
+        for day in range(1,11):
+            for event in range(4):
+                obs.append({"date":f"2026-12-{day:02d}","pattern":"hammer",
+                            "forward_3bar_return_pct":float(day-5)+event*0.01})
+        row=summarize(obs)["patterns"][0]
+        self.assertEqual(row["test_sessions_n"],3)
+        self.assertIn("test_session_ci95_low_pct",row)
+        self.assertIn("test_session_ci95_high_pct",row)
+        self.assertLess(row["test_session_ci95_low_pct"],row["test_session_ci95_high_pct"])
+
 if __name__=="__main__": unittest.main()
