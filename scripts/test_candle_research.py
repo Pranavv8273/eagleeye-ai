@@ -86,4 +86,16 @@ class CandleResearchTests(unittest.TestCase):
         self.assertEqual(result["unconditional_baseline"]["test_mean_pct"],0.0)
         self.assertEqual(result["patterns"][0]["test_excess_vs_baseline_pct"],4.0)
 
+
+    def test_context_is_rejected_when_recent_history_has_a_gap(self):
+        from datetime import datetime, timedelta
+        rows=[]
+        start=datetime.fromisoformat("2026-12-01T09:15:00+05:30")
+        for i in range(25):
+            stamp=start+timedelta(minutes=5*i)
+            rows.append({"timestamp":stamp.isoformat(),"open":100,"high":101,"low":99,"close":100.01,"volume":100})
+        del rows[10]
+        obs=build_observations(rows,"TEST")
+        self.assertFalse([x for x in obs if x["pattern"]=="__baseline__"])
+
 if __name__=="__main__": unittest.main()
