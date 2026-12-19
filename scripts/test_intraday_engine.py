@@ -1,7 +1,11 @@
 """Unit tests for the rule-based intraday engine."""
 import unittest
 from datetime import datetime, timedelta
-from intraday_engine import evaluate_intraday
+from intraday_engine import evaluate_intraday, evaluate_market_regime
+
+
+def bullish_context():
+    return {"regime": "BULLISH", "timestamp": "2026-12-19T11:40:00+05:30"}
 
 
 def sample_candles():
@@ -20,7 +24,7 @@ def sample_candles():
 
 class IntradayEngineTests(unittest.TestCase):
     def test_emits_candidate_only_when_all_filters_pass(self):
-        result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30")
+        result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30", market_context=bullish_context())
         self.assertEqual(result["decision"], "LONG_CANDIDATE")
         self.assertTrue(result["signal_valid"])
         self.assertIsNone(result["probability"])
@@ -46,7 +50,7 @@ class IntradayEngineTests(unittest.TestCase):
     def test_zero_volume_historical_bar_does_not_invalidate_entire_session(self):
         candles = sample_candles()
         candles[5]["volume"] = 0
-        result = evaluate_intraday(candles, "2026-12-19T11:45:00+05:30")
+        result = evaluate_intraday(candles, "2026-12-19T11:45:00+05:30", market_context=bullish_context())
         self.assertEqual(result["decision"], "LONG_CANDIDATE")
 
     def test_zero_volume_latest_bar_is_rejected(self):
@@ -71,6 +75,24 @@ class IntradayEngineTests(unittest.TestCase):
         result = evaluate_intraday(candles, "2026-12-19T11:45:00+05:30")
         self.assertEqual(result["decision"], "WAIT")
         self.assertIn("fresh 15-minute opening-range breakout", result["reason"])
+
+    def test_bearish_market_regime_blocks_long_candidate(self):
+        result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30",
+                                   market_context={"regime": "BEARISH", "timestamp": "2026-12-19T11:40:00+05:30"})
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("BEARISH", result["reason"])
+
+    def test_missing_market_context_blocks_long_candidate(self):
+        result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30")
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("UNAVAILABLE", result["reason"])
+
+    def test_nifty_regime_requires_fresh_current_session_candles(self):
+        rows = sample_candles()
+        result = evaluate_market_regime(rows, "2026-12-19T11:45:00+05:30")
+        self.assertEqual(result["regime"], "BULLISH")
+        stale = evaluate_market_regime(rows, "2026-12-19T12:00:00+05:30")
+        self.assertEqual(stale["regime"], "UNAVAILABLE")
 
 
 if __name__ == "__main__":
