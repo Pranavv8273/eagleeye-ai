@@ -136,7 +136,7 @@ def collection_symbols(token: str) -> list[str]:
     still use the authenticated EAGLEEYE_TOKEN endpoint.
     """
     try:
-        symbols = collection_symbols(token)
+        symbols = fetch_recent_news_symbols(token)
         if len(symbols) > 1:
             log.info("Using %s symbols selected from recent news", len(symbols))
             return symbols
@@ -174,7 +174,7 @@ def main() -> None:
     token = os.environ.get("EAGLEEYE_TOKEN", "").strip()
     if not token:
         raise RuntimeError("Missing EAGLEEYE_TOKEN GitHub Actions secret")
-    symbols = fetch_recent_news_symbols(token)
+    symbols = collection_symbols(token)
     retrieved_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     all_bars = []
     successes = []
