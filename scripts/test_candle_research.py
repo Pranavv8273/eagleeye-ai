@@ -1,5 +1,5 @@
 import unittest
-from candle_research import classify_candle, build_observations, summarize
+from candle_research import classify_candle, build_observations, summarize, market_context
 
 class CandleResearchTests(unittest.TestCase):
     def test_doji_classification(self):
@@ -29,5 +29,25 @@ class CandleResearchTests(unittest.TestCase):
         self.assertLess(result["train_through"],result["test_from"])
         self.assertEqual(result["patterns"][0]["train_n"],7)
         self.assertEqual(result["patterns"][0]["test_n"],3)
+
+    def test_context_labels_include_trend_vwap_and_relative_volume(self):
+        from datetime import datetime, timedelta
+        rows=[]
+        start=datetime.fromisoformat("2026-12-01T09:15:00+05:30")
+        for i in range(25):
+            price=100+i*0.2
+            rows.append((start+timedelta(minutes=5*i),{"open":price-0.05,"high":price+0.1,"low":price-0.1,"close":price,"volume":100}))
+        context=market_context(rows,24)
+        self.assertIn("trend_up",context)
+        self.assertIn("above_vwap",context)
+        self.assertIn("relvol_normal",context)
+
+    def test_contextual_groups_are_kept_separate_from_pattern_groups(self):
+        obs=[]
+        for day in range(1,11):
+            obs.append({"date":f"2026-12-{day:02d}","pattern":"hammer","context":"trend_up|above_vwap|relvol_high","forward_3bar_return_pct":float(day-5)})
+        result=summarize(obs)
+        self.assertEqual(result["contextual_patterns"][0]["context"],"trend_up|above_vwap|relvol_high")
+        self.assertEqual(result["contextual_patterns"][0]["test_n"],3)
 
 if __name__=="__main__": unittest.main()
