@@ -5,7 +5,9 @@ from intraday_engine import evaluate_intraday, evaluate_market_regime
 
 
 def bullish_context():
-    return {"regime": "BULLISH", "timestamp": "2026-12-19T11:40:00+05:30"}
+    return {"regime": "BULLISH", "timestamp": "2026-12-19T11:40:00+05:30",
+            "metrics": {"session_return_pct": 0.0},
+            "sector": {"regime": "BULLISH", "timestamp": "2026-12-19T11:40:00+05:30"}}
 
 
 def sample_candles():
@@ -93,6 +95,27 @@ class IntradayEngineTests(unittest.TestCase):
         self.assertEqual(result["regime"], "BULLISH")
         stale = evaluate_market_regime(rows, "2026-12-19T12:00:00+05:30")
         self.assertEqual(stale["regime"], "UNAVAILABLE")
+
+    def test_neutral_sector_blocks_candidate(self):
+        context = bullish_context()
+        context["sector"]["regime"] = "NEUTRAL"
+        result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30", market_context=context)
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("Sector regime is NEUTRAL", result["reason"])
+
+    def test_stock_underperforming_nifty_is_blocked(self):
+        context = bullish_context()
+        context["metrics"]["session_return_pct"] = 2.0
+        result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30", market_context=context)
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("not outperforming NIFTY", result["reason"])
+
+    def test_sector_benchmark_stale_is_blocked(self):
+        context = bullish_context()
+        context["sector"]["timestamp"] = "2026-12-19T11:00:00+05:30"
+        result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30", market_context=context)
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("Sector benchmark is stale", result["reason"])
 
 
 if __name__ == "__main__":
