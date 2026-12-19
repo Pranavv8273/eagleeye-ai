@@ -258,7 +258,7 @@ async function loadPaperMonitor() {
       card.append(heading, detail, provider);
       if(item.estimated_round_trip_costs!=null){
         const costs=document.createElement("p");costs.className="muted";
-        costs.textContent="Estimated Groww round-trip charges: ₹"+Number(item.estimated_round_trip_costs).toFixed(2)+" · Gross 2R target: ₹"+Number(item.gross_target_profit??0).toFixed(2)+" · Expected net target: ₹"+Number(item.expected_net_target_profit??0).toFixed(2);
+        costs.textContent="Estimated Groww round-trip charges: ₹"+Number(item.estimated_round_trip_costs).toFixed(2)+" · 2 bps slippage: ₹"+Number(item.estimated_slippage_2bps??0).toFixed(2)+" · Gross 2R target: ₹"+Number(item.gross_target_profit??0).toFixed(2)+" · Expected net target: ₹"+Number(item.expected_net_target_profit??0).toFixed(2);
         card.appendChild(costs);
       }
       root.appendChild(card);
