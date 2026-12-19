@@ -523,6 +523,22 @@ async function loadStrategyBacktest() {
    const note=document.createElement("p");note.className="muted";note.textContent="Sensitivity changes execution-cost assumptions only; it does not change strategy rules. Zero eligible setups across all three assumptions means the current cost gate still rejects every candidate.";
    root.appendChild(note);
   }
+  if(Array.isArray(report.sequential_holdout_folds)&&report.sequential_holdout_folds.length){
+   const heading=document.createElement("strong");heading.textContent="Sequential holdout folds · fixed rules · no parameter tuning";root.appendChild(heading);
+   const table=document.createElement("table");table.className="data-table";
+   const header=document.createElement("tr");
+   ["Fold / window","Candidates","Eligible","Raw net","After-cost net"].forEach(label=>{const cell=document.createElement("th");cell.textContent=label;header.appendChild(cell);});
+   table.appendChild(header);
+   report.sequential_holdout_folds.forEach(fold=>{
+    const row=document.createElement("tr");
+    const windowLabel="F"+fold.fold+" · "+fold.test_from+"–"+fold.test_through;
+    [windowLabel,String(fold.candidate_events??0),String(fold.cost_eligible_candidate_events??0),formatMoney(fold.pre_cost_gate?.net_pnl_inr),formatMoney(fold.net_after_costs?.net_pnl_inr)].forEach(value=>{const cell=document.createElement("td");cell.textContent=value;row.appendChild(cell);});
+    table.appendChild(row);
+   });
+   root.appendChild(table);
+   const note=document.createElement("p");note.className="muted";note.textContent=report.walk_forward_method||"Sequential non-overlapping holdout windows; fixed rules, no parameter fitting.";
+   root.appendChild(note);
+  }
   if((report.pre_cost_gate_test?.net_pnl_inr??0)<=0 && (report.pre_cost_gate_test?.trades??0)>0){
    const note=document.createElement("p");note.className="muted";note.textContent="RAW HOLDOUT NET RESULT IS NON-POSITIVE after estimated Groww charges and an assumed 2 bps per-side slippage haircut; actual spread and market impact remain unmodelled. The rule set has not demonstrated an edge.";
    root.appendChild(note);
