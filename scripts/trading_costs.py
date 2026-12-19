@@ -29,3 +29,9 @@ def estimate_groww_intraday_charges(entry: float, exit_price: float, quantity: i
         "gst": round(gst, 2),
         "total": round(total, 2),
     }
+
+def estimate_slippage(entry: float, exit_price: float, quantity: int, basis_points: float = 2.0) -> float:
+    """Adverse two-sided execution haircut on entry and exit turnover."""
+    if quantity < 0 or basis_points < 0:
+        raise ValueError("Quantity and slippage basis points must be non-negative")
+    return (entry + exit_price) * quantity * basis_points / 10000.0
