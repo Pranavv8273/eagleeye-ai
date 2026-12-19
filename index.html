@@ -527,7 +527,7 @@ async function loadStrategyBacktest() {
    const heading=document.createElement("strong");heading.textContent="Sequential holdout folds · fixed rules · no parameter tuning";root.appendChild(heading);
    const table=document.createElement("table");table.className="data-table";
    const header=document.createElement("tr");
-   ["Fold / window","Candidates","Eligible","Raw net","After-cost net"].forEach(label=>{const cell=document.createElement("th");cell.textContent=label;header.appendChild(cell);});
+   ["Fold / window","Candidates","Eligible","Diagnostic net","Cost-gated net"].forEach(label=>{const cell=document.createElement("th");cell.textContent=label;header.appendChild(cell);});
    table.appendChild(header);
    report.sequential_holdout_folds.forEach(fold=>{
     const row=document.createElement("tr");
