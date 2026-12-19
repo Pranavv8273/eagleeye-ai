@@ -21,6 +21,11 @@ done
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+# Snapshot files are safely copied to /tmp; clear generated working-tree changes
+# before switching away from the main branch.
+git reset --hard HEAD
+git clean -fd
+
 if git ls-remote --exit-code --heads origin intraday-data >/dev/null 2>&1; then
   git fetch origin intraday-data
   git checkout -B intraday-data origin/intraday-data
