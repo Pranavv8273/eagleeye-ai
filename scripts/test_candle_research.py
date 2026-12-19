@@ -110,7 +110,9 @@ class CandleResearchTests(unittest.TestCase):
         result=summarize(obs)
         self.assertEqual(result["market_contexts"][0]["context"],"trend_up|above_vwap|relvol_high")
         self.assertEqual(result["market_contexts"][0]["test_n"],3)
-        self.assertEqual(result["market_contexts"][0]["test_paired_excess_mean_pct"],0.0)
+        # A one-observation-per-day fixture has no independent same-session control
+        # after the event itself is excluded; do not manufacture a zero excess.
+        self.assertNotIn("test_paired_excess_mean_pct",result["market_contexts"][0])
 
     def test_context_is_rejected_when_recent_history_has_a_gap(self):
         from datetime import datetime, timedelta
