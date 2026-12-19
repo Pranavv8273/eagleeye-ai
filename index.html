@@ -177,6 +177,15 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
     <div id="paperMonitorResults"></div>
   </section>
 
+  <section class="card" id="candleResearchCard">
+    <h2>Historical candle research</h2>
+    <div class="status">● HISTORICAL STUDY · CHRONOLOGICAL HOLDOUT · NOT A SIGNAL</div>
+    <p class="muted">Studies doji, hammer, engulfing, shooting-star, high-volume and momentum candles against subsequent three-candle returns. The latest 30% of dates are held out from the earlier training sample. Results are descriptive, not guaranteed predictive edges.</p>
+    <div class="action-row"><button id="refreshCandleResearch" type="button">Refresh candle research</button></div>
+    <p id="candleResearchStatus" class="muted" role="status">Loading historical candle study…</p>
+    <div id="candleResearchResults"></div>
+  </section>
+
   <section class="card">
     <h2>Decision centre</h2>
     <div class="status">NO TRADE — INSUFFICIENT DATA</div>
@@ -248,6 +257,33 @@ async function loadPaperMonitor() {
     status.textContent = error.message || "Paper monitor unavailable.";
   }
 }
+async function loadCandleResearch() {
+ const status=document.getElementById("candleResearchStatus"),root=document.getElementById("candleResearchResults");
+ status.textContent="Loading historical candle study…";root.replaceChildren();
+ try {
+  const response=await fetch("./intraday-research.json?ts="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("No historical candle research snapshot is published yet.");
+  const report=await response.json();
+  status.textContent="Generated: "+new Date(report.generated_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" · Historical 5-minute data · "+(report.results||[]).length+" symbols";
+  (report.results||[]).forEach(item=>{
+   const card=document.createElement("div");card.className="news-item";
+   const heading=document.createElement("strong");heading.textContent=item.symbol+" · "+(item.research?.status||"UNAVAILABLE");
+   const meta=document.createElement("p");meta.className="muted";meta.textContent="Candles: "+(item.candles??0)+" · Pattern observations: "+(item.observations??0);
+   card.append(heading,meta);
+   (item.research?.patterns||[]).forEach(p=>{
+    const line=document.createElement("p");line.className="muted";
+    line.textContent=p.pattern+" · Train n="+p.train_n+" · Test n="+p.test_n+" · Test positive outcomes "+(p.test_positive_rate_pct==null?"not enough samples":p.test_positive_rate_pct+"%")+" · Test mean "+(p.test_mean_pct==null?"—":p.test_mean_pct+"%");
+    card.appendChild(line);
+   });
+   if(item.error){const err=document.createElement("p");err.className="muted";err.textContent="Data retrieval unavailable: "+item.error;card.appendChild(err);}
+   root.appendChild(card);
+  });
+  const warning=document.createElement("p");warning.className="muted";warning.textContent=report.warning||"Historical results are not a forecast and exclude transaction costs.";root.appendChild(warning);
+ } catch(error){status.textContent=error.message||"Candle research unavailable.";}
+}
+document.getElementById("refreshCandleResearch")?.addEventListener("click",loadCandleResearch);
+loadCandleResearch();
+
 document.getElementById("refreshPaperMonitor")?.addEventListener("click", loadPaperMonitor);
 loadPaperMonitor();
 
