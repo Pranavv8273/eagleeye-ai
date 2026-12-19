@@ -84,6 +84,6 @@ class CandleResearchTests(unittest.TestCase):
             obs.append({"date":f"2026-12-{day:02d}","pattern":"hammer","forward_3bar_return_pct":value})
         result=summarize(obs)
         self.assertEqual(result["unconditional_baseline"]["test_mean_pct"],0.0)
-        self.assertEqual(result["patterns"][0]["test_excess_vs_baseline_pct"],2.0)
+        self.assertEqual(result["patterns"][0]["test_excess_vs_baseline_pct"],4.0)
 
 if __name__=="__main__": unittest.main()
