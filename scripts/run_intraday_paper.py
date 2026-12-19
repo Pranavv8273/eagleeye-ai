@@ -2,6 +2,7 @@
 from __future__ import annotations
 import json
 from datetime import datetime, timezone
+import math
 from pathlib import Path
 from intraday_data import fetch_intraday_candles
 from intraday_engine import evaluate_intraday, evaluate_market_regime
@@ -9,6 +10,28 @@ from intraday_engine import evaluate_intraday, evaluate_market_regime
 ROOT = Path(__file__).resolve().parents[1]
 WATCHLIST = ROOT / "config" / "intraday_watchlist.json"
 OUTPUT = ROOT / "intraday-state.json"
+
+
+def capital_affordability(price: float, capital: float = 1000) -> dict:
+    """Whole-share cash affordability; excludes broker charges and slippage."""
+    try:
+        value = float(price)
+    except (TypeError, ValueError):
+        value = float("nan")
+    if not math.isfinite(value) or value <= 0:
+        return {
+            "latest_price": None,
+            "max_quantity_by_capital": 0,
+            "capital_affordable_whole_share": False,
+            "capital_note": "Valid latest price unavailable.",
+        }
+    quantity = max(0, int(capital // value))
+    return {
+        "latest_price": round(value, 2),
+        "max_quantity_by_capital": quantity,
+        "capital_affordable_whole_share": quantity > 0,
+        "capital_note": None if quantity > 0 else f"One whole share exceeds the ₹{capital:,.0f} cash-capital limit.",
+    }
 
 
 def main() -> None:
@@ -57,12 +80,7 @@ def main() -> None:
             result = evaluate_intraday(candles, now, market_context=market_context)
             item.update(result)
             item["symbol"] = symbol
-            last_price = float(candles[-1]["close"])
-            max_quantity_by_capital = max(0, int(1000 // last_price)) if last_price > 0 else 0
-            item["latest_price"] = round(last_price, 2) if last_price > 0 else None
-            item["max_quantity_by_capital"] = max_quantity_by_capital
-            item["capital_affordable_whole_share"] = max_quantity_by_capital > 0
-            item["capital_note"] = None if max_quantity_by_capital > 0 else "One whole share exceeds the ₹1,000 cash-capital limit."
+            item.update(capital_affordability(candles[-1]["close"], capital=1000))
             item["candles_received"] = len(candles)
             item["latest_candle_at"] = candles[-1]["timestamp"]
             item["retrieved_at"] = candles[-1]["retrieved_at"]
