@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T18:10:23.705014+05:30",
+  "generated_at": "2026-12-19T18:12:00.300388+05:30",
   "mode": "HISTORICAL_CANDLE_CONTEXT_RESEARCH",
   "warning": "Descriptive historical cohorts, not predictive probabilities. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Confidence intervals use session-level mean returns to reduce within-session dependence; they are approximate, not formal proof. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.",
   "results": [
@@ -8,12 +8,30 @@
       "provider": "Yahoo Finance unofficial; not exchange-licensed",
       "candles": 4430,
       "observations": 1944,
+      "baseline_observations": 3010,
       "research": {
         "status": "RESEARCH_ONLY",
         "sessions": 60,
         "train_through": "2026-11-23",
         "test_from": "2026-11-25",
         "horizon": "next 3 consecutive 5-minute candles",
+        "unconditional_baseline": {
+          "pattern": "__baseline__",
+          "train_n": 2091,
+          "test_n": 919,
+          "train_sessions_n": 42,
+          "test_sessions_n": 18,
+          "test_sample_quality": "INITIAL",
+          "train_mean_pct": 0.0028,
+          "train_median_pct": 0.0,
+          "train_positive_rate_pct": 48.35,
+          "test_mean_pct": -0.02,
+          "test_median_pct": -0.0151,
+          "test_positive_rate_pct": 43.74,
+          "test_session_mean_pct": -0.0198,
+          "test_session_ci95_low_pct": -0.0402,
+          "test_session_ci95_high_pct": 0.0006
+        },
         "patterns": [
           {
             "pattern": "bearish_engulfing",
@@ -30,7 +48,8 @@
             "test_positive_rate_pct": 45.21,
             "test_session_mean_pct": -0.0068,
             "test_session_ci95_low_pct": -0.0542,
-            "test_session_ci95_high_pct": 0.0405
+            "test_session_ci95_high_pct": 0.0405,
+            "test_excess_vs_baseline_pct": -0.0027
           },
           {
             "pattern": "bearish_marubozu",
@@ -47,7 +66,8 @@
             "test_positive_rate_pct": 47.42,
             "test_session_mean_pct": -0.0044,
             "test_session_ci95_low_pct": -0.0524,
-            "test_session_ci95_high_pct": 0.0436
+            "test_session_ci95_high_pct": 0.0436,
+            "test_excess_vs_baseline_pct": 0.0165
           },
           {
             "pattern": "bullish_engulfing",
@@ -64,7 +84,8 @@
             "test_positive_rate_pct": 39.39,
             "test_session_mean_pct": 0.002,
             "test_session_ci95_low_pct": -0.0429,
-            "test_session_ci95_high_pct": 0.0468
+            "test_session_ci95_high_pct": 0.0468,
+            "test_excess_vs_baseline_pct": 0.0185
           },
           {
             "pattern": "bullish_marubozu",
@@ -81,7 +102,8 @@
             "test_positive_rate_pct": 35.82,
             "test_session_mean_pct": -0.0667,
             "test_session_ci95_low_pct": -0.1349,
-            "test_session_ci95_high_pct": 0.0016
+            "test_session_ci95_high_pct": 0.0016,
+            "test_excess_vs_baseline_pct": -0.0414
           },
           {
             "pattern": "doji",
@@ -98,7 +120,8 @@
             "test_positive_rate_pct": 41.07,
             "test_session_mean_pct": -0.0281,
             "test_session_ci95_low_pct": -0.0671,
-            "test_session_ci95_high_pct": 0.0108
+            "test_session_ci95_high_pct": 0.0108,
+            "test_excess_vs_baseline_pct": -0.0054
           },
           {
             "pattern": "hammer",
@@ -115,7 +138,8 @@
             "test_positive_rate_pct": 36.11,
             "test_session_mean_pct": -0.0789,
             "test_session_ci95_low_pct": -0.1717,
-            "test_session_ci95_high_pct": 0.0139
+            "test_session_ci95_high_pct": 0.0139,
+            "test_excess_vs_baseline_pct": -0.0157
           },
           {
             "pattern": "high_volume_bearish",
@@ -132,7 +156,8 @@
             "test_positive_rate_pct": 41.67,
             "test_session_mean_pct": -0.0239,
             "test_session_ci95_low_pct": -0.113,
-            "test_session_ci95_high_pct": 0.0653
+            "test_session_ci95_high_pct": 0.0653,
+            "test_excess_vs_baseline_pct": -0.0481
           },
           {
             "pattern": "high_volume_bullish",
@@ -149,7 +174,8 @@
             "test_positive_rate_pct": 52.17,
             "test_session_mean_pct": -0.0102,
             "test_session_ci95_low_pct": -0.0768,
-            "test_session_ci95_high_pct": 0.0565
+            "test_session_ci95_high_pct": 0.0565,
+            "test_excess_vs_baseline_pct": 0.0121
           },
           {
             "pattern": "shooting_star",
@@ -166,7 +192,8 @@
             "test_positive_rate_pct": 60.87,
             "test_session_mean_pct": 0.03,
             "test_session_ci95_low_pct": -0.0366,
-            "test_session_ci95_high_pct": 0.0965
+            "test_session_ci95_high_pct": 0.0965,
+            "test_excess_vs_baseline_pct": 0.0523
           }
         ],
         "contextual_patterns": [
@@ -196,7 +223,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": -0.0551,
             "test_session_ci95_low_pct": -0.1505,
-            "test_session_ci95_high_pct": 0.0404
+            "test_session_ci95_high_pct": 0.0404,
+            "test_excess_vs_baseline_pct": -0.0284
           },
           {
             "pattern_context": "bearish_engulfing|trend_down|below_vwap|relvol_high",
@@ -213,7 +241,8 @@
             "test_positive_rate_pct": 12.5,
             "test_session_mean_pct": -0.1151,
             "test_session_ci95_low_pct": -0.2167,
-            "test_session_ci95_high_pct": -0.0135
+            "test_session_ci95_high_pct": -0.0135,
+            "test_excess_vs_baseline_pct": -0.1242
           },
           {
             "pattern_context": "bearish_engulfing|trend_down|below_vwap|relvol_normal",
@@ -230,7 +259,8 @@
             "test_positive_rate_pct": 57.14,
             "test_session_mean_pct": 0.0601,
             "test_session_ci95_low_pct": -0.0125,
-            "test_session_ci95_high_pct": 0.1327
+            "test_session_ci95_high_pct": 0.1327,
+            "test_excess_vs_baseline_pct": 0.0419
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|above_vwap|relvol_high",
@@ -247,7 +277,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": -0.2227,
             "test_session_ci95_low_pct": -0.5211,
-            "test_session_ci95_high_pct": 0.0756
+            "test_session_ci95_high_pct": 0.0756,
+            "test_excess_vs_baseline_pct": -0.2027
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|above_vwap|relvol_normal",
@@ -264,7 +295,8 @@
             "test_positive_rate_pct": 42.86,
             "test_session_mean_pct": -0.0229,
             "test_session_ci95_low_pct": -0.1292,
-            "test_session_ci95_high_pct": 0.0834
+            "test_session_ci95_high_pct": 0.0834,
+            "test_excess_vs_baseline_pct": 0.0181
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|below_vwap|relvol_high",
@@ -281,7 +313,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.214,
             "test_session_ci95_low_pct": -0.3405,
-            "test_session_ci95_high_pct": -0.0874
+            "test_session_ci95_high_pct": -0.0874,
+            "test_excess_vs_baseline_pct": -0.194
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|below_vwap|relvol_normal",
@@ -298,7 +331,8 @@
             "test_positive_rate_pct": 40.0,
             "test_session_mean_pct": 0.1028,
             "test_session_ci95_low_pct": -0.139,
-            "test_session_ci95_high_pct": 0.3446
+            "test_session_ci95_high_pct": 0.3446,
+            "test_excess_vs_baseline_pct": 0.0488
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|above_vwap|relvol_high",
@@ -315,7 +349,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.005,
             "test_session_ci95_low_pct": -0.0635,
-            "test_session_ci95_high_pct": 0.0734
+            "test_session_ci95_high_pct": 0.0734,
+            "test_excess_vs_baseline_pct": 0.025
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|above_vwap|relvol_normal",
@@ -332,7 +367,8 @@
             "test_positive_rate_pct": 66.67,
             "test_session_mean_pct": -0.0152,
             "test_session_ci95_low_pct": -0.1466,
-            "test_session_ci95_high_pct": 0.1162
+            "test_session_ci95_high_pct": 0.1162,
+            "test_excess_vs_baseline_pct": 0.0048
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|below_vwap|relvol_high",
@@ -349,7 +385,8 @@
             "test_positive_rate_pct": 52.17,
             "test_session_mean_pct": 0.032,
             "test_session_ci95_low_pct": -0.0903,
-            "test_session_ci95_high_pct": 0.1542
+            "test_session_ci95_high_pct": 0.1542,
+            "test_excess_vs_baseline_pct": 0.0318
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|below_vwap|relvol_normal",
@@ -366,7 +403,8 @@
             "test_positive_rate_pct": 48.65,
             "test_session_mean_pct": 0.0087,
             "test_session_ci95_low_pct": -0.0354,
-            "test_session_ci95_high_pct": 0.0528
+            "test_session_ci95_high_pct": 0.0528,
+            "test_excess_vs_baseline_pct": 0.0366
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|above_vwap|relvol_high",
@@ -383,7 +421,8 @@
             "test_positive_rate_pct": 66.67,
             "test_session_mean_pct": 0.1216,
             "test_session_ci95_low_pct": -0.0692,
-            "test_session_ci95_high_pct": 0.3124
+            "test_session_ci95_high_pct": 0.3124,
+            "test_excess_vs_baseline_pct": 0.1741
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|above_vwap|relvol_normal",
@@ -400,7 +439,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": -0.0773,
             "test_session_ci95_low_pct": -0.2112,
-            "test_session_ci95_high_pct": 0.0565
+            "test_session_ci95_high_pct": 0.0565,
+            "test_excess_vs_baseline_pct": -0.0806
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|below_vwap|relvol_high",
@@ -417,7 +457,8 @@
             "test_positive_rate_pct": 20.0,
             "test_session_mean_pct": -0.1151,
             "test_session_ci95_low_pct": -0.2818,
-            "test_session_ci95_high_pct": 0.0517
+            "test_session_ci95_high_pct": 0.0517,
+            "test_excess_vs_baseline_pct": -0.0951
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|below_vwap|relvol_normal",
@@ -434,7 +475,8 @@
             "test_positive_rate_pct": 55.56,
             "test_session_mean_pct": 0.0658,
             "test_session_ci95_low_pct": -0.0319,
-            "test_session_ci95_high_pct": 0.1635
+            "test_session_ci95_high_pct": 0.1635,
+            "test_excess_vs_baseline_pct": 0.0676
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|above_vwap|relvol_high",
@@ -449,7 +491,8 @@
             "test_mean_pct": -0.1806,
             "test_median_pct": -0.1806,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.1806
+            "test_session_mean_pct": -0.1806,
+            "test_excess_vs_baseline_pct": -0.1606
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|above_vwap|relvol_normal",
@@ -466,7 +509,8 @@
             "test_positive_rate_pct": 40.0,
             "test_session_mean_pct": -0.011,
             "test_session_ci95_low_pct": -0.0813,
-            "test_session_ci95_high_pct": 0.0594
+            "test_session_ci95_high_pct": 0.0594,
+            "test_excess_vs_baseline_pct": 0.0053
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|below_vwap|relvol_high",
@@ -483,7 +527,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0133,
             "test_session_ci95_low_pct": -0.1311,
-            "test_session_ci95_high_pct": 0.1578
+            "test_session_ci95_high_pct": 0.1578,
+            "test_excess_vs_baseline_pct": 0.0113
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|below_vwap|relvol_normal",
@@ -500,7 +545,8 @@
             "test_positive_rate_pct": 44.0,
             "test_session_mean_pct": 0.0421,
             "test_session_ci95_low_pct": -0.0504,
-            "test_session_ci95_high_pct": 0.1345
+            "test_session_ci95_high_pct": 0.1345,
+            "test_excess_vs_baseline_pct": 0.0467
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|above_vwap|relvol_high",
@@ -517,7 +563,8 @@
             "test_positive_rate_pct": 40.0,
             "test_session_mean_pct": 0.0623,
             "test_session_ci95_low_pct": -0.2713,
-            "test_session_ci95_high_pct": 0.396
+            "test_session_ci95_high_pct": 0.396,
+            "test_excess_vs_baseline_pct": 0.0075
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|above_vwap|relvol_normal",
@@ -534,7 +581,8 @@
             "test_positive_rate_pct": 35.29,
             "test_session_mean_pct": -0.0381,
             "test_session_ci95_low_pct": -0.1581,
-            "test_session_ci95_high_pct": 0.082
+            "test_session_ci95_high_pct": 0.082,
+            "test_excess_vs_baseline_pct": 0.0066
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|below_vwap|relvol_high",
@@ -546,7 +594,8 @@
             "test_mean_pct": 0.102,
             "test_median_pct": 0.102,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.102
+            "test_session_mean_pct": 0.102,
+            "test_excess_vs_baseline_pct": 0.122
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|below_vwap|relvol_normal",
@@ -563,7 +612,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.058,
             "test_session_ci95_low_pct": -0.0813,
-            "test_session_ci95_high_pct": -0.0346
+            "test_session_ci95_high_pct": -0.0346,
+            "test_excess_vs_baseline_pct": -0.0435
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|above_vwap|relvol_high",
@@ -580,7 +630,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": -0.0376,
             "test_session_ci95_low_pct": -0.3178,
-            "test_session_ci95_high_pct": 0.2425
+            "test_session_ci95_high_pct": 0.2425,
+            "test_excess_vs_baseline_pct": -0.0176
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|above_vwap|relvol_normal",
@@ -597,7 +648,8 @@
             "test_positive_rate_pct": 20.0,
             "test_session_mean_pct": -0.1362,
             "test_session_ci95_low_pct": -0.2896,
-            "test_session_ci95_high_pct": 0.0171
+            "test_session_ci95_high_pct": 0.0171,
+            "test_excess_vs_baseline_pct": -0.1451
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|below_vwap|relvol_high",
@@ -614,7 +666,8 @@
             "test_positive_rate_pct": 62.5,
             "test_session_mean_pct": 0.085,
             "test_session_ci95_low_pct": -0.1233,
-            "test_session_ci95_high_pct": 0.2932
+            "test_session_ci95_high_pct": 0.2932,
+            "test_excess_vs_baseline_pct": 0.0812
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|below_vwap|relvol_normal",
@@ -631,7 +684,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": -0.1031,
             "test_session_ci95_low_pct": -0.201,
-            "test_session_ci95_high_pct": -0.0052
+            "test_session_ci95_high_pct": -0.0052,
+            "test_excess_vs_baseline_pct": -0.0626
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|above_vwap|relvol_high",
@@ -648,7 +702,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": -0.0282,
             "test_session_ci95_low_pct": -0.2196,
-            "test_session_ci95_high_pct": 0.1633
+            "test_session_ci95_high_pct": 0.1633,
+            "test_excess_vs_baseline_pct": 0.0139
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|above_vwap|relvol_normal",
@@ -665,7 +720,8 @@
             "test_positive_rate_pct": 18.75,
             "test_session_mean_pct": -0.1018,
             "test_session_ci95_low_pct": -0.2145,
-            "test_session_ci95_high_pct": 0.0108
+            "test_session_ci95_high_pct": 0.0108,
+            "test_excess_vs_baseline_pct": -0.0919
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|below_vwap|relvol_high",
@@ -693,7 +749,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": -0.0362,
             "test_session_ci95_low_pct": -0.1605,
-            "test_session_ci95_high_pct": 0.0881
+            "test_session_ci95_high_pct": 0.0881,
+            "test_excess_vs_baseline_pct": -0.0162
           },
           {
             "pattern_context": "doji|trend_down|above_vwap|relvol_high",
@@ -710,7 +767,8 @@
             "test_positive_rate_pct": 66.67,
             "test_session_mean_pct": 0.0106,
             "test_session_ci95_low_pct": -0.1512,
-            "test_session_ci95_high_pct": 0.1724
+            "test_session_ci95_high_pct": 0.1724,
+            "test_excess_vs_baseline_pct": 0.0306
           },
           {
             "pattern_context": "doji|trend_down|above_vwap|relvol_normal",
@@ -727,7 +785,8 @@
             "test_positive_rate_pct": 44.44,
             "test_session_mean_pct": -0.0526,
             "test_session_ci95_low_pct": -0.1871,
-            "test_session_ci95_high_pct": 0.0819
+            "test_session_ci95_high_pct": 0.0819,
+            "test_excess_vs_baseline_pct": -0.0348
           },
           {
             "pattern_context": "doji|trend_down|below_vwap|relvol_high",
@@ -744,7 +803,8 @@
             "test_positive_rate_pct": 44.44,
             "test_session_mean_pct": -0.0043,
             "test_session_ci95_low_pct": -0.1246,
-            "test_session_ci95_high_pct": 0.1159
+            "test_session_ci95_high_pct": 0.1159,
+            "test_excess_vs_baseline_pct": -0.0119
           },
           {
             "pattern_context": "doji|trend_down|below_vwap|relvol_normal",
@@ -761,7 +821,8 @@
             "test_positive_rate_pct": 31.48,
             "test_session_mean_pct": -0.0482,
             "test_session_ci95_low_pct": -0.107,
-            "test_session_ci95_high_pct": 0.0105
+            "test_session_ci95_high_pct": 0.0105,
+            "test_excess_vs_baseline_pct": -0.0401
           },
           {
             "pattern_context": "doji|trend_up|above_vwap|relvol_high",
@@ -778,7 +839,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.1674,
             "test_session_ci95_low_pct": 0.0541,
-            "test_session_ci95_high_pct": 0.2807
+            "test_session_ci95_high_pct": 0.2807,
+            "test_excess_vs_baseline_pct": 0.1874
           },
           {
             "pattern_context": "doji|trend_up|above_vwap|relvol_normal",
@@ -795,7 +857,8 @@
             "test_positive_rate_pct": 41.67,
             "test_session_mean_pct": -0.0015,
             "test_session_ci95_low_pct": -0.1,
-            "test_session_ci95_high_pct": 0.097
+            "test_session_ci95_high_pct": 0.097,
+            "test_excess_vs_baseline_pct": 0.01
           },
           {
             "pattern_context": "doji|trend_up|below_vwap|relvol_high",
@@ -810,7 +873,8 @@
             "test_mean_pct": 0.1856,
             "test_median_pct": 0.1856,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.1856
+            "test_session_mean_pct": 0.1856,
+            "test_excess_vs_baseline_pct": 0.2056
           },
           {
             "pattern_context": "doji|trend_up|below_vwap|relvol_normal",
@@ -827,7 +891,8 @@
             "test_positive_rate_pct": 55.56,
             "test_session_mean_pct": 0.0841,
             "test_session_ci95_low_pct": -0.0419,
-            "test_session_ci95_high_pct": 0.2101
+            "test_session_ci95_high_pct": 0.2101,
+            "test_excess_vs_baseline_pct": 0.0984
           },
           {
             "pattern_context": "hammer|trend_down|above_vwap|relvol_high",
@@ -853,7 +918,8 @@
             "test_mean_pct": 0.218,
             "test_median_pct": 0.218,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.218
+            "test_session_mean_pct": 0.218,
+            "test_excess_vs_baseline_pct": 0.238
           },
           {
             "pattern_context": "hammer|trend_down|below_vwap|relvol_high",
@@ -870,7 +936,8 @@
             "test_positive_rate_pct": 16.67,
             "test_session_mean_pct": -0.2181,
             "test_session_ci95_low_pct": -0.4129,
-            "test_session_ci95_high_pct": -0.0232
+            "test_session_ci95_high_pct": -0.0232,
+            "test_excess_vs_baseline_pct": -0.1604
           },
           {
             "pattern_context": "hammer|trend_down|below_vwap|relvol_normal",
@@ -887,7 +954,8 @@
             "test_positive_rate_pct": 38.46,
             "test_session_mean_pct": -0.0346,
             "test_session_ci95_low_pct": -0.1232,
-            "test_session_ci95_high_pct": 0.054
+            "test_session_ci95_high_pct": 0.054,
+            "test_excess_vs_baseline_pct": 0.0167
           },
           {
             "pattern_context": "hammer|trend_up|above_vwap|relvol_high",
@@ -915,7 +983,8 @@
             "test_positive_rate_pct": 36.36,
             "test_session_mean_pct": -0.0015,
             "test_session_ci95_low_pct": -0.2045,
-            "test_session_ci95_high_pct": 0.2015
+            "test_session_ci95_high_pct": 0.2015,
+            "test_excess_vs_baseline_pct": -0.0205
           },
           {
             "pattern_context": "hammer|trend_up|below_vwap|relvol_normal",
@@ -932,7 +1001,8 @@
             "test_positive_rate_pct": 40.0,
             "test_session_mean_pct": 0.0277,
             "test_session_ci95_low_pct": -0.1404,
-            "test_session_ci95_high_pct": 0.1959
+            "test_session_ci95_high_pct": 0.1959,
+            "test_excess_vs_baseline_pct": 0.0334
           },
           {
             "pattern_context": "high_volume_bearish|trend_down|above_vwap|relvol_high",
@@ -949,7 +1019,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": -0.0155,
             "test_session_ci95_low_pct": -0.0719,
-            "test_session_ci95_high_pct": 0.0409
+            "test_session_ci95_high_pct": 0.0409,
+            "test_excess_vs_baseline_pct": 0.0045
           },
           {
             "pattern_context": "high_volume_bearish|trend_down|below_vwap|relvol_high",
@@ -966,7 +1037,8 @@
             "test_positive_rate_pct": 40.0,
             "test_session_mean_pct": -0.0551,
             "test_session_ci95_low_pct": -0.1577,
-            "test_session_ci95_high_pct": 0.0475
+            "test_session_ci95_high_pct": 0.0475,
+            "test_excess_vs_baseline_pct": -0.096
           },
           {
             "pattern_context": "high_volume_bearish|trend_down|below_vwap|relvol_normal",
@@ -983,7 +1055,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": 0.0333,
             "test_session_ci95_low_pct": -0.132,
-            "test_session_ci95_high_pct": 0.1987
+            "test_session_ci95_high_pct": 0.1987,
+            "test_excess_vs_baseline_pct": 0.0252
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|above_vwap|relvol_high",
@@ -1000,7 +1073,8 @@
             "test_positive_rate_pct": 80.0,
             "test_session_mean_pct": 0.2222,
             "test_session_ci95_low_pct": -0.1901,
-            "test_session_ci95_high_pct": 0.6345
+            "test_session_ci95_high_pct": 0.6345,
+            "test_excess_vs_baseline_pct": 0.2034
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|above_vwap|relvol_normal",
@@ -1017,7 +1091,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.0756,
             "test_session_ci95_low_pct": -0.1475,
-            "test_session_ci95_high_pct": -0.0037
+            "test_session_ci95_high_pct": -0.0037,
+            "test_excess_vs_baseline_pct": -0.0556
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|below_vwap|relvol_high",
@@ -1034,7 +1109,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": -0.0237,
             "test_session_ci95_low_pct": -0.181,
-            "test_session_ci95_high_pct": 0.1336
+            "test_session_ci95_high_pct": 0.1336,
+            "test_excess_vs_baseline_pct": -0.0037
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|below_vwap|relvol_normal",
@@ -1046,7 +1122,8 @@
             "test_mean_pct": -0.0374,
             "test_median_pct": -0.0374,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.0374
+            "test_session_mean_pct": -0.0374,
+            "test_excess_vs_baseline_pct": -0.0174
           },
           {
             "pattern_context": "high_volume_bullish|trend_down|above_vwap|relvol_high",
@@ -1063,7 +1140,8 @@
             "test_positive_rate_pct": 83.33,
             "test_session_mean_pct": 0.0219,
             "test_session_ci95_low_pct": -0.1109,
-            "test_session_ci95_high_pct": 0.1548
+            "test_session_ci95_high_pct": 0.1548,
+            "test_excess_vs_baseline_pct": 0.0661
           },
           {
             "pattern_context": "high_volume_bullish|trend_down|above_vwap|relvol_normal",
@@ -1078,7 +1156,8 @@
             "test_mean_pct": 0.0,
             "test_median_pct": 0.0,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": 0.0
+            "test_session_mean_pct": 0.0,
+            "test_excess_vs_baseline_pct": 0.02
           },
           {
             "pattern_context": "high_volume_bullish|trend_down|below_vwap|relvol_high",
@@ -1095,7 +1174,8 @@
             "test_positive_rate_pct": 43.75,
             "test_session_mean_pct": 0.0177,
             "test_session_ci95_low_pct": -0.0946,
-            "test_session_ci95_high_pct": 0.13
+            "test_session_ci95_high_pct": 0.13,
+            "test_excess_vs_baseline_pct": 0.0298
           },
           {
             "pattern_context": "high_volume_bullish|trend_down|below_vwap|relvol_normal",
@@ -1110,7 +1190,8 @@
             "test_mean_pct": -0.0961,
             "test_median_pct": -0.0961,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.0961
+            "test_session_mean_pct": -0.0961,
+            "test_excess_vs_baseline_pct": -0.0761
           },
           {
             "pattern_context": "high_volume_bullish|trend_up|above_vwap|relvol_high",
@@ -1127,7 +1208,8 @@
             "test_positive_rate_pct": 55.56,
             "test_session_mean_pct": -0.005,
             "test_session_ci95_low_pct": -0.1646,
-            "test_session_ci95_high_pct": 0.1547
+            "test_session_ci95_high_pct": 0.1547,
+            "test_excess_vs_baseline_pct": 0.009
           },
           {
             "pattern_context": "high_volume_bullish|trend_up|above_vwap|relvol_normal",
@@ -1144,7 +1226,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.3137,
             "test_session_ci95_low_pct": -0.4743,
-            "test_session_ci95_high_pct": -0.1532
+            "test_session_ci95_high_pct": -0.1532,
+            "test_excess_vs_baseline_pct": -0.2937
           },
           {
             "pattern_context": "high_volume_bullish|trend_up|below_vwap|relvol_high",
@@ -1161,7 +1244,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.0622,
             "test_session_ci95_low_pct": -0.0157,
-            "test_session_ci95_high_pct": 0.1402
+            "test_session_ci95_high_pct": 0.1402,
+            "test_excess_vs_baseline_pct": 0.0822
           },
           {
             "pattern_context": "shooting_star|trend_down|above_vwap|relvol_high",
@@ -1178,7 +1262,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.09,
             "test_session_ci95_low_pct": 0.0133,
-            "test_session_ci95_high_pct": 0.1667
+            "test_session_ci95_high_pct": 0.1667,
+            "test_excess_vs_baseline_pct": 0.11
           },
           {
             "pattern_context": "shooting_star|trend_down|above_vwap|relvol_normal",
@@ -1193,7 +1278,8 @@
             "test_mean_pct": 0.1292,
             "test_median_pct": 0.1292,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.1292
+            "test_session_mean_pct": 0.1292,
+            "test_excess_vs_baseline_pct": 0.1492
           },
           {
             "pattern_context": "shooting_star|trend_down|below_vwap|relvol_high",
@@ -1210,7 +1296,8 @@
             "test_positive_rate_pct": 40.0,
             "test_session_mean_pct": 0.0172,
             "test_session_ci95_low_pct": -0.1085,
-            "test_session_ci95_high_pct": 0.1429
+            "test_session_ci95_high_pct": 0.1429,
+            "test_excess_vs_baseline_pct": 0.0233
           },
           {
             "pattern_context": "shooting_star|trend_down|below_vwap|relvol_normal",
@@ -1227,7 +1314,8 @@
             "test_positive_rate_pct": 59.09,
             "test_session_mean_pct": 0.0084,
             "test_session_ci95_low_pct": -0.12,
-            "test_session_ci95_high_pct": 0.1368
+            "test_session_ci95_high_pct": 0.1368,
+            "test_excess_vs_baseline_pct": 0.0252
           },
           {
             "pattern_context": "shooting_star|trend_up|above_vwap|relvol_high",
@@ -1244,7 +1332,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.0555,
             "test_session_ci95_low_pct": -0.0075,
-            "test_session_ci95_high_pct": 0.1185
+            "test_session_ci95_high_pct": 0.1185,
+            "test_excess_vs_baseline_pct": 0.0755
           },
           {
             "pattern_context": "shooting_star|trend_up|above_vwap|relvol_normal",
@@ -1261,7 +1350,8 @@
             "test_positive_rate_pct": 60.0,
             "test_session_mean_pct": 0.0666,
             "test_session_ci95_low_pct": -0.074,
-            "test_session_ci95_high_pct": 0.2071
+            "test_session_ci95_high_pct": 0.2071,
+            "test_excess_vs_baseline_pct": 0.077
           },
           {
             "pattern_context": "shooting_star|trend_up|below_vwap|relvol_high",
@@ -1276,7 +1366,8 @@
             "test_mean_pct": 0.1856,
             "test_median_pct": 0.1856,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.1856
+            "test_session_mean_pct": 0.1856,
+            "test_excess_vs_baseline_pct": 0.2056
           },
           {
             "pattern_context": "shooting_star|trend_up|below_vwap|relvol_normal",
@@ -1293,7 +1384,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": 0.0595,
             "test_session_ci95_low_pct": -0.1161,
-            "test_session_ci95_high_pct": 0.2351
+            "test_session_ci95_high_pct": 0.2351,
+            "test_excess_vs_baseline_pct": 0.0795
           }
         ]
       }
@@ -1303,12 +1395,30 @@
       "provider": "Yahoo Finance unofficial; not exchange-licensed",
       "candles": 4427,
       "observations": 1853,
+      "baseline_observations": 3007,
       "research": {
         "status": "RESEARCH_ONLY",
         "sessions": 60,
         "train_through": "2026-11-23",
         "test_from": "2026-11-25",
         "horizon": "next 3 consecutive 5-minute candles",
+        "unconditional_baseline": {
+          "pattern": "__baseline__",
+          "train_n": 2088,
+          "test_n": 919,
+          "train_sessions_n": 42,
+          "test_sessions_n": 18,
+          "test_sample_quality": "INITIAL",
+          "train_mean_pct": 0.0051,
+          "train_median_pct": 0.0,
+          "train_positive_rate_pct": 49.66,
+          "test_mean_pct": 0.0154,
+          "test_median_pct": 0.0229,
+          "test_positive_rate_pct": 55.06,
+          "test_session_mean_pct": 0.0151,
+          "test_session_ci95_low_pct": -0.0037,
+          "test_session_ci95_high_pct": 0.0339
+        },
         "patterns": [
           {
             "pattern": "bearish_engulfing",
@@ -1325,7 +1435,8 @@
             "test_positive_rate_pct": 57.5,
             "test_session_mean_pct": 0.0117,
             "test_session_ci95_low_pct": -0.0238,
-            "test_session_ci95_high_pct": 0.0472
+            "test_session_ci95_high_pct": 0.0472,
+            "test_excess_vs_baseline_pct": 0.0024
           },
           {
             "pattern": "bearish_marubozu",
@@ -1342,7 +1453,8 @@
             "test_positive_rate_pct": 62.35,
             "test_session_mean_pct": 0.0677,
             "test_session_ci95_low_pct": 0.0224,
-            "test_session_ci95_high_pct": 0.113
+            "test_session_ci95_high_pct": 0.113,
+            "test_excess_vs_baseline_pct": 0.024
           },
           {
             "pattern": "bullish_engulfing",
@@ -1359,7 +1471,8 @@
             "test_positive_rate_pct": 46.27,
             "test_session_mean_pct": -0.0134,
             "test_session_ci95_low_pct": -0.0549,
-            "test_session_ci95_high_pct": 0.028
+            "test_session_ci95_high_pct": 0.028,
+            "test_excess_vs_baseline_pct": -0.0337
           },
           {
             "pattern": "bullish_marubozu",
@@ -1376,7 +1489,8 @@
             "test_positive_rate_pct": 51.81,
             "test_session_mean_pct": -0.022,
             "test_session_ci95_low_pct": -0.077,
-            "test_session_ci95_high_pct": 0.033
+            "test_session_ci95_high_pct": 0.033,
+            "test_excess_vs_baseline_pct": -0.0162
           },
           {
             "pattern": "doji",
@@ -1393,7 +1507,8 @@
             "test_positive_rate_pct": 52.0,
             "test_session_mean_pct": 0.0156,
             "test_session_ci95_low_pct": -0.0162,
-            "test_session_ci95_high_pct": 0.0474
+            "test_session_ci95_high_pct": 0.0474,
+            "test_excess_vs_baseline_pct": 0.0
           },
           {
             "pattern": "hammer",
@@ -1410,7 +1525,8 @@
             "test_positive_rate_pct": 43.18,
             "test_session_mean_pct": -0.0219,
             "test_session_ci95_low_pct": -0.1179,
-            "test_session_ci95_high_pct": 0.0741
+            "test_session_ci95_high_pct": 0.0741,
+            "test_excess_vs_baseline_pct": -0.0314
           },
           {
             "pattern": "high_volume_bearish",
@@ -1427,7 +1543,8 @@
             "test_positive_rate_pct": 47.62,
             "test_session_mean_pct": 0.0005,
             "test_session_ci95_low_pct": -0.0486,
-            "test_session_ci95_high_pct": 0.0497
+            "test_session_ci95_high_pct": 0.0497,
+            "test_excess_vs_baseline_pct": -0.0138
           },
           {
             "pattern": "high_volume_bullish",
@@ -1444,7 +1561,8 @@
             "test_positive_rate_pct": 54.55,
             "test_session_mean_pct": -0.0111,
             "test_session_ci95_low_pct": -0.0655,
-            "test_session_ci95_high_pct": 0.0434
+            "test_session_ci95_high_pct": 0.0434,
+            "test_excess_vs_baseline_pct": -0.0162
           },
           {
             "pattern": "shooting_star",
@@ -1461,7 +1579,8 @@
             "test_positive_rate_pct": 61.7,
             "test_session_mean_pct": 0.0092,
             "test_session_ci95_low_pct": -0.0478,
-            "test_session_ci95_high_pct": 0.0661
+            "test_session_ci95_high_pct": 0.0661,
+            "test_excess_vs_baseline_pct": 0.0048
           }
         ],
         "contextual_patterns": [
@@ -1478,7 +1597,8 @@
             "test_mean_pct": 0.0404,
             "test_median_pct": 0.0404,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.0404
+            "test_session_mean_pct": 0.0404,
+            "test_excess_vs_baseline_pct": 0.025
           },
           {
             "pattern_context": "bearish_engulfing|trend_down|above_vwap|relvol_normal",
@@ -1493,7 +1613,8 @@
             "test_mean_pct": 0.162,
             "test_median_pct": 0.162,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.162
+            "test_session_mean_pct": 0.162,
+            "test_excess_vs_baseline_pct": 0.1466
           },
           {
             "pattern_context": "bearish_engulfing|trend_down|below_vwap|relvol_high",
@@ -1510,7 +1631,8 @@
             "test_positive_rate_pct": 75.0,
             "test_session_mean_pct": 0.1259,
             "test_session_ci95_low_pct": -0.001,
-            "test_session_ci95_high_pct": 0.2529
+            "test_session_ci95_high_pct": 0.2529,
+            "test_excess_vs_baseline_pct": 0.1105
           },
           {
             "pattern_context": "bearish_engulfing|trend_down|below_vwap|relvol_normal",
@@ -1527,7 +1649,8 @@
             "test_positive_rate_pct": 56.0,
             "test_session_mean_pct": 0.0311,
             "test_session_ci95_low_pct": -0.0315,
-            "test_session_ci95_high_pct": 0.0938
+            "test_session_ci95_high_pct": 0.0938,
+            "test_excess_vs_baseline_pct": -0.0159
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|above_vwap|relvol_high",
@@ -1544,7 +1667,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.2047,
             "test_session_ci95_low_pct": -0.3023,
-            "test_session_ci95_high_pct": -0.107
+            "test_session_ci95_high_pct": -0.107,
+            "test_excess_vs_baseline_pct": -0.2405
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|above_vwap|relvol_normal",
@@ -1561,7 +1685,8 @@
             "test_positive_rate_pct": 63.64,
             "test_session_mean_pct": 0.0241,
             "test_session_ci95_low_pct": -0.0427,
-            "test_session_ci95_high_pct": 0.0908
+            "test_session_ci95_high_pct": 0.0908,
+            "test_excess_vs_baseline_pct": 0.0353
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|below_vwap|relvol_high",
@@ -1578,7 +1703,8 @@
             "test_positive_rate_pct": 40.0,
             "test_session_mean_pct": -0.0311,
             "test_session_ci95_low_pct": -0.1269,
-            "test_session_ci95_high_pct": 0.0646
+            "test_session_ci95_high_pct": 0.0646,
+            "test_excess_vs_baseline_pct": -0.046
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|below_vwap|relvol_normal",
@@ -1595,7 +1721,8 @@
             "test_positive_rate_pct": 57.14,
             "test_session_mean_pct": 0.0152,
             "test_session_ci95_low_pct": -0.0747,
-            "test_session_ci95_high_pct": 0.1051
+            "test_session_ci95_high_pct": 0.1051,
+            "test_excess_vs_baseline_pct": -0.0002
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|above_vwap|relvol_high",
@@ -1610,7 +1737,8 @@
             "test_mean_pct": 0.298,
             "test_median_pct": 0.298,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.298
+            "test_session_mean_pct": 0.298,
+            "test_excess_vs_baseline_pct": 0.2826
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|above_vwap|relvol_normal",
@@ -1627,7 +1755,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": -0.1314,
             "test_session_ci95_low_pct": -0.6722,
-            "test_session_ci95_high_pct": 0.4094
+            "test_session_ci95_high_pct": 0.4094,
+            "test_excess_vs_baseline_pct": -0.1468
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|below_vwap|relvol_high",
@@ -1644,7 +1773,8 @@
             "test_positive_rate_pct": 71.43,
             "test_session_mean_pct": -0.0052,
             "test_session_ci95_low_pct": -0.178,
-            "test_session_ci95_high_pct": 0.1676
+            "test_session_ci95_high_pct": 0.1676,
+            "test_excess_vs_baseline_pct": -0.0154
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|below_vwap|relvol_normal",
@@ -1661,7 +1791,8 @@
             "test_positive_rate_pct": 58.62,
             "test_session_mean_pct": 0.0496,
             "test_session_ci95_low_pct": -0.0262,
-            "test_session_ci95_high_pct": 0.1254
+            "test_session_ci95_high_pct": 0.1254,
+            "test_excess_vs_baseline_pct": 0.002
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|above_vwap|relvol_high",
@@ -1678,7 +1809,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": 0.0067,
             "test_session_ci95_low_pct": -0.2002,
-            "test_session_ci95_high_pct": 0.2135
+            "test_session_ci95_high_pct": 0.2135,
+            "test_excess_vs_baseline_pct": -0.0087
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|above_vwap|relvol_normal",
@@ -1695,7 +1827,8 @@
             "test_positive_rate_pct": 68.0,
             "test_session_mean_pct": 0.0706,
             "test_session_ci95_low_pct": -0.0158,
-            "test_session_ci95_high_pct": 0.157
+            "test_session_ci95_high_pct": 0.157,
+            "test_excess_vs_baseline_pct": 0.0582
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|below_vwap|relvol_high",
@@ -1709,7 +1842,8 @@
             "test_positive_rate_pct": 60.0,
             "test_session_mean_pct": 0.0694,
             "test_session_ci95_low_pct": -0.0863,
-            "test_session_ci95_high_pct": 0.2252
+            "test_session_ci95_high_pct": 0.2252,
+            "test_excess_vs_baseline_pct": 0.0344
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|below_vwap|relvol_normal",
@@ -1726,7 +1860,8 @@
             "test_positive_rate_pct": 61.54,
             "test_session_mean_pct": 0.0654,
             "test_session_ci95_low_pct": -0.0308,
-            "test_session_ci95_high_pct": 0.1615
+            "test_session_ci95_high_pct": 0.1615,
+            "test_excess_vs_baseline_pct": 0.0388
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|above_vwap|relvol_high",
@@ -1741,7 +1876,8 @@
             "test_mean_pct": 0.1208,
             "test_median_pct": 0.1208,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.1208
+            "test_session_mean_pct": 0.1208,
+            "test_excess_vs_baseline_pct": 0.1054
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|above_vwap|relvol_normal",
@@ -1758,7 +1894,8 @@
             "test_positive_rate_pct": 25.0,
             "test_session_mean_pct": -0.0364,
             "test_session_ci95_low_pct": -0.1626,
-            "test_session_ci95_high_pct": 0.0897
+            "test_session_ci95_high_pct": 0.0897,
+            "test_excess_vs_baseline_pct": -0.0197
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|below_vwap|relvol_high",
@@ -1773,7 +1910,8 @@
             "test_mean_pct": -0.0726,
             "test_median_pct": -0.0464,
             "test_positive_rate_pct": 25.0,
-            "test_session_mean_pct": -0.0726
+            "test_session_mean_pct": -0.0726,
+            "test_excess_vs_baseline_pct": -0.088
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|below_vwap|relvol_normal",
@@ -1790,7 +1928,8 @@
             "test_positive_rate_pct": 84.62,
             "test_session_mean_pct": 0.0962,
             "test_session_ci95_low_pct": 0.0299,
-            "test_session_ci95_high_pct": 0.1626
+            "test_session_ci95_high_pct": 0.1626,
+            "test_excess_vs_baseline_pct": 0.0776
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|above_vwap|relvol_high",
@@ -1807,7 +1946,8 @@
             "test_positive_rate_pct": 25.0,
             "test_session_mean_pct": -0.0586,
             "test_session_ci95_low_pct": -0.1315,
-            "test_session_ci95_high_pct": 0.0142
+            "test_session_ci95_high_pct": 0.0142,
+            "test_excess_vs_baseline_pct": -0.0612
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|above_vwap|relvol_normal",
@@ -1824,7 +1964,8 @@
             "test_positive_rate_pct": 37.93,
             "test_session_mean_pct": -0.079,
             "test_session_ci95_low_pct": -0.1633,
-            "test_session_ci95_high_pct": 0.0053
+            "test_session_ci95_high_pct": 0.0053,
+            "test_excess_vs_baseline_pct": -0.0756
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|below_vwap|relvol_high",
@@ -1838,7 +1979,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.0465,
             "test_session_ci95_low_pct": 0.0285,
-            "test_session_ci95_high_pct": 0.0645
+            "test_session_ci95_high_pct": 0.0645,
+            "test_excess_vs_baseline_pct": 0.0311
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|below_vwap|relvol_normal",
@@ -1853,7 +1995,8 @@
             "test_mean_pct": -0.0927,
             "test_median_pct": -0.0927,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.0927
+            "test_session_mean_pct": -0.0927,
+            "test_excess_vs_baseline_pct": -0.1081
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|above_vwap|relvol_high",
@@ -1870,7 +2013,8 @@
             "test_positive_rate_pct": 66.67,
             "test_session_mean_pct": 0.0716,
             "test_session_ci95_low_pct": -0.1173,
-            "test_session_ci95_high_pct": 0.2606
+            "test_session_ci95_high_pct": 0.2606,
+            "test_excess_vs_baseline_pct": 0.0562
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|above_vwap|relvol_normal",
@@ -1887,7 +2031,8 @@
             "test_positive_rate_pct": 35.71,
             "test_session_mean_pct": -0.0159,
             "test_session_ci95_low_pct": -0.0631,
-            "test_session_ci95_high_pct": 0.0313
+            "test_session_ci95_high_pct": 0.0313,
+            "test_excess_vs_baseline_pct": -0.022
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|below_vwap|relvol_high",
@@ -1902,7 +2047,8 @@
             "test_mean_pct": 0.3508,
             "test_median_pct": 0.3508,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.3508
+            "test_session_mean_pct": 0.3508,
+            "test_excess_vs_baseline_pct": 0.3354
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|below_vwap|relvol_normal",
@@ -1919,7 +2065,8 @@
             "test_positive_rate_pct": 83.33,
             "test_session_mean_pct": 0.125,
             "test_session_ci95_low_pct": 0.0179,
-            "test_session_ci95_high_pct": 0.232
+            "test_session_ci95_high_pct": 0.232,
+            "test_excess_vs_baseline_pct": 0.0838
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|above_vwap|relvol_high",
@@ -1936,7 +2083,8 @@
             "test_positive_rate_pct": 42.86,
             "test_session_mean_pct": -0.1241,
             "test_session_ci95_low_pct": -0.2494,
-            "test_session_ci95_high_pct": 0.0011
+            "test_session_ci95_high_pct": 0.0011,
+            "test_excess_vs_baseline_pct": -0.083
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|above_vwap|relvol_normal",
@@ -1953,7 +2101,8 @@
             "test_positive_rate_pct": 45.16,
             "test_session_mean_pct": -0.0431,
             "test_session_ci95_low_pct": -0.1378,
-            "test_session_ci95_high_pct": 0.0515
+            "test_session_ci95_high_pct": 0.0515,
+            "test_excess_vs_baseline_pct": -0.0402
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|below_vwap|relvol_high",
@@ -1968,7 +2117,8 @@
             "test_mean_pct": -0.5148,
             "test_median_pct": -0.5148,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.5148
+            "test_session_mean_pct": -0.5148,
+            "test_excess_vs_baseline_pct": -0.5302
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|below_vwap|relvol_normal",
@@ -1983,7 +2133,8 @@
             "test_mean_pct": -0.0927,
             "test_median_pct": -0.0927,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.0927
+            "test_session_mean_pct": -0.0927,
+            "test_excess_vs_baseline_pct": -0.1081
           },
           {
             "pattern_context": "doji|trend_down|above_vwap|relvol_high",
@@ -2011,7 +2162,8 @@
             "test_positive_rate_pct": 75.0,
             "test_session_mean_pct": 0.05,
             "test_session_ci95_low_pct": 0.0256,
-            "test_session_ci95_high_pct": 0.0744
+            "test_session_ci95_high_pct": 0.0744,
+            "test_excess_vs_baseline_pct": 0.0308
           },
           {
             "pattern_context": "doji|trend_down|below_vwap|relvol_high",
@@ -2028,7 +2180,8 @@
             "test_positive_rate_pct": 66.67,
             "test_session_mean_pct": -0.0153,
             "test_session_ci95_low_pct": -0.0785,
-            "test_session_ci95_high_pct": 0.0479
+            "test_session_ci95_high_pct": 0.0479,
+            "test_excess_vs_baseline_pct": -0.0482
           },
           {
             "pattern_context": "doji|trend_down|below_vwap|relvol_normal",
@@ -2045,7 +2198,8 @@
             "test_positive_rate_pct": 64.0,
             "test_session_mean_pct": 0.1058,
             "test_session_ci95_low_pct": -0.0075,
-            "test_session_ci95_high_pct": 0.2191
+            "test_session_ci95_high_pct": 0.2191,
+            "test_excess_vs_baseline_pct": 0.0765
           },
           {
             "pattern_context": "doji|trend_up|above_vwap|relvol_high",
@@ -2062,7 +2216,8 @@
             "test_positive_rate_pct": 66.67,
             "test_session_mean_pct": 0.0254,
             "test_session_ci95_low_pct": -0.1014,
-            "test_session_ci95_high_pct": 0.1521
+            "test_session_ci95_high_pct": 0.1521,
+            "test_excess_vs_baseline_pct": 0.0161
           },
           {
             "pattern_context": "doji|trend_up|above_vwap|relvol_normal",
@@ -2079,7 +2234,8 @@
             "test_positive_rate_pct": 38.46,
             "test_session_mean_pct": -0.0531,
             "test_session_ci95_low_pct": -0.1235,
-            "test_session_ci95_high_pct": 0.0173
+            "test_session_ci95_high_pct": 0.0173,
+            "test_excess_vs_baseline_pct": -0.0418
           },
           {
             "pattern_context": "doji|trend_up|below_vwap|relvol_high",
@@ -2094,7 +2250,8 @@
             "test_mean_pct": 0.093,
             "test_median_pct": 0.093,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.093
+            "test_session_mean_pct": 0.093,
+            "test_excess_vs_baseline_pct": 0.0776
           },
           {
             "pattern_context": "doji|trend_up|below_vwap|relvol_normal",
@@ -2111,7 +2268,8 @@
             "test_positive_rate_pct": 66.67,
             "test_session_mean_pct": 0.0814,
             "test_session_ci95_low_pct": -0.0141,
-            "test_session_ci95_high_pct": 0.1769
+            "test_session_ci95_high_pct": 0.1769,
+            "test_excess_vs_baseline_pct": 0.066
           },
           {
             "pattern_context": "hammer|trend_down|above_vwap|relvol_normal",
@@ -2128,7 +2286,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.2831,
             "test_session_ci95_low_pct": -0.7814,
-            "test_session_ci95_high_pct": 0.2152
+            "test_session_ci95_high_pct": 0.2152,
+            "test_excess_vs_baseline_pct": -0.2985
           },
           {
             "pattern_context": "hammer|trend_down|below_vwap|relvol_high",
@@ -2143,7 +2302,8 @@
             "test_mean_pct": 0.0029,
             "test_median_pct": 0.0029,
             "test_positive_rate_pct": 50.0,
-            "test_session_mean_pct": 0.0029
+            "test_session_mean_pct": 0.0029,
+            "test_excess_vs_baseline_pct": -0.0125
           },
           {
             "pattern_context": "hammer|trend_down|below_vwap|relvol_normal",
@@ -2160,7 +2320,8 @@
             "test_positive_rate_pct": 54.55,
             "test_session_mean_pct": 0.0156,
             "test_session_ci95_low_pct": -0.1073,
-            "test_session_ci95_high_pct": 0.1385
+            "test_session_ci95_high_pct": 0.1385,
+            "test_excess_vs_baseline_pct": 0.017
           },
           {
             "pattern_context": "hammer|trend_up|above_vwap|relvol_high",
@@ -2177,7 +2338,8 @@
             "test_positive_rate_pct": 66.67,
             "test_session_mean_pct": 0.0032,
             "test_session_ci95_low_pct": -0.1494,
-            "test_session_ci95_high_pct": 0.1557
+            "test_session_ci95_high_pct": 0.1557,
+            "test_excess_vs_baseline_pct": -0.0122
           },
           {
             "pattern_context": "hammer|trend_up|above_vwap|relvol_normal",
@@ -2194,7 +2356,8 @@
             "test_positive_rate_pct": 38.1,
             "test_session_mean_pct": -0.0178,
             "test_session_ci95_low_pct": -0.1621,
-            "test_session_ci95_high_pct": 0.1265
+            "test_session_ci95_high_pct": 0.1265,
+            "test_excess_vs_baseline_pct": -0.0406
           },
           {
             "pattern_context": "hammer|trend_up|below_vwap|relvol_normal",
@@ -2211,7 +2374,8 @@
             "test_positive_rate_pct": 40.0,
             "test_session_mean_pct": 0.0039,
             "test_session_ci95_low_pct": -0.1023,
-            "test_session_ci95_high_pct": 0.1102
+            "test_session_ci95_high_pct": 0.1102,
+            "test_excess_vs_baseline_pct": -0.0115
           },
           {
             "pattern_context": "high_volume_bearish|trend_down|above_vwap|relvol_high",
@@ -2228,7 +2392,8 @@
             "test_positive_rate_pct": 75.0,
             "test_session_mean_pct": 0.1072,
             "test_session_ci95_low_pct": -0.1047,
-            "test_session_ci95_high_pct": 0.3191
+            "test_session_ci95_high_pct": 0.3191,
+            "test_excess_vs_baseline_pct": 0.0953
           },
           {
             "pattern_context": "high_volume_bearish|trend_down|above_vwap|relvol_normal",
@@ -2256,7 +2421,8 @@
             "test_positive_rate_pct": 62.5,
             "test_session_mean_pct": 0.0883,
             "test_session_ci95_low_pct": -0.0178,
-            "test_session_ci95_high_pct": 0.1944
+            "test_session_ci95_high_pct": 0.1944,
+            "test_excess_vs_baseline_pct": 0.0166
           },
           {
             "pattern_context": "high_volume_bearish|trend_down|below_vwap|relvol_normal",
@@ -2273,7 +2439,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.1885,
             "test_session_ci95_low_pct": -0.268,
-            "test_session_ci95_high_pct": -0.1091
+            "test_session_ci95_high_pct": -0.1091,
+            "test_excess_vs_baseline_pct": -0.2039
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|above_vwap|relvol_high",
@@ -2290,7 +2457,8 @@
             "test_positive_rate_pct": 25.0,
             "test_session_mean_pct": -0.0537,
             "test_session_ci95_low_pct": -0.1104,
-            "test_session_ci95_high_pct": 0.0029
+            "test_session_ci95_high_pct": 0.0029,
+            "test_excess_vs_baseline_pct": -0.0599
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|above_vwap|relvol_normal",
@@ -2305,7 +2473,8 @@
             "test_mean_pct": -0.0172,
             "test_median_pct": -0.0172,
             "test_positive_rate_pct": 50.0,
-            "test_session_mean_pct": -0.0172
+            "test_session_mean_pct": -0.0172,
+            "test_excess_vs_baseline_pct": -0.0326
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|below_vwap|relvol_high",
@@ -2322,7 +2491,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": -0.0004,
             "test_session_ci95_low_pct": -0.127,
-            "test_session_ci95_high_pct": 0.1261
+            "test_session_ci95_high_pct": 0.1261,
+            "test_excess_vs_baseline_pct": -0.0061
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|below_vwap|relvol_normal",
@@ -2350,7 +2520,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": -0.0055,
             "test_session_ci95_low_pct": -0.1397,
-            "test_session_ci95_high_pct": 0.1287
+            "test_session_ci95_high_pct": 0.1287,
+            "test_excess_vs_baseline_pct": -0.0209
           },
           {
             "pattern_context": "high_volume_bullish|trend_down|above_vwap|relvol_normal",
@@ -2378,7 +2549,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.2332,
             "test_session_ci95_low_pct": 0.0868,
-            "test_session_ci95_high_pct": 0.3795
+            "test_session_ci95_high_pct": 0.3795,
+            "test_excess_vs_baseline_pct": 0.2071
           },
           {
             "pattern_context": "high_volume_bullish|trend_down|below_vwap|relvol_normal",
@@ -2393,7 +2565,8 @@
             "test_mean_pct": -0.1861,
             "test_median_pct": -0.1861,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.1861
+            "test_session_mean_pct": -0.1861,
+            "test_excess_vs_baseline_pct": -0.2015
           },
           {
             "pattern_context": "high_volume_bullish|trend_up|above_vwap|relvol_high",
@@ -2410,7 +2583,8 @@
             "test_positive_rate_pct": 46.43,
             "test_session_mean_pct": -0.0568,
             "test_session_ci95_low_pct": -0.1214,
-            "test_session_ci95_high_pct": 0.0078
+            "test_session_ci95_high_pct": 0.0078,
+            "test_excess_vs_baseline_pct": -0.0401
           },
           {
             "pattern_context": "high_volume_bullish|trend_up|above_vwap|relvol_normal",
@@ -2427,7 +2601,8 @@
             "test_positive_rate_pct": 75.0,
             "test_session_mean_pct": 0.0516,
             "test_session_ci95_low_pct": -0.0092,
-            "test_session_ci95_high_pct": 0.1125
+            "test_session_ci95_high_pct": 0.1125,
+            "test_excess_vs_baseline_pct": 0.0255
           },
           {
             "pattern_context": "high_volume_bullish|trend_up|below_vwap|relvol_high",
@@ -2444,7 +2619,8 @@
             "test_positive_rate_pct": 66.67,
             "test_session_mean_pct": -0.1387,
             "test_session_ci95_low_pct": -0.5077,
-            "test_session_ci95_high_pct": 0.2303
+            "test_session_ci95_high_pct": 0.2303,
+            "test_excess_vs_baseline_pct": -0.1541
           },
           {
             "pattern_context": "high_volume_bullish|trend_up|below_vwap|relvol_normal",
@@ -2470,7 +2646,8 @@
             "test_mean_pct": 0.1091,
             "test_median_pct": 0.1091,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.1091
+            "test_session_mean_pct": 0.1091,
+            "test_excess_vs_baseline_pct": 0.0937
           },
           {
             "pattern_context": "shooting_star|trend_down|above_vwap|relvol_normal",
@@ -2485,7 +2662,8 @@
             "test_mean_pct": -0.0231,
             "test_median_pct": -0.0231,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.0231
+            "test_session_mean_pct": -0.0231,
+            "test_excess_vs_baseline_pct": -0.0385
           },
           {
             "pattern_context": "shooting_star|trend_down|below_vwap|relvol_high",
@@ -2502,7 +2680,8 @@
             "test_positive_rate_pct": 75.0,
             "test_session_mean_pct": 0.0172,
             "test_session_ci95_low_pct": -0.0347,
-            "test_session_ci95_high_pct": 0.0691
+            "test_session_ci95_high_pct": 0.0691,
+            "test_excess_vs_baseline_pct": 0.0104
           },
           {
             "pattern_context": "shooting_star|trend_down|below_vwap|relvol_normal",
@@ -2519,7 +2698,8 @@
             "test_positive_rate_pct": 70.0,
             "test_session_mean_pct": 0.0644,
             "test_session_ci95_low_pct": -0.0963,
-            "test_session_ci95_high_pct": 0.2251
+            "test_session_ci95_high_pct": 0.2251,
+            "test_excess_vs_baseline_pct": 0.0553
           },
           {
             "pattern_context": "shooting_star|trend_up|above_vwap|relvol_high",
@@ -2536,7 +2716,8 @@
             "test_positive_rate_pct": 66.67,
             "test_session_mean_pct": -0.0054,
             "test_session_ci95_low_pct": -0.2273,
-            "test_session_ci95_high_pct": 0.2165
+            "test_session_ci95_high_pct": 0.2165,
+            "test_excess_vs_baseline_pct": 0.0364
           },
           {
             "pattern_context": "shooting_star|trend_up|above_vwap|relvol_normal",
@@ -2553,7 +2734,8 @@
             "test_positive_rate_pct": 60.87,
             "test_session_mean_pct": -0.0491,
             "test_session_ci95_low_pct": -0.1501,
-            "test_session_ci95_high_pct": 0.0519
+            "test_session_ci95_high_pct": 0.0519,
+            "test_excess_vs_baseline_pct": -0.0171
           },
           {
             "pattern_context": "shooting_star|trend_up|below_vwap|relvol_high",
@@ -2568,7 +2750,8 @@
             "test_mean_pct": -0.1263,
             "test_median_pct": -0.1263,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.1263
+            "test_session_mean_pct": -0.1263,
+            "test_excess_vs_baseline_pct": -0.1417
           },
           {
             "pattern_context": "shooting_star|trend_up|below_vwap|relvol_normal",
@@ -2583,7 +2766,8 @@
             "test_mean_pct": -0.0916,
             "test_median_pct": -0.0916,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.0916
+            "test_session_mean_pct": -0.0916,
+            "test_excess_vs_baseline_pct": -0.107
           }
         ]
       }
@@ -2593,12 +2777,30 @@
       "provider": "Yahoo Finance unofficial; not exchange-licensed",
       "candles": 4415,
       "observations": 1922,
+      "baseline_observations": 2996,
       "research": {
         "status": "RESEARCH_ONLY",
         "sessions": 60,
         "train_through": "2026-11-23",
         "test_from": "2026-11-25",
         "horizon": "next 3 consecutive 5-minute candles",
+        "unconditional_baseline": {
+          "pattern": "__baseline__",
+          "train_n": 2079,
+          "test_n": 917,
+          "train_sessions_n": 42,
+          "test_sessions_n": 18,
+          "test_sample_quality": "INITIAL",
+          "train_mean_pct": 0.0117,
+          "train_median_pct": 0.0124,
+          "train_positive_rate_pct": 52.38,
+          "test_mean_pct": -0.005,
+          "test_median_pct": -0.006,
+          "test_positive_rate_pct": 47.11,
+          "test_session_mean_pct": -0.0051,
+          "test_session_ci95_low_pct": -0.0225,
+          "test_session_ci95_high_pct": 0.0123
+        },
         "patterns": [
           {
             "pattern": "bearish_engulfing",
@@ -2615,7 +2817,8 @@
             "test_positive_rate_pct": 41.76,
             "test_session_mean_pct": -0.0075,
             "test_session_ci95_low_pct": -0.0454,
-            "test_session_ci95_high_pct": 0.0303
+            "test_session_ci95_high_pct": 0.0303,
+            "test_excess_vs_baseline_pct": -0.0011
           },
           {
             "pattern": "bearish_marubozu",
@@ -2632,7 +2835,8 @@
             "test_positive_rate_pct": 52.38,
             "test_session_mean_pct": 0.0077,
             "test_session_ci95_low_pct": -0.0374,
-            "test_session_ci95_high_pct": 0.0528
+            "test_session_ci95_high_pct": 0.0528,
+            "test_excess_vs_baseline_pct": 0.0174
           },
           {
             "pattern": "bullish_engulfing",
@@ -2649,7 +2853,8 @@
             "test_positive_rate_pct": 50.77,
             "test_session_mean_pct": -0.0097,
             "test_session_ci95_low_pct": -0.0551,
-            "test_session_ci95_high_pct": 0.0357
+            "test_session_ci95_high_pct": 0.0357,
+            "test_excess_vs_baseline_pct": 0.0171
           },
           {
             "pattern": "bullish_marubozu",
@@ -2666,7 +2871,8 @@
             "test_positive_rate_pct": 45.71,
             "test_session_mean_pct": -0.0019,
             "test_session_ci95_low_pct": -0.043,
-            "test_session_ci95_high_pct": 0.0392
+            "test_session_ci95_high_pct": 0.0392,
+            "test_excess_vs_baseline_pct": 0.0179
           },
           {
             "pattern": "doji",
@@ -2683,7 +2889,8 @@
             "test_positive_rate_pct": 51.14,
             "test_session_mean_pct": -0.0348,
             "test_session_ci95_low_pct": -0.0763,
-            "test_session_ci95_high_pct": 0.0067
+            "test_session_ci95_high_pct": 0.0067,
+            "test_excess_vs_baseline_pct": -0.0139
           },
           {
             "pattern": "hammer",
@@ -2700,7 +2907,8 @@
             "test_positive_rate_pct": 38.78,
             "test_session_mean_pct": -0.0285,
             "test_session_ci95_low_pct": -0.0962,
-            "test_session_ci95_high_pct": 0.0391
+            "test_session_ci95_high_pct": 0.0391,
+            "test_excess_vs_baseline_pct": -0.0171
           },
           {
             "pattern": "high_volume_bearish",
@@ -2717,7 +2925,8 @@
             "test_positive_rate_pct": 54.39,
             "test_session_mean_pct": 0.0185,
             "test_session_ci95_low_pct": -0.0306,
-            "test_session_ci95_high_pct": 0.0677
+            "test_session_ci95_high_pct": 0.0677,
+            "test_excess_vs_baseline_pct": 0.0214
           },
           {
             "pattern": "high_volume_bullish",
@@ -2734,7 +2943,8 @@
             "test_positive_rate_pct": 47.37,
             "test_session_mean_pct": 0.0176,
             "test_session_ci95_low_pct": -0.0397,
-            "test_session_ci95_high_pct": 0.0749
+            "test_session_ci95_high_pct": 0.0749,
+            "test_excess_vs_baseline_pct": 0.0275
           },
           {
             "pattern": "shooting_star",
@@ -2751,7 +2961,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": -0.0079,
             "test_session_ci95_low_pct": -0.0522,
-            "test_session_ci95_high_pct": 0.0363
+            "test_session_ci95_high_pct": 0.0363,
+            "test_excess_vs_baseline_pct": 0.006
           }
         ],
         "contextual_patterns": [
@@ -2768,7 +2979,8 @@
             "test_mean_pct": 0.3075,
             "test_median_pct": 0.3075,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.3075
+            "test_session_mean_pct": 0.3075,
+            "test_excess_vs_baseline_pct": 0.3125
           },
           {
             "pattern_context": "bearish_engulfing|trend_down|above_vwap|relvol_normal",
@@ -2785,7 +2997,8 @@
             "test_positive_rate_pct": 20.0,
             "test_session_mean_pct": 0.0261,
             "test_session_ci95_low_pct": -0.1361,
-            "test_session_ci95_high_pct": 0.1882
+            "test_session_ci95_high_pct": 0.1882,
+            "test_excess_vs_baseline_pct": 0.015
           },
           {
             "pattern_context": "bearish_engulfing|trend_down|below_vwap|relvol_high",
@@ -2802,7 +3015,8 @@
             "test_positive_rate_pct": 36.36,
             "test_session_mean_pct": -0.0681,
             "test_session_ci95_low_pct": -0.2594,
-            "test_session_ci95_high_pct": 0.1233
+            "test_session_ci95_high_pct": 0.1233,
+            "test_excess_vs_baseline_pct": -0.0226
           },
           {
             "pattern_context": "bearish_engulfing|trend_down|below_vwap|relvol_normal",
@@ -2819,7 +3033,8 @@
             "test_positive_rate_pct": 43.75,
             "test_session_mean_pct": 0.002,
             "test_session_ci95_low_pct": -0.0397,
-            "test_session_ci95_high_pct": 0.0437
+            "test_session_ci95_high_pct": 0.0437,
+            "test_excess_vs_baseline_pct": 0.015
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|above_vwap|relvol_high",
@@ -2836,7 +3051,8 @@
             "test_positive_rate_pct": 55.56,
             "test_session_mean_pct": -0.0005,
             "test_session_ci95_low_pct": -0.1531,
-            "test_session_ci95_high_pct": 0.1521
+            "test_session_ci95_high_pct": 0.1521,
+            "test_excess_vs_baseline_pct": 0.0247
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|above_vwap|relvol_normal",
@@ -2853,7 +3069,8 @@
             "test_positive_rate_pct": 41.67,
             "test_session_mean_pct": -0.0329,
             "test_session_ci95_low_pct": -0.112,
-            "test_session_ci95_high_pct": 0.0463
+            "test_session_ci95_high_pct": 0.0463,
+            "test_excess_vs_baseline_pct": -0.0231
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|below_vwap|relvol_high",
@@ -2870,7 +3087,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.1032,
             "test_session_ci95_low_pct": -0.0505,
-            "test_session_ci95_high_pct": 0.2569
+            "test_session_ci95_high_pct": 0.2569,
+            "test_excess_vs_baseline_pct": 0.1082
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|below_vwap|relvol_normal",
@@ -2887,7 +3105,8 @@
             "test_positive_rate_pct": 14.29,
             "test_session_mean_pct": -0.0502,
             "test_session_ci95_low_pct": -0.2364,
-            "test_session_ci95_high_pct": 0.1359
+            "test_session_ci95_high_pct": 0.1359,
+            "test_excess_vs_baseline_pct": -0.0861
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|above_vwap|relvol_high",
@@ -2904,7 +3123,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.1837,
             "test_session_ci95_low_pct": -0.0589,
-            "test_session_ci95_high_pct": 0.4263
+            "test_session_ci95_high_pct": 0.4263,
+            "test_excess_vs_baseline_pct": 0.1887
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|above_vwap|relvol_normal",
@@ -2921,7 +3141,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.0939,
             "test_session_ci95_low_pct": -0.2421,
-            "test_session_ci95_high_pct": 0.0544
+            "test_session_ci95_high_pct": 0.0544,
+            "test_excess_vs_baseline_pct": -0.0889
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|below_vwap|relvol_high",
@@ -2938,7 +3159,8 @@
             "test_positive_rate_pct": 77.78,
             "test_session_mean_pct": 0.0329,
             "test_session_ci95_low_pct": -0.0652,
-            "test_session_ci95_high_pct": 0.1311
+            "test_session_ci95_high_pct": 0.1311,
+            "test_excess_vs_baseline_pct": 0.0613
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|below_vwap|relvol_normal",
@@ -2955,7 +3177,8 @@
             "test_positive_rate_pct": 40.54,
             "test_session_mean_pct": 0.0158,
             "test_session_ci95_low_pct": -0.0328,
-            "test_session_ci95_high_pct": 0.0644
+            "test_session_ci95_high_pct": 0.0644,
+            "test_excess_vs_baseline_pct": 0.0096
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|above_vwap|relvol_high",
@@ -2972,7 +3195,8 @@
             "test_positive_rate_pct": 25.0,
             "test_session_mean_pct": -0.071,
             "test_session_ci95_low_pct": -0.2746,
-            "test_session_ci95_high_pct": 0.1325
+            "test_session_ci95_high_pct": 0.1325,
+            "test_excess_vs_baseline_pct": -0.066
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|above_vwap|relvol_normal",
@@ -2989,7 +3213,8 @@
             "test_positive_rate_pct": 61.54,
             "test_session_mean_pct": 0.0163,
             "test_session_ci95_low_pct": -0.0698,
-            "test_session_ci95_high_pct": 0.1024
+            "test_session_ci95_high_pct": 0.1024,
+            "test_excess_vs_baseline_pct": 0.0337
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|below_vwap|relvol_high",
@@ -3006,7 +3231,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.1002,
             "test_session_ci95_low_pct": 0.0113,
-            "test_session_ci95_high_pct": 0.1891
+            "test_session_ci95_high_pct": 0.1891,
+            "test_excess_vs_baseline_pct": 0.1052
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|below_vwap|relvol_normal",
@@ -3023,7 +3249,8 @@
             "test_positive_rate_pct": 57.14,
             "test_session_mean_pct": -0.0036,
             "test_session_ci95_low_pct": -0.1227,
-            "test_session_ci95_high_pct": 0.1156
+            "test_session_ci95_high_pct": 0.1156,
+            "test_excess_vs_baseline_pct": -0.0097
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|above_vwap|relvol_high",
@@ -3040,7 +3267,8 @@
             "test_positive_rate_pct": 75.0,
             "test_session_mean_pct": -0.0044,
             "test_session_ci95_low_pct": -0.1683,
-            "test_session_ci95_high_pct": 0.1595
+            "test_session_ci95_high_pct": 0.1595,
+            "test_excess_vs_baseline_pct": 0.0327
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|above_vwap|relvol_normal",
@@ -3057,7 +3285,8 @@
             "test_positive_rate_pct": 80.0,
             "test_session_mean_pct": 0.0047,
             "test_session_ci95_low_pct": -0.0929,
-            "test_session_ci95_high_pct": 0.1022
+            "test_session_ci95_high_pct": 0.1022,
+            "test_excess_vs_baseline_pct": 0.027
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|below_vwap|relvol_high",
@@ -3074,7 +3303,8 @@
             "test_positive_rate_pct": 60.0,
             "test_session_mean_pct": 0.0123,
             "test_session_ci95_low_pct": -0.1067,
-            "test_session_ci95_high_pct": 0.1313
+            "test_session_ci95_high_pct": 0.1313,
+            "test_excess_vs_baseline_pct": 0.0173
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|below_vwap|relvol_normal",
@@ -3091,7 +3321,8 @@
             "test_positive_rate_pct": 44.44,
             "test_session_mean_pct": 0.0147,
             "test_session_ci95_low_pct": -0.0464,
-            "test_session_ci95_high_pct": 0.0758
+            "test_session_ci95_high_pct": 0.0758,
+            "test_excess_vs_baseline_pct": 0.0183
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|above_vwap|relvol_high",
@@ -3108,7 +3339,8 @@
             "test_positive_rate_pct": 22.22,
             "test_session_mean_pct": -0.1139,
             "test_session_ci95_low_pct": -0.2568,
-            "test_session_ci95_high_pct": 0.029
+            "test_session_ci95_high_pct": 0.029,
+            "test_excess_vs_baseline_pct": -0.0639
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|above_vwap|relvol_normal",
@@ -3125,7 +3357,8 @@
             "test_positive_rate_pct": 52.63,
             "test_session_mean_pct": -0.0046,
             "test_session_ci95_low_pct": -0.0872,
-            "test_session_ci95_high_pct": 0.0781
+            "test_session_ci95_high_pct": 0.0781,
+            "test_excess_vs_baseline_pct": 0.0311
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|below_vwap|relvol_high",
@@ -3140,7 +3373,8 @@
             "test_mean_pct": 0.1333,
             "test_median_pct": 0.1333,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.1333
+            "test_session_mean_pct": 0.1333,
+            "test_excess_vs_baseline_pct": 0.1383
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|below_vwap|relvol_normal",
@@ -3157,7 +3391,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0644,
             "test_session_ci95_low_pct": -0.1494,
-            "test_session_ci95_high_pct": 0.2782
+            "test_session_ci95_high_pct": 0.2782,
+            "test_excess_vs_baseline_pct": 0.0694
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|above_vwap|relvol_high",
@@ -3174,7 +3409,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.423,
             "test_session_ci95_low_pct": 0.316,
-            "test_session_ci95_high_pct": 0.5299
+            "test_session_ci95_high_pct": 0.5299,
+            "test_excess_vs_baseline_pct": 0.428
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|above_vwap|relvol_normal",
@@ -3191,7 +3427,8 @@
             "test_positive_rate_pct": 57.14,
             "test_session_mean_pct": 0.0011,
             "test_session_ci95_low_pct": -0.0906,
-            "test_session_ci95_high_pct": 0.0929
+            "test_session_ci95_high_pct": 0.0929,
+            "test_excess_vs_baseline_pct": 0.0324
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|below_vwap|relvol_high",
@@ -3208,7 +3445,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.0803,
             "test_session_ci95_low_pct": -0.2377,
-            "test_session_ci95_high_pct": 0.0771
+            "test_session_ci95_high_pct": 0.0771,
+            "test_excess_vs_baseline_pct": -0.0753
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|below_vwap|relvol_normal",
@@ -3225,7 +3463,8 @@
             "test_positive_rate_pct": 46.15,
             "test_session_mean_pct": 0.0201,
             "test_session_ci95_low_pct": -0.0231,
-            "test_session_ci95_high_pct": 0.0633
+            "test_session_ci95_high_pct": 0.0633,
+            "test_excess_vs_baseline_pct": 0.0281
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|above_vwap|relvol_high",
@@ -3242,7 +3481,8 @@
             "test_positive_rate_pct": 11.11,
             "test_session_mean_pct": -0.0736,
             "test_session_ci95_low_pct": -0.1278,
-            "test_session_ci95_high_pct": -0.0194
+            "test_session_ci95_high_pct": -0.0194,
+            "test_excess_vs_baseline_pct": -0.0705
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|above_vwap|relvol_normal",
@@ -3259,7 +3499,8 @@
             "test_positive_rate_pct": 61.11,
             "test_session_mean_pct": 0.0191,
             "test_session_ci95_low_pct": -0.0882,
-            "test_session_ci95_high_pct": 0.1264
+            "test_session_ci95_high_pct": 0.1264,
+            "test_excess_vs_baseline_pct": 0.0405
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|below_vwap|relvol_high",
@@ -3276,7 +3517,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.1712,
             "test_session_ci95_low_pct": -0.2239,
-            "test_session_ci95_high_pct": -0.1185
+            "test_session_ci95_high_pct": -0.1185,
+            "test_excess_vs_baseline_pct": -0.1662
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|below_vwap|relvol_normal",
@@ -3293,7 +3535,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": -0.0475,
             "test_session_ci95_low_pct": -0.3219,
-            "test_session_ci95_high_pct": 0.2269
+            "test_session_ci95_high_pct": 0.2269,
+            "test_excess_vs_baseline_pct": -0.0425
           },
           {
             "pattern_context": "doji|trend_down|above_vwap|relvol_high",
@@ -3307,7 +3550,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.1381,
             "test_session_ci95_low_pct": 0.0335,
-            "test_session_ci95_high_pct": 0.2426
+            "test_session_ci95_high_pct": 0.2426,
+            "test_excess_vs_baseline_pct": 0.1431
           },
           {
             "pattern_context": "doji|trend_down|above_vwap|relvol_normal",
@@ -3324,7 +3568,8 @@
             "test_positive_rate_pct": 80.0,
             "test_session_mean_pct": 0.0363,
             "test_session_ci95_low_pct": -0.1054,
-            "test_session_ci95_high_pct": 0.178
+            "test_session_ci95_high_pct": 0.178,
+            "test_excess_vs_baseline_pct": 0.0556
           },
           {
             "pattern_context": "doji|trend_down|below_vwap|relvol_high",
@@ -3341,7 +3586,8 @@
             "test_positive_rate_pct": 66.67,
             "test_session_mean_pct": -0.0128,
             "test_session_ci95_low_pct": -0.1057,
-            "test_session_ci95_high_pct": 0.08
+            "test_session_ci95_high_pct": 0.08,
+            "test_excess_vs_baseline_pct": 0.0048
           },
           {
             "pattern_context": "doji|trend_down|below_vwap|relvol_normal",
@@ -3358,7 +3604,8 @@
             "test_positive_rate_pct": 39.47,
             "test_session_mean_pct": 0.027,
             "test_session_ci95_low_pct": -0.0663,
-            "test_session_ci95_high_pct": 0.1204
+            "test_session_ci95_high_pct": 0.1204,
+            "test_excess_vs_baseline_pct": -0.0019
           },
           {
             "pattern_context": "doji|trend_up|above_vwap|relvol_high",
@@ -3375,7 +3622,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": -0.1671,
             "test_session_ci95_low_pct": -0.4372,
-            "test_session_ci95_high_pct": 0.103
+            "test_session_ci95_high_pct": 0.103,
+            "test_excess_vs_baseline_pct": -0.1621
           },
           {
             "pattern_context": "doji|trend_up|above_vwap|relvol_normal",
@@ -3392,7 +3640,8 @@
             "test_positive_rate_pct": 47.06,
             "test_session_mean_pct": -0.0802,
             "test_session_ci95_low_pct": -0.1956,
-            "test_session_ci95_high_pct": 0.0352
+            "test_session_ci95_high_pct": 0.0352,
+            "test_excess_vs_baseline_pct": -0.0706
           },
           {
             "pattern_context": "doji|trend_up|below_vwap|relvol_high",
@@ -3409,7 +3658,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": -0.0282,
             "test_session_ci95_low_pct": -0.1054,
-            "test_session_ci95_high_pct": 0.049
+            "test_session_ci95_high_pct": 0.049,
+            "test_excess_vs_baseline_pct": -0.0232
           },
           {
             "pattern_context": "doji|trend_up|below_vwap|relvol_normal",
@@ -3426,7 +3676,8 @@
             "test_positive_rate_pct": 66.67,
             "test_session_mean_pct": -0.0447,
             "test_session_ci95_low_pct": -0.1947,
-            "test_session_ci95_high_pct": 0.1053
+            "test_session_ci95_high_pct": 0.1053,
+            "test_excess_vs_baseline_pct": -0.03
           },
           {
             "pattern_context": "hammer|trend_down|above_vwap|relvol_high",
@@ -3438,7 +3689,8 @@
             "test_mean_pct": 0.0452,
             "test_median_pct": 0.0452,
             "test_positive_rate_pct": 50.0,
-            "test_session_mean_pct": 0.0452
+            "test_session_mean_pct": 0.0452,
+            "test_excess_vs_baseline_pct": 0.0502
           },
           {
             "pattern_context": "hammer|trend_down|above_vwap|relvol_normal",
@@ -3453,7 +3705,8 @@
             "test_mean_pct": -0.1385,
             "test_median_pct": -0.1385,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.1385
+            "test_session_mean_pct": -0.1385,
+            "test_excess_vs_baseline_pct": -0.1335
           },
           {
             "pattern_context": "hammer|trend_down|below_vwap|relvol_high",
@@ -3470,7 +3723,8 @@
             "test_positive_rate_pct": 20.0,
             "test_session_mean_pct": -0.0601,
             "test_session_ci95_low_pct": -0.1816,
-            "test_session_ci95_high_pct": 0.0614
+            "test_session_ci95_high_pct": 0.0614,
+            "test_excess_vs_baseline_pct": -0.0551
           },
           {
             "pattern_context": "hammer|trend_down|below_vwap|relvol_normal",
@@ -3487,7 +3741,8 @@
             "test_positive_rate_pct": 37.5,
             "test_session_mean_pct": -0.0103,
             "test_session_ci95_low_pct": -0.1407,
-            "test_session_ci95_high_pct": 0.12
+            "test_session_ci95_high_pct": 0.12,
+            "test_excess_vs_baseline_pct": -0.0299
           },
           {
             "pattern_context": "hammer|trend_up|above_vwap|relvol_high",
@@ -3504,7 +3759,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.1389,
             "test_session_ci95_low_pct": -0.2232,
-            "test_session_ci95_high_pct": -0.0547
+            "test_session_ci95_high_pct": -0.0547,
+            "test_excess_vs_baseline_pct": -0.1339
           },
           {
             "pattern_context": "hammer|trend_up|above_vwap|relvol_normal",
@@ -3521,7 +3777,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0194,
             "test_session_ci95_low_pct": -0.0548,
-            "test_session_ci95_high_pct": 0.0936
+            "test_session_ci95_high_pct": 0.0936,
+            "test_excess_vs_baseline_pct": 0.004
           },
           {
             "pattern_context": "hammer|trend_up|below_vwap|relvol_high",
@@ -3536,7 +3793,8 @@
             "test_mean_pct": -0.1494,
             "test_median_pct": -0.1494,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.1494
+            "test_session_mean_pct": -0.1494,
+            "test_excess_vs_baseline_pct": -0.1444
           },
           {
             "pattern_context": "hammer|trend_up|below_vwap|relvol_normal",
@@ -3553,7 +3811,8 @@
             "test_positive_rate_pct": 60.0,
             "test_session_mean_pct": 0.0832,
             "test_session_ci95_low_pct": -0.0689,
-            "test_session_ci95_high_pct": 0.2352
+            "test_session_ci95_high_pct": 0.2352,
+            "test_excess_vs_baseline_pct": 0.0882
           },
           {
             "pattern_context": "high_volume_bearish|trend_down|above_vwap|relvol_high",
@@ -3570,7 +3829,8 @@
             "test_positive_rate_pct": 66.67,
             "test_session_mean_pct": 0.0246,
             "test_session_ci95_low_pct": -0.1099,
-            "test_session_ci95_high_pct": 0.159
+            "test_session_ci95_high_pct": 0.159,
+            "test_excess_vs_baseline_pct": 0.0463
           },
           {
             "pattern_context": "high_volume_bearish|trend_down|above_vwap|relvol_normal",
@@ -3585,7 +3845,8 @@
             "test_mean_pct": -0.0421,
             "test_median_pct": -0.0421,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.0421
+            "test_session_mean_pct": -0.0421,
+            "test_excess_vs_baseline_pct": -0.0371
           },
           {
             "pattern_context": "high_volume_bearish|trend_down|below_vwap|relvol_high",
@@ -3602,7 +3863,8 @@
             "test_positive_rate_pct": 64.0,
             "test_session_mean_pct": 0.0658,
             "test_session_ci95_low_pct": -0.0055,
-            "test_session_ci95_high_pct": 0.1372
+            "test_session_ci95_high_pct": 0.1372,
+            "test_excess_vs_baseline_pct": 0.0405
           },
           {
             "pattern_context": "high_volume_bearish|trend_down|below_vwap|relvol_normal",
@@ -3630,7 +3892,8 @@
             "test_positive_rate_pct": 63.64,
             "test_session_mean_pct": 0.0297,
             "test_session_ci95_low_pct": -0.0343,
-            "test_session_ci95_high_pct": 0.0937
+            "test_session_ci95_high_pct": 0.0937,
+            "test_excess_vs_baseline_pct": 0.0547
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|above_vwap|relvol_normal",
@@ -3645,7 +3908,8 @@
             "test_mean_pct": 0.0904,
             "test_median_pct": 0.0904,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.0904
+            "test_session_mean_pct": 0.0904,
+            "test_excess_vs_baseline_pct": 0.0954
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|below_vwap|relvol_high",
@@ -3662,7 +3926,8 @@
             "test_positive_rate_pct": 23.08,
             "test_session_mean_pct": -0.0537,
             "test_session_ci95_low_pct": -0.1148,
-            "test_session_ci95_high_pct": 0.0073
+            "test_session_ci95_high_pct": 0.0073,
+            "test_excess_vs_baseline_pct": -0.0562
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|below_vwap|relvol_normal",
@@ -3690,7 +3955,8 @@
             "test_positive_rate_pct": 80.0,
             "test_session_mean_pct": 0.1261,
             "test_session_ci95_low_pct": -0.0831,
-            "test_session_ci95_high_pct": 0.3353
+            "test_session_ci95_high_pct": 0.3353,
+            "test_excess_vs_baseline_pct": 0.1311
           },
           {
             "pattern_context": "high_volume_bullish|trend_down|above_vwap|relvol_normal",
@@ -3707,7 +3973,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.1146,
             "test_session_ci95_low_pct": -0.1269,
-            "test_session_ci95_high_pct": -0.1023
+            "test_session_ci95_high_pct": -0.1023,
+            "test_excess_vs_baseline_pct": -0.1096
           },
           {
             "pattern_context": "high_volume_bullish|trend_down|below_vwap|relvol_high",
@@ -3724,7 +3991,8 @@
             "test_positive_rate_pct": 40.0,
             "test_session_mean_pct": -0.017,
             "test_session_ci95_low_pct": -0.1186,
-            "test_session_ci95_high_pct": 0.0845
+            "test_session_ci95_high_pct": 0.0845,
+            "test_excess_vs_baseline_pct": -0.0316
           },
           {
             "pattern_context": "high_volume_bullish|trend_down|below_vwap|relvol_normal",
@@ -3752,7 +4020,8 @@
             "test_positive_rate_pct": 46.67,
             "test_session_mean_pct": 0.0308,
             "test_session_ci95_low_pct": -0.0481,
-            "test_session_ci95_high_pct": 0.1097
+            "test_session_ci95_high_pct": 0.1097,
+            "test_excess_vs_baseline_pct": 0.037
           },
           {
             "pattern_context": "high_volume_bullish|trend_up|above_vwap|relvol_normal",
@@ -3769,7 +4038,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0563,
             "test_session_ci95_low_pct": -0.1999,
-            "test_session_ci95_high_pct": 0.3126
+            "test_session_ci95_high_pct": 0.3126,
+            "test_excess_vs_baseline_pct": 0.0615
           },
           {
             "pattern_context": "high_volume_bullish|trend_up|below_vwap|relvol_high",
@@ -3808,7 +4078,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.1169,
             "test_session_ci95_low_pct": -0.0291,
-            "test_session_ci95_high_pct": 0.263
+            "test_session_ci95_high_pct": 0.263,
+            "test_excess_vs_baseline_pct": 0.1219
           },
           {
             "pattern_context": "shooting_star|trend_down|above_vwap|relvol_normal",
@@ -3825,7 +4096,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0606,
             "test_session_ci95_low_pct": -0.0581,
-            "test_session_ci95_high_pct": 0.1792
+            "test_session_ci95_high_pct": 0.1792,
+            "test_excess_vs_baseline_pct": 0.0656
           },
           {
             "pattern_context": "shooting_star|trend_down|below_vwap|relvol_high",
@@ -3842,7 +4114,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": -0.1285,
             "test_session_ci95_low_pct": -0.4995,
-            "test_session_ci95_high_pct": 0.2424
+            "test_session_ci95_high_pct": 0.2424,
+            "test_excess_vs_baseline_pct": -0.1235
           },
           {
             "pattern_context": "shooting_star|trend_down|below_vwap|relvol_normal",
@@ -3859,7 +4132,8 @@
             "test_positive_rate_pct": 44.44,
             "test_session_mean_pct": -0.0111,
             "test_session_ci95_low_pct": -0.0623,
-            "test_session_ci95_high_pct": 0.0401
+            "test_session_ci95_high_pct": 0.0401,
+            "test_excess_vs_baseline_pct": -0.0182
           },
           {
             "pattern_context": "shooting_star|trend_up|above_vwap|relvol_high",
@@ -3876,7 +4150,8 @@
             "test_positive_rate_pct": 75.0,
             "test_session_mean_pct": 0.0373,
             "test_session_ci95_low_pct": -0.0766,
-            "test_session_ci95_high_pct": 0.1512
+            "test_session_ci95_high_pct": 0.1512,
+            "test_excess_vs_baseline_pct": 0.0423
           },
           {
             "pattern_context": "shooting_star|trend_up|above_vwap|relvol_normal",
@@ -3893,7 +4168,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0333,
             "test_session_ci95_low_pct": -0.0156,
-            "test_session_ci95_high_pct": 0.0823
+            "test_session_ci95_high_pct": 0.0823,
+            "test_excess_vs_baseline_pct": 0.0468
           },
           {
             "pattern_context": "shooting_star|trend_up|below_vwap|relvol_high",
@@ -3910,7 +4186,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": -0.0603,
             "test_session_ci95_low_pct": -0.1599,
-            "test_session_ci95_high_pct": 0.0393
+            "test_session_ci95_high_pct": 0.0393,
+            "test_excess_vs_baseline_pct": -0.0553
           },
           {
             "pattern_context": "shooting_star|trend_up|below_vwap|relvol_normal",
@@ -3927,7 +4204,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0696,
             "test_session_ci95_low_pct": -0.1099,
-            "test_session_ci95_high_pct": 0.249
+            "test_session_ci95_high_pct": 0.249,
+            "test_excess_vs_baseline_pct": 0.0319
           }
         ]
       }
@@ -3937,12 +4215,30 @@
       "provider": "Yahoo Finance unofficial; not exchange-licensed",
       "candles": 4424,
       "observations": 1802,
+      "baseline_observations": 3004,
       "research": {
         "status": "RESEARCH_ONLY",
         "sessions": 60,
         "train_through": "2026-11-23",
         "test_from": "2026-11-25",
         "horizon": "next 3 consecutive 5-minute candles",
+        "unconditional_baseline": {
+          "pattern": "__baseline__",
+          "train_n": 2086,
+          "test_n": 918,
+          "train_sessions_n": 42,
+          "test_sessions_n": 18,
+          "test_sample_quality": "INITIAL",
+          "train_mean_pct": -0.0032,
+          "train_median_pct": -0.0087,
+          "train_positive_rate_pct": 47.22,
+          "test_mean_pct": 0.0025,
+          "test_median_pct": 0.0,
+          "test_positive_rate_pct": 49.46,
+          "test_session_mean_pct": 0.0029,
+          "test_session_ci95_low_pct": -0.0228,
+          "test_session_ci95_high_pct": 0.0286
+        },
         "patterns": [
           {
             "pattern": "bearish_engulfing",
@@ -3959,7 +4255,8 @@
             "test_positive_rate_pct": 64.29,
             "test_session_mean_pct": 0.0439,
             "test_session_ci95_low_pct": 0.0036,
-            "test_session_ci95_high_pct": 0.0842
+            "test_session_ci95_high_pct": 0.0842,
+            "test_excess_vs_baseline_pct": 0.032
           },
           {
             "pattern": "bearish_marubozu",
@@ -3976,7 +4273,8 @@
             "test_positive_rate_pct": 64.65,
             "test_session_mean_pct": 0.0415,
             "test_session_ci95_low_pct": 0.0105,
-            "test_session_ci95_high_pct": 0.0724
+            "test_session_ci95_high_pct": 0.0724,
+            "test_excess_vs_baseline_pct": 0.0382
           },
           {
             "pattern": "bullish_engulfing",
@@ -3993,7 +4291,8 @@
             "test_positive_rate_pct": 45.59,
             "test_session_mean_pct": 0.0079,
             "test_session_ci95_low_pct": -0.0268,
-            "test_session_ci95_high_pct": 0.0425
+            "test_session_ci95_high_pct": 0.0425,
+            "test_excess_vs_baseline_pct": 0.0117
           },
           {
             "pattern": "bullish_marubozu",
@@ -4010,7 +4309,8 @@
             "test_positive_rate_pct": 51.35,
             "test_session_mean_pct": 0.0204,
             "test_session_ci95_low_pct": -0.0216,
-            "test_session_ci95_high_pct": 0.0623
+            "test_session_ci95_high_pct": 0.0623,
+            "test_excess_vs_baseline_pct": 0.0373
           },
           {
             "pattern": "doji",
@@ -4027,7 +4327,8 @@
             "test_positive_rate_pct": 52.5,
             "test_session_mean_pct": -0.0077,
             "test_session_ci95_low_pct": -0.0556,
-            "test_session_ci95_high_pct": 0.0401
+            "test_session_ci95_high_pct": 0.0401,
+            "test_excess_vs_baseline_pct": -0.0149
           },
           {
             "pattern": "hammer",
@@ -4044,7 +4345,8 @@
             "test_positive_rate_pct": 34.15,
             "test_session_mean_pct": -0.048,
             "test_session_ci95_low_pct": -0.1084,
-            "test_session_ci95_high_pct": 0.0123
+            "test_session_ci95_high_pct": 0.0123,
+            "test_excess_vs_baseline_pct": -0.0212
           },
           {
             "pattern": "high_volume_bearish",
@@ -4061,7 +4363,8 @@
             "test_positive_rate_pct": 47.06,
             "test_session_mean_pct": 0.0201,
             "test_session_ci95_low_pct": -0.0518,
-            "test_session_ci95_high_pct": 0.0919
+            "test_session_ci95_high_pct": 0.0919,
+            "test_excess_vs_baseline_pct": 0.0009
           },
           {
             "pattern": "high_volume_bullish",
@@ -4078,7 +4381,8 @@
             "test_positive_rate_pct": 56.67,
             "test_session_mean_pct": 0.0491,
             "test_session_ci95_low_pct": -0.0424,
-            "test_session_ci95_high_pct": 0.1406
+            "test_session_ci95_high_pct": 0.1406,
+            "test_excess_vs_baseline_pct": 0.1003
           },
           {
             "pattern": "shooting_star",
@@ -4095,7 +4399,8 @@
             "test_positive_rate_pct": 60.53,
             "test_session_mean_pct": -0.0033,
             "test_session_ci95_low_pct": -0.0704,
-            "test_session_ci95_high_pct": 0.0638
+            "test_session_ci95_high_pct": 0.0638,
+            "test_excess_vs_baseline_pct": 0.0176
           }
         ],
         "contextual_patterns": [
@@ -4114,7 +4419,8 @@
             "test_positive_rate_pct": 57.14,
             "test_session_mean_pct": 0.0823,
             "test_session_ci95_low_pct": -0.049,
-            "test_session_ci95_high_pct": 0.2137
+            "test_session_ci95_high_pct": 0.2137,
+            "test_excess_vs_baseline_pct": 0.0609
           },
           {
             "pattern_context": "bearish_engulfing|trend_down|below_vwap|relvol_high",
@@ -4131,7 +4437,8 @@
             "test_positive_rate_pct": 42.86,
             "test_session_mean_pct": -0.0429,
             "test_session_ci95_low_pct": -0.1656,
-            "test_session_ci95_high_pct": 0.0798
+            "test_session_ci95_high_pct": 0.0798,
+            "test_excess_vs_baseline_pct": -0.0454
           },
           {
             "pattern_context": "bearish_engulfing|trend_down|below_vwap|relvol_normal",
@@ -4148,7 +4455,8 @@
             "test_positive_rate_pct": 70.37,
             "test_session_mean_pct": 0.0416,
             "test_session_ci95_low_pct": -0.0063,
-            "test_session_ci95_high_pct": 0.0896
+            "test_session_ci95_high_pct": 0.0896,
+            "test_excess_vs_baseline_pct": 0.022
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|above_vwap|relvol_high",
@@ -4165,7 +4473,8 @@
             "test_positive_rate_pct": 66.67,
             "test_session_mean_pct": 0.3722,
             "test_session_ci95_low_pct": -0.1686,
-            "test_session_ci95_high_pct": 0.9131
+            "test_session_ci95_high_pct": 0.9131,
+            "test_excess_vs_baseline_pct": 0.2778
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|above_vwap|relvol_normal",
@@ -4182,7 +4491,8 @@
             "test_positive_rate_pct": 66.67,
             "test_session_mean_pct": 0.0448,
             "test_session_ci95_low_pct": -0.0941,
-            "test_session_ci95_high_pct": 0.1836
+            "test_session_ci95_high_pct": 0.1836,
+            "test_excess_vs_baseline_pct": 0.0328
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|below_vwap|relvol_high",
@@ -4197,7 +4507,8 @@
             "test_mean_pct": 0.0859,
             "test_median_pct": 0.0859,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.0859
+            "test_session_mean_pct": 0.0859,
+            "test_excess_vs_baseline_pct": 0.0834
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|below_vwap|relvol_normal",
@@ -4214,7 +4525,8 @@
             "test_positive_rate_pct": 57.14,
             "test_session_mean_pct": 0.0027,
             "test_session_ci95_low_pct": -0.219,
-            "test_session_ci95_high_pct": 0.2244
+            "test_session_ci95_high_pct": 0.2244,
+            "test_excess_vs_baseline_pct": 0.0048
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|above_vwap|relvol_high",
@@ -4242,7 +4554,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.1949,
             "test_session_ci95_low_pct": 0.0569,
-            "test_session_ci95_high_pct": 0.3329
+            "test_session_ci95_high_pct": 0.3329,
+            "test_excess_vs_baseline_pct": 0.1554
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|below_vwap|relvol_high",
@@ -4259,7 +4572,8 @@
             "test_positive_rate_pct": 44.44,
             "test_session_mean_pct": 0.0269,
             "test_session_ci95_low_pct": -0.0877,
-            "test_session_ci95_high_pct": 0.1415
+            "test_session_ci95_high_pct": 0.1415,
+            "test_excess_vs_baseline_pct": -0.0066
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|below_vwap|relvol_normal",
@@ -4276,7 +4590,8 @@
             "test_positive_rate_pct": 57.14,
             "test_session_mean_pct": 0.0073,
             "test_session_ci95_low_pct": -0.0558,
-            "test_session_ci95_high_pct": 0.0704
+            "test_session_ci95_high_pct": 0.0704,
+            "test_excess_vs_baseline_pct": -0.0061
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|above_vwap|relvol_high",
@@ -4293,7 +4608,8 @@
             "test_positive_rate_pct": 60.0,
             "test_session_mean_pct": 0.2451,
             "test_session_ci95_low_pct": -0.0566,
-            "test_session_ci95_high_pct": 0.5467
+            "test_session_ci95_high_pct": 0.5467,
+            "test_excess_vs_baseline_pct": 0.2154
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|above_vwap|relvol_normal",
@@ -4310,7 +4626,8 @@
             "test_positive_rate_pct": 71.43,
             "test_session_mean_pct": 0.0318,
             "test_session_ci95_low_pct": -0.0306,
-            "test_session_ci95_high_pct": 0.0942
+            "test_session_ci95_high_pct": 0.0942,
+            "test_excess_vs_baseline_pct": 0.0494
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|below_vwap|relvol_high",
@@ -4327,7 +4644,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.1375,
             "test_session_ci95_low_pct": 0.0767,
-            "test_session_ci95_high_pct": 0.1983
+            "test_session_ci95_high_pct": 0.1983,
+            "test_excess_vs_baseline_pct": 0.135
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|below_vwap|relvol_normal",
@@ -4344,7 +4662,8 @@
             "test_positive_rate_pct": 58.33,
             "test_session_mean_pct": -0.017,
             "test_session_ci95_low_pct": -0.1467,
-            "test_session_ci95_high_pct": 0.1126
+            "test_session_ci95_high_pct": 0.1126,
+            "test_excess_vs_baseline_pct": 0.0101
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|above_vwap|relvol_high",
@@ -4372,7 +4691,8 @@
             "test_positive_rate_pct": 40.0,
             "test_session_mean_pct": 0.1383,
             "test_session_ci95_low_pct": -0.144,
-            "test_session_ci95_high_pct": 0.4207
+            "test_session_ci95_high_pct": 0.4207,
+            "test_excess_vs_baseline_pct": 0.0699
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|below_vwap|relvol_high",
@@ -4389,7 +4709,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0887,
             "test_session_ci95_low_pct": -0.0812,
-            "test_session_ci95_high_pct": 0.2585
+            "test_session_ci95_high_pct": 0.2585,
+            "test_excess_vs_baseline_pct": 0.0862
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|below_vwap|relvol_normal",
@@ -4406,7 +4727,8 @@
             "test_positive_rate_pct": 36.0,
             "test_session_mean_pct": 0.008,
             "test_session_ci95_low_pct": -0.0623,
-            "test_session_ci95_high_pct": 0.0783
+            "test_session_ci95_high_pct": 0.0783,
+            "test_excess_vs_baseline_pct": -0.0202
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|above_vwap|relvol_high",
@@ -4423,7 +4745,8 @@
             "test_positive_rate_pct": 55.56,
             "test_session_mean_pct": -0.0461,
             "test_session_ci95_low_pct": -0.2158,
-            "test_session_ci95_high_pct": 0.1237
+            "test_session_ci95_high_pct": 0.1237,
+            "test_excess_vs_baseline_pct": -0.0273
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|above_vwap|relvol_normal",
@@ -4440,7 +4763,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0011,
             "test_session_ci95_low_pct": -0.0719,
-            "test_session_ci95_high_pct": 0.074
+            "test_session_ci95_high_pct": 0.074,
+            "test_excess_vs_baseline_pct": 0.0043
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|below_vwap|relvol_high",
@@ -4457,7 +4781,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0857,
             "test_session_ci95_low_pct": -0.1396,
-            "test_session_ci95_high_pct": 0.311
+            "test_session_ci95_high_pct": 0.311,
+            "test_excess_vs_baseline_pct": 0.084
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|below_vwap|relvol_normal",
@@ -4474,7 +4799,8 @@
             "test_positive_rate_pct": 60.0,
             "test_session_mean_pct": 0.0834,
             "test_session_ci95_low_pct": -0.0306,
-            "test_session_ci95_high_pct": 0.1973
+            "test_session_ci95_high_pct": 0.1973,
+            "test_excess_vs_baseline_pct": 0.0888
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|above_vwap|relvol_high",
@@ -4489,7 +4815,8 @@
             "test_mean_pct": -0.1037,
             "test_median_pct": -0.1037,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.1037
+            "test_session_mean_pct": -0.1037,
+            "test_excess_vs_baseline_pct": -0.1062
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|above_vwap|relvol_normal",
@@ -4506,7 +4833,8 @@
             "test_positive_rate_pct": 71.43,
             "test_session_mean_pct": 0.0985,
             "test_session_ci95_low_pct": -0.0587,
-            "test_session_ci95_high_pct": 0.2557
+            "test_session_ci95_high_pct": 0.2557,
+            "test_excess_vs_baseline_pct": 0.096
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|below_vwap|relvol_high",
@@ -4523,7 +4851,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0366,
             "test_session_ci95_low_pct": -0.0981,
-            "test_session_ci95_high_pct": 0.1713
+            "test_session_ci95_high_pct": 0.1713,
+            "test_excess_vs_baseline_pct": 0.0341
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|below_vwap|relvol_normal",
@@ -4540,7 +4869,8 @@
             "test_positive_rate_pct": 35.71,
             "test_session_mean_pct": -0.0064,
             "test_session_ci95_low_pct": -0.079,
-            "test_session_ci95_high_pct": 0.0662
+            "test_session_ci95_high_pct": 0.0662,
+            "test_excess_vs_baseline_pct": -0.024
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|above_vwap|relvol_high",
@@ -4557,7 +4887,8 @@
             "test_positive_rate_pct": 58.33,
             "test_session_mean_pct": 0.0444,
             "test_session_ci95_low_pct": 0.0053,
-            "test_session_ci95_high_pct": 0.0835
+            "test_session_ci95_high_pct": 0.0835,
+            "test_excess_vs_baseline_pct": 0.0549
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|above_vwap|relvol_normal",
@@ -4574,7 +4905,8 @@
             "test_positive_rate_pct": 57.69,
             "test_session_mean_pct": 0.0188,
             "test_session_ci95_low_pct": -0.0576,
-            "test_session_ci95_high_pct": 0.0953
+            "test_session_ci95_high_pct": 0.0953,
+            "test_excess_vs_baseline_pct": 0.0671
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|below_vwap|relvol_high",
@@ -4591,7 +4923,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0509,
             "test_session_ci95_low_pct": -0.2746,
-            "test_session_ci95_high_pct": 0.3764
+            "test_session_ci95_high_pct": 0.3764,
+            "test_excess_vs_baseline_pct": 0.0484
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|below_vwap|relvol_normal",
@@ -4608,7 +4941,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": -0.0118,
             "test_session_ci95_low_pct": -0.0611,
-            "test_session_ci95_high_pct": 0.0376
+            "test_session_ci95_high_pct": 0.0376,
+            "test_excess_vs_baseline_pct": -0.0286
           },
           {
             "pattern_context": "doji|trend_down|above_vwap|relvol_high",
@@ -4636,7 +4970,8 @@
             "test_positive_rate_pct": 25.0,
             "test_session_mean_pct": -0.1306,
             "test_session_ci95_low_pct": -0.1739,
-            "test_session_ci95_high_pct": -0.0873
+            "test_session_ci95_high_pct": -0.0873,
+            "test_excess_vs_baseline_pct": -0.1331
           },
           {
             "pattern_context": "doji|trend_down|below_vwap|relvol_high",
@@ -4653,7 +4988,8 @@
             "test_positive_rate_pct": 40.0,
             "test_session_mean_pct": 0.0003,
             "test_session_ci95_low_pct": -0.1276,
-            "test_session_ci95_high_pct": 0.1282
+            "test_session_ci95_high_pct": 0.1282,
+            "test_excess_vs_baseline_pct": -0.0282
           },
           {
             "pattern_context": "doji|trend_down|below_vwap|relvol_normal",
@@ -4670,7 +5006,8 @@
             "test_positive_rate_pct": 51.61,
             "test_session_mean_pct": -0.005,
             "test_session_ci95_low_pct": -0.0744,
-            "test_session_ci95_high_pct": 0.0644
+            "test_session_ci95_high_pct": 0.0644,
+            "test_excess_vs_baseline_pct": -0.0144
           },
           {
             "pattern_context": "doji|trend_up|above_vwap|relvol_high",
@@ -4687,7 +5024,8 @@
             "test_positive_rate_pct": 66.67,
             "test_session_mean_pct": -0.0203,
             "test_session_ci95_low_pct": -0.7195,
-            "test_session_ci95_high_pct": 0.679
+            "test_session_ci95_high_pct": 0.679,
+            "test_excess_vs_baseline_pct": 0.0961
           },
           {
             "pattern_context": "doji|trend_up|above_vwap|relvol_normal",
@@ -4704,7 +5042,8 @@
             "test_positive_rate_pct": 43.75,
             "test_session_mean_pct": -0.0106,
             "test_session_ci95_low_pct": -0.1277,
-            "test_session_ci95_high_pct": 0.1065
+            "test_session_ci95_high_pct": 0.1065,
+            "test_excess_vs_baseline_pct": -0.0062
           },
           {
             "pattern_context": "doji|trend_up|below_vwap|relvol_high",
@@ -4721,7 +5060,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.0678,
             "test_session_ci95_low_pct": 0.0055,
-            "test_session_ci95_high_pct": 0.13
+            "test_session_ci95_high_pct": 0.13,
+            "test_excess_vs_baseline_pct": 0.0739
           },
           {
             "pattern_context": "doji|trend_up|below_vwap|relvol_normal",
@@ -4738,7 +5078,8 @@
             "test_positive_rate_pct": 56.25,
             "test_session_mean_pct": -0.0175,
             "test_session_ci95_low_pct": -0.0986,
-            "test_session_ci95_high_pct": 0.0636
+            "test_session_ci95_high_pct": 0.0636,
+            "test_excess_vs_baseline_pct": -0.0393
           },
           {
             "pattern_context": "hammer|trend_down|above_vwap|relvol_high",
@@ -4764,7 +5105,8 @@
             "test_mean_pct": 0.0181,
             "test_median_pct": 0.0181,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.0181
+            "test_session_mean_pct": 0.0181,
+            "test_excess_vs_baseline_pct": 0.0156
           },
           {
             "pattern_context": "hammer|trend_down|below_vwap|relvol_high",
@@ -4779,7 +5121,8 @@
             "test_mean_pct": -0.226,
             "test_median_pct": -0.226,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.226
+            "test_session_mean_pct": -0.226,
+            "test_excess_vs_baseline_pct": -0.2285
           },
           {
             "pattern_context": "hammer|trend_down|below_vwap|relvol_normal",
@@ -4796,7 +5139,8 @@
             "test_positive_rate_pct": 35.29,
             "test_session_mean_pct": -0.0339,
             "test_session_ci95_low_pct": -0.0898,
-            "test_session_ci95_high_pct": 0.0221
+            "test_session_ci95_high_pct": 0.0221,
+            "test_excess_vs_baseline_pct": -0.0218
           },
           {
             "pattern_context": "hammer|trend_up|above_vwap|relvol_high",
@@ -4813,7 +5157,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.1637,
             "test_session_ci95_low_pct": -0.2581,
-            "test_session_ci95_high_pct": -0.0694
+            "test_session_ci95_high_pct": -0.0694,
+            "test_excess_vs_baseline_pct": -0.1662
           },
           {
             "pattern_context": "hammer|trend_up|above_vwap|relvol_normal",
@@ -4830,7 +5175,8 @@
             "test_positive_rate_pct": 38.46,
             "test_session_mean_pct": -0.005,
             "test_session_ci95_low_pct": -0.1656,
-            "test_session_ci95_high_pct": 0.1555
+            "test_session_ci95_high_pct": 0.1555,
+            "test_excess_vs_baseline_pct": 0.0237
           },
           {
             "pattern_context": "hammer|trend_up|below_vwap|relvol_high",
@@ -4847,7 +5193,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.0086,
             "test_session_ci95_low_pct": -0.0092,
-            "test_session_ci95_high_pct": -0.008
+            "test_session_ci95_high_pct": -0.008,
+            "test_excess_vs_baseline_pct": -0.0111
           },
           {
             "pattern_context": "hammer|trend_up|below_vwap|relvol_normal",
@@ -4864,7 +5211,8 @@
             "test_positive_rate_pct": 40.0,
             "test_session_mean_pct": -0.0513,
             "test_session_ci95_low_pct": -0.153,
-            "test_session_ci95_high_pct": 0.0504
+            "test_session_ci95_high_pct": 0.0504,
+            "test_excess_vs_baseline_pct": -0.0479
           },
           {
             "pattern_context": "high_volume_bearish|trend_down|above_vwap|relvol_high",
@@ -4881,7 +5229,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": 0.053,
             "test_session_ci95_low_pct": -0.1775,
-            "test_session_ci95_high_pct": 0.2836
+            "test_session_ci95_high_pct": 0.2836,
+            "test_excess_vs_baseline_pct": 0.0505
           },
           {
             "pattern_context": "high_volume_bearish|trend_down|above_vwap|relvol_normal",
@@ -4893,7 +5242,8 @@
             "test_mean_pct": -0.2711,
             "test_median_pct": -0.2711,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.2711
+            "test_session_mean_pct": -0.2711,
+            "test_excess_vs_baseline_pct": -0.2736
           },
           {
             "pattern_context": "high_volume_bearish|trend_down|below_vwap|relvol_high",
@@ -4910,7 +5260,8 @@
             "test_positive_rate_pct": 57.14,
             "test_session_mean_pct": 0.037,
             "test_session_ci95_low_pct": -0.0516,
-            "test_session_ci95_high_pct": 0.1256
+            "test_session_ci95_high_pct": 0.1256,
+            "test_excess_vs_baseline_pct": 0.0068
           },
           {
             "pattern_context": "high_volume_bearish|trend_down|below_vwap|relvol_normal",
@@ -4927,7 +5278,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0164,
             "test_session_ci95_low_pct": -0.1093,
-            "test_session_ci95_high_pct": 0.1421
+            "test_session_ci95_high_pct": 0.1421,
+            "test_excess_vs_baseline_pct": 0.0139
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|above_vwap|relvol_high",
@@ -4944,7 +5296,8 @@
             "test_positive_rate_pct": 42.86,
             "test_session_mean_pct": 0.0059,
             "test_session_ci95_low_pct": -0.1359,
-            "test_session_ci95_high_pct": 0.1476
+            "test_session_ci95_high_pct": 0.1476,
+            "test_excess_vs_baseline_pct": 0.0513
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|above_vwap|relvol_normal",
@@ -4972,7 +5325,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": -0.0608,
             "test_session_ci95_low_pct": -0.2318,
-            "test_session_ci95_high_pct": 0.1103
+            "test_session_ci95_high_pct": 0.1103,
+            "test_excess_vs_baseline_pct": -0.0611
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|below_vwap|relvol_normal",
@@ -4987,7 +5341,8 @@
             "test_mean_pct": -0.1123,
             "test_median_pct": -0.1123,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.1123
+            "test_session_mean_pct": -0.1123,
+            "test_excess_vs_baseline_pct": -0.1148
           },
           {
             "pattern_context": "high_volume_bullish|trend_down|above_vwap|relvol_high",
@@ -5004,7 +5359,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.1028,
             "test_session_ci95_low_pct": -0.1339,
-            "test_session_ci95_high_pct": 0.3395
+            "test_session_ci95_high_pct": 0.3395,
+            "test_excess_vs_baseline_pct": 0.1003
           },
           {
             "pattern_context": "high_volume_bullish|trend_down|above_vwap|relvol_normal",
@@ -5016,7 +5372,8 @@
             "test_mean_pct": 0.0322,
             "test_median_pct": 0.0322,
             "test_positive_rate_pct": 50.0,
-            "test_session_mean_pct": 0.0322
+            "test_session_mean_pct": 0.0322,
+            "test_excess_vs_baseline_pct": 0.0297
           },
           {
             "pattern_context": "high_volume_bullish|trend_down|below_vwap|relvol_high",
@@ -5033,7 +5390,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0473,
             "test_session_ci95_low_pct": -0.1097,
-            "test_session_ci95_high_pct": 0.2044
+            "test_session_ci95_high_pct": 0.2044,
+            "test_excess_vs_baseline_pct": 0.0827
           },
           {
             "pattern_context": "high_volume_bullish|trend_down|below_vwap|relvol_normal",
@@ -5048,7 +5406,8 @@
             "test_mean_pct": 0.3752,
             "test_median_pct": 0.3752,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.3752
+            "test_session_mean_pct": 0.3752,
+            "test_excess_vs_baseline_pct": 0.3727
           },
           {
             "pattern_context": "high_volume_bullish|trend_up|above_vwap|relvol_high",
@@ -5065,7 +5424,8 @@
             "test_positive_rate_pct": 64.29,
             "test_session_mean_pct": 0.0956,
             "test_session_ci95_low_pct": -0.0001,
-            "test_session_ci95_high_pct": 0.1914
+            "test_session_ci95_high_pct": 0.1914,
+            "test_excess_vs_baseline_pct": 0.1191
           },
           {
             "pattern_context": "high_volume_bullish|trend_up|above_vwap|relvol_normal",
@@ -5093,7 +5453,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.1605,
             "test_session_ci95_low_pct": -0.4575,
-            "test_session_ci95_high_pct": 0.1366
+            "test_session_ci95_high_pct": 0.1366,
+            "test_excess_vs_baseline_pct": -0.163
           },
           {
             "pattern_context": "high_volume_bullish|trend_up|below_vwap|relvol_normal",
@@ -5121,7 +5482,8 @@
             "test_positive_rate_pct": 25.0,
             "test_session_mean_pct": -0.1115,
             "test_session_ci95_low_pct": -0.2761,
-            "test_session_ci95_high_pct": 0.0532
+            "test_session_ci95_high_pct": 0.0532,
+            "test_excess_vs_baseline_pct": -0.114
           },
           {
             "pattern_context": "shooting_star|trend_down|below_vwap|relvol_high",
@@ -5136,7 +5498,8 @@
             "test_mean_pct": 0.0445,
             "test_median_pct": 0.0445,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.0445
+            "test_session_mean_pct": 0.0445,
+            "test_excess_vs_baseline_pct": 0.042
           },
           {
             "pattern_context": "shooting_star|trend_down|below_vwap|relvol_normal",
@@ -5153,7 +5516,8 @@
             "test_positive_rate_pct": 41.18,
             "test_session_mean_pct": -0.0739,
             "test_session_ci95_low_pct": -0.1424,
-            "test_session_ci95_high_pct": -0.0055
+            "test_session_ci95_high_pct": -0.0055,
+            "test_excess_vs_baseline_pct": -0.0695
           },
           {
             "pattern_context": "shooting_star|trend_up|above_vwap|relvol_high",
@@ -5170,7 +5534,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.1647,
             "test_session_ci95_low_pct": -0.0416,
-            "test_session_ci95_high_pct": 0.3711
+            "test_session_ci95_high_pct": 0.3711,
+            "test_excess_vs_baseline_pct": 0.2149
           },
           {
             "pattern_context": "shooting_star|trend_up|above_vwap|relvol_normal",
@@ -5187,7 +5552,8 @@
             "test_positive_rate_pct": 71.43,
             "test_session_mean_pct": 0.0908,
             "test_session_ci95_low_pct": -0.068,
-            "test_session_ci95_high_pct": 0.2496
+            "test_session_ci95_high_pct": 0.2496,
+            "test_excess_vs_baseline_pct": 0.0415
           },
           {
             "pattern_context": "shooting_star|trend_up|below_vwap|relvol_high",
@@ -5199,7 +5565,8 @@
             "test_mean_pct": 0.0267,
             "test_median_pct": 0.0267,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.0267
+            "test_session_mean_pct": 0.0267,
+            "test_excess_vs_baseline_pct": 0.0242
           },
           {
             "pattern_context": "shooting_star|trend_up|below_vwap|relvol_normal",
@@ -5216,7 +5583,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.3213,
             "test_session_ci95_low_pct": 0.1408,
-            "test_session_ci95_high_pct": 0.5018
+            "test_session_ci95_high_pct": 0.5018,
+            "test_excess_vs_baseline_pct": 0.273
           }
         ]
       }
@@ -5226,12 +5594,30 @@
       "provider": "Yahoo Finance unofficial; not exchange-licensed",
       "candles": 4422,
       "observations": 1881,
+      "baseline_observations": 3003,
       "research": {
         "status": "RESEARCH_ONLY",
         "sessions": 60,
         "train_through": "2026-11-23",
         "test_from": "2026-11-25",
         "horizon": "next 3 consecutive 5-minute candles",
+        "unconditional_baseline": {
+          "pattern": "__baseline__",
+          "train_n": 2086,
+          "test_n": 917,
+          "train_sessions_n": 42,
+          "test_sessions_n": 18,
+          "test_sample_quality": "INITIAL",
+          "train_mean_pct": 0.006,
+          "train_median_pct": 0.0,
+          "train_positive_rate_pct": 49.04,
+          "test_mean_pct": -0.003,
+          "test_median_pct": 0.0,
+          "test_positive_rate_pct": 47.87,
+          "test_session_mean_pct": -0.0032,
+          "test_session_ci95_low_pct": -0.0239,
+          "test_session_ci95_high_pct": 0.0176
+        },
         "patterns": [
           {
             "pattern": "bearish_engulfing",
@@ -5248,7 +5634,8 @@
             "test_positive_rate_pct": 42.55,
             "test_session_mean_pct": -0.0194,
             "test_session_ci95_low_pct": -0.0639,
-            "test_session_ci95_high_pct": 0.0251
+            "test_session_ci95_high_pct": 0.0251,
+            "test_excess_vs_baseline_pct": -0.0184
           },
           {
             "pattern": "bearish_marubozu",
@@ -5265,7 +5652,8 @@
             "test_positive_rate_pct": 44.23,
             "test_session_mean_pct": -0.0241,
             "test_session_ci95_low_pct": -0.0572,
-            "test_session_ci95_high_pct": 0.0089
+            "test_session_ci95_high_pct": 0.0089,
+            "test_excess_vs_baseline_pct": -0.0176
           },
           {
             "pattern": "bullish_engulfing",
@@ -5282,7 +5670,8 @@
             "test_positive_rate_pct": 47.76,
             "test_session_mean_pct": -0.0545,
             "test_session_ci95_low_pct": -0.1349,
-            "test_session_ci95_high_pct": 0.026
+            "test_session_ci95_high_pct": 0.026,
+            "test_excess_vs_baseline_pct": -0.0397
           },
           {
             "pattern": "bullish_marubozu",
@@ -5299,7 +5688,8 @@
             "test_positive_rate_pct": 50.77,
             "test_session_mean_pct": 0.0028,
             "test_session_ci95_low_pct": -0.06,
-            "test_session_ci95_high_pct": 0.0656
+            "test_session_ci95_high_pct": 0.0656,
+            "test_excess_vs_baseline_pct": 0.0064
           },
           {
             "pattern": "doji",
@@ -5316,7 +5706,8 @@
             "test_positive_rate_pct": 53.68,
             "test_session_mean_pct": 0.0032,
             "test_session_ci95_low_pct": -0.0283,
-            "test_session_ci95_high_pct": 0.0347
+            "test_session_ci95_high_pct": 0.0347,
+            "test_excess_vs_baseline_pct": 0.0039
           },
           {
             "pattern": "hammer",
@@ -5333,7 +5724,8 @@
             "test_positive_rate_pct": 65.71,
             "test_session_mean_pct": -0.0321,
             "test_session_ci95_low_pct": -0.1262,
-            "test_session_ci95_high_pct": 0.062
+            "test_session_ci95_high_pct": 0.062,
+            "test_excess_vs_baseline_pct": -0.0028
           },
           {
             "pattern": "high_volume_bearish",
@@ -5350,7 +5742,8 @@
             "test_positive_rate_pct": 41.3,
             "test_session_mean_pct": -0.0602,
             "test_session_ci95_low_pct": -0.1327,
-            "test_session_ci95_high_pct": 0.0122
+            "test_session_ci95_high_pct": 0.0122,
+            "test_excess_vs_baseline_pct": -0.0438
           },
           {
             "pattern": "high_volume_bullish",
@@ -5367,7 +5760,8 @@
             "test_positive_rate_pct": 39.02,
             "test_session_mean_pct": -0.0574,
             "test_session_ci95_low_pct": -0.138,
-            "test_session_ci95_high_pct": 0.0233
+            "test_session_ci95_high_pct": 0.0233,
+            "test_excess_vs_baseline_pct": -0.0248
           },
           {
             "pattern": "shooting_star",
@@ -5384,7 +5778,8 @@
             "test_positive_rate_pct": 53.33,
             "test_session_mean_pct": 0.0376,
             "test_session_ci95_low_pct": -0.0093,
-            "test_session_ci95_high_pct": 0.0846
+            "test_session_ci95_high_pct": 0.0846,
+            "test_excess_vs_baseline_pct": 0.0585
           }
         ],
         "contextual_patterns": [
@@ -5414,7 +5809,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": -0.012,
             "test_session_ci95_low_pct": -0.1206,
-            "test_session_ci95_high_pct": 0.0965
+            "test_session_ci95_high_pct": 0.0965,
+            "test_excess_vs_baseline_pct": 0.001
           },
           {
             "pattern_context": "bearish_engulfing|trend_down|below_vwap|relvol_high",
@@ -5431,7 +5827,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": -0.0543,
             "test_session_ci95_low_pct": -0.2163,
-            "test_session_ci95_high_pct": 0.1077
+            "test_session_ci95_high_pct": 0.1077,
+            "test_excess_vs_baseline_pct": -0.033
           },
           {
             "pattern_context": "bearish_engulfing|trend_down|below_vwap|relvol_normal",
@@ -5448,7 +5845,8 @@
             "test_positive_rate_pct": 36.67,
             "test_session_mean_pct": -0.0205,
             "test_session_ci95_low_pct": -0.1024,
-            "test_session_ci95_high_pct": 0.0613
+            "test_session_ci95_high_pct": 0.0613,
+            "test_excess_vs_baseline_pct": -0.0247
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|above_vwap|relvol_high",
@@ -5465,7 +5863,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": -0.1289,
             "test_session_ci95_low_pct": -0.6226,
-            "test_session_ci95_high_pct": 0.3647
+            "test_session_ci95_high_pct": 0.3647,
+            "test_excess_vs_baseline_pct": -0.1259
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|above_vwap|relvol_normal",
@@ -5482,7 +5881,8 @@
             "test_positive_rate_pct": 51.43,
             "test_session_mean_pct": -0.0261,
             "test_session_ci95_low_pct": -0.127,
-            "test_session_ci95_high_pct": 0.0747
+            "test_session_ci95_high_pct": 0.0747,
+            "test_excess_vs_baseline_pct": -0.0011
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|below_vwap|relvol_high",
@@ -5499,7 +5899,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.0945,
             "test_session_ci95_low_pct": -0.1675,
-            "test_session_ci95_high_pct": -0.0215
+            "test_session_ci95_high_pct": -0.0215,
+            "test_excess_vs_baseline_pct": -0.0915
           },
           {
             "pattern_context": "bearish_engulfing|trend_up|below_vwap|relvol_normal",
@@ -5516,7 +5917,8 @@
             "test_positive_rate_pct": 40.0,
             "test_session_mean_pct": -0.0073,
             "test_session_ci95_low_pct": -0.1234,
-            "test_session_ci95_high_pct": 0.1088
+            "test_session_ci95_high_pct": 0.1088,
+            "test_excess_vs_baseline_pct": -0.0227
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|above_vwap|relvol_high",
@@ -5531,7 +5933,8 @@
             "test_mean_pct": -0.1422,
             "test_median_pct": -0.1422,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.1422
+            "test_session_mean_pct": -0.1422,
+            "test_excess_vs_baseline_pct": -0.1392
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|above_vwap|relvol_normal",
@@ -5548,7 +5951,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0042,
             "test_session_ci95_low_pct": -0.1551,
-            "test_session_ci95_high_pct": 0.1635
+            "test_session_ci95_high_pct": 0.1635,
+            "test_excess_vs_baseline_pct": 0.0215
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|below_vwap|relvol_high",
@@ -5565,7 +5969,8 @@
             "test_positive_rate_pct": 53.85,
             "test_session_mean_pct": 0.0045,
             "test_session_ci95_low_pct": -0.0747,
-            "test_session_ci95_high_pct": 0.0837
+            "test_session_ci95_high_pct": 0.0837,
+            "test_excess_vs_baseline_pct": 0.0147
           },
           {
             "pattern_context": "bearish_marubozu|trend_down|below_vwap|relvol_normal",
@@ -5582,7 +5987,8 @@
             "test_positive_rate_pct": 38.89,
             "test_session_mean_pct": -0.0296,
             "test_session_ci95_low_pct": -0.1069,
-            "test_session_ci95_high_pct": 0.0476
+            "test_session_ci95_high_pct": 0.0476,
+            "test_excess_vs_baseline_pct": -0.0314
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|above_vwap|relvol_high",
@@ -5599,7 +6005,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.1336,
             "test_session_ci95_low_pct": -0.3955,
-            "test_session_ci95_high_pct": 0.1283
+            "test_session_ci95_high_pct": 0.1283,
+            "test_excess_vs_baseline_pct": -0.1751
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|above_vwap|relvol_normal",
@@ -5616,7 +6023,8 @@
             "test_positive_rate_pct": 58.33,
             "test_session_mean_pct": -0.0473,
             "test_session_ci95_low_pct": -0.1518,
-            "test_session_ci95_high_pct": 0.0572
+            "test_session_ci95_high_pct": 0.0572,
+            "test_excess_vs_baseline_pct": -0.0028
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|below_vwap|relvol_high",
@@ -5633,7 +6041,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.0808,
             "test_session_ci95_low_pct": -0.1304,
-            "test_session_ci95_high_pct": -0.0312
+            "test_session_ci95_high_pct": -0.0312,
+            "test_excess_vs_baseline_pct": -0.0778
           },
           {
             "pattern_context": "bearish_marubozu|trend_up|below_vwap|relvol_normal",
@@ -5650,7 +6059,8 @@
             "test_positive_rate_pct": 43.75,
             "test_session_mean_pct": 0.0256,
             "test_session_ci95_low_pct": -0.0789,
-            "test_session_ci95_high_pct": 0.1301
+            "test_session_ci95_high_pct": 0.1301,
+            "test_excess_vs_baseline_pct": -0.006
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|above_vwap|relvol_high",
@@ -5665,7 +6075,8 @@
             "test_mean_pct": 0.5751,
             "test_median_pct": 0.5751,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.5751
+            "test_session_mean_pct": 0.5751,
+            "test_excess_vs_baseline_pct": 0.5781
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|above_vwap|relvol_normal",
@@ -5682,7 +6093,8 @@
             "test_positive_rate_pct": 28.57,
             "test_session_mean_pct": -0.187,
             "test_session_ci95_low_pct": -0.3813,
-            "test_session_ci95_high_pct": 0.0072
+            "test_session_ci95_high_pct": 0.0072,
+            "test_excess_vs_baseline_pct": -0.1904
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|below_vwap|relvol_high",
@@ -5699,7 +6111,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": -0.0466,
             "test_session_ci95_low_pct": -0.3051,
-            "test_session_ci95_high_pct": 0.212
+            "test_session_ci95_high_pct": 0.212,
+            "test_excess_vs_baseline_pct": -0.0507
           },
           {
             "pattern_context": "bullish_engulfing|trend_down|below_vwap|relvol_normal",
@@ -5716,7 +6129,8 @@
             "test_positive_rate_pct": 55.56,
             "test_session_mean_pct": -0.0427,
             "test_session_ci95_low_pct": -0.1564,
-            "test_session_ci95_high_pct": 0.0711
+            "test_session_ci95_high_pct": 0.0711,
+            "test_excess_vs_baseline_pct": -0.0269
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|above_vwap|relvol_high",
@@ -5733,7 +6147,8 @@
             "test_positive_rate_pct": 41.67,
             "test_session_mean_pct": -0.1018,
             "test_session_ci95_low_pct": -0.2857,
-            "test_session_ci95_high_pct": 0.082
+            "test_session_ci95_high_pct": 0.082,
+            "test_excess_vs_baseline_pct": -0.0756
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|above_vwap|relvol_normal",
@@ -5750,7 +6165,8 @@
             "test_positive_rate_pct": 37.5,
             "test_session_mean_pct": -0.0707,
             "test_session_ci95_low_pct": -0.2179,
-            "test_session_ci95_high_pct": 0.0766
+            "test_session_ci95_high_pct": 0.0766,
+            "test_excess_vs_baseline_pct": -0.033
           },
           {
             "pattern_context": "bullish_engulfing|trend_up|below_vwap|relvol_high",
@@ -5778,7 +6194,8 @@
             "test_positive_rate_pct": 71.43,
             "test_session_mean_pct": 0.0691,
             "test_session_ci95_low_pct": -0.025,
-            "test_session_ci95_high_pct": 0.1631
+            "test_session_ci95_high_pct": 0.1631,
+            "test_excess_vs_baseline_pct": 0.046
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|above_vwap|relvol_high",
@@ -5795,7 +6212,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.248,
             "test_session_ci95_low_pct": -0.0773,
-            "test_session_ci95_high_pct": 0.5734
+            "test_session_ci95_high_pct": 0.5734,
+            "test_excess_vs_baseline_pct": 0.251
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|above_vwap|relvol_normal",
@@ -5812,7 +6230,8 @@
             "test_positive_rate_pct": 71.43,
             "test_session_mean_pct": 0.0526,
             "test_session_ci95_low_pct": -0.107,
-            "test_session_ci95_high_pct": 0.2122
+            "test_session_ci95_high_pct": 0.2122,
+            "test_excess_vs_baseline_pct": 0.0409
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|below_vwap|relvol_high",
@@ -5829,7 +6248,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0287,
             "test_session_ci95_low_pct": -0.2721,
-            "test_session_ci95_high_pct": 0.3295
+            "test_session_ci95_high_pct": 0.3295,
+            "test_excess_vs_baseline_pct": 0.0317
           },
           {
             "pattern_context": "bullish_marubozu|trend_down|below_vwap|relvol_normal",
@@ -5846,7 +6266,8 @@
             "test_positive_rate_pct": 47.37,
             "test_session_mean_pct": 0.0152,
             "test_session_ci95_low_pct": -0.0366,
-            "test_session_ci95_high_pct": 0.0669
+            "test_session_ci95_high_pct": 0.0669,
+            "test_excess_vs_baseline_pct": 0.008
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|above_vwap|relvol_high",
@@ -5863,7 +6284,8 @@
             "test_positive_rate_pct": 41.67,
             "test_session_mean_pct": -0.0226,
             "test_session_ci95_low_pct": -0.1446,
-            "test_session_ci95_high_pct": 0.0993
+            "test_session_ci95_high_pct": 0.0993,
+            "test_excess_vs_baseline_pct": -0.0235
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|above_vwap|relvol_normal",
@@ -5880,7 +6302,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.011,
             "test_session_ci95_low_pct": -0.1561,
-            "test_session_ci95_high_pct": 0.178
+            "test_session_ci95_high_pct": 0.178,
+            "test_excess_vs_baseline_pct": -0.0064
           },
           {
             "pattern_context": "bullish_marubozu|trend_up|below_vwap|relvol_high",
@@ -5908,7 +6331,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": -0.0527,
             "test_session_ci95_low_pct": -0.2196,
-            "test_session_ci95_high_pct": 0.1142
+            "test_session_ci95_high_pct": 0.1142,
+            "test_excess_vs_baseline_pct": -0.088
           },
           {
             "pattern_context": "doji|trend_down|above_vwap|relvol_high",
@@ -5925,7 +6349,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": -0.013,
             "test_session_ci95_low_pct": -0.0564,
-            "test_session_ci95_high_pct": 0.0305
+            "test_session_ci95_high_pct": 0.0305,
+            "test_excess_vs_baseline_pct": -0.01
           },
           {
             "pattern_context": "doji|trend_down|above_vwap|relvol_normal",
@@ -5942,7 +6367,8 @@
             "test_positive_rate_pct": 62.5,
             "test_session_mean_pct": 0.0069,
             "test_session_ci95_low_pct": -0.0968,
-            "test_session_ci95_high_pct": 0.1106
+            "test_session_ci95_high_pct": 0.1106,
+            "test_excess_vs_baseline_pct": -0.0292
           },
           {
             "pattern_context": "doji|trend_down|below_vwap|relvol_high",
@@ -5959,7 +6385,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0024,
             "test_session_ci95_low_pct": -0.0914,
-            "test_session_ci95_high_pct": 0.0962
+            "test_session_ci95_high_pct": 0.0962,
+            "test_excess_vs_baseline_pct": 0.0054
           },
           {
             "pattern_context": "doji|trend_down|below_vwap|relvol_normal",
@@ -5976,7 +6403,8 @@
             "test_positive_rate_pct": 57.89,
             "test_session_mean_pct": 0.0281,
             "test_session_ci95_low_pct": -0.014,
-            "test_session_ci95_high_pct": 0.0703
+            "test_session_ci95_high_pct": 0.0703,
+            "test_excess_vs_baseline_pct": 0.0158
           },
           {
             "pattern_context": "doji|trend_up|above_vwap|relvol_high",
@@ -5993,7 +6421,8 @@
             "test_positive_rate_pct": 60.0,
             "test_session_mean_pct": 0.1918,
             "test_session_ci95_low_pct": -0.2011,
-            "test_session_ci95_high_pct": 0.5847
+            "test_session_ci95_high_pct": 0.5847,
+            "test_excess_vs_baseline_pct": 0.1564
           },
           {
             "pattern_context": "doji|trend_up|above_vwap|relvol_normal",
@@ -6010,7 +6439,8 @@
             "test_positive_rate_pct": 55.0,
             "test_session_mean_pct": -0.001,
             "test_session_ci95_low_pct": -0.081,
-            "test_session_ci95_high_pct": 0.0789
+            "test_session_ci95_high_pct": 0.0789,
+            "test_excess_vs_baseline_pct": 0.02
           },
           {
             "pattern_context": "doji|trend_up|below_vwap|relvol_high",
@@ -6025,7 +6455,8 @@
             "test_mean_pct": -0.0887,
             "test_median_pct": -0.0887,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.0887
+            "test_session_mean_pct": -0.0887,
+            "test_excess_vs_baseline_pct": -0.0857
           },
           {
             "pattern_context": "doji|trend_up|below_vwap|relvol_normal",
@@ -6042,7 +6473,8 @@
             "test_positive_rate_pct": 38.46,
             "test_session_mean_pct": -0.085,
             "test_session_ci95_low_pct": -0.1882,
-            "test_session_ci95_high_pct": 0.0181
+            "test_session_ci95_high_pct": 0.0181,
+            "test_excess_vs_baseline_pct": -0.0858
           },
           {
             "pattern_context": "hammer|trend_down|above_vwap|relvol_high",
@@ -6081,7 +6513,8 @@
             "test_positive_rate_pct": 66.67,
             "test_session_mean_pct": -0.108,
             "test_session_ci95_low_pct": -0.5992,
-            "test_session_ci95_high_pct": 0.3832
+            "test_session_ci95_high_pct": 0.3832,
+            "test_excess_vs_baseline_pct": -0.105
           },
           {
             "pattern_context": "hammer|trend_down|below_vwap|relvol_normal",
@@ -6098,7 +6531,8 @@
             "test_positive_rate_pct": 63.16,
             "test_session_mean_pct": 0.0018,
             "test_session_ci95_low_pct": -0.0865,
-            "test_session_ci95_high_pct": 0.09
+            "test_session_ci95_high_pct": 0.09,
+            "test_excess_vs_baseline_pct": -0.0081
           },
           {
             "pattern_context": "hammer|trend_up|above_vwap|relvol_high",
@@ -6115,7 +6549,8 @@
             "test_positive_rate_pct": 100.0,
             "test_session_mean_pct": 0.0791,
             "test_session_ci95_low_pct": 0.0287,
-            "test_session_ci95_high_pct": 0.1296
+            "test_session_ci95_high_pct": 0.1296,
+            "test_excess_vs_baseline_pct": 0.0821
           },
           {
             "pattern_context": "hammer|trend_up|above_vwap|relvol_normal",
@@ -6132,7 +6567,8 @@
             "test_positive_rate_pct": 75.0,
             "test_session_mean_pct": 0.0378,
             "test_session_ci95_low_pct": -0.0685,
-            "test_session_ci95_high_pct": 0.144
+            "test_session_ci95_high_pct": 0.144,
+            "test_excess_vs_baseline_pct": 0.0447
           },
           {
             "pattern_context": "hammer|trend_up|below_vwap|relvol_high",
@@ -6149,7 +6585,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": -0.0535,
             "test_session_ci95_low_pct": -0.2462,
-            "test_session_ci95_high_pct": 0.1392
+            "test_session_ci95_high_pct": 0.1392,
+            "test_excess_vs_baseline_pct": -0.0505
           },
           {
             "pattern_context": "hammer|trend_up|below_vwap|relvol_normal",
@@ -6177,7 +6614,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": -0.036,
             "test_session_ci95_low_pct": -0.0806,
-            "test_session_ci95_high_pct": 0.0087
+            "test_session_ci95_high_pct": 0.0087,
+            "test_excess_vs_baseline_pct": -0.033
           },
           {
             "pattern_context": "high_volume_bearish|trend_down|above_vwap|relvol_normal",
@@ -6189,7 +6627,8 @@
             "test_mean_pct": -0.1746,
             "test_median_pct": -0.1746,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.1746
+            "test_session_mean_pct": -0.1746,
+            "test_excess_vs_baseline_pct": -0.1716
           },
           {
             "pattern_context": "high_volume_bearish|trend_down|below_vwap|relvol_high",
@@ -6206,7 +6645,8 @@
             "test_positive_rate_pct": 54.55,
             "test_session_mean_pct": -0.0787,
             "test_session_ci95_low_pct": -0.2596,
-            "test_session_ci95_high_pct": 0.1023
+            "test_session_ci95_high_pct": 0.1023,
+            "test_excess_vs_baseline_pct": -0.0203
           },
           {
             "pattern_context": "high_volume_bearish|trend_down|below_vwap|relvol_normal",
@@ -6223,7 +6663,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": -0.0055,
             "test_session_ci95_low_pct": -0.2228,
-            "test_session_ci95_high_pct": 0.2119
+            "test_session_ci95_high_pct": 0.2119,
+            "test_excess_vs_baseline_pct": 0.0345
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|above_vwap|relvol_high",
@@ -6240,7 +6681,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": -0.0675,
             "test_session_ci95_low_pct": -0.2533,
-            "test_session_ci95_high_pct": 0.1183
+            "test_session_ci95_high_pct": 0.1183,
+            "test_excess_vs_baseline_pct": -0.0536
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|above_vwap|relvol_normal",
@@ -6257,7 +6699,8 @@
             "test_positive_rate_pct": 0.0,
             "test_session_mean_pct": -0.1919,
             "test_session_ci95_low_pct": -0.2539,
-            "test_session_ci95_high_pct": -0.1298
+            "test_session_ci95_high_pct": -0.1298,
+            "test_excess_vs_baseline_pct": -0.1889
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|below_vwap|relvol_high",
@@ -6274,7 +6717,8 @@
             "test_positive_rate_pct": 16.67,
             "test_session_mean_pct": -0.0574,
             "test_session_ci95_low_pct": -0.1143,
-            "test_session_ci95_high_pct": -0.0005
+            "test_session_ci95_high_pct": -0.0005,
+            "test_excess_vs_baseline_pct": -0.0668
           },
           {
             "pattern_context": "high_volume_bearish|trend_up|below_vwap|relvol_normal",
@@ -6289,7 +6733,8 @@
             "test_mean_pct": 0.0715,
             "test_median_pct": 0.0715,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.0715
+            "test_session_mean_pct": 0.0715,
+            "test_excess_vs_baseline_pct": 0.0745
           },
           {
             "pattern_context": "high_volume_bullish|trend_down|above_vwap|relvol_high",
@@ -6306,7 +6751,8 @@
             "test_positive_rate_pct": 75.0,
             "test_session_mean_pct": 0.132,
             "test_session_ci95_low_pct": -0.0929,
-            "test_session_ci95_high_pct": 0.3568
+            "test_session_ci95_high_pct": 0.3568,
+            "test_excess_vs_baseline_pct": 0.1921
           },
           {
             "pattern_context": "high_volume_bullish|trend_down|above_vwap|relvol_normal",
@@ -6321,7 +6767,8 @@
             "test_mean_pct": 0.0965,
             "test_median_pct": 0.0965,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.0965
+            "test_session_mean_pct": 0.0965,
+            "test_excess_vs_baseline_pct": 0.0995
           },
           {
             "pattern_context": "high_volume_bullish|trend_down|below_vwap|relvol_high",
@@ -6338,7 +6785,8 @@
             "test_positive_rate_pct": 14.29,
             "test_session_mean_pct": -0.1048,
             "test_session_ci95_low_pct": -0.2035,
-            "test_session_ci95_high_pct": -0.006
+            "test_session_ci95_high_pct": -0.006,
+            "test_excess_vs_baseline_pct": -0.0894
           },
           {
             "pattern_context": "high_volume_bullish|trend_down|below_vwap|relvol_normal",
@@ -6353,7 +6801,8 @@
             "test_mean_pct": 0.0748,
             "test_median_pct": 0.0748,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.0748
+            "test_session_mean_pct": 0.0748,
+            "test_excess_vs_baseline_pct": 0.0778
           },
           {
             "pattern_context": "high_volume_bullish|trend_up|above_vwap|relvol_high",
@@ -6370,7 +6819,8 @@
             "test_positive_rate_pct": 40.0,
             "test_session_mean_pct": -0.0627,
             "test_session_ci95_low_pct": -0.1333,
-            "test_session_ci95_high_pct": 0.0078
+            "test_session_ci95_high_pct": 0.0078,
+            "test_excess_vs_baseline_pct": -0.0389
           },
           {
             "pattern_context": "high_volume_bullish|trend_up|above_vwap|relvol_normal",
@@ -6385,7 +6835,8 @@
             "test_mean_pct": 0.0621,
             "test_median_pct": 0.0621,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.0621
+            "test_session_mean_pct": 0.0621,
+            "test_excess_vs_baseline_pct": 0.0651
           },
           {
             "pattern_context": "high_volume_bullish|trend_up|below_vwap|relvol_high",
@@ -6411,7 +6862,8 @@
             "test_mean_pct": -0.0532,
             "test_median_pct": -0.0532,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.0532
+            "test_session_mean_pct": -0.0532,
+            "test_excess_vs_baseline_pct": -0.0502
           },
           {
             "pattern_context": "shooting_star|trend_down|above_vwap|relvol_normal",
@@ -6426,7 +6878,8 @@
             "test_mean_pct": 0.0711,
             "test_median_pct": 0.0711,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.0711
+            "test_session_mean_pct": 0.0711,
+            "test_excess_vs_baseline_pct": 0.0741
           },
           {
             "pattern_context": "shooting_star|trend_down|below_vwap|relvol_high",
@@ -6443,7 +6896,8 @@
             "test_positive_rate_pct": 33.33,
             "test_session_mean_pct": 0.0307,
             "test_session_ci95_low_pct": -0.1019,
-            "test_session_ci95_high_pct": 0.1633
+            "test_session_ci95_high_pct": 0.1633,
+            "test_excess_vs_baseline_pct": 0.0337
           },
           {
             "pattern_context": "shooting_star|trend_down|below_vwap|relvol_normal",
@@ -6460,7 +6914,8 @@
             "test_positive_rate_pct": 55.56,
             "test_session_mean_pct": 0.0613,
             "test_session_ci95_low_pct": -0.0281,
-            "test_session_ci95_high_pct": 0.1507
+            "test_session_ci95_high_pct": 0.1507,
+            "test_excess_vs_baseline_pct": 0.039
           },
           {
             "pattern_context": "shooting_star|trend_up|above_vwap|relvol_high",
@@ -6475,7 +6930,8 @@
             "test_mean_pct": 0.7779,
             "test_median_pct": 0.7779,
             "test_positive_rate_pct": 100.0,
-            "test_session_mean_pct": 0.7779
+            "test_session_mean_pct": 0.7779,
+            "test_excess_vs_baseline_pct": 0.7809
           },
           {
             "pattern_context": "shooting_star|trend_up|above_vwap|relvol_normal",
@@ -6492,7 +6948,8 @@
             "test_positive_rate_pct": 50.0,
             "test_session_mean_pct": 0.0131,
             "test_session_ci95_low_pct": -0.0389,
-            "test_session_ci95_high_pct": 0.065
+            "test_session_ci95_high_pct": 0.065,
+            "test_excess_vs_baseline_pct": 0.0093
           },
           {
             "pattern_context": "shooting_star|trend_up|below_vwap|relvol_high",
@@ -6507,7 +6964,8 @@
             "test_mean_pct": -0.134,
             "test_median_pct": -0.134,
             "test_positive_rate_pct": 0.0,
-            "test_session_mean_pct": -0.134
+            "test_session_mean_pct": -0.134,
+            "test_excess_vs_baseline_pct": -0.131
           },
           {
             "pattern_context": "shooting_star|trend_up|below_vwap|relvol_normal",
@@ -6524,7 +6982,8 @@
             "test_positive_rate_pct": 75.0,
             "test_session_mean_pct": 0.0894,
             "test_session_ci95_low_pct": -0.0742,
-            "test_session_ci95_high_pct": 0.2531
+            "test_session_ci95_high_pct": 0.2531,
+            "test_excess_vs_baseline_pct": 0.1338
           }
         ]
       }
