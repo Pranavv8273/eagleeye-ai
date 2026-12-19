@@ -93,9 +93,10 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
 
 def summarize_groups(observations: list[dict], key: str, cutoff: str) -> list[dict]:
     output=[]
-    for group in sorted({x[key] for x in observations}):
-        train=[x["forward_3bar_return_pct"] for x in observations if x[key]==group and x["date"]<cutoff]
-        test=[x["forward_3bar_return_pct"] for x in observations if x[key]==group and x["date"]>=cutoff]
+    eligible=[x for x in observations if key in x]
+    for group in sorted({x[key] for x in eligible}):
+        train=[x["forward_3bar_return_pct"] for x in eligible if x[key]==group and x["date"]<cutoff]
+        test=[x["forward_3bar_return_pct"] for x in eligible if x[key]==group and x["date"]>=cutoff]
         if not train and not test: continue
         row={key:group,"train_n":len(train),"test_n":len(test),"test_sample_quality":"LOW" if len(test)<30 else "INITIAL"}
         for name,vals in (("train",train),("test",test)):
