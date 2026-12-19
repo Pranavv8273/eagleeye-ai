@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import os
 import re
 import time
@@ -145,6 +146,60 @@ def collection_symbols(token: str) -> list[str]:
         log.warning("News-driven symbol selection unavailable (%s); using fallback universe", exc)
         return ["NIFTY50", *FALLBACK_COMPANY_SYMBOLS]
 
+def fetch_existing_price_rows(symbols: list[str], dashboard_token: str) -> dict[tuple[str, str], dict]:
+    """Read stored daily bars in small symbol groups to avoid D1 re-upsert writes."""
+    existing: dict[tuple[str, str], dict] = {}
+    for offset in range(0, len(symbols), 5):
+        group = symbols[offset:offset + 5]
+        url = f"{API_BASE}/api/prices?symbols={quote(','.join(group), safe=',')}"
+        request = Request(url, headers={
+            "Authorization": f"Bearer {dashboard_token}",
+            "Accept": "application/json",
+            "User-Agent": USER_AGENT,
+        })
+        with urlopen(request, timeout=TIMEOUT) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        rows = payload.get("items")
+        if not isinstance(rows, list):
+            raise RuntimeError("Price API GET returned no items array; refusing full-history re-upsert")
+        for row in rows:
+            key = (str(row.get("symbol", "")).upper(), str(row.get("trading_date", "")))
+            if all(key):
+                existing[key] = row
+    return existing
+
+
+def bars_requiring_upsert(bars: list[dict], existing: dict[tuple[str, str], dict]) -> list[dict]:
+    """Keep only new dates or rows whose OHLCV values actually changed."""
+    fields = ("open", "high", "low", "close", "adjusted_close", "volume")
+    pending = []
+    for bar in bars:
+        key = (str(bar.get("symbol", "")).upper(), str(bar.get("trading_date", "")))
+        prior = existing.get(key)
+        if prior is None:
+            pending.append(bar)
+            continue
+        changed = False
+        for field in fields:
+            old_value, new_value = prior.get(field), bar.get(field)
+            if old_value is None or new_value is None:
+                if old_value is not new_value:
+                    changed = True
+                    break
+            else:
+                try:
+                    if not math.isclose(float(old_value), float(new_value), rel_tol=1e-9, abs_tol=1e-6):
+                        changed = True
+                        break
+                except (TypeError, ValueError):
+                    if old_value != new_value:
+                        changed = True
+                        break
+        if changed:
+            pending.append(bar)
+    return pending
+
+
 def post_price_batch(items: list[dict], token: str) -> dict:
     body = json.dumps({"items": items}, ensure_ascii=False).encode("utf-8")
     request = Request(
@@ -172,8 +227,11 @@ def post_price_batch(items: list[dict], token: str) -> dict:
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     token = os.environ.get("EAGLEEYE_TOKEN", "").strip()
+    dashboard_token = os.environ.get("EAGLEEYE_DASHBOARD_TOKEN", "").strip()
     if not token:
         raise RuntimeError("Missing EAGLEEYE_TOKEN GitHub Actions secret")
+    if not dashboard_token:
+        raise RuntimeError("Missing EAGLEEYE_DASHBOARD_TOKEN; refusing to re-upsert full price history")
     symbols = collection_symbols(token)
     retrieved_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     all_bars = []
@@ -192,11 +250,15 @@ def main() -> None:
         raise RuntimeError("NIFTY 50 benchmark history unavailable; refusing to store an unbenchmarked dataset")
     if len(successes) < 2:
         raise RuntimeError("No company price history could be collected")
+    existing = fetch_existing_price_rows(successes, dashboard_token)
+    pending_bars = bars_requiring_upsert(all_bars, existing)
+    log.info("D1 comparison: existing=%s fetched=%s new_or_changed=%s",
+             len(existing), len(all_bars), len(pending_bars))
     totals = {"received": 0, "upserted": 0}
     quota_exhausted = False
-    for offset in range(0, len(all_bars), BATCH_SIZE):
+    for offset in range(0, len(pending_bars), BATCH_SIZE):
         try:
-            result = post_price_batch(all_bars[offset:offset + BATCH_SIZE], token)
+            result = post_price_batch(pending_bars[offset:offset + BATCH_SIZE], token)
         except RuntimeError as exc:
             if "exceeded D1's free tier daily row write limit" in str(exc):
                 log.warning("Cloudflare D1 free-tier daily write quota reached; remaining price batches deferred.")
