@@ -254,12 +254,12 @@ async async function fetchDataSnapshot(filename) {
  const apiResponse=await fetch(apiUrl,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
  if(!apiResponse.ok)throw new Error("Data snapshot unavailable: "+filename);
  const file=await apiResponse.json();
- const binary=atob(String(file.content||"").replace(/\\s/g,""));
+ const binary=atob(String(file.content||"").replace(/\s/g,""));
  const bytes=Uint8Array.from(binary,character=>character.charCodeAt(0));
  return JSON.parse(new TextDecoder("utf-8").decode(bytes));
 }
 
-function loadPaperMonitor() {
+async function loadPaperMonitor() {
   const status = document.getElementById("paperMonitorStatus");
   const root = document.getElementById("paperMonitorResults");
   status.textContent = "Checking latest published scan…";
