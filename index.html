@@ -316,8 +316,10 @@ async function loadCandleResearch() {
    const sameDirection=significant.filter(pattern=>Math.sign(Number(pattern.train_paired_excess_mean_pct||0))===Math.sign(Number(pattern.test_paired_excess_mean_pct))).length;
    const magnitudes=significant.map(pattern=>Math.abs(Number(pattern.test_paired_excess_mean_pct)));
    const minimum=Math.min(...magnitudes),maximum=Math.max(...magnitudes);
+   const sessions=significant.map(pattern=>Number(pattern.test_paired_excess_sessions_n||0)).filter(Number.isFinite);
+   const sessionLabel=sessions.length&&Math.min(...sessions)===Math.max(...sessions)?" across "+sessions[0]+" holdout sessions":" across a limited holdout sample";
    const economics=document.createElement("p");economics.className="muted";
-   economics.textContent="Research screen: "+significant.length+"/"+patternRows.length+" pattern cohorts pass holdout BH-FDR q<0.05; "+sameDirection+"/"+significant.length+" keep the same direction in train and holdout. Paired excess magnitude: "+minimum.toFixed(3)+"–"+maximum.toFixed(3)+"% (about ₹"+(minimum*10).toFixed(2)+"–₹"+(maximum*10).toFixed(2)+" per ₹1,000 notional before costs). Historical association only—not a forecast or executable signal; fees, spread and slippage can overwhelm it.";
+   economics.textContent="Research screen: "+significant.length+"/"+patternRows.length+" pattern cohorts pass holdout BH-FDR q<0.05; "+sameDirection+"/"+significant.length+" keep the same direction in train and holdout. Paired excess magnitude: "+minimum.toFixed(3)+"–"+maximum.toFixed(3)+"%"+sessionLabel+" (about ₹"+(minimum*10).toFixed(2)+"–₹"+(maximum*10).toFixed(2)+" per ₹1,000 notional before costs). Historical association only—not a forecast or executable signal; fees, spread and slippage can overwhelm it.";
    root.appendChild(economics);
   }
   if(report.multiple_testing){const correction=document.createElement("p");correction.className="muted";correction.textContent=report.multiple_testing;root.appendChild(correction);}
