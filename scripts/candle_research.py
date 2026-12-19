@@ -135,29 +135,30 @@ def summarize_groups(observations: list[dict], key: str, cutoff: str) -> list[di
 
 def add_paired_baseline(rows: list[dict], group_key: str, pattern_rows: list[dict],
                        baseline_rows: list[dict], cutoff: str) -> None:
-    baseline_by_day=defaultdict(list)
-    for item in baseline_rows:
-        if item["date"]>=cutoff:
-            baseline_by_day[item["date"]].append(item["forward_3bar_return_pct"])
-    for row in rows:
-        pattern_by_day=defaultdict(list)
-        for item in pattern_rows:
-            if item.get(group_key)==row[group_key] and item["date"]>=cutoff:
-                pattern_by_day[item["date"]].append(item["forward_3bar_return_pct"])
-        paired_differences=[
-            mean(values)-mean(baseline_by_day[day])
-            for day,values in pattern_by_day.items() if baseline_by_day.get(day)
-        ]
-        row["test_paired_excess_sessions_n"]=len(paired_differences)
-        if paired_differences:
-            row["test_paired_excess_mean_pct"]=round(mean(paired_differences),4)
-        if len(paired_differences)>=2:
-            degrees_freedom=len(paired_differences)-1
-            critical=T_CRITICAL_95.get(degrees_freedom,1.96)
-            margin=critical*stdev(paired_differences)/(len(paired_differences)**0.5)
-            center=mean(paired_differences)
-            row["test_paired_excess_ci95_low_pct"]=round(center-margin,4)
-            row["test_paired_excess_ci95_high_pct"]=round(center+margin,4)
+    for split_name, is_train in (("train", True), ("test", False)):
+        baseline_by_day=defaultdict(list)
+        for item in baseline_rows:
+            if (item["date"]<cutoff) == is_train:
+                baseline_by_day[item["date"]].append(item["forward_3bar_return_pct"])
+        for row in rows:
+            pattern_by_day=defaultdict(list)
+            for item in pattern_rows:
+                if item.get(group_key)==row[group_key] and (item["date"]<cutoff) == is_train:
+                    pattern_by_day[item["date"]].append(item["forward_3bar_return_pct"])
+            paired_differences=[
+                mean(values)-mean(baseline_by_day[day])
+                for day,values in pattern_by_day.items() if baseline_by_day.get(day)
+            ]
+            row[split_name+"_paired_excess_sessions_n"]=len(paired_differences)
+            if paired_differences:
+                row[split_name+"_paired_excess_mean_pct"]=round(mean(paired_differences),4)
+            if split_name=="test" and len(paired_differences)>=2:
+                degrees_freedom=len(paired_differences)-1
+                critical=T_CRITICAL_95.get(degrees_freedom,1.96)
+                margin=critical*stdev(paired_differences)/(len(paired_differences)**0.5)
+                center=mean(paired_differences)
+                row["test_paired_excess_ci95_low_pct"]=round(center-margin,4)
+                row["test_paired_excess_ci95_high_pct"]=round(center+margin,4)
 
 
 def summarize(observations: list[dict]) -> dict:
