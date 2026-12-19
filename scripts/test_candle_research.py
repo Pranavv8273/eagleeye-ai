@@ -164,4 +164,27 @@ class CandleResearchTests(unittest.TestCase):
         obs=build_observations(rows,"TEST")
         self.assertFalse(obs)
 
+
+    def test_time_of_day_matched_baseline_ignores_other_intraday_buckets(self):
+        obs=[]
+        for day in range(1,11):
+            date=f"2026-12-{day:02d}"
+            obs.extend([
+                {"date":date,"pattern":"__baseline__","time_bucket":"A","forward_3bar_return_pct":1.0},
+                {"date":date,"pattern":"__baseline__","time_bucket":"B","forward_3bar_return_pct":100.0},
+                {"date":date,"pattern":"hammer","time_bucket":"A","forward_3bar_return_pct":2.0},
+            ])
+        row=summarize(obs)["patterns"][0]
+        self.assertAlmostEqual(row["train_paired_excess_mean_pct"],1.0)
+        self.assertAlmostEqual(row["test_paired_excess_mean_pct"],1.0)
+
+    def test_market_context_does_not_invent_downtrend_before_30_bars(self):
+        from datetime import datetime, timedelta
+        rows=[]
+        start=datetime.fromisoformat("2026-12-01T09:15:00+05:30")
+        for i in range(21):
+            price=100+i*0.1
+            rows.append((start+timedelta(minutes=5*i),{"open":price,"high":price+0.1,"low":price-0.1,"close":price,"volume":100}))
+        self.assertIn("trend_unknown",market_context(rows,20))
+
 if __name__=="__main__": unittest.main()
