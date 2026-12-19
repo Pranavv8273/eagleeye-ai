@@ -26,7 +26,7 @@ def sample_candles():
 
 class IntradayEngineTests(unittest.TestCase):
     def test_emits_candidate_only_when_all_filters_pass(self):
-        result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30", market_context=bullish_context())
+        result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30", market_context=bullish_context(), enforce_cost_gate=False)
         self.assertEqual(result["decision"], "LONG_CANDIDATE")
         self.assertTrue(result["signal_valid"])
         self.assertIsNone(result["probability"])
@@ -159,6 +159,14 @@ class IntradayEngineTests(unittest.TestCase):
         result = evaluate_market_regime(rows, "2026-12-19T11:45:00+05:30")
         self.assertEqual(result["regime"], "UNAVAILABLE")
         self.assertIn("non-finite", result["reason"])
+
+
+    def test_cost_gate_blocks_when_target_cannot_cover_groww_charges(self):
+        result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30", market_context=bullish_context())
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("charges exceed", result["reason"])
+        self.assertGreater(result["estimated_round_trip_costs"], result["gross_target_profit"])
+        self.assertLessEqual(result["expected_net_target_profit"], 0)
 
 
 if __name__ == "__main__":
