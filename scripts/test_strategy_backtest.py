@@ -19,6 +19,7 @@ def candidate(signal, entry, exit_time, pnl, strength=0.1):
         "cost_gate_pass": True,
         "r_multiple": pnl / 10,
         "net_r_multiple": pnl / 10,
+        "exit_reason": "test_exit",
         "relative_strength_vs_nifty_pct": strength,
         "relative_volume": 2.0,
     }
