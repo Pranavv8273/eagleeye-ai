@@ -65,7 +65,7 @@ def classify_candle_structure(bar: dict) -> str:
 def market_context(day_items: list[tuple], index: int) -> str:
     bars=[x[1] for x in day_items[:index+1]]
     closes=[float(x["close"]) for x in bars]
-    trend="trend_up" if len(closes)>=30 and ema(closes,9)>ema(closes,20) else "trend_down"
+    trend=("trend_up" if ema(closes,9)>ema(closes,20) else "trend_down") if len(closes)>=30 else "trend_unknown"
     volume=float(bars[-1]["volume"])
     prior_volumes=[float(x["volume"]) for x in bars[-21:-1]]
     avg_volume=mean(prior_volumes) if prior_volumes else 0
@@ -111,9 +111,11 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
             labels=classify_candle(prev,bar,[x[1] for x in items[max(0,i-5):i]])
             ret=(future[1]["close"]/bar["close"]-1)*100
             context=market_context(items,i)
-            observations.append({"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"pattern":"__baseline__","context":context,"candle_structure":classify_candle_structure(bar),"forward_3bar_return_pct":ret})
+            minute=stamp.hour*60+stamp.minute
+            time_bucket=f"{(minute-555)//30:02d}"
+            observations.append({"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"time_bucket":time_bucket,"pattern":"__baseline__","context":context,"candle_structure":classify_candle_structure(bar),"forward_3bar_return_pct":ret})
             for label in labels:
-                observations.append({"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"pattern":label,"context":context,"pattern_context":label+"|"+context,"forward_3bar_return_pct":ret})
+                observations.append({"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"time_bucket":time_bucket,"pattern":label,"context":context,"pattern_context":label+"|"+context,"forward_3bar_return_pct":ret})
     return observations
 
 
@@ -157,18 +159,32 @@ def add_paired_baseline(rows: list[dict], group_key: str, pattern_rows: list[dic
                        baseline_rows: list[dict], cutoff: str) -> None:
     for split_name, is_train in (("train", True), ("test", False)):
         baseline_by_day=defaultdict(list)
+        baseline_by_day_bucket=defaultdict(list)
         for item in baseline_rows:
             if (item["date"]<cutoff) == is_train:
                 baseline_by_day[item["date"]].append(item["forward_3bar_return_pct"])
+                if item.get("time_bucket") is not None:
+                    baseline_by_day_bucket[(item["date"],item["time_bucket"])].append(item["forward_3bar_return_pct"])
         for row in rows:
             pattern_by_day=defaultdict(list)
+            pattern_by_day_bucket=defaultdict(list)
             for item in pattern_rows:
                 if item.get(group_key)==row[group_key] and (item["date"]<cutoff) == is_train:
                     pattern_by_day[item["date"]].append(item["forward_3bar_return_pct"])
-            paired_differences=[
-                mean(values)-mean(baseline_by_day[day])
-                for day,values in pattern_by_day.items() if baseline_by_day.get(day)
-            ]
+                    if item.get("time_bucket") is not None:
+                        pattern_by_day_bucket[(item["date"],item["time_bucket"])].append(item["forward_3bar_return_pct"])
+            if baseline_by_day_bucket and pattern_by_day_bucket:
+                matched_by_day=defaultdict(list)
+                for (day,bucket),values in pattern_by_day_bucket.items():
+                    baseline_values=baseline_by_day_bucket.get((day,bucket))
+                    if baseline_values:
+                        matched_by_day[day].append(mean(values)-mean(baseline_values))
+                paired_differences=[mean(values) for values in matched_by_day.values() if values]
+            else:
+                paired_differences=[
+                    mean(values)-mean(baseline_by_day[day])
+                    for day,values in pattern_by_day.items() if baseline_by_day.get(day)
+                ]
             row[split_name+"_paired_excess_sessions_n"]=len(paired_differences)
             if paired_differences:
                 row[split_name+"_paired_excess_mean_pct"]=round(mean(paired_differences),4)
@@ -219,6 +235,6 @@ def main():
             all_results.append({"symbol":symbol,"provider":"Yahoo Finance unofficial; not exchange-licensed","candles":len(candles),"observations":sum(1 for row in obs if row.get("pattern")!="__baseline__"),"baseline_observations":sum(1 for row in obs if row.get("pattern")=="__baseline__"),"research":summarize(obs)})
         except Exception as exc:
             all_results.append({"symbol":symbol,"provider":"Yahoo Finance unofficial; not exchange-licensed","error":type(exc).__name__,"research":{"status":"UNAVAILABLE","patterns":[],"contextual_patterns":[]}})
-    OUTPUT.write_text(json.dumps({"generated_at":datetime.now(IST).isoformat(),"mode":"HISTORICAL_CANDLE_CONTEXT_RESEARCH","warning":"Descriptive historical cohorts, not predictive probabilities. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Approximate 95% intervals use session-level means and a small-sample t critical value to reduce within-session dependence. Paired excess compares pattern-session returns with the unconditional same-session baseline. These are not formal proof. Many patterns and contexts are tested, so multiple-comparison bias is possible. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.","results":all_results},indent=2)+"\n")
+    OUTPUT.write_text(json.dumps({"generated_at":datetime.now(IST).isoformat(),"mode":"HISTORICAL_CANDLE_CONTEXT_RESEARCH","warning":"Descriptive historical cohorts, not predictive probabilities. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Approximate 95% intervals use session-level means and a small-sample t critical value to reduce within-session dependence. Paired excess compares pattern returns with unconditional baseline returns matched within the same session and 30-minute time-of-day bucket when available. These are not formal proof. Many patterns and contexts are tested, so multiple-comparison bias is possible. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.","results":all_results},indent=2)+"\n")
 
 if __name__=="__main__": main()
