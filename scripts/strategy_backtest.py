@@ -19,6 +19,7 @@ from intraday_engine import (
     CAPITAL, DAILY_LOSS_LIMIT, MAX_TRADES_PER_DAY, RISK_PER_TRADE,
     evaluate_intraday, evaluate_market_regime,
 )
+from trading_costs import estimate_groww_intraday_charges
 
 IST = ZoneInfo("Asia/Kolkata")
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,32 +52,6 @@ def parse_sessions(candles: list[dict]) -> dict:
     for day in sessions:
         sessions[day].sort(key=lambda item: item["timestamp"])
     return dict(sessions)
-
-
-def estimate_groww_intraday_charges(entry: float, exit_price: float, quantity: int) -> dict:
-    """Indicative standard Groww/NSE equity intraday charges; verify contract note."""
-    buy_value = entry * quantity
-    sell_value = exit_price * quantity
-    turnover = buy_value + sell_value
-    brokerage_buy = min(20.0, max(5.0, buy_value * 0.001), buy_value * 0.025)
-    brokerage_sell = min(20.0, max(5.0, sell_value * 0.001), sell_value * 0.025)
-    stt = sell_value * 0.00025
-    stamp_duty = buy_value * 0.00003
-    exchange = turnover * 0.0000307
-    sebi = turnover * 0.000001
-    ipft = turnover * 0.000001
-    gst = 0.18 * (brokerage_buy + brokerage_sell + exchange + sebi + ipft)
-    total = brokerage_buy + brokerage_sell + stt + stamp_duty + exchange + sebi + ipft + gst
-    return {
-        "brokerage": round(brokerage_buy + brokerage_sell, 2),
-        "stt": round(stt, 2),
-        "stamp_duty": round(stamp_duty, 2),
-        "exchange": round(exchange, 2),
-        "sebi": round(sebi, 2),
-        "ipft": round(ipft, 2),
-        "gst": round(gst, 2),
-        "total": round(total, 2),
-    }
 
 
 def size_position(entry: float, stop: float) -> int:
@@ -129,7 +104,8 @@ def build_candidates(symbol: str, stock_sessions: dict, nifty_sessions: dict,
                 continue
             market_context = dict(nifty_context)
             market_context["sector"] = sector_context
-            result = evaluate_intraday(bars[:index + 1], now, market_context=market_context)
+            result = evaluate_intraday(bars[:index + 1], now, market_context=market_context,
+                                       enforce_cost_gate=False)
             if result.get("decision") != "LONG_CANDIDATE":
                 continue
             # The evaluator can remain eligible for three bars after one breakout.
@@ -155,6 +131,8 @@ def build_candidates(symbol: str, stock_sessions: dict, nifty_sessions: dict,
             risk = (entry - signal_stop) * quantity
             pnl = (exit_price - entry) * quantity
             charges = estimate_groww_intraday_charges(entry, exit_price, quantity)
+            target_charges = estimate_groww_intraday_charges(entry, signal_target, quantity)
+            expected_net_target_profit = (signal_target - entry) * quantity - target_charges["total"]
             net_pnl = pnl - charges["total"]
             candidates.append({
                 "symbol": symbol,
@@ -172,6 +150,8 @@ def build_candidates(symbol: str, stock_sessions: dict, nifty_sessions: dict,
                 "estimated_charges": charges,
                 "estimated_total_charges": charges["total"],
                 "net_pnl": round(net_pnl, 2),
+                "expected_net_target_profit": round(expected_net_target_profit, 2),
+                "cost_gate_pass": expected_net_target_profit > 0,
                 "gross_r_multiple": round(pnl / risk, 3) if risk > 0 else None,
                 "net_r_multiple": round(net_pnl / risk, 3) if risk > 0 else None,
                 "exit_reason": exit_result["exit_reason"],
@@ -181,10 +161,12 @@ def build_candidates(symbol: str, stock_sessions: dict, nifty_sessions: dict,
     return candidates
 
 
-def select_portfolio_trades(candidates: list[dict]) -> list[dict]:
-    """Apply one-position-at-a-time, two-trades/day and daily-loss controls."""
+def select_portfolio_trades(candidates: list[dict], require_cost_eligible: bool = True) -> list[dict]:
+    """Apply cost gate, one-position-at-a-time, two-trades/day and daily-loss controls."""
     by_day = defaultdict(list)
     for candidate in candidates:
+        if require_cost_eligible and not candidate.get("cost_gate_pass", False):
+            continue
         by_day[candidate["date"]].append(candidate)
     selected = []
     for day, items in sorted(by_day.items()):
@@ -281,9 +263,12 @@ def main() -> None:
             continue
         candidates.extend(build_candidates(symbol, all_sessions[symbol], all_sessions["NIFTY50"],
                                             all_sessions[sector_index]))
-    selected = select_portfolio_trades(candidates)
+    raw_selected = select_portfolio_trades(candidates, require_cost_eligible=False)
+    selected = select_portfolio_trades(candidates, require_cost_eligible=True)
     train = [row for row in selected if row["date"] < cutoff]
     test = [row for row in selected if row["date"] >= cutoff]
+    raw_train = [row for row in raw_selected if row["date"] < cutoff]
+    raw_test = [row for row in raw_selected if row["date"] >= cutoff]
     OUTPUT.write_text(json.dumps({
         "generated_at": datetime.now(IST).isoformat(),
         "mode": "HISTORICAL_RULE_STRATEGY_BACKTEST",
@@ -294,7 +279,12 @@ def main() -> None:
         "train_through": train_through,
         "test_from": cutoff,
         "candidate_events": len(candidates),
+        "cost_eligible_candidate_events": sum(1 for row in candidates if row["cost_gate_pass"]),
+        "cost_blocked_candidate_events": sum(1 for row in candidates if not row["cost_gate_pass"]),
+        "raw_selected_trades": len(raw_selected),
         "selected_trades": len(selected),
+        "pre_cost_gate_train": metrics(raw_train),
+        "pre_cost_gate_test": metrics(raw_test),
         "train": metrics(train),
         "test": metrics(test),
         "trades": selected[-100:],
@@ -306,6 +296,7 @@ def main() -> None:
             "portfolio": "One open position at a time; maximum two trades/day; stop new trades at -₹20 realised daily net P&L",
             "sizing": "₹1,000 capital; ₹10 planned risk/trade",
             "costs": "Indicative Groww standard-balance NSE intraday brokerage and statutory charges are estimated; UPI-mandate pricing may differ; spread, slippage and market impact remain excluded",
+            "cost_gate": "A setup is blocked when the gross 2R target reward does not exceed estimated round-trip charges",
             "data": "Unofficial Yahoo 5-minute history; incomplete or delayed data may distort results"
         },
         "warning": "Historical paper backtest only. No predictive probability or profit guarantee. Estimated Groww standard NSE intraday charges are deducted, but spread, slippage and market impact remain excluded. The estimate may differ from the contract note. Multiple-testing and data-source risks remain.",
