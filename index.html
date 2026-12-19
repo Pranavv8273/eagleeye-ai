@@ -155,6 +155,19 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
     <p id="positionResult" class="muted" role="status">Enter an entry and stop-loss to calculate quantity using ₹10 planned risk and ₹1,000 capital.</p>
   </section>
 
+  <section class="card" id="intradaySignalEngine">
+    <h2>Intraday signal engine · paper mode</h2>
+    <div class="status">● ENGINE CORE IMPLEMENTED · WAITING FOR VERIFIED 5-MINUTE DATA</div>
+    <p class="muted">The rule engine requires timestamped current-session candles and checks EMA 9/20 trend, VWAP, 15-minute opening-range breakout, relative volume and momentum. It is long-only and cash-capital constrained.</p>
+    <div class="grid">
+      <div class="metric"><small>Current decision</small><strong>WAIT</strong></div>
+      <div class="metric"><small>Probability</small><strong>Not claimed</strong></div>
+      <div class="metric"><small>Capital model</small><strong>₹1,000</strong></div>
+      <div class="metric"><small>Daily loss stop</small><strong>₹20</strong></div>
+    </div>
+    <p class="muted">No current-session intraday feed is connected. Stored Yahoo Finance data is daily and cannot power this engine. The engine rejects stale, incomplete or malformed candles. A candidate is not a recommendation or guaranteed profit; charges, spread, slippage and gaps can change outcomes.</p>
+  </section>
+
   <section class="card">
     <h2>Decision centre</h2>
     <div class="status">NO TRADE — INSUFFICIENT DATA</div>
