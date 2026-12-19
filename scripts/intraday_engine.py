@@ -112,7 +112,17 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
 
     # Long-only cash candidate. No probability is inferred from these rules.
     trend_ok = ema9 > ema20 and last["close"] > vwap
-    # Require a recent crossing, not merely a price that remains above the opening range\n    # long after the initial move. This reduces late, chase-prone entries.\n    recent_bars = bars[-3:]\n    prior_to_recent = bars[-4]["close"] if len(bars) >= 4 else bars[0]["close"]\n    crossed_recently = any(\n        recent_bars[i - 1]["close"] <= opening_high and recent_bars[i]["close"] > opening_high\n        for i in range(1, len(recent_bars))\n    ) or (prior_to_recent <= opening_high and recent_bars[0]["close"] > opening_high)\n    breakout = last["close"] > opening_high and crossed_recently\n    volume_ok = relative_volume >= 1.5
+    # Require a recent crossing, not merely a price that remains above the opening range
+    # long after the initial move. This reduces late, chase-prone entries.
+    recent_bars = bars[-3:]
+    crossed_recently = any(
+        recent_bars[j - 1]["close"] <= opening_high and recent_bars[j]["close"] > opening_high
+        for j in range(1, len(recent_bars))
+    )
+    if len(bars) >= 4:
+        crossed_recently = crossed_recently or (bars[-4]["close"] <= opening_high and recent_bars[0]["close"] > opening_high)
+    breakout = last["close"] > opening_high and crossed_recently
+    volume_ok = relative_volume >= 1.5
     momentum_ok = last["close"] > bars[-2]["close"]
     if not all((trend_ok, breakout, volume_ok, momentum_ok)):
         failed = [name for name, ok in (
