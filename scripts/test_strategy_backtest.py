@@ -31,7 +31,7 @@ class StrategyBacktestTests(unittest.TestCase):
         dates = [date(2026, 1, 1) + timedelta(days=index) for index in range(60)]
         folds = sequential_holdout_folds([], dates, warmup_sessions=30, fold_sessions=10)
         self.assertEqual(len(folds), 3)
-        self.assertEqual(folds[0]["train_through"], dates[29].isoformat())
+        self.assertEqual(folds[0]["prior_history_through"], dates[29].isoformat())
         self.assertEqual(folds[0]["test_from"], dates[30].isoformat())
         self.assertEqual(folds[0]["test_sessions"], 10)
         self.assertEqual(folds[1]["test_from"], dates[40].isoformat())
