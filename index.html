@@ -532,7 +532,7 @@ async function loadStrategyBacktest() {
    report.sequential_holdout_folds.forEach(fold=>{
     const row=document.createElement("tr");
     const windowLabel="F"+fold.fold+" · "+fold.test_from+"–"+fold.test_through;
-    [windowLabel,String(fold.candidate_events??0),String(fold.cost_eligible_candidate_events??0),formatMoney(fold.pre_cost_gate?.net_pnl_inr),formatMoney(fold.net_after_costs?.net_pnl_inr)].forEach(value=>{const cell=document.createElement("td");cell.textContent=value;row.appendChild(cell);});
+    [windowLabel,String(fold.candidate_events??0),String(fold.cost_eligible_candidate_events??0)+" / "+String(fold.net_after_costs?.trades??0),formatMoney(fold.pre_cost_gate?.net_pnl_inr),formatMoney(fold.net_after_costs?.net_pnl_inr)].forEach(value=>{const cell=document.createElement("td");cell.textContent=value;row.appendChild(cell);});
     table.appendChild(row);
    });
    root.appendChild(table);
