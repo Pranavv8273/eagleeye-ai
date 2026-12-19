@@ -10,7 +10,7 @@ from datetime import datetime, time, timedelta
 from math import floor, isfinite
 from zoneinfo import ZoneInfo
 
-from trading_costs import estimate_groww_intraday_charges
+from trading_costs import estimate_groww_intraday_charges, estimate_slippage
 
 IST = ZoneInfo("Asia/Kolkata")
 CAPITAL = 1000.0
@@ -235,10 +235,12 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
     target = entry + 2 * risk_per_share
     estimated_costs = estimate_groww_intraday_charges(entry, target, quantity)
     gross_target_profit = quantity * (target - entry)
-    expected_net_target_profit = gross_target_profit - estimated_costs["total"]
+    estimated_slippage = estimate_slippage(entry, target, quantity, 2.0)
+    expected_net_target_profit = gross_target_profit - estimated_costs["total"] - estimated_slippage
     if enforce_cost_gate and expected_net_target_profit <= 0:
         result = wait("Estimated Groww round-trip charges exceed the 2R target reward; no cost-positive setup.")
         result.update({"estimated_round_trip_costs": estimated_costs["total"],
+                       "estimated_slippage_2bps": round(estimated_slippage, 2),
                        "gross_target_profit": round(gross_target_profit, 2),
                        "expected_net_target_profit": round(expected_net_target_profit, 2)})
         return result
@@ -251,6 +253,7 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
         "planned_risk": round(quantity * risk_per_share, 2),
         "gross_target_profit": round(gross_target_profit, 2),
         "estimated_round_trip_costs": estimated_costs["total"],
+        "estimated_slippage_2bps": round(estimated_slippage, 2),
         "expected_net_target_profit": round(expected_net_target_profit, 2),
         "metrics": {"vwap": round(vwap, 2), "ema9": round(ema9, 2),
                     "ema20": round(ema20, 2), "relative_volume": round(relative_volume, 2),
@@ -258,5 +261,5 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
                     "stock_session_return_pct": round(stock_session_return, 3),
                     "nifty_session_return_pct": round(nifty_return, 3),
                     "relative_strength_vs_nifty_pct": round(relative_strength, 3)},
-        "disclaimer": "Not a probability or guaranteed outcome. Estimated Groww standard-balance charges are deducted; spread, slippage and gaps remain."
+        "disclaimer": "Not a probability or guaranteed outcome. Estimated Groww standard-balance charges and a 2 bps per-side slippage haircut are deducted; actual spread, market impact and gaps remain."
     }
