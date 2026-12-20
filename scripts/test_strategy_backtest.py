@@ -1,6 +1,6 @@
 import unittest
 
-from strategy_backtest import size_position, simulate_exit, metrics, select_portfolio_trades, slippage_sensitivity, sequential_holdout_folds, passes_cost_gate, directional_summary
+from strategy_backtest import size_position, simulate_exit, metrics, select_portfolio_trades, slippage_sensitivity, sequential_holdout_folds, passes_cost_gate, directional_summary, data_coverage_audit
 from trading_costs import estimate_groww_intraday_charges, estimate_slippage
 
 
@@ -55,6 +55,45 @@ class StrategyBacktestTests(unittest.TestCase):
         self.assertEqual(folds[1]["test_from"], dates[40].isoformat())
         self.assertEqual(folds[2]["test_from"], dates[50].isoformat())
         self.assertEqual(folds[2]["selected_trades"], 0)
+
+    def test_data_coverage_audit_counts_missing_and_interior_slots(self):
+        from datetime import datetime
+        day = datetime(2026, 12, 1).date()
+        times = ["09:15", "09:20", "09:30", "15:25"]
+        bars = []
+        for value in times:
+            stamp = datetime.fromisoformat(f"2026-12-01T{value}:00+05:30")
+            bars.append({"timestamp": stamp})
+        result = data_coverage_audit({"TEST": {day: bars}})
+        symbol = result["symbols"]["TEST"]
+        self.assertEqual(result["expected_bars_per_session"], 75)
+        self.assertEqual(symbol["sessions"], 1)
+        self.assertEqual(symbol["observed_bars"], 4)
+        self.assertEqual(symbol["missing_slots"], 71)
+        self.assertEqual(symbol["interior_missing_slots"], 2)
+        self.assertEqual(symbol["partial_sessions"], 1)
+        self.assertEqual(symbol["complete_sessions"], 0)
+
+    def test_data_coverage_audit_marks_complete_session(self):
+        from datetime import datetime, timedelta
+        day = datetime(2026, 12, 1).date()
+        start = datetime.fromisoformat("2026-12-01T09:15:00+05:30")
+        bars = [{"timestamp": start + timedelta(minutes=5 * index)} for index in range(75)]
+        result = data_coverage_audit({"TEST": {day: bars}})
+        symbol = result["symbols"]["TEST"]
+        self.assertEqual(result["coverage_pct"], 100.0)
+        self.assertEqual(symbol["complete_sessions"], 1)
+        self.assertEqual(symbol["missing_slots"], 0)
+        self.assertEqual(symbol["interior_missing_slots"], 0)
+
+    def test_data_coverage_audit_flags_duplicate_timestamps(self):
+        from datetime import datetime
+        day = datetime(2026, 12, 1).date()
+        stamp = datetime.fromisoformat("2026-12-01T09:15:00+05:30")
+        result = data_coverage_audit({"TEST": {day: [{"timestamp": stamp}, {"timestamp": stamp}]}})
+        session = result["symbols"]["TEST"]["sessions_detail"][0]
+        self.assertEqual(session["duplicate_timestamps"], 1)
+        self.assertEqual(session["quality"], "PARTIAL")
 
     def test_position_size_respects_risk_and_cash_limits(self):
         self.assertEqual(size_position(100, 98), 5)
