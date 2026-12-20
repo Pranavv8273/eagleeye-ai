@@ -412,7 +412,7 @@ async function loadAutomatedOutcomes(date) {
    root.appendChild(line);
   });
   const disclaimer=document.createElement("p");disclaimer.className="muted";
-  disclaimer.textContent="Small samples are descriptive only. Outcomes use the signal candle close as a reference, assume stop-first when both barriers touch in one bar, and exclude transaction costs, spread, slippage and executable fills.";
+  disclaimer.textContent="Small samples are descriptive only. Outcomes use the next 5-minute bar open as a theoretical reference, assume stop-first when both barriers touch in one bar, and exclude transaction costs, spread, slippage and executable fills.";
   root.appendChild(disclaimer);
  } catch(error) {
   root.textContent="No forward outcome file published for this session yet.";
