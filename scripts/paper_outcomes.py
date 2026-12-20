@@ -28,7 +28,7 @@ def candidate_signal_id(record: dict, item: dict) -> str:
     return "|".join((
         str(record.get("market_date_ist", "")),
         str(item.get("symbol", "")),
-        str(item.get("decision", "")),
+        str(item.get("direction", "")),
         str(item.get("latest_candle_at", "")),
     ))
 
@@ -90,32 +90,43 @@ def build_outcome_events(journal_records: list[dict], candles_by_symbol: dict,
                          existing_keys: set[str]) -> list[dict]:
     events = []
     for record in journal_records:
-        for item in record.get("instruments", []):
-            if item.get("decision") not in {"LONG_CANDIDATE", "SHORT_CANDIDATE"}:
-                continue
-            symbol = item.get("symbol")
-            signal_id = candidate_signal_id(record, item)
-            for horizon in HORIZONS:
-                key = f"{signal_id}|{horizon}"
-                if key in existing_keys:
-                    continue
-                outcome = calculate_horizon_outcome(item, candles_by_symbol.get(symbol, []), horizon)
-                if outcome is None:
-                    continue
-                events.append({
-                    "outcome_id": key,
-                    "signal_id": signal_id,
-                    "scan_id": record.get("scan_id"),
-                    "market_date_ist": record.get("market_date_ist"),
+        for instrument in record.get("instruments", []):
+            symbol = instrument.get("symbol")
+            raw_setups = instrument.get("raw_setups") or []
+            if not raw_setups and instrument.get("decision") in {"LONG_CANDIDATE", "SHORT_CANDIDATE"}:
+                raw_setups = [instrument]
+            for raw in raw_setups:
+                item = {
+                    **raw,
                     "symbol": symbol,
-                    "direction": item.get("direction"),
-                    "decision": item.get("decision"),
-                    "confluence_score": item.get("confluence_score"),
-                    "score_type": item.get("score_type"),
-                    **outcome,
-                    "warning": "Unofficial Yahoo candles; reference-price observation, not a fill or calibrated probability.",
-                })
-                existing_keys.add(key)
+                    "decision": raw.get("block_status", instrument.get("decision", "RAW_SETUP")),
+                    "latest_candle_at": instrument.get("latest_candle_at"),
+                    "provider": instrument.get("provider"),
+                    "confluence_score": instrument.get("confluence_score"),
+                    "score_type": instrument.get("score_type"),
+                }
+                signal_id = candidate_signal_id(record, item)
+                for horizon in HORIZONS:
+                    key = f"{signal_id}|{horizon}"
+                    if key in existing_keys:
+                        continue
+                    outcome = calculate_horizon_outcome(item, candles_by_symbol.get(symbol, []), horizon)
+                    if outcome is None:
+                        continue
+                    events.append({
+                        "outcome_id": key,
+                        "signal_id": signal_id,
+                        "scan_id": record.get("scan_id"),
+                        "market_date_ist": record.get("market_date_ist"),
+                        "symbol": symbol,
+                        "direction": item.get("direction"),
+                        "decision": item.get("decision"),
+                        "confluence_score": item.get("confluence_score"),
+                        "score_type": item.get("score_type"),
+                        **outcome,
+                        "warning": "Unofficial Yahoo candles; reference-price observation, not a fill or calibrated probability.",
+                    })
+                    existing_keys.add(key)
     return events
 
 
