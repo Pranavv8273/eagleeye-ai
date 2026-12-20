@@ -433,4 +433,21 @@ class CandleResearchTests(unittest.TestCase):
         self.assertAlmostEqual(upside["test_mean_pct"],0.6)
         self.assertAlmostEqual(upside["test_paired_excess_mean_pct"],0.6)
 
+
+    def test_observation_relative_volume_uses_only_prior_completed_bars(self):
+        from candle_research import build_observations
+        from datetime import datetime, timedelta
+        start=datetime.fromisoformat("2026-12-01T09:15:00+05:30")
+        rows=[]
+        for i in range(30):
+            volume=200 if i==20 else 100
+            price=100.0+i*0.1
+            rows.append({"timestamp":(start+timedelta(minutes=5*i)).isoformat(),
+                         "open":price,"high":price+0.2,"low":price-0.2,
+                         "close":price,"volume":volume})
+        observations=build_observations(rows,"TEST")
+        event=next(x for x in observations if x["timestamp"]==(start+timedelta(minutes=5*20)).isoformat() and x["pattern"]=="__baseline__")
+        self.assertEqual(event["relative_volume_ratio"],2.0)
+        self.assertEqual(event["relative_volume_band"],"volume_high")
+
 if __name__=="__main__": unittest.main()
