@@ -517,4 +517,23 @@ class CandleResearchTests(unittest.TestCase):
             self.assertAlmostEqual(row["test_mean_pct"],0.6)
             self.assertAlmostEqual(row["test_paired_excess_mean_pct"],0.6)
 
+
+    def test_early_opening_range_event_is_kept_but_volume_is_marked_insufficient(self):
+        from datetime import datetime, timedelta
+        rows=[]
+        start=datetime.fromisoformat("2026-12-01T09:15:00+05:30")
+        for i in range(12):
+            high,low,close=100.5,99.5,100.0
+            if i<3:
+                high,low=101.0,99.0
+            if i==3:
+                high,low,close=102.0,100.0,100.8
+            rows.append({"timestamp":(start+timedelta(minutes=5*i)).isoformat(),
+                         "open":100.0,"high":high,"low":low,"close":close,"volume":100})
+        obs=build_observations(rows,"TEST")
+        event=next(x for x in obs if x["pattern"]=="__baseline__" and x.get("opening_range_event_type"))
+        self.assertEqual(event["timestamp"],(start+timedelta(minutes=15)).isoformat())
+        self.assertEqual(event["opening_range_event_type"],"failed_upside_breakout")
+        self.assertEqual(event["relative_volume_band"],"volume_insufficient")
+
 if __name__=="__main__": unittest.main()
