@@ -1,5 +1,5 @@
 import unittest
-from candle_research import classify_candle, classify_candle_structure, build_observations, summarize, market_context, sign_test_p_value, apply_benjamini_hochberg
+from candle_research import classify_candle, classify_candle_structure, build_observations, summarize, market_context, sign_test_p_value, apply_benjamini_hochberg, summarize_horizons
 
 class CandleResearchTests(unittest.TestCase):
     def test_doji_classification(self):
@@ -14,7 +14,7 @@ class CandleResearchTests(unittest.TestCase):
         from datetime import datetime,timedelta
         rows=[]
         start=datetime.fromisoformat("2026-12-01T09:15:00+05:30")
-        for i in range(25):
+        for i in range(28):
             stamp=start+timedelta(minutes=5*i)
             rows.append({"timestamp":stamp.isoformat(),"open":100,"high":101,"low":99,"close":100.01,"volume":100})
         obs=build_observations(rows,"TEST")
@@ -69,7 +69,7 @@ class CandleResearchTests(unittest.TestCase):
         from datetime import datetime, timedelta
         rows=[]
         start=datetime.fromisoformat("2026-12-01T09:15:00+05:30")
-        for i in range(25):
+        for i in range(28):
             stamp=start+timedelta(minutes=5*i)
             price=100+(i%3)*0.01
             rows.append({"timestamp":stamp.isoformat(),"open":price,"high":price+0.5,
@@ -122,7 +122,7 @@ class CandleResearchTests(unittest.TestCase):
         from datetime import datetime, timedelta
         rows=[]
         start=datetime.fromisoformat("2026-12-01T09:15:00+05:30")
-        for i in range(25):
+        for i in range(28):
             stamp=start+timedelta(minutes=5*i)
             rows.append({"timestamp":stamp.isoformat(),"open":100,"high":101,"low":99,"close":100.01,"volume":100})
         del rows[10]
@@ -153,7 +153,7 @@ class CandleResearchTests(unittest.TestCase):
         from datetime import datetime, timedelta
         rows=[]
         start=datetime.fromisoformat("2026-12-01T09:15:00+05:30")
-        for i in range(25):
+        for i in range(28):
             stamp=start+timedelta(minutes=5*i)
             rows.append({"timestamp":stamp.isoformat(),"open":100,"high":101,"low":99,"close":100.01,"volume":100})
         rows[10]["close"]=float("nan")
@@ -164,7 +164,7 @@ class CandleResearchTests(unittest.TestCase):
         from datetime import datetime, timedelta
         rows=[]
         start=datetime(2026,12,1,9,15)
-        for i in range(25):
+        for i in range(28):
             stamp=start+timedelta(minutes=5*i)
             rows.append({"timestamp":stamp.isoformat(),"open":100,"high":101,"low":99,"close":100.01,"volume":100})
         obs=build_observations(rows,"TEST")
@@ -225,5 +225,51 @@ class CandleResearchTests(unittest.TestCase):
         apply_benjamini_hochberg(rows)
         values=[p["test_sign_fdr_q_value"] for result in rows for p in result["research"]["patterns"]]
         self.assertEqual(values,[0.03,0.04,0.04])
+
+
+    def test_observations_include_5_10_15_and_30_minute_returns(self):
+        from datetime import datetime, timedelta
+        rows=[]
+        start=datetime.fromisoformat("2026-12-01T09:15:00+05:30")
+        for i in range(30):
+            price=100+i
+            stamp=start+timedelta(minutes=5*i)
+            rows.append({"timestamp":stamp.isoformat(),"open":price,"high":price+0.5,
+                         "low":price-0.5,"close":price,"volume":100})
+        baseline=[x for x in build_observations(rows,"TEST") if x["pattern"]=="__baseline__"]
+        self.assertTrue(baseline)
+        for key in ("forward_1bar_return_pct","forward_2bar_return_pct",
+                    "forward_3bar_return_pct","forward_6bar_return_pct"):
+            self.assertIn(key,baseline[0])
+
+    def test_horizon_research_separates_forward_windows_and_uses_paired_controls(self):
+        obs=[]
+        for day in range(1,11):
+            date=f"2026-12-{day:02d}"
+            base={"date":date,"timestamp":f"{date}T10:00:00+05:30","time_bucket":"01",
+                  "pattern":"__baseline__"}
+            event={**base,"pattern":"hammer"}
+            for horizon in (1,2,3,6):
+                key=f"forward_{horizon}bar_return_pct"
+                base[key]=0.0
+                event[key]=float(horizon)
+            obs.extend([base,event])
+        rows=summarize_horizons(obs,"2026-12-08")
+        self.assertEqual(len(rows),4)
+        by_horizon={row["horizon_bars"]:row for row in rows}
+        self.assertEqual(by_horizon[1]["test_paired_excess_mean_pct"],1.0)
+        self.assertEqual(by_horizon[2]["test_paired_excess_mean_pct"],2.0)
+        self.assertEqual(by_horizon[3]["test_paired_excess_mean_pct"],3.0)
+        self.assertEqual(by_horizon[6]["test_paired_excess_mean_pct"],6.0)
+
+    def test_fdr_uses_all_horizon_hypotheses_when_available(self):
+        rows=[{"research":{"patterns":[{"pattern":"hammer","test_sign_p_value":0.001}],
+                           "horizon_patterns":[
+                               {"pattern":"hammer","horizon_bars":1,"test_sign_p_value":0.01},
+                               {"pattern":"hammer","horizon_bars":2,"test_sign_p_value":0.04}]}}]
+        apply_benjamini_hochberg(rows)
+        values=[x["test_sign_fdr_q_value"] for x in rows[0]["research"]["horizon_patterns"]]
+        self.assertEqual(values,[0.02,0.04])
+        self.assertNotIn("test_sign_fdr_q_value",rows[0]["research"]["patterns"][0])
 
 if __name__=="__main__": unittest.main()
