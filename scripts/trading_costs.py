@@ -6,9 +6,16 @@ UPI-mandate pricing, rounding and exchange tariff changes may differ.
 from __future__ import annotations
 
 
-def estimate_groww_intraday_charges(entry: float, exit_price: float, quantity: int) -> dict:
-    buy_value = entry * quantity
-    sell_value = exit_price * quantity
+def estimate_groww_intraday_charges(entry: float, exit_price: float, quantity: int,
+                                     direction: str = "LONG") -> dict:
+    direction = str(direction).upper()
+    if direction not in {"LONG", "SHORT"}:
+        raise ValueError("direction must be LONG or SHORT")
+    if entry <= 0 or exit_price <= 0 or quantity < 0:
+        raise ValueError("Prices must be positive and quantity non-negative")
+    # Long opens with a buy and closes with a sell; short reverses that order.
+    buy_value = (entry if direction == "LONG" else exit_price) * quantity
+    sell_value = (exit_price if direction == "LONG" else entry) * quantity
     turnover = buy_value + sell_value
     brokerage_buy = min(20.0, max(5.0, buy_value * 0.001), buy_value * 0.025)
     brokerage_sell = min(20.0, max(5.0, sell_value * 0.001), sell_value * 0.025)
