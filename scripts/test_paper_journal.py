@@ -17,7 +17,8 @@ def sample_state():
         "results": [
             {"symbol": "AAA", "decision": "WAIT", "reason": "Stale candles",
              "data_status": "unverified_until_validated", "provider": "Yahoo unofficial",
-             "candles_received": 5, "latest_candle_at": "2026-12-20T10:00:00+00:00"},
+             "candles_received": 5, "latest_candle_at": "2026-12-20T10:00:00+00:00",
+             "raw_setups": [{"direction": "LONG", "block_status": "COST_BLOCKED"}]},
             {"symbol": "BBB", "decision": "LONG_CANDIDATE", "direction": "LONG",
              "reason": "Rules passed", "probability": None, "entry_reference": 100,
              "stop_loss": 99, "target_2R": 102, "quantity": 1,
@@ -35,7 +36,10 @@ class PaperJournalTests(unittest.TestCase):
         self.assertEqual(record["instrument_count"], 2)
         self.assertEqual(record["candidate_count"], 1)
         self.assertEqual(record["wait_count"], 1)
+        self.assertEqual(record["raw_setup_count"], 1)
+        self.assertEqual(record["cost_blocked_setup_count"], 1)
         self.assertEqual(record["instruments"][0]["reason"], "Stale candles")
+        self.assertEqual(record["instruments"][0]["raw_setups"][0]["block_status"], "COST_BLOCKED")
         self.assertEqual(record["instruments"][1]["probability"], None)
         self.assertEqual(record["market_date_ist"], "2026-12-21")
 
