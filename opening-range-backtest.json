@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T15:00:29.961424+05:30",
+  "generated_at": "2026-12-20T15:02:38.060377+05:30",
   "mode": "FIRST_TOUCH_OPENING_RANGE_FAILURE_EXECUTION_BACKTEST",
   "provider": "Yahoo Finance 5-minute history (unofficial; not exchange-licensed)",
   "symbols_configured": 25,
@@ -21,11 +21,11 @@
   "results": [
     {
       "strategy": "all_first_failed_breakouts",
-      "raw_events": 149,
+      "raw_events": 849,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 149,
-      "position_size_or_entry_blocked": 0,
-      "data_gap_censored": 0,
+      "cost_blocked_events": 296,
+      "position_size_or_entry_blocked": 552,
+      "data_gap_censored": 1,
       "selected_trades": 0,
       "train": {
         "trades": 0,
@@ -51,10 +51,10 @@
     },
     {
       "strategy": "high_relative_volume_failed_breakouts",
-      "raw_events": 54,
+      "raw_events": 85,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 54,
-      "position_size_or_entry_blocked": 0,
+      "cost_blocked_events": 34,
+      "position_size_or_entry_blocked": 51,
       "data_gap_censored": 0,
       "selected_trades": 0,
       "train": {
