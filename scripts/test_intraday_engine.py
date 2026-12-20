@@ -1,7 +1,7 @@
 """Unit tests for the rule-based intraday engine."""
 import unittest
 from datetime import datetime, timedelta
-from intraday_engine import evaluate_intraday, evaluate_market_regime
+from intraday_engine import evaluate_intraday, evaluate_market_regime, passes_after_cost_reward_risk
 
 
 def bullish_context():
@@ -248,10 +248,11 @@ class IntradayEngineTests(unittest.TestCase):
         self.assertAlmostEqual(short["stamp_duty"], round(target * 0.00003, 2))
 
     def test_cost_gate_requires_minimum_one_to_one_after_cost_reward_risk(self):
-        result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30",
-                                   market_context=bullish_context())
-        self.assertEqual(result["decision"], "WAIT")
-        self.assertIn("after-cost stop risk", result["reason"])
+        self.assertTrue(passes_after_cost_reward_risk(12.0, 10.0))
+        self.assertTrue(passes_after_cost_reward_risk(10.0, 10.0))
+        self.assertFalse(passes_after_cost_reward_risk(9.99, 10.0))
+        self.assertFalse(passes_after_cost_reward_risk(0.0, 10.0))
+        self.assertFalse(passes_after_cost_reward_risk(12.0, 0.0))
 
     def test_new_entries_stop_before_broker_squareoff_cutoff(self):
         candles = sample_candles()
