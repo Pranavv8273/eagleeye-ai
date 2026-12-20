@@ -142,9 +142,9 @@ def build_candidates(symbol: str, stock_sessions: dict, nifty_sessions: dict,
                 exit_index, exit_price = exit_result["exit_index"], float(exit_result["exit_price"])
                 risk = abs(entry - signal_stop) * quantity
                 pnl = ((exit_price - entry) if direction == "LONG" else (entry - exit_price)) * quantity
-                charges = estimate_groww_intraday_charges(entry, exit_price, quantity)
-                target_charges = estimate_groww_intraday_charges(entry, signal_target, quantity)
-                stop_charges = estimate_groww_intraday_charges(entry, signal_stop, quantity)
+                charges = estimate_groww_intraday_charges(entry, exit_price, quantity, direction=direction)
+                target_charges = estimate_groww_intraday_charges(entry, signal_target, quantity, direction=direction)
+                stop_charges = estimate_groww_intraday_charges(entry, signal_stop, quantity, direction=direction)
                 slip1 = estimate_slippage(entry, exit_price, quantity, 1.0)
                 slip2 = estimate_slippage(entry, exit_price, quantity, 2.0)
                 slip5 = estimate_slippage(entry, exit_price, quantity, 5.0)
