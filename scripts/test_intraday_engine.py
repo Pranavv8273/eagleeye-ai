@@ -86,6 +86,20 @@ class IntradayEngineTests(unittest.TestCase):
         self.assertEqual(result["decision"], "WAIT")
         self.assertIn("loss limit", result["reason"])
 
+    def test_valid_setup_is_preserved_when_whole_share_exceeds_capital(self):
+        candles = sample_candles()
+        for row in candles:
+            for key in ("open", "high", "low", "close"):
+                row[key] *= 20
+        result = evaluate_intraday(
+            candles, "2026-12-19T11:45:00+05:30",
+            market_context=bullish_context(), enforce_cost_gate=True,
+        )
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertEqual(result["setup_block_status"], "POSITION_SIZE_BLOCKED")
+        self.assertEqual(result["raw_setup"]["quantity"], 0)
+        self.assertGreater(result["raw_setup"]["entry_reference"], 1000)
+
     def test_cost_blocked_setup_is_preserved_for_forward_research(self):
         result = evaluate_intraday(
             sample_candles(), "2026-12-19T11:45:00+05:30",
