@@ -634,7 +634,8 @@ async function loadCandleResearch() {
    root.appendChild(executionMeta);
    (executionReport.results||[]).forEach(result=>{
     const line=document.createElement("p");line.className="muted";
-    line.textContent=result.strategy.replaceAll("_"," ")+" · Raw events "+result.raw_events+" · Cost eligible "+result.cost_eligible_events+" · Cost blocked "+result.cost_blocked_events+" · Selected "+result.selected_trades+" · Train net ₹"+result.train.net_pnl_inr+" ("+result.train.trades+" trades) · Holdout net ₹"+result.test.net_pnl_inr+" ("+result.test.trades+" trades) · Holdout PF "+(result.test.profit_factor??"—");
+    const reasons=result.blocked_reasons||{};
+    line.textContent=result.strategy.replaceAll("_"," ")+" · Raw events "+result.raw_events+" · Cost eligible "+result.cost_eligible_events+" · Cost blocked "+result.cost_blocked_events+" · Size zero "+(reasons.position_size_zero??0)+" · Invalid gap entry "+(reasons.invalid_gap_entry??0)+" · Selected "+result.selected_trades+" · Train net ₹"+result.train.net_pnl_inr+" ("+result.train.trades+" trades) · Holdout net ₹"+result.test.net_pnl_inr+" ("+result.test.trades+" trades) · Holdout PF "+(result.test.profit_factor??"—");
     root.appendChild(line);
     (result.walk_forward_folds||[]).forEach(fold=>{
      const foldLine=document.createElement("p");foldLine.className="muted";
