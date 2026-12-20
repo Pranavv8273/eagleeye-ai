@@ -1,7 +1,7 @@
 {
   "universe_name": "EagleEye curated liquid NSE pilot universe",
   "universe_note": "This is a 25-stock liquid large-cap watch universe, not the complete NIFTY 50 or all-NSE constituent list. Index surveillance is broader and separate.",
-  "indices": ["NIFTY50", "SENSEX", "NIFTYBANK", "NIFTYIT", "NIFTYENERGY", "NIFTYAUTO", "NIFTYPHARMA", "NIFTYMETAL", "NIFTYFMCG", "NIFTYREALTY", "NIFTYFINANCIAL"],
+  "indices": ["NIFTY50", "SENSEX", "NIFTYBANK", "NIFTYIT", "NIFTYENERGY", "NIFTYAUTO", "NIFTYPHARMA", "NIFTYMETAL", "NIFTYFMCG", "NIFTYREALTY"],
   "symbols": [
     {"symbol":"RELIANCE","sector_index":"NIFTYENERGY"},
     {"symbol":"HDFCBANK","sector_index":"NIFTYBANK"},
@@ -19,13 +19,13 @@
     {"symbol":"DRREDDY","sector_index":"NIFTYPHARMA"},
     {"symbol":"MARUTI","sector_index":"NIFTYAUTO"},
     {"symbol":"M&M","sector_index":"NIFTYAUTO"},
-    {"symbol":"TATAMOTORS","sector_index":"NIFTYAUTO"},
+    {"symbol":"EICHERMOT","sector_index":"NIFTYAUTO"},
     {"symbol":"TATASTEEL","sector_index":"NIFTYMETAL"},
     {"symbol":"HINDALCO","sector_index":"NIFTYMETAL"},
     {"symbol":"NTPC","sector_index":"NIFTYENERGY"},
     {"symbol":"ONGC","sector_index":"NIFTYENERGY"},
     {"symbol":"LT","sector_index":"NIFTY50"},
-    {"symbol":"BAJFINANCE","sector_index":"NIFTYFINANCIAL"},
+    {"symbol":"BAJFINANCE","sector_index":"NIFTY50"},
     {"symbol":"BHARTIARTL","sector_index":"NIFTY50"},
     {"symbol":"TITAN","sector_index":"NIFTY50"}
   ]
