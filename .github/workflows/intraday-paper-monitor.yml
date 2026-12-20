@@ -34,20 +34,25 @@ jobs:
         run: bash -n scripts/publish_data_branch.sh
       - name: Run paper monitor tests
         run: python -m unittest discover -s scripts -p "test_*.py" -v
-      - name: Restore today's append-only journal from data branch
+      - name: Restore today's append-only journals from data branch
         run: |
           JOURNAL_FILE="paper-journal/$(TZ=Asia/Kolkata date +%F).jsonl"
-          mkdir -p "$(dirname "$JOURNAL_FILE")"
+          OUTCOMES_FILE="paper-outcomes/$(TZ=Asia/Kolkata date +%F).jsonl"
+          mkdir -p "$(dirname "$JOURNAL_FILE")" "$(dirname "$OUTCOMES_FILE")"
           if git ls-remote --exit-code --heads origin intraday-data >/dev/null 2>&1; then
             git fetch origin intraday-data
             git show "origin/intraday-data:$JOURNAL_FILE" > "$JOURNAL_FILE" 2>/dev/null || true
+            git show "origin/intraday-data:$OUTCOMES_FILE" > "$OUTCOMES_FILE" 2>/dev/null || true
           fi
           echo "EAGLEEYE_JOURNAL_FILE=$JOURNAL_FILE" >> "$GITHUB_ENV"
+          echo "EAGLEEYE_OUTCOMES_FILE=$OUTCOMES_FILE" >> "$GITHUB_ENV"
       - name: Fetch unofficial intraday candles and evaluate paper setups
         run: |
           cd scripts
           python run_intraday_paper.py
       - name: Append auditable WAIT and candidate decisions
         run: python scripts/paper_journal.py "$EAGLEEYE_JOURNAL_FILE"
-      - name: Publish latest paper state and append-only journal
-        run: bash scripts/publish_data_branch.sh intraday-state.json "$EAGLEEYE_JOURNAL_FILE"
+      - name: Measure forward outcomes for prior candidates
+        run: python scripts/paper_outcomes.py "$EAGLEEYE_OUTCOMES_FILE"
+      - name: Publish paper state, scan journal and outcome journal
+        run: bash scripts/publish_data_branch.sh intraday-state.json "$EAGLEEYE_JOURNAL_FILE" "$EAGLEEYE_OUTCOMES_FILE"
