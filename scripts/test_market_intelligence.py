@@ -1,7 +1,8 @@
 """Tests for contextual candle and index intelligence."""
 import unittest
 from market_intelligence import analyze_candle_intelligence, summarize_market_regimes
-from run_intraday_paper import market_breadth
+from run_intraday_paper import market_breadth, resolve_universe
+from unittest.mock import patch
 from datetime import datetime
 
 
@@ -57,6 +58,25 @@ class MarketIntelligenceTests(unittest.TestCase):
         self.assertEqual(result["as_of_session"], "2026-12-18")
         self.assertEqual(result["advancing"], 1)
         self.assertEqual(result["declining"], 1)
+
+    def test_official_constituents_are_merged_with_curated_universe(self):
+        official = ([{"symbol": f"OFFICIAL{i}", "sector_index": "NIFTY50", "industry": "test"}
+                     for i in range(50)], {"status": "SUCCESS", "constituents": 50})
+        config = {"symbols": [{"symbol": "CURATED", "sector_index": "NIFTYIT"},
+                              {"symbol": "OFFICIAL0", "sector_index": "NIFTY50"}]}
+        with patch("run_intraday_paper.fetch_official_nifty50", return_value=official):
+            rows, source = resolve_universe(config)
+        symbols = {row["symbol"] for row in rows}
+        self.assertEqual(len(rows), 51)
+        self.assertIn("CURATED", symbols)
+        self.assertEqual(source["status"], "SUCCESS")
+
+    def test_official_constituent_failure_uses_curated_fallback(self):
+        config = {"symbols": [{"symbol": "RELIANCE", "sector_index": "NIFTYENERGY"}]}
+        with patch("run_intraday_paper.fetch_official_nifty50", side_effect=TimeoutError("timeout")):
+            rows, source = resolve_universe(config)
+        self.assertEqual([row["symbol"] for row in rows], ["RELIANCE"])
+        self.assertEqual(source["status"], "FALLBACK_CURATED_UNIVERSE")
 
     def test_index_consensus_and_missing_data(self):
         result = summarize_market_regimes({"NIFTY50": {"regime": "BULLISH"},
