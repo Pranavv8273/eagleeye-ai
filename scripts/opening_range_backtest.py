@@ -292,7 +292,7 @@ def main() -> None:
             "sizing": f"Maximum ₹{CAPITAL} notional and ₹{RISK_PER_TRADE} planned risk per trade.",
             "portfolio": f"One open position at a time, maximum {MAX_TRADES_PER_DAY} trades per session, stop new entries when realised daily net P&L reaches ₹{DAILY_LOSS_LIMIT}.",
             "costs": f"Indicative Groww equity intraday charges plus {SLIPPAGE_BPS_PER_SIDE} bps per-side slippage; spread and market impact not separately modelled.",
-            "cost_gate": "Block unless 2R target reward after estimated round-trip charges and slippage is positive and at least the estimated net stop loss.",
+            "cost_gate": "For each reward-multiple variant, block unless that variant's target reward after estimated round-trip charges and slippage is positive and at least the estimated net stop loss.",
             "validation": "Fixed 70/30 chronological split plus non-overlapping 5-session holdout folds after 30 initial sessions; no parameter optimisation. Reward-multiple variants are sensitivity analysis, not a tuning search. Small holdout samples are not proof of edge.",
         },
         "results": strategies,
