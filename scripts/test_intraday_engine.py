@@ -24,6 +24,27 @@ def sample_candles():
     return rows
 
 
+def sample_short_candles():
+    start = datetime.fromisoformat("2026-12-19T09:15:00+05:30")
+    rows = []
+    closes = [100.0] * 21 + [100.0, 99.98, 99.95, 99.92, 99.88, 99.82, 99.75, 99.65, 99.50]
+    for i, close in enumerate(closes):
+        rows.append({
+            "timestamp": (start + timedelta(minutes=5 * i)).isoformat(),
+            "open": close + 0.05, "high": close + 0.10,
+            "low": close - 0.10, "close": close,
+            "volume": 200 if i == 29 else 100,
+        })
+    return rows
+
+
+def bearish_context():
+    return {"regime": "BEARISH", "timestamp": "2026-12-19T11:40:00+05:30",
+            "metrics": {"session_return_pct": 0.0},
+            "sector": {"regime": "BEARISH", "timestamp": "2026-12-19T11:40:00+05:30"}}
+
+
+
 class IntradayEngineTests(unittest.TestCase):
     def test_emits_candidate_only_when_all_filters_pass(self):
         result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30", market_context=bullish_context(), enforce_cost_gate=False)
@@ -33,6 +54,27 @@ class IntradayEngineTests(unittest.TestCase):
         self.assertLessEqual(result["planned_risk"], 10.0)
         self.assertLessEqual(result["capital_required"], 1000.0)
         self.assertGreater(result["target_2R"], result["entry_reference"])
+
+    def test_emits_short_candidate_when_bearish_filters_pass(self):
+        result = evaluate_intraday(sample_short_candles(), "2026-12-19T11:45:00+05:30",
+                                   market_context=bearish_context(), enforce_cost_gate=False,
+                                   direction="SHORT")
+        self.assertEqual(result["decision"], "SHORT_CANDIDATE")
+        self.assertEqual(result["direction"], "SHORT")
+        self.assertLess(result["target_2R"], result["entry_reference"])
+        self.assertGreater(result["stop_loss"], result["entry_reference"])
+        self.assertLessEqual(result["planned_risk"], 10.0)
+        self.assertLessEqual(result["capital_required"], 1000.0)
+
+    def test_short_candidate_is_blocked_by_bullish_market_regime(self):
+        result = evaluate_intraday(sample_short_candles(), "2026-12-19T11:45:00+05:30",
+                                   market_context=bullish_context(), direction="SHORT")
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("BULLISH", result["reason"])
+
+    def test_rejects_unknown_direction(self):
+        with self.assertRaisesRegex(ValueError, "direction must be"):
+            evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30", direction="SIDEWAYS")
 
     def test_stale_candles_are_rejected(self):
         result = evaluate_intraday(sample_candles(), "2026-12-19T12:00:00+05:30")
