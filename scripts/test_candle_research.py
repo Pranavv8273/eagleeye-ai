@@ -363,4 +363,27 @@ class CandleResearchTests(unittest.TestCase):
         rows[20]=(rows[20][0],{"open":100.0,"high":100.2,"low":99.8,"close":100.0,"volume":100})
         self.assertEqual(volatility_context(rows,20),"range_compression")
 
+    def test_false_breakout_research_uses_event_known_at_close_and_paired_controls(self):
+        from candle_research import summarize_false_breakouts
+        observations=[]
+        for day in range(1,7):
+            date=f"2026-12-{day:02d}"
+            event_stamp=f"{date}T10:00:00+05:30"
+            event={"date":date,"timestamp":event_stamp,"time_bucket":"01",
+                   "pattern":"__baseline__","false_breakout_type":"failed_upside_breakout"}
+            control={"date":date,"timestamp":f"{date}T10:05:00+05:30",
+                     "time_bucket":"01","pattern":"__baseline__","false_breakout_type":None}
+            for horizon in (1,2,3,6):
+                key=f"forward_{horizon}bar_return_pct"
+                event[key]=-float(horizon)
+                control[key]=0.0
+            observations.extend([event,control])
+        result=summarize_false_breakouts(observations,"2026-12-04")
+        self.assertEqual({row["horizon_bars"] for row in result},{1,2,3,6})
+        row=next(x for x in result if x["horizon_bars"]==3)
+        self.assertEqual(row["false_breakout_type"],"failed_upside_breakout")
+        self.assertEqual(row["test_n"],3)
+        self.assertEqual(row["test_paired_excess_mean_pct"],-3.0)
+        self.assertIn("no future bars used to label",row["definition"])
+
 if __name__=="__main__": unittest.main()
