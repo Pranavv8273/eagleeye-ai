@@ -1,5 +1,5 @@
 import unittest
-from candle_research import classify_candle, classify_candle_structure, build_observations, summarize, market_context, sign_test_p_value, apply_benjamini_hochberg, summarize_horizons, summarize_horizon_contexts
+from candle_research import classify_candle, classify_candle_structure, build_observations, summarize, market_context, sign_test_p_value, apply_benjamini_hochberg, summarize_horizons, summarize_horizon_contexts, build_cross_symbol_summary
 
 class CandleResearchTests(unittest.TestCase):
     def test_doji_classification(self):
@@ -294,6 +294,37 @@ class CandleResearchTests(unittest.TestCase):
         self.assertEqual(up[-1]["test_mean_pct"],6.0)
         self.assertEqual(down[-1]["test_mean_pct"],-6.0)
 
+
+
+    def test_cross_symbol_summary_aggregates_all_fdr_corrected_horizons(self):
+        rows=[
+            {"symbol":"AAA","research":{"horizon_patterns":[
+                {"pattern":"bearish_marubozu","horizon_bars":1,"horizon_minutes":5,
+                 "test_sign_p_value":0.01,"test_sign_fdr_q_value":0.02,
+                 "test_paired_excess_mean_pct":0.10,"test_paired_excess_sessions_n":8,"test_n":40},
+                {"pattern":"bearish_marubozu","horizon_bars":2,"horizon_minutes":10,
+                 "test_sign_p_value":0.01,"test_sign_fdr_q_value":0.03,
+                 "test_paired_excess_mean_pct":0.08,"test_paired_excess_sessions_n":8,"test_n":39},
+                {"pattern":"doji","horizon_bars":3,"horizon_minutes":15,
+                 "test_sign_p_value":0.50,"test_sign_fdr_q_value":0.50,
+                 "test_paired_excess_mean_pct":0.01,"test_paired_excess_sessions_n":8,"test_n":30},
+            ]}},
+            {"symbol":"BBB","research":{"horizon_patterns":[
+                {"pattern":"bearish_marubozu","horizon_bars":1,"horizon_minutes":5,
+                 "test_sign_p_value":0.02,"test_sign_fdr_q_value":0.04,
+                 "test_paired_excess_mean_pct":-0.04,"test_paired_excess_sessions_n":7,"test_n":35},
+            ]}},
+        ]
+        summary=build_cross_symbol_summary(rows)
+        self.assertEqual(summary["hypotheses_tested"],4)
+        self.assertEqual(summary["significant_cohorts"],3)
+        self.assertEqual(summary["by_horizon"]["5m"]["significant_cohorts"],2)
+        pattern=summary["by_pattern"]["bearish_marubozu"]
+        self.assertEqual(pattern["significant_cohorts"],3)
+        self.assertEqual(pattern["symbols_with_repeat_significance"],1)
+        self.assertEqual(pattern["repeat_sign_consistent_symbols"],1)
+        self.assertEqual(summary["holdout_session_count_range"],[7,8])
+        self.assertEqual(len(summary["strongest_examples"]),3)
 
     def test_end_to_end_summary_includes_horizons_and_trend_splits(self):
         obs=[]
