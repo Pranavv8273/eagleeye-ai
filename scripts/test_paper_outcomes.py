@@ -90,6 +90,26 @@ class PaperOutcomeTests(unittest.TestCase):
         keys = {row["outcome_id"] for row in events}
         self.assertEqual(build_outcome_events([record], candles, keys), [])
 
+    def test_cost_blocked_raw_setup_is_measured_without_becoming_candidate(self):
+        raw = candidate("LONG")
+        raw["block_status"] = "COST_BLOCKED"
+        record = {"scan_id": "2026-12-21T04:00:00+00:00",
+                  "market_date_ist": "2026-12-21",
+                  "instruments": [{
+                      "symbol": "AAA", "decision": "WAIT",
+                      "latest_candle_at": raw["latest_candle_at"],
+                      "provider": "Yahoo unofficial",
+                      "raw_setups": [raw],
+                  }]}
+        candles = {"AAA": bars(
+            (5, 100, 101, 99.5, 100.5),
+            (10, 100.5, 101.5, 100, 101),
+        )}
+        events = build_outcome_events([record], candles, set())
+        self.assertEqual(len(events), 2)
+        self.assertTrue(all(row["decision"] == "COST_BLOCKED" for row in events))
+        self.assertTrue(all(row["outcome_basis"].startswith("signal candle close") for row in events))
+
     def test_repeated_scans_of_same_candle_do_not_duplicate_signal_outcomes(self):
         first = {"scan_id": "2026-12-21T04:00:00+00:00",
                  "market_date_ist": "2026-12-21", "instruments": [candidate("LONG")]}
