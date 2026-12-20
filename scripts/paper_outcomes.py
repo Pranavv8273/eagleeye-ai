@@ -100,7 +100,7 @@ def calculate_horizon_outcome(item: dict, bars: list[dict], horizon: int) -> dic
         "max_favourable_excursion_pct": round(max(0.0, favourable) / entry * 100, 5),
         "max_adverse_excursion_pct": round(max(0.0, adverse) / entry * 100, 5),
         "first_barrier": barrier,
-        "outcome_basis": "signal candle close reference; not next-bar executable fill",
+        "outcome_basis": "next 5-minute bar open reference; theoretical only, not executable fill",
         "provider": item.get("provider"),
     }
 
