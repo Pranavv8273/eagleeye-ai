@@ -92,6 +92,24 @@ def capital_affordability(price: float, capital: float = 1000) -> dict:
             "capital_note": None if quantity else f"One whole share exceeds the ₹{capital:,.0f} cash-capital limit."}
 
 
+def extract_raw_setup(result: dict, direction: str) -> dict | None:
+    """Return a researchable setup even when the economic gate blocks execution."""
+    if isinstance(result.get("raw_setup"), dict):
+        return {**result["raw_setup"], "block_status": result.get("setup_block_status", "BLOCKED")}
+    if result.get("decision") in {"LONG_CANDIDATE", "SHORT_CANDIDATE"}:
+        return {
+            "direction": direction,
+            "entry_reference": result.get("entry_reference"),
+            "stop_loss": result.get("stop_loss"),
+            "target_2R": result.get("target_2R"),
+            "quantity": result.get("quantity"),
+            "planned_risk": result.get("planned_risk"),
+            "metrics": result.get("metrics", {}),
+            "block_status": "EXECUTION_GATE_PASSED",
+        }
+    return None
+
+
 def fetch_universe(symbols: list[str], workers: int = 6) -> tuple[dict, dict]:
     """Fetch each unique index/stock once; isolate provider failures per instrument."""
     data, errors = {}, {}
@@ -187,6 +205,12 @@ def main() -> None:
                 (long_result if nifty_context.get("regime") != "BEARISH" else short_result)
             )
             item.update(result)
+            item["raw_setups"] = [
+                setup for setup in (
+                    extract_raw_setup(long_result, "LONG"),
+                    extract_raw_setup(short_result, "SHORT"),
+                ) if setup is not None
+            ]
             item["long_evaluation"] = {"decision": long_result.get("decision"), "reason": long_result.get("reason")}
             item["short_evaluation"] = {"decision": short_result.get("decision"), "reason": short_result.get("reason")}
             item["symbol"] = symbol
