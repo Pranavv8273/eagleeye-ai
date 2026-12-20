@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -68,7 +68,9 @@ def calculate_horizon_outcome(item: dict, bars: list[dict], horizon: int) -> dic
     previous_stamp = signal_stamp
     for bar in sorted(bars, key=lambda row: row["timestamp"]):
         stamp = parse_stamp(bar["timestamp"])
-        if stamp <= signal_stamp or stamp.astimezone(IST).date() != signal_stamp.astimezone(IST).date():
+        local_stamp = stamp.astimezone(IST)
+        if (stamp <= signal_stamp or local_stamp.date() != signal_stamp.astimezone(IST).date()
+                or not time(9, 15) <= local_stamp.time() < time(15, 30)):
             continue
         # Do not silently treat missing 5-minute intervals as consecutive observations.
         if stamp - previous_stamp != timedelta(minutes=5):
