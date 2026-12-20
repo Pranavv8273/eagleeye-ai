@@ -387,11 +387,15 @@ async function loadPaperMonitor() {
     overviewNote.textContent = (state.universe_name || "Configured universe") + " · " + (state.universe_note || "Not complete NSE coverage.");
     overview.append(overviewTitle, overviewDetail, overviewNote);
     root.appendChild(overview);
-    (state.results || []).forEach(item => {
+    [...(state.results || [])].sort((a,b) => {
+      const ac = a.decision === "LONG_CANDIDATE" || a.decision === "SHORT_CANDIDATE";
+      const bc = b.decision === "LONG_CANDIDATE" || b.decision === "SHORT_CANDIDATE";
+      return Number(bc) - Number(ac) || Number(b.confluence_score || 0) - Number(a.confluence_score || 0);
+    }).forEach(item => {
       const latest = item.latest_candle_at ? new Date(item.latest_candle_at) : null;
       const candleAgeMs = latest ? Date.now() - latest.getTime() : Infinity;
       const staleCandle = !latest || !Number.isFinite(latest.getTime()) || candleAgeMs > 7*60*1000 || candleAgeMs < -60*1000;
-      const candidate = item.decision === "LONG_CANDIDATE";
+      const candidate = item.decision === "LONG_CANDIDATE" || item.decision === "SHORT_CANDIDATE";
       const staleCandidate = candidate && staleCandle;
       const plannedRisk = Number(item.planned_risk ?? 10);
       const worstCaseStopLoss = Number(item.worst_case_stop_net_loss ?? (plannedRisk + Number(item.estimated_stop_round_trip_costs ?? item.estimated_round_trip_costs ?? 0) + Number(item.estimated_stop_slippage_2bps ?? item.estimated_slippage_2bps ?? 0)));
@@ -406,7 +410,7 @@ async function loadPaperMonitor() {
       const card = document.createElement("div");
       card.className = "news-item";
       const heading = document.createElement("strong");
-      heading.textContent = item.symbol + " · " + decision;
+      heading.textContent = item.symbol + " · " + decision + (item.direction ? " · " + item.direction : "");
       const detail = document.createElement("p");
       detail.className = "muted";
       const affordability = item.latest_price!=null ? " Price ₹"+Number(item.latest_price).toFixed(2)+" · Max whole-share quantity before fees: "+Number(item.max_quantity_by_capital??0)+(item.capital_affordable_whole_share?"":" · not affordable with current capital") : "";
