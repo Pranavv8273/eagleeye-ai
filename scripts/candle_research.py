@@ -349,10 +349,10 @@ def _directional_false_breakout_rows(observations: list[dict], return_key: str,
                 sign=sign_by_type[event_type]
                 controls.append({**item,"false_breakout_type":event_type,
                                  "directional_return_pct":sign*float(item[return_key])})
-            elif kind==event_type:
+            elif kind==event_type and item.get("pattern")=="__baseline__":
                 sign=sign_by_type[kind]
                 events.append({**item,"directional_return_pct":sign*float(item[return_key])})
-        elif kind in sign_by_type:
+        elif kind in sign_by_type and item.get("pattern")=="__baseline__":
             events.append({**item,"false_breakout_type":kind,
                            "directional_return_pct":sign_by_type[kind]*float(item[return_key])})
     return events,controls
@@ -360,7 +360,7 @@ def _directional_false_breakout_rows(observations: list[dict], return_key: str,
 
 def summarize_false_breakouts(observations: list[dict], cutoff: str) -> list[dict]:
     """Study opening-range wick rejections; event is known at the signal candle close."""
-    events=[x for x in observations if x.get("false_breakout_type") in {
+    events=[x for x in observations if x.get("pattern")=="__baseline__" and x.get("false_breakout_type") in {
         "failed_upside_breakout","failed_downside_breakout"}]
     baseline=[x for x in observations if x.get("pattern")=="__baseline__"]
     output=[]
