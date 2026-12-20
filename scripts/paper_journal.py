@@ -102,6 +102,8 @@ def append_scan(state_path: Path, journal_path: Path) -> dict:
         "market_date_ist": record["market_date_ist"],
         "instrument_count": record["instrument_count"],
         "candidate_count": record["candidate_count"],
+        "raw_setup_count": record["raw_setup_count"],
+        "cost_blocked_setup_count": record["cost_blocked_setup_count"],
         "wait_count": record["wait_count"],
         "journal_file": str(journal_path),
         "warning": "Append-only scan audit; paper decisions only. No broker fills or realised P&L are inferred.",
