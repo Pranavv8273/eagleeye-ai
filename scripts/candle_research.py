@@ -136,7 +136,15 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
             minute=stamp.hour*60+stamp.minute
             time_bucket=f"{(minute-555)//30:02d}"
             volatility=volatility_context(items,i)
-            base={"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"time_bucket":time_bucket,"context":context,"trend_context":trend_context,"volatility_context":volatility,"candle_structure":classify_candle_structure(bar),**forward_returns}
+            opening=items[:3]
+            opening_high=max(x[1]["high"] for x in opening)
+            opening_low=min(x[1]["low"] for x in opening)
+            false_breakout_type=None
+            if bar["high"]>opening_high and bar["close"]<=opening_high:
+                false_breakout_type="failed_upside_breakout"
+            elif bar["low"]<opening_low and bar["close"]>=opening_low:
+                false_breakout_type="failed_downside_breakout"
+            base={"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"time_bucket":time_bucket,"context":context,"trend_context":trend_context,"volatility_context":volatility,"candle_structure":classify_candle_structure(bar),"false_breakout_type":false_breakout_type,**forward_returns}
             observations.append({**base,"pattern":"__baseline__"})
             for label in labels:
                 observations.append({**base,"pattern":label,"pattern_context":label+"|"+context,"pattern_trend_context":label+"|"+trend_context,"pattern_volatility_context":label+"|"+volatility})
@@ -317,6 +325,26 @@ def summarize_horizon_volatility_contexts(observations: list[dict], cutoff: str)
     return output
 
 
+def summarize_false_breakouts(observations: list[dict], cutoff: str) -> list[dict]:
+    """Study opening-range wick rejections; event is known at the signal candle close."""
+    events=[x for x in observations if x.get("false_breakout_type") in {
+        "failed_upside_breakout","failed_downside_breakout"}]
+    baseline=[x for x in observations if x.get("pattern")=="__baseline__"]
+    output=[]
+    for horizon in HORIZONS:
+        return_key=f"forward_{horizon}bar_return_pct"
+        if not any(return_key in row for row in events):
+            continue
+        rows=summarize_groups(events,"false_breakout_type",cutoff,return_key)
+        add_paired_baseline(rows,"false_breakout_type",events,baseline,cutoff,return_key)
+        for row in rows:
+            row["horizon_bars"]=horizon
+            row["horizon_minutes"]=horizon*5
+            row["definition"]="Current candle trades beyond the first 15-minute opening-range boundary but closes back inside; no future bars used to label the event."
+        output.extend(rows)
+    return output
+
+
 def summarize(observations: list[dict]) -> dict:
     days=sorted({x["date"] for x in observations})
     if len(days)<5:
@@ -342,6 +370,7 @@ def summarize(observations: list[dict]) -> dict:
             "horizon_patterns":summarize_horizons(observations,cutoff),
             "horizon_contexts":summarize_horizon_contexts(observations,cutoff),
             "horizon_volatility_contexts":summarize_horizon_volatility_contexts(observations,cutoff),
+            "false_breakouts":summarize_false_breakouts(observations,cutoff),
             "market_contexts":market_contexts,
             "candle_structures":candle_structures,
             "contextual_patterns":contexts}
