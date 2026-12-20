@@ -1,93 +1,85 @@
 {
-  "generated_at": "2026-12-20T03:14:33.459224+00:00",
+  "generated_at": "2026-12-20T03:15:19.841019+00:00",
   "market_session": "IST 09:15\u201315:30, weekdays",
   "mode": "PAPER_ONLY",
   "universe_name": "EagleEye curated liquid NSE pilot universe",
   "universe_note": "This is a 25-stock liquid large-cap watch universe, not the complete NIFTY 50 or all-NSE constituent list. Index surveillance is broader and separate.",
   "universe_configured": 25,
-  "universe_fetched": 24,
+  "universe_fetched": 25,
   "index_surveillance": {
     "NIFTY50": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
+      "reason": "Insufficient current-session benchmark candles."
     },
     "SENSEX": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
+      "reason": "Insufficient current-session benchmark candles."
     },
     "NIFTYBANK": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
+      "reason": "Insufficient current-session benchmark candles."
     },
     "NIFTYIT": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
+      "reason": "Insufficient current-session benchmark candles."
     },
     "NIFTYENERGY": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
+      "reason": "Insufficient current-session benchmark candles."
     },
     "NIFTYAUTO": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
+      "reason": "Insufficient current-session benchmark candles."
     },
     "NIFTYPHARMA": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
+      "reason": "Insufficient current-session benchmark candles."
     },
     "NIFTYMETAL": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
+      "reason": "Insufficient current-session benchmark candles."
     },
     "NIFTYFMCG": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
+      "reason": "Insufficient current-session benchmark candles."
     },
     "NIFTYREALTY": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
-    },
-    "NIFTYFINANCIAL": {
-      "regime": "UNAVAILABLE",
-      "reason": "HTTPError: HTTP Error 404: Not Found"
+      "reason": "Insufficient current-session benchmark candles."
     }
   },
   "sector_surveillance": {
     "NIFTY50": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
+      "reason": "Insufficient current-session benchmark candles."
     },
     "NIFTYAUTO": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
+      "reason": "Insufficient current-session benchmark candles."
     },
     "NIFTYBANK": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
+      "reason": "Insufficient current-session benchmark candles."
     },
     "NIFTYENERGY": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
-    },
-    "NIFTYFINANCIAL": {
-      "regime": "UNAVAILABLE",
-      "reason": "HTTPError: HTTP Error 404: Not Found"
+      "reason": "Insufficient current-session benchmark candles."
     },
     "NIFTYFMCG": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
+      "reason": "Insufficient current-session benchmark candles."
     },
     "NIFTYIT": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
+      "reason": "Insufficient current-session benchmark candles."
     },
     "NIFTYMETAL": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
+      "reason": "Insufficient current-session benchmark candles."
     },
     "NIFTYPHARMA": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session NIFTY candles."
+      "reason": "Insufficient current-session benchmark candles."
     }
   },
   "market_consensus": {
@@ -106,18 +98,17 @@
       "NIFTYPHARMA": "UNAVAILABLE",
       "NIFTYMETAL": "UNAVAILABLE",
       "NIFTYFMCG": "UNAVAILABLE",
-      "NIFTYREALTY": "UNAVAILABLE",
-      "NIFTYFINANCIAL": "UNAVAILABLE"
+      "NIFTYREALTY": "UNAVAILABLE"
     },
     "warning": "Index agreement is contextual evidence, not a standalone direction forecast."
   },
   "market_breadth": {
-    "stocks_with_return_data": 24,
+    "stocks_with_return_data": 25,
     "advancing": 12,
-    "declining": 12,
+    "declining": 13,
     "unchanged": 0,
-    "advance_decline_ratio": 1.0,
-    "advance_pct": 50.0,
+    "advance_decline_ratio": 0.92,
+    "advance_pct": 48.0,
     "warning": "Breadth is calculated only from successfully fetched watch-universe stocks; it is not full NSE breadth."
   },
   "ranked_long_candidates": [],
@@ -131,7 +122,7 @@
   "risk_control_limitation": "No Groww order or realised-P&L connection; limits are model defaults, not broker-enforced controls.",
   "market_regime": {
     "regime": "UNAVAILABLE",
-    "reason": "Insufficient current-session NIFTY candles."
+    "reason": "Insufficient current-session benchmark candles."
   },
   "results": [
     {
@@ -142,11 +133,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.521966+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.290781+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "BEARISH_ENGULFING"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 81.3,
+        "upper_wick_pct_of_range": 18.7,
+        "lower_wick_pct_of_range": 0.0,
+        "close_location_pct": 0.0,
+        "range_vs_prior_median": 1.33,
+        "relative_volume_vs_prior_mean": 2.06,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": -0.04,
       "signal_valid": false,
@@ -163,11 +167,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:33.889510+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.114673+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 13.6,
+        "upper_wick_pct_of_range": 50.0,
+        "lower_wick_pct_of_range": 36.4,
+        "close_location_pct": 36.4,
+        "range_vs_prior_median": 1.07,
+        "relative_volume_vs_prior_mean": 2.03,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": 0.051,
       "signal_valid": false,
@@ -184,11 +201,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.047878+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.089458+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "OUTSIDE_BAR"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 43.9,
+        "upper_wick_pct_of_range": 53.7,
+        "lower_wick_pct_of_range": 2.4,
+        "close_location_pct": 2.4,
+        "range_vs_prior_median": 2.83,
+        "relative_volume_vs_prior_mean": 2.04,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": -1.166,
       "signal_valid": false,
@@ -205,11 +235,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.583944+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.291657+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 43.5,
+        "upper_wick_pct_of_range": 56.5,
+        "lower_wick_pct_of_range": 0.0,
+        "close_location_pct": 43.5,
+        "range_vs_prior_median": 1.21,
+        "relative_volume_vs_prior_mean": 1.45,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": 2.574,
       "signal_valid": false,
@@ -226,11 +269,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:33.916137+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.002789+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "DOJI_LIKE"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 3.4,
+        "upper_wick_pct_of_range": 20.7,
+        "lower_wick_pct_of_range": 75.9,
+        "close_location_pct": 75.9,
+        "range_vs_prior_median": 1.93,
+        "relative_volume_vs_prior_mean": 1.16,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": -2.049,
       "signal_valid": false,
@@ -247,11 +303,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.062207+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.118481+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "OUTSIDE_BAR"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 25.0,
+        "upper_wick_pct_of_range": 57.1,
+        "lower_wick_pct_of_range": 17.9,
+        "close_location_pct": 42.9,
+        "range_vs_prior_median": 2.43,
+        "relative_volume_vs_prior_mean": 2.74,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": 0.163,
       "signal_valid": false,
@@ -268,11 +337,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.680507+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.338479+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "OUTSIDE_BAR"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 31.8,
+        "upper_wick_pct_of_range": 41.2,
+        "lower_wick_pct_of_range": 27.1,
+        "close_location_pct": 58.8,
+        "range_vs_prior_median": 2.88,
+        "relative_volume_vs_prior_mean": 3.01,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": 1.6,
       "signal_valid": false,
@@ -289,11 +371,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.075606+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.087462+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 62.1,
+        "upper_wick_pct_of_range": 3.4,
+        "lower_wick_pct_of_range": 34.5,
+        "close_location_pct": 96.6,
+        "range_vs_prior_median": 1.71,
+        "relative_volume_vs_prior_mean": 2.61,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": -0.381,
       "signal_valid": false,
@@ -310,11 +405,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:33.886071+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.145534+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "DOJI_LIKE"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 6.2,
+        "upper_wick_pct_of_range": 21.9,
+        "lower_wick_pct_of_range": 71.9,
+        "close_location_pct": 71.9,
+        "range_vs_prior_median": 1.68,
+        "relative_volume_vs_prior_mean": 2.19,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": -0.076,
       "signal_valid": false,
@@ -331,11 +439,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.749525+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.346883+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "DOJI_LIKE"
+        ],
+        "direction": "NEUTRAL",
+        "body_pct_of_range": 0.0,
+        "upper_wick_pct_of_range": 56.0,
+        "lower_wick_pct_of_range": 44.0,
+        "close_location_pct": 44.0,
+        "range_vs_prior_median": 2.22,
+        "relative_volume_vs_prior_mean": 1.83,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": -0.876,
       "signal_valid": false,
@@ -352,11 +473,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.088232+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.135666+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "MARUBOZU_LIKE"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 92.3,
+        "upper_wick_pct_of_range": 0.0,
+        "lower_wick_pct_of_range": 7.7,
+        "close_location_pct": 100.0,
+        "range_vs_prior_median": 1.86,
+        "relative_volume_vs_prior_mean": 3.55,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": 0.66,
       "signal_valid": false,
@@ -373,11 +507,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.053696+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.060816+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 50.0,
+        "upper_wick_pct_of_range": 17.9,
+        "lower_wick_pct_of_range": 32.1,
+        "close_location_pct": 82.1,
+        "range_vs_prior_median": 1.12,
+        "relative_volume_vs_prior_mean": 2.65,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": 0.392,
       "signal_valid": false,
@@ -394,11 +541,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.628302+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.302884+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 66.0,
+        "upper_wick_pct_of_range": 34.0,
+        "lower_wick_pct_of_range": 0.0,
+        "close_location_pct": 0.0,
+        "range_vs_prior_median": 1.38,
+        "relative_volume_vs_prior_mean": 1.14,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": 4.481,
       "signal_valid": false,
@@ -415,11 +575,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:33.914664+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.033315+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 46.7,
+        "upper_wick_pct_of_range": 20.0,
+        "lower_wick_pct_of_range": 33.3,
+        "close_location_pct": 80.0,
+        "range_vs_prior_median": 0.52,
+        "relative_volume_vs_prior_mean": 1.17,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": -0.137,
       "signal_valid": false,
@@ -436,11 +609,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.216906+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.172452+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 16.1,
+        "upper_wick_pct_of_range": 29.0,
+        "lower_wick_pct_of_range": 54.8,
+        "close_location_pct": 54.8,
+        "range_vs_prior_median": 2.58,
+        "relative_volume_vs_prior_mean": 1.54,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": 0.333,
       "signal_valid": false,
@@ -457,11 +643,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.180356+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.165644+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "OUTSIDE_BAR"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 44.9,
+        "upper_wick_pct_of_range": 0.0,
+        "lower_wick_pct_of_range": 55.1,
+        "close_location_pct": 100.0,
+        "range_vs_prior_median": 2.17,
+        "relative_volume_vs_prior_mean": 1.7,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": -0.02,
       "signal_valid": false,
@@ -471,15 +670,38 @@
       "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
     },
     {
-      "symbol": "TATAMOTORS",
+      "symbol": "EICHERMOT",
       "decision": "WAIT",
-      "reason": "HTTPError: HTTP Error 404: Not Found",
-      "data_status": "unavailable",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 0,
-      "latest_candle_at": null,
-      "retrieved_at": "2026-12-20T03:14:33.459224+00:00",
-      "probability": null
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.004294+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "OUTSIDE_BAR"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 16.3,
+        "upper_wick_pct_of_range": 42.9,
+        "lower_wick_pct_of_range": 40.8,
+        "close_location_pct": 40.8,
+        "range_vs_prior_median": 3.16,
+        "relative_volume_vs_prior_mean": 1.66,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -0.048,
+      "signal_valid": false,
+      "latest_price": 8411.0,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
     },
     {
       "symbol": "TATASTEEL",
@@ -489,11 +711,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.696634+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.335882+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 25.8,
+        "upper_wick_pct_of_range": 19.4,
+        "lower_wick_pct_of_range": 54.8,
+        "close_location_pct": 80.6,
+        "range_vs_prior_median": 2.48,
+        "relative_volume_vs_prior_mean": 2.88,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": 0.661,
       "signal_valid": false,
@@ -510,11 +745,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.023311+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.056049+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 52.4,
+        "upper_wick_pct_of_range": 2.4,
+        "lower_wick_pct_of_range": 45.2,
+        "close_location_pct": 45.2,
+        "range_vs_prior_median": 1.68,
+        "relative_volume_vs_prior_mean": 1.23,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": -0.043,
       "signal_valid": false,
@@ -531,11 +779,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.514829+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.276708+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "SHOOTING_STAR_SHAPE"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 20.0,
+        "upper_wick_pct_of_range": 80.0,
+        "lower_wick_pct_of_range": 0.0,
+        "close_location_pct": 0.0,
+        "range_vs_prior_median": 0.91,
+        "relative_volume_vs_prior_mean": 2.4,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": 1.272,
       "signal_valid": false,
@@ -552,11 +813,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.524617+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.279445+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "OUTSIDE_BAR"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 21.4,
+        "upper_wick_pct_of_range": 35.7,
+        "lower_wick_pct_of_range": 42.9,
+        "close_location_pct": 64.3,
+        "range_vs_prior_median": 2.21,
+        "relative_volume_vs_prior_mean": 2.3,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": 0.496,
       "signal_valid": false,
@@ -573,11 +847,24 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.185133+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.141950+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "DOJI_LIKE"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 7.6,
+        "upper_wick_pct_of_range": 38.0,
+        "lower_wick_pct_of_range": 54.4,
+        "close_location_pct": 62.0,
+        "range_vs_prior_median": 2.39,
+        "relative_volume_vs_prior_mean": 3.58,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": -0.005,
       "signal_valid": false,
@@ -594,11 +881,25 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:33.921496+00:00",
+      "retrieved_at": "2026-12-20T03:15:19.995633+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "MARUBOZU_LIKE",
+          "BULLISH_ENGULFING"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 97.7,
+        "upper_wick_pct_of_range": 2.3,
+        "lower_wick_pct_of_range": 0.0,
+        "close_location_pct": 97.7,
+        "range_vs_prior_median": 2.93,
+        "relative_volume_vs_prior_mean": 2.79,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": 1.749,
       "signal_valid": false,
@@ -615,11 +916,25 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:33.896261+00:00",
+      "retrieved_at": "2026-12-20T03:15:19.990281+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "DOJI_LIKE",
+          "OUTSIDE_BAR"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 9.5,
+        "upper_wick_pct_of_range": 33.3,
+        "lower_wick_pct_of_range": 57.1,
+        "close_location_pct": 57.1,
+        "range_vs_prior_median": 0.63,
+        "relative_volume_vs_prior_mean": 1.38,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": -1.554,
       "signal_valid": false,
@@ -636,11 +951,26 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:34.820066+00:00",
+      "retrieved_at": "2026-12-20T03:15:20.351445+00:00",
       "probability": null,
       "candle_intelligence": {
-        "status": "unavailable",
-        "reason": "Latest candle has zero range."
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "MARUBOZU_LIKE",
+          "BULLISH_ENGULFING",
+          "OUTSIDE_BAR"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 98.0,
+        "upper_wick_pct_of_range": 1.0,
+        "lower_wick_pct_of_range": 1.0,
+        "close_location_pct": 99.0,
+        "range_vs_prior_median": 2.15,
+        "relative_volume_vs_prior_mean": 2.06,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "session_return_pct": -0.889,
       "signal_valid": false,
@@ -650,8 +980,5 @@
       "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
     }
   ],
-  "fetch_errors": {
-    "NIFTYFINANCIAL": "HTTPError: HTTP Error 404: Not Found",
-    "TATAMOTORS": "HTTPError: HTTP Error 404: Not Found"
-  }
+  "fetch_errors": {}
 }
