@@ -89,14 +89,14 @@ def classify_market_state(bars: list[dict], index: int) -> str | None:
 
 
 def build_transition_observations(candles: list[dict], symbol: str) -> list[dict]:
-    """One event per state change; forward returns start at next bar OPEN."""
+    """Emit coarse component transitions and stable controls; no future bars in features."""
     output = []
     for day, bars in sorted(_valid_candles(candles).items()):
         states = [classify_market_state(bars, i) for i in range(len(bars))]
         for i in range(21, len(bars) - max(HORIZONS)):
             if bars[i]["timestamp"] - bars[i-1]["timestamp"] != BAR:
                 continue
-            if states[i] is None or states[i-1] is None or states[i] == states[i-1]:
+            if states[i] is None or states[i-1] is None:
                 continue
             if any(bars[j+1]["timestamp"] - bars[j]["timestamp"] != BAR
                    for j in range(i, i + max(HORIZONS))):
@@ -106,39 +106,30 @@ def build_transition_observations(candles: list[dict], symbol: str) -> list[dict
                 continue
             minute = bars[i]["timestamp"].hour * 60 + bars[i]["timestamp"].minute
             bucket = f"{(minute - 555) // 30:02d}"
-            row = {
-                "symbol": symbol, "date": day.isoformat(),
-                "timestamp": bars[i]["timestamp"].isoformat(),
-                "time_bucket": bucket, "from_state": states[i-1],
-                "to_state": states[i], "transition": states[i-1] + " -> " + states[i],
-                "current_state": states[i],
-                "is_transition": True,
-            }
+            previous = dict(zip(("trend", "vwap", "volatility", "volume"), states[i-1].split("|")))
+            current = dict(zip(("trend", "vwap", "volatility", "volume"), states[i].split("|")))
+            changed = [key for key in previous if previous[key] != current[key]]
+            labels = []
+            for key in changed:
+                if key == "trend":
+                    labels.append("trend_flip")
+                elif key == "vwap":
+                    labels.append("vwap_cross")
+                else:
+                    labels.append(current[key])
+            base = {"symbol": symbol, "date": day.isoformat(),
+                    "timestamp": bars[i]["timestamp"].isoformat(), "time_bucket": bucket,
+                    "current_state": current["trend"] + "|" + current["vwap"],
+                    "is_transition": bool(changed)}
+            if changed:
+                base["transition_components"] = labels
+                base["transition"] = "+".join(sorted(labels))
+                base["from_state"] = states[i-1]
+                base["to_state"] = states[i]
             for h in HORIZONS:
-                row[f"forward_{h}bar_return_pct"] = (float(bars[i+h]["close"]) / entry - 1) * 100
-            output.append(row)
-        # Stable-state controls use the same next-open entry convention.
-        for i in range(21, len(bars) - max(HORIZONS)):
-            if bars[i]["timestamp"] - bars[i-1]["timestamp"] != BAR:
-                continue
-            if states[i] is None or states[i-1] != states[i]:
-                continue
-            if any(bars[j+1]["timestamp"] - bars[j]["timestamp"] != BAR
-                   for j in range(i, i + max(HORIZONS))):
-                continue
-            entry = float(bars[i+1]["open"])
-            if entry <= 0:
-                continue
-            minute = bars[i]["timestamp"].hour * 60 + bars[i]["timestamp"].minute
-            bucket = f"{(minute - 555) // 30:02d}"
-            row = {"symbol": symbol, "date": day.isoformat(),
-                   "timestamp": bars[i]["timestamp"].isoformat(), "time_bucket": bucket,
-                   "current_state": states[i], "is_transition": False}
-            for h in HORIZONS:
-                row[f"forward_{h}bar_return_pct"] = (float(bars[i+h]["close"]) / entry - 1) * 100
-            output.append(row)
+                base[f"forward_{h}bar_return_pct"] = (float(bars[i+h]["close"]) / entry - 1) * 100
+            output.append(base)
     return output
-
 
 def _paired_holdout(events: list[dict], controls: list[dict], return_key: str, cutoff: str) -> dict:
     control_map = defaultdict(list)
@@ -184,17 +175,17 @@ def summarize_symbol(rows: list[dict], symbol: str) -> list[dict]:
     events = [x for x in rows if x.get("is_transition")]
     controls = [x for x in rows if not x.get("is_transition")]
     result = []
-    for transition in sorted({x["transition"] for x in events}):
-        selected = [x for x in events if x["transition"] == transition]
-        state_controls = [x for x in controls if x["current_state"] == selected[0]["current_state"]]
+    transition_types = sorted({label for row in events for label in row.get("transition_components", [])})
+    for transition in transition_types:
+        selected = [x for x in events if transition in x.get("transition_components", [])]
         for h in HORIZONS:
             key = f"forward_{h}bar_return_pct"
-            paired = _paired_holdout(selected, state_controls, key, cutoff)
+            paired = _paired_holdout(selected, controls, key, cutoff)
             result.append({"symbol": symbol, "transition": transition,
-                           "current_state": selected[0]["current_state"],
                            "horizon_minutes": h*5, "holdout_from": cutoff,
-                           "total_events": len(selected), **paired,
-                           "sample_adequate_for_screen": paired["sign_p_value"] is not None})
+                           "total_events": sum(x["date"] < cutoff for x in selected),
+                           "holdout_events": sum(x["date"] >= cutoff for x in selected),
+                           **paired, "sample_adequate_for_screen": paired["sign_p_value"] is not None})
     return result
 
 
@@ -221,7 +212,7 @@ def main() -> None:
         "hypotheses_tested": sum(x.get("sign_p_value") is not None for x in results),
         "fdr_q_threshold": 0.05, "significant_cohorts": len(screened),
         "top_screened_cohorts": screened[:30], "results": results, "errors": errors,
-        "method": "State uses only bars through the event close: EMA9/EMA20 trend, session VWAP side, current range versus prior 20-bar median, and current volume versus prior 20-bar mean. A transition is a change from the previous bar's state. Entry reference is next bar OPEN; returns are measured to the horizon bar CLOSE. Stable-state controls match symbol, date, time bucket and destination state. Final 30% of dates is holdout; session means are inference units; one global Benjamini-Hochberg correction.",
+        "method": "State uses only bars through the event close: EMA9/EMA20 trend, session VWAP side, current range versus prior 20-bar median, and current volume versus prior 20-bar mean. A transition is a change from the previous bar's state. Entry reference is next bar OPEN; returns are measured to the horizon bar CLOSE. Stable-state controls match symbol, date, 30-minute time bucket and broad trend/VWAP state; transition hypotheses are grouped by changed component rather than sparse full-state combinations. Final 30% of dates is holdout; session means are inference units; one global Benjamini-Hochberg correction.",
         "warning": "Exploratory research only, not a trading signal or probability. OHLCV cannot prove order flow. Yahoo data is unofficial. The holdout is historical and small; overlapping horizons and correlated symbols remain; reported returns are before fees, spread, slippage and market impact. No strategy should be deployed from this report alone."
     }, indent=2) + "\n")
 
