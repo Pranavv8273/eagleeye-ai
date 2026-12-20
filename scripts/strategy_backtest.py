@@ -238,6 +238,8 @@ def metrics(trades: list[dict]) -> dict:
     slippage = [float(row.get("estimated_slippage_inr", row.get("estimated_slippage_2bps", 0.0))) for row in trades]
     wins = [value for value in net if value > 0]
     losses = [value for value in net if value < 0]
+    gross_wins = [value for value in gross if value > 0]
+    gross_losses = [value for value in gross if value < 0]
     equity = 0.0
     peak = 0.0
     max_drawdown = 0.0
@@ -245,17 +247,33 @@ def metrics(trades: list[dict]) -> dict:
         equity += value
         peak = max(peak, equity)
         max_drawdown = max(max_drawdown, peak - equity)
+    gross_equity = 0.0
+    gross_peak = 0.0
+    gross_max_drawdown = 0.0
+    for value in gross:
+        gross_equity += value
+        gross_peak = max(gross_peak, gross_equity)
+        gross_max_drawdown = max(gross_max_drawdown, gross_peak - gross_equity)
     net_profit = sum(wins)
     net_loss = abs(sum(losses))
+    gross_profit = sum(gross_wins)
+    gross_loss = abs(sum(gross_losses))
+    total_cost_drag = sum(charges) + sum(slippage)
     return {
         "trades": len(trades),
         "status": "INITIAL_SAMPLE" if len(trades) < 30 else "RESEARCH_SAMPLE",
         "wins": len(wins),
         "losses": len(losses),
         "win_rate_pct": round(len(wins) / len(trades) * 100, 2),
+        "gross_wins": len(gross_wins),
+        "gross_losses": len(gross_losses),
+        "gross_win_rate_pct": round(len(gross_wins) / len(trades) * 100, 2),
+        "gross_profit_factor": round(gross_profit / gross_loss, 3) if gross_loss else None,
         "gross_pnl_inr": round(sum(gross), 2),
         "estimated_charges_inr": round(sum(charges), 2),
         "estimated_slippage_inr": round(sum(slippage), 2),
+        "total_cost_drag_inr": round(total_cost_drag, 2),
+        "gross_max_drawdown_inr": round(gross_max_drawdown, 2),
         "net_pnl_inr": round(sum(net), 2),
         "average_gross_pnl_per_trade_inr": round(mean(gross), 2),
         "average_net_pnl_per_trade_inr": round(mean(net), 2),
