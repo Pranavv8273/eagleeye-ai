@@ -13,7 +13,8 @@ IST = ZoneInfo("Asia/Kolkata")
 ROOT = Path(__file__).resolve().parents[1]
 WATCHLIST = ROOT / "config" / "intraday_watchlist.json"
 OUTPUT = ROOT / "intraday-research.json"
-HORIZON = 3
+HORIZONS = (1, 2, 3, 6)
+HORIZON = max(HORIZONS)
 T_CRITICAL_95 = {1:12.706,2:4.303,3:3.182,4:2.776,5:2.571,6:2.447,7:2.365,8:2.306,
                  9:2.262,10:2.228,11:2.201,12:2.179,13:2.160,14:2.145,15:2.131,
                  16:2.120,17:2.110,18:2.101,19:2.093,20:2.086,21:2.080,22:2.074,
@@ -109,29 +110,33 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
             if future[0].date()!=day or bar["close"]<=0: continue
             prev=items[i-1][1]
             labels=classify_candle(prev,bar,[x[1] for x in items[max(0,i-5):i]])
-            ret=(future[1]["close"]/bar["close"]-1)*100
+            forward_returns={f"forward_{h}bar_return_pct":(items[i+h][1]["close"]/bar["close"]-1)*100 for h in HORIZONS}
+            ret=forward_returns["forward_3bar_return_pct"]
             context=market_context(items,i)
+            trend_context=context.split("|",1)[0]
             minute=stamp.hour*60+stamp.minute
             time_bucket=f"{(minute-555)//30:02d}"
-            observations.append({"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"time_bucket":time_bucket,"pattern":"__baseline__","context":context,"candle_structure":classify_candle_structure(bar),"forward_3bar_return_pct":ret})
+            base={"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"time_bucket":time_bucket,"context":context,"trend_context":trend_context,"candle_structure":classify_candle_structure(bar),**forward_returns}
+            observations.append({**base,"pattern":"__baseline__"})
             for label in labels:
-                observations.append({"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"time_bucket":time_bucket,"pattern":label,"context":context,"pattern_context":label+"|"+context,"forward_3bar_return_pct":ret})
+                observations.append({**base,"pattern":label,"pattern_context":label+"|"+context,"pattern_trend_context":label+"|"+trend_context})
     return observations
 
 
-def summarize_groups(observations: list[dict], key: str, cutoff: str) -> list[dict]:
+def summarize_groups(observations: list[dict], key: str, cutoff: str,
+                     return_key: str = "forward_3bar_return_pct") -> list[dict]:
     output=[]
     eligible=[x for x in observations if key in x]
     for group in sorted({x[key] for x in eligible}):
-        train=[x["forward_3bar_return_pct"] for x in eligible if x[key]==group and x["date"]<cutoff]
-        test=[x["forward_3bar_return_pct"] for x in eligible if x[key]==group and x["date"]>=cutoff]
+        train=[x[return_key] for x in eligible if x[key]==group and x["date"]<cutoff]
+        test=[x[return_key] for x in eligible if x[key]==group and x["date"]>=cutoff]
         if not train and not test: continue
         train_by_day=defaultdict(list)
         test_by_day=defaultdict(list)
         for item in eligible:
             if item[key]==group:
                 target=train_by_day if item["date"]<cutoff else test_by_day
-                target[item["date"]].append(item["forward_3bar_return_pct"])
+                target[item["date"]].append(item[return_key])
         train_session_means=[mean(values) for values in train_by_day.values()]
         test_session_means=[mean(values) for values in test_by_day.values()]
         row={key:group,"train_n":len(train),"test_n":len(test),
@@ -171,7 +176,9 @@ def apply_benjamini_hochberg(result_rows: list[dict]) -> None:
     hypotheses=[]
     for result in result_rows:
         research=result.get("research",{})
-        for row in research.get("patterns",[]):
+        horizon_rows=research.get("horizon_patterns",[])
+        tested_rows=horizon_rows if horizon_rows else research.get("patterns",[])
+        for row in tested_rows:
             p=row.get("test_sign_p_value")
             if p is not None:
                 hypotheses.append((p,row))
@@ -185,7 +192,8 @@ def apply_benjamini_hochberg(result_rows: list[dict]) -> None:
 
 
 def add_paired_baseline(rows: list[dict], group_key: str, pattern_rows: list[dict],
-                       baseline_rows: list[dict], cutoff: str) -> None:
+                       baseline_rows: list[dict], cutoff: str,
+                       return_key: str = "forward_3bar_return_pct") -> None:
     """Compare each event with same-session/time-bucket controls, excluding itself."""
     for split_name, is_train in (("train", True), ("test", False)):
         baseline_by_day_bucket=defaultdict(list)
@@ -217,8 +225,8 @@ def add_paired_baseline(rows: list[dict], group_key: str, pattern_rows: list[dic
                               if not ((event_stamp is not None and control.get("timestamp")==event_stamp)
                                       or (event_stamp is None and control is item))]
                 if controls:
-                    control_mean=mean(x["forward_3bar_return_pct"] for x in controls)
-                    matched_by_day[day].append(item["forward_3bar_return_pct"]-control_mean)
+                    control_mean=mean(x[return_key] for x in controls)
+                    matched_by_day[day].append(item[return_key]-control_mean)
             paired_differences=[mean(values) for values in matched_by_day.values() if values]
             row[split_name+"_paired_excess_sessions_n"]=len(paired_differences)
             if split_name=="test":
@@ -235,6 +243,22 @@ def add_paired_baseline(rows: list[dict], group_key: str, pattern_rows: list[dic
                 center=mean(paired_differences)
                 row["test_paired_excess_ci95_low_pct"]=round(center-margin,4)
                 row["test_paired_excess_ci95_high_pct"]=round(center+margin,4)
+
+
+def summarize_horizons(observations: list[dict], cutoff: str) -> list[dict]:
+    """Evaluate pattern associations at 5/10/15/30-minute horizons."""
+    pattern_rows=[x for x in observations if x.get("pattern")!="__baseline__"]
+    baseline_rows=[x for x in observations if x.get("pattern")=="__baseline__"]
+    output=[]
+    for horizon in HORIZONS:
+        return_key=f"forward_{horizon}bar_return_pct"
+        rows=summarize_groups(pattern_rows,"pattern",cutoff,return_key)
+        add_paired_baseline(rows,"pattern",pattern_rows,baseline_rows,cutoff,return_key)
+        for row in rows:
+            row["horizon_bars"]=horizon
+            row["horizon_minutes"]=horizon*5
+        output.extend(rows)
+    return output
 
 
 def summarize(observations: list[dict]) -> dict:
@@ -259,6 +283,7 @@ def summarize(observations: list[dict]) -> dict:
             "horizon":"next 3 consecutive 5-minute candles",
             "unconditional_baseline":baseline,
             "patterns":patterns,
+            "horizon_patterns":summarize_horizons(observations,cutoff),
             "market_contexts":market_contexts,
             "candle_structures":candle_structures,
             "contextual_patterns":contexts}
@@ -276,6 +301,15 @@ def main():
         except Exception as exc:
             all_results.append({"symbol":symbol,"provider":"Yahoo Finance unofficial; not exchange-licensed","error":type(exc).__name__,"research":{"status":"UNAVAILABLE","patterns":[],"contextual_patterns":[]}})
     apply_benjamini_hochberg(all_results)
+    # Keep the existing 15-minute summary's q-value synchronized with its
+    # corresponding member of the larger horizon-wide testing family.
+    for result in all_results:
+        research=result.get("research",{})
+        by_pattern={row.get("pattern"):row for row in research.get("horizon_patterns",[]) if row.get("horizon_bars")==3}
+        for row in research.get("patterns",[]):
+            match=by_pattern.get(row.get("pattern"))
+            if match is not None and "test_sign_fdr_q_value" in match:
+                row["test_sign_fdr_q_value"]=match["test_sign_fdr_q_value"]
     OUTPUT.write_text(json.dumps({"generated_at":datetime.now(IST).isoformat(),"mode":"HISTORICAL_CANDLE_CONTEXT_RESEARCH","multiple_testing":"Exact two-sided session-level sign tests; Benjamini-Hochberg FDR applied across all available stock x candle-pattern holdout tests. Screening correction, not proof of predictability.","warning":"Descriptive historical cohorts, not predictive probabilities. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Approximate 95% intervals use session-level means and a small-sample t critical value to reduce within-session dependence. Paired excess compares each event with other unconditional baseline observations in the same session and 30-minute time-of-day bucket, explicitly excluding the event itself; if no same-bucket controls remain, it falls back to other observations in that session. These are not formal proof. Many patterns and contexts are tested, so multiple-comparison bias is possible. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.","results":all_results},indent=2)+"\n")
 
 if __name__=="__main__": main()
