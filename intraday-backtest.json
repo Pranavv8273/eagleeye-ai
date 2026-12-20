@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T14:15:50.849346+05:30",
+  "generated_at": "2026-12-20T14:17:18.330713+05:30",
   "mode": "HISTORICAL_TWO_SIDED_RULE_STRATEGY_BACKTEST",
   "status": "RESEARCH_ONLY",
   "provider": "Yahoo Finance unofficial; not exchange-licensed",
@@ -33,13 +33,13 @@
   "sessions": 60,
   "train_through": "2026-11-23",
   "test_from": "2026-11-25",
-  "candidate_events": 84,
+  "candidate_events": 83,
   "data_quality_censored_candidate_events": 0,
-  "backtest_eligible_candidate_events": 84,
-  "long_candidate_events": 41,
+  "backtest_eligible_candidate_events": 83,
+  "long_candidate_events": 40,
   "short_candidate_events": 43,
   "cost_eligible_candidate_events": 0,
-  "cost_blocked_candidate_events": 84,
+  "cost_blocked_candidate_events": 83,
   "raw_selected_trades": 43,
   "selected_trades": 0,
   "pre_cost_gate_train": {
@@ -168,7 +168,7 @@
   },
   "directional_summary": {
     "long": {
-      "candidate_events": 41,
+      "candidate_events": 40,
       "cost_eligible_candidate_events": 0,
       "selected_trades": 0,
       "train": {
@@ -214,7 +214,7 @@
       "test_from": "2026-11-05",
       "test_through": "2026-11-19",
       "test_sessions": 10,
-      "candidate_events": 16,
+      "candidate_events": 15,
       "cost_eligible_candidate_events": 0,
       "raw_selected_trades": 8,
       "selected_trades": 0,
@@ -895,7 +895,7 @@
       "gross_r_multiple": -1.0,
       "net_r_multiple": -7.735,
       "exit_reason": "stop",
-      "relative_strength_vs_nifty_pct": -0.773,
+      "relative_strength_vs_nifty_pct": -0.795,
       "relative_volume": 2.34,
       "split": "train"
     },
@@ -1217,7 +1217,7 @@
       "gross_r_multiple": -1.0,
       "net_r_multiple": -8.555,
       "exit_reason": "stop",
-      "relative_strength_vs_nifty_pct": 0.693,
+      "relative_strength_vs_nifty_pct": 0.767,
       "relative_volume": 1.8,
       "split": "train"
     },
@@ -1539,7 +1539,7 @@
       "gross_r_multiple": -1.0,
       "net_r_multiple": -6.815,
       "exit_reason": "stop",
-      "relative_strength_vs_nifty_pct": 0.83,
+      "relative_strength_vs_nifty_pct": 0.645,
       "relative_volume": 2.45,
       "split": "train"
     },
@@ -1769,7 +1769,7 @@
       "gross_r_multiple": -1.0,
       "net_r_multiple": -11.153,
       "exit_reason": "stop",
-      "relative_strength_vs_nifty_pct": 0.222,
+      "relative_strength_vs_nifty_pct": 0.213,
       "relative_volume": 2.52,
       "split": "test"
     },
@@ -1861,7 +1861,7 @@
       "gross_r_multiple": 0.8,
       "net_r_multiple": -6.132,
       "exit_reason": "manual_squareoff_15_15",
-      "relative_strength_vs_nifty_pct": 0.856,
+      "relative_strength_vs_nifty_pct": 0.869,
       "relative_volume": 2.54,
       "split": "test"
     },
@@ -1953,7 +1953,7 @@
       "gross_r_multiple": -1.0,
       "net_r_multiple": -8.206,
       "exit_reason": "stop",
-      "relative_strength_vs_nifty_pct": 0.138,
+      "relative_strength_vs_nifty_pct": 0.083,
       "relative_volume": 1.9,
       "split": "test"
     },
@@ -2045,7 +2045,7 @@
       "gross_r_multiple": 1.978,
       "net_r_multiple": -4.954,
       "exit_reason": "target",
-      "relative_strength_vs_nifty_pct": -0.751,
+      "relative_strength_vs_nifty_pct": -0.749,
       "relative_volume": 8.22,
       "split": "test"
     },
