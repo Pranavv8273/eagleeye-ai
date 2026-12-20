@@ -94,7 +94,7 @@ def calculate_horizon_outcome(item: dict, bars: list[dict], horizon: int) -> dic
         "signal_close_reference": round(entry, 4),
         "reference_entry": round(execution_reference, 4),
         "reference_close": round(closes, 4),
-        "directional_return_pct": round(sign * (closes / entry - 1) * 100, 5),
+        "directional_return_pct": round(sign * (closes / execution_reference - 1) * 100, 5),
         "max_favourable_excursion_pct": round(max(0.0, favourable) / entry * 100, 5),
         "max_adverse_excursion_pct": round(max(0.0, adverse) / entry * 100, 5),
         "first_barrier": barrier,
