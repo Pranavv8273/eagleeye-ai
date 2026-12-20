@@ -31,7 +31,7 @@ class StrategyBacktestTests(unittest.TestCase):
         long_row.update({"direction": "LONG", "cost_gate_pass": True})
         short_row = candidate("09:40", "09:45", "09:55", -3)
         short_row.update({"direction": "SHORT", "cost_gate_pass": False})
-        result = directional_summary([long_row, short_row], [long_row], "2026-12-02")
+        result = directional_summary([long_row, short_row], [long_row], "2026-11-30")
         self.assertEqual(result["long"]["candidate_events"], 1)
         self.assertEqual(result["long"]["test"]["trades"], 1)
         self.assertEqual(result["short"]["candidate_events"], 1)
