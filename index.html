@@ -100,7 +100,7 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
       <button onclick="addStock()">Add</button>
     </div>
     <div id="stocks" style="margin-top:12px"></div>
-    <p class="muted">Your watchlist is stored in this browser on this device. It is not synchronised with a server and does not change the automated intraday monitor's fixed five-symbol universe.</p>
+    <p class="muted">Your watchlist is stored in this browser on this device. It is not synchronised with a server. The automated paper monitor separately scans its configured 25-stock liquid universe plus major indices and sector indices.</p>
   </section>
 
  
@@ -371,7 +371,22 @@ async function loadPaperMonitor() {
     const generated = new Date(state.generated_at);
     const scanAgeMs = Date.now() - generated.getTime();
     const staleScan = !Number.isFinite(generated.getTime()) || scanAgeMs > 7*60*1000 || scanAgeMs < -60*1000;
-    status.textContent = (staleScan ? "STALE SNAPSHOT · " : "Last scan: ") + (Number.isNaN(generated.getTime()) ? "unknown" : generated.toLocaleString("en-IN", {timeZone:"Asia/Kolkata"})) + " · " + (state.results || []).length + " symbols · NIFTY regime " + (state.market_regime?.regime || "UNAVAILABLE") + " · Journal " + journalState.count + "/2 · net ₹" + journalState.net.toFixed(2);
+    status.textContent = (staleScan ? "STALE SNAPSHOT · " : "Last scan: ") + (Number.isNaN(generated.getTime()) ? "unknown" : generated.toLocaleString("en-IN", {timeZone:"Asia/Kolkata"})) + " · " + (state.universe_fetched ?? (state.results || []).length) + "/" + (state.universe_configured ?? (state.results || []).length) + " stocks fetched · NIFTY " + (state.market_regime?.regime || "UNAVAILABLE") + " · Journal " + journalState.count + "/2 · net ₹" + journalState.net.toFixed(2);
+    const overview = document.createElement("div");
+    overview.className = "news-item";
+    const consensus = state.market_consensus || {};
+    const indexText = Object.entries(state.index_surveillance || {}).map(([name, value]) => name + ": " + (value.regime || "UNAVAILABLE")).join(" · ");
+    const breadth = state.market_breadth || {};
+    const overviewTitle = document.createElement("strong");
+    overviewTitle.textContent = "Whole-market context · " + (consensus.consensus || "UNAVAILABLE");
+    const overviewDetail = document.createElement("p");
+    overviewDetail.className = "muted";
+    overviewDetail.textContent = indexText + " · Watch-universe breadth: " + (breadth.advancing ?? "—") + " advancing / " + (breadth.declining ?? "—") + " declining / " + (breadth.unchanged ?? "—") + " unchanged.";
+    const overviewNote = document.createElement("p");
+    overviewNote.className = "muted";
+    overviewNote.textContent = (state.universe_name || "Configured universe") + " · " + (state.universe_note || "Not complete NSE coverage.");
+    overview.append(overviewTitle, overviewDetail, overviewNote);
+    root.appendChild(overview);
     (state.results || []).forEach(item => {
       const latest = item.latest_candle_at ? new Date(item.latest_candle_at) : null;
       const candleAgeMs = latest ? Date.now() - latest.getTime() : Infinity;
@@ -400,6 +415,24 @@ async function loadPaperMonitor() {
       provider.className = "muted";
       provider.textContent = item.provider || "Provider unavailable";
       card.append(heading, detail, provider);
+      const candleIntel = item.candle_intelligence || {};
+      if (candleIntel.status === "descriptive_features") {
+        const candleDetail = document.createElement("p");
+        candleDetail.className = "muted";
+        candleDetail.textContent = "Candle intelligence: " + (candleIntel.labels || []).join(", ") +
+          " · Body " + candleIntel.body_pct_of_range + "% · Upper wick " + candleIntel.upper_wick_pct_of_range +
+          "% · Lower wick " + candleIntel.lower_wick_pct_of_range + "% · Close location " + candleIntel.close_location_pct +
+          "% · Relative volume " + (candleIntel.relative_volume_vs_prior_mean ?? "—") +
+          "x · Range expansion " + (candleIntel.range_vs_prior_median ?? "—") + "x. Descriptive only, not a signal.";
+        card.appendChild(candleDetail);
+      }
+      if (item.confluence_score != null) {
+        const score = document.createElement("p");
+        score.className = "muted";
+        score.textContent = "Rule confluence score: " + Number(item.confluence_score).toFixed(1) +
+          "/100 · heuristic ranking, not a win probability.";
+        card.appendChild(score);
+      }
       if(item.estimated_round_trip_costs!=null||item.worst_case_stop_net_loss!=null){
         const costs=document.createElement("p");costs.className="muted";
         costs.textContent="Estimated Groww target round-trip charges: ₹"+Number(item.estimated_round_trip_costs??0).toFixed(2)+" · Target slippage: ₹"+Number(item.estimated_slippage_2bps??0).toFixed(2)+" · Gross 2R target: ₹"+Number(item.gross_target_profit??0).toFixed(2)+" · Expected net target: ₹"+Number(item.expected_net_target_profit??0).toFixed(2)+" · Stop charges: ₹"+Number(item.estimated_stop_round_trip_costs??0).toFixed(2)+" · Stop slippage: ₹"+Number(item.estimated_stop_slippage_2bps??0).toFixed(2)+" · Worst-case stop loss: ₹"+Number(item.worst_case_stop_net_loss??0).toFixed(2);
