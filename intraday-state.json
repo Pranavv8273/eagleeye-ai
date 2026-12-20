@@ -1,11 +1,16 @@
 {
-  "generated_at": "2026-12-20T03:16:51.684880+00:00",
+  "generated_at": "2026-12-20T03:21:40.764485+00:00",
   "market_session": "IST 09:15\u201315:30, weekdays",
   "mode": "PAPER_ONLY",
-  "universe_name": "EagleEye curated liquid NSE pilot universe",
-  "universe_note": "This is a 25-stock liquid large-cap watch universe, not the complete NIFTY 50 or all-NSE constituent list. Index surveillance is broader and separate.",
-  "universe_configured": 25,
-  "universe_fetched": 25,
+  "universe_name": "Official NSE NIFTY 50 constituents + curated liquid NSE extensions",
+  "universe_note": "NIFTY 50 constituent CSV is refreshed on each scan when NSE access succeeds; curated extensions are merged. This is not the complete NSE cash-market universe.",
+  "universe_source": {
+    "status": "SUCCESS",
+    "source": "https://nsearchives.nseindia.com/content/indices/ind_nifty50list.csv",
+    "constituents": 50
+  },
+  "universe_configured": 51,
+  "universe_fetched": 51,
   "index_surveillance": {
     "NIFTY50": {
       "regime": "UNAVAILABLE",
@@ -105,15 +110,17 @@
   "market_breadth": {
     "status": "LAST_AVAILABLE_SESSION",
     "as_of_session": "2026-12-18",
-    "stocks_with_return_data": 25,
-    "advancing": 12,
-    "declining": 13,
+    "stocks_with_return_data": 51,
+    "advancing": 27,
+    "declining": 24,
     "unchanged": 0,
-    "advance_decline_ratio": 0.92,
-    "advance_pct": 48.0,
+    "advance_decline_ratio": 1.12,
+    "advance_pct": 52.9,
     "warning": "Breadth covers only successfully fetched configured stocks. It is historical last-session breadth when status is LAST_AVAILABLE_SESSION, not live NSE breadth."
   },
+  "ranked_candidates": [],
   "ranked_long_candidates": [],
+  "ranked_short_candidates": [],
   "source_warning": "Yahoo Finance chart API is unofficial, may be delayed or rate-limited, and is not an exchange-licensed live feed.",
   "automation_warning": "GitHub scheduled jobs can be delayed. This is not continuous surveillance or a real-time trading signal. Groww executions and realised P&L are not connected.",
   "capital_model_inr": 1000,
@@ -128,116 +135,141 @@
   },
   "results": [
     {
-      "symbol": "RELIANCE",
+      "symbol": "ADANIENT",
       "decision": "WAIT",
       "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:52.002469+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.457240+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
         "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
         "used_previous_nonzero_range_candle": true,
         "labels": [
-          "BEARISH_ENGULFING"
+          "DOJI_LIKE"
         ],
         "direction": "BEARISH",
-        "body_pct_of_range": 81.3,
-        "upper_wick_pct_of_range": 18.7,
-        "lower_wick_pct_of_range": 0.0,
-        "close_location_pct": 0.0,
-        "range_vs_prior_median": 1.33,
-        "relative_volume_vs_prior_mean": 2.06,
+        "body_pct_of_range": 6.4,
+        "upper_wick_pct_of_range": 17.0,
+        "lower_wick_pct_of_range": 76.6,
+        "close_location_pct": 76.6,
+        "range_vs_prior_median": 2.04,
+        "relative_volume_vs_prior_mean": 2.34,
         "sample_size_for_baseline": 20,
         "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
-      "session_return_pct": -0.04,
+      "session_return_pct": -1.127,
       "signal_valid": false,
-      "latest_price": 1246.0,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 2385.8,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
     },
     {
-      "symbol": "HDFCBANK",
+      "symbol": "ADANIPORTS",
       "decision": "WAIT",
       "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:51.819491+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.452906+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
         "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
         "used_previous_nonzero_range_candle": true,
         "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 13.6,
-        "upper_wick_pct_of_range": 50.0,
-        "lower_wick_pct_of_range": 36.4,
-        "close_location_pct": 36.4,
-        "range_vs_prior_median": 1.07,
-        "relative_volume_vs_prior_mean": 2.03,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "session_return_pct": 0.051,
-      "signal_valid": false,
-      "latest_price": 876.45,
-      "max_quantity_by_capital": 1,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
-    },
-    {
-      "symbol": "ICICIBANK",
-      "decision": "WAIT",
-      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 76,
-      "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:51.831075+00:00",
-      "probability": null,
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
-        "used_previous_nonzero_range_candle": true,
-        "labels": [
+          "BULLISH_ENGULFING",
           "OUTSIDE_BAR"
         ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 43.9,
-        "upper_wick_pct_of_range": 53.7,
-        "lower_wick_pct_of_range": 2.4,
-        "close_location_pct": 2.4,
-        "range_vs_prior_median": 2.83,
-        "relative_volume_vs_prior_mean": 2.04,
+        "direction": "BULLISH",
+        "body_pct_of_range": 76.9,
+        "upper_wick_pct_of_range": 23.1,
+        "lower_wick_pct_of_range": 0.0,
+        "close_location_pct": 76.9,
+        "range_vs_prior_median": 1.86,
+        "relative_volume_vs_prior_mean": 1.82,
         "sample_size_for_baseline": 20,
         "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
-      "session_return_pct": -1.166,
+      "session_return_pct": -1.479,
       "signal_valid": false,
-      "latest_price": 1636.3,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 1825.4,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
     },
     {
-      "symbol": "SBIN",
+      "symbol": "APOLLOHOSP",
       "decision": "WAIT",
       "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:52.011716+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.455071+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "MARUBOZU_LIKE"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 100.0,
+        "upper_wick_pct_of_range": 0.0,
+        "lower_wick_pct_of_range": 0.0,
+        "close_location_pct": 100.0,
+        "range_vs_prior_median": 3.39,
+        "relative_volume_vs_prior_mean": 2.44,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 0.12,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 9628.0,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "ASIANPAINT",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.453830+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -247,18 +279,26 @@
           "NO_STANDARD_PATTERN"
         ],
         "direction": "BULLISH",
-        "body_pct_of_range": 43.5,
-        "upper_wick_pct_of_range": 56.5,
+        "body_pct_of_range": 64.4,
+        "upper_wick_pct_of_range": 35.6,
         "lower_wick_pct_of_range": 0.0,
-        "close_location_pct": 43.5,
-        "range_vs_prior_median": 1.21,
-        "relative_volume_vs_prior_mean": 1.45,
+        "close_location_pct": 64.4,
+        "range_vs_prior_median": 2.31,
+        "relative_volume_vs_prior_mean": 3.86,
         "sample_size_for_baseline": 20,
         "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
-      "session_return_pct": 2.574,
+      "session_return_pct": -0.361,
       "signal_valid": false,
-      "latest_price": 1112.0,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 2536.7,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
@@ -271,7 +311,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:51.757068+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.451954+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -292,88 +332,70 @@
       },
       "session_return_pct": -2.049,
       "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
       "latest_price": 1405.4,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
     },
     {
-      "symbol": "KOTAKBANK",
+      "symbol": "BAJAJ-AUTO",
       "decision": "WAIT",
       "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:51.877796+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.456067+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
         "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
         "used_previous_nonzero_range_candle": true,
         "labels": [
-          "OUTSIDE_BAR"
+          "BULLISH_ENGULFING"
         ],
         "direction": "BULLISH",
-        "body_pct_of_range": 25.0,
-        "upper_wick_pct_of_range": 57.1,
-        "lower_wick_pct_of_range": 17.9,
-        "close_location_pct": 42.9,
-        "range_vs_prior_median": 2.43,
-        "relative_volume_vs_prior_mean": 2.74,
+        "body_pct_of_range": 66.7,
+        "upper_wick_pct_of_range": 11.1,
+        "lower_wick_pct_of_range": 22.2,
+        "close_location_pct": 88.9,
+        "range_vs_prior_median": 1.8,
+        "relative_volume_vs_prior_mean": 1.49,
         "sample_size_for_baseline": 20,
         "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
-      "session_return_pct": 0.163,
+      "session_return_pct": -0.442,
       "signal_valid": false,
-      "latest_price": 520.85,
-      "max_quantity_by_capital": 1,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
-    },
-    {
-      "symbol": "TCS",
-      "decision": "WAIT",
-      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 76,
-      "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:52.057971+00:00",
-      "probability": null,
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
-        "used_previous_nonzero_range_candle": true,
-        "labels": [
-          "OUTSIDE_BAR"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 31.8,
-        "upper_wick_pct_of_range": 41.2,
-        "lower_wick_pct_of_range": 27.1,
-        "close_location_pct": 58.8,
-        "range_vs_prior_median": 2.88,
-        "relative_volume_vs_prior_mean": 3.01,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
       },
-      "session_return_pct": 1.6,
-      "signal_valid": false,
-      "latest_price": 2540.0,
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 10351.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
     },
     {
-      "symbol": "INFY",
+      "symbol": "BAJAJFINSV",
       "decision": "WAIT",
       "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:51.815089+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.551106+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -383,494 +405,26 @@
           "NO_STANDARD_PATTERN"
         ],
         "direction": "BULLISH",
-        "body_pct_of_range": 62.1,
-        "upper_wick_pct_of_range": 3.4,
-        "lower_wick_pct_of_range": 34.5,
-        "close_location_pct": 96.6,
-        "range_vs_prior_median": 1.71,
-        "relative_volume_vs_prior_mean": 2.61,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "session_return_pct": -0.381,
-      "signal_valid": false,
-      "latest_price": 1098.9,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
-    },
-    {
-      "symbol": "HCLTECH",
-      "decision": "WAIT",
-      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 76,
-      "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:51.760074+00:00",
-      "probability": null,
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
-        "used_previous_nonzero_range_candle": true,
-        "labels": [
-          "DOJI_LIKE"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 6.2,
-        "upper_wick_pct_of_range": 21.9,
-        "lower_wick_pct_of_range": 71.9,
-        "close_location_pct": 71.9,
-        "range_vs_prior_median": 1.68,
-        "relative_volume_vs_prior_mean": 2.19,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "session_return_pct": -0.076,
-      "signal_valid": false,
-      "latest_price": 1446.1,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
-    },
-    {
-      "symbol": "WIPRO",
-      "decision": "WAIT",
-      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 76,
-      "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:52.069703+00:00",
-      "probability": null,
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
-        "used_previous_nonzero_range_candle": true,
-        "labels": [
-          "DOJI_LIKE"
-        ],
-        "direction": "NEUTRAL",
-        "body_pct_of_range": 0.0,
-        "upper_wick_pct_of_range": 56.0,
-        "lower_wick_pct_of_range": 44.0,
-        "close_location_pct": 44.0,
-        "range_vs_prior_median": 2.22,
-        "relative_volume_vs_prior_mean": 1.83,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "session_return_pct": -0.876,
-      "signal_valid": false,
-      "latest_price": 186.8,
-      "max_quantity_by_capital": 5,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
-    },
-    {
-      "symbol": "ITC",
-      "decision": "WAIT",
-      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 76,
-      "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:51.825437+00:00",
-      "probability": null,
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
-        "used_previous_nonzero_range_candle": true,
-        "labels": [
-          "MARUBOZU_LIKE"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 92.3,
+        "body_pct_of_range": 71.4,
         "upper_wick_pct_of_range": 0.0,
-        "lower_wick_pct_of_range": 7.7,
+        "lower_wick_pct_of_range": 28.6,
         "close_location_pct": 100.0,
-        "range_vs_prior_median": 1.86,
-        "relative_volume_vs_prior_mean": 3.55,
+        "range_vs_prior_median": 1.83,
+        "relative_volume_vs_prior_mean": 5.37,
         "sample_size_for_baseline": 20,
         "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
-      "session_return_pct": 0.66,
+      "session_return_pct": 0.075,
       "signal_valid": false,
-      "latest_price": 305.0,
-      "max_quantity_by_capital": 3,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
-    },
-    {
-      "symbol": "HINDUNILVR",
-      "decision": "WAIT",
-      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 76,
-      "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:51.820502+00:00",
-      "probability": null,
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
-        "used_previous_nonzero_range_candle": true,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 50.0,
-        "upper_wick_pct_of_range": 17.9,
-        "lower_wick_pct_of_range": 32.1,
-        "close_location_pct": 82.1,
-        "range_vs_prior_median": 1.12,
-        "relative_volume_vs_prior_mean": 2.65,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
       },
-      "session_return_pct": 0.392,
-      "signal_valid": false,
-      "latest_price": 2177.6,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
-    },
-    {
-      "symbol": "SUNPHARMA",
-      "decision": "WAIT",
-      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 76,
-      "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:52.053224+00:00",
-      "probability": null,
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
-        "used_previous_nonzero_range_candle": true,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 66.0,
-        "upper_wick_pct_of_range": 34.0,
-        "lower_wick_pct_of_range": 0.0,
-        "close_location_pct": 0.0,
-        "range_vs_prior_median": 1.38,
-        "relative_volume_vs_prior_mean": 1.14,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
       },
-      "session_return_pct": 4.481,
-      "signal_valid": false,
-      "latest_price": 2170.8,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
-    },
-    {
-      "symbol": "DRREDDY",
-      "decision": "WAIT",
-      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 76,
-      "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:51.755054+00:00",
-      "probability": null,
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
-        "used_previous_nonzero_range_candle": true,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 46.7,
-        "upper_wick_pct_of_range": 20.0,
-        "lower_wick_pct_of_range": 33.3,
-        "close_location_pct": 80.0,
-        "range_vs_prior_median": 0.52,
-        "relative_volume_vs_prior_mean": 1.17,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "session_return_pct": -0.137,
-      "signal_valid": false,
-      "latest_price": 1385.7,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
-    },
-    {
-      "symbol": "MARUTI",
-      "decision": "WAIT",
-      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 76,
-      "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:51.883922+00:00",
-      "probability": null,
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
-        "used_previous_nonzero_range_candle": true,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 16.1,
-        "upper_wick_pct_of_range": 29.0,
-        "lower_wick_pct_of_range": 54.8,
-        "close_location_pct": 54.8,
-        "range_vs_prior_median": 2.58,
-        "relative_volume_vs_prior_mean": 1.54,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "session_return_pct": 0.333,
-      "signal_valid": false,
-      "latest_price": 13576.0,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
-    },
-    {
-      "symbol": "M&M",
-      "decision": "WAIT",
-      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 76,
-      "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:51.880198+00:00",
-      "probability": null,
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
-        "used_previous_nonzero_range_candle": true,
-        "labels": [
-          "OUTSIDE_BAR"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 44.9,
-        "upper_wick_pct_of_range": 0.0,
-        "lower_wick_pct_of_range": 55.1,
-        "close_location_pct": 100.0,
-        "range_vs_prior_median": 2.17,
-        "relative_volume_vs_prior_mean": 1.7,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "session_return_pct": -0.02,
-      "signal_valid": false,
-      "latest_price": 3462.0,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
-    },
-    {
-      "symbol": "EICHERMOT",
-      "decision": "WAIT",
-      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 76,
-      "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:51.758494+00:00",
-      "probability": null,
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
-        "used_previous_nonzero_range_candle": true,
-        "labels": [
-          "OUTSIDE_BAR"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 16.3,
-        "upper_wick_pct_of_range": 42.9,
-        "lower_wick_pct_of_range": 40.8,
-        "close_location_pct": 40.8,
-        "range_vs_prior_median": 3.16,
-        "relative_volume_vs_prior_mean": 1.66,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "session_return_pct": -0.048,
-      "signal_valid": false,
-      "latest_price": 8411.0,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
-    },
-    {
-      "symbol": "TATASTEEL",
-      "decision": "WAIT",
-      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 76,
-      "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:52.056897+00:00",
-      "probability": null,
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
-        "used_previous_nonzero_range_candle": true,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 25.8,
-        "upper_wick_pct_of_range": 19.4,
-        "lower_wick_pct_of_range": 54.8,
-        "close_location_pct": 80.6,
-        "range_vs_prior_median": 2.48,
-        "relative_volume_vs_prior_mean": 2.88,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "session_return_pct": 0.661,
-      "signal_valid": false,
-      "latest_price": 163.04,
-      "max_quantity_by_capital": 6,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
-    },
-    {
-      "symbol": "HINDALCO",
-      "decision": "WAIT",
-      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 76,
-      "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:51.813938+00:00",
-      "probability": null,
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
-        "used_previous_nonzero_range_candle": true,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 52.4,
-        "upper_wick_pct_of_range": 2.4,
-        "lower_wick_pct_of_range": 45.2,
-        "close_location_pct": 45.2,
-        "range_vs_prior_median": 1.68,
-        "relative_volume_vs_prior_mean": 1.23,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "session_return_pct": -0.043,
-      "signal_valid": false,
-      "latest_price": 925.6,
-      "max_quantity_by_capital": 1,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
-    },
-    {
-      "symbol": "NTPC",
-      "decision": "WAIT",
-      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 76,
-      "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:51.995129+00:00",
-      "probability": null,
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
-        "used_previous_nonzero_range_candle": true,
-        "labels": [
-          "SHOOTING_STAR_SHAPE"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 20.0,
-        "upper_wick_pct_of_range": 80.0,
-        "lower_wick_pct_of_range": 0.0,
-        "close_location_pct": 0.0,
-        "range_vs_prior_median": 0.91,
-        "relative_volume_vs_prior_mean": 2.4,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "session_return_pct": 1.272,
-      "signal_valid": false,
-      "latest_price": 322.55,
-      "max_quantity_by_capital": 3,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
-    },
-    {
-      "symbol": "ONGC",
-      "decision": "WAIT",
-      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 76,
-      "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:52.001660+00:00",
-      "probability": null,
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
-        "used_previous_nonzero_range_candle": true,
-        "labels": [
-          "OUTSIDE_BAR"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 21.4,
-        "upper_wick_pct_of_range": 35.7,
-        "lower_wick_pct_of_range": 42.9,
-        "close_location_pct": 64.3,
-        "range_vs_prior_median": 2.21,
-        "relative_volume_vs_prior_mean": 2.3,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "session_return_pct": 0.496,
-      "signal_valid": false,
-      "latest_price": 217.0,
-      "max_quantity_by_capital": 4,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
-    },
-    {
-      "symbol": "LT",
-      "decision": "WAIT",
-      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 76,
-      "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:51.879037+00:00",
-      "probability": null,
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
-        "used_previous_nonzero_range_candle": true,
-        "labels": [
-          "DOJI_LIKE"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 7.6,
-        "upper_wick_pct_of_range": 38.0,
-        "lower_wick_pct_of_range": 54.4,
-        "close_location_pct": 62.0,
-        "range_vs_prior_median": 2.39,
-        "relative_volume_vs_prior_mean": 3.58,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "session_return_pct": -0.005,
-      "signal_valid": false,
-      "latest_price": 4324.8,
+      "latest_price": 1860.1,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
@@ -883,7 +437,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:51.759400+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.552419+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -905,10 +459,60 @@
       },
       "session_return_pct": 1.749,
       "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
       "latest_price": 1088.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "BEL",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.564249+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 57.1,
+        "upper_wick_pct_of_range": 28.6,
+        "lower_wick_pct_of_range": 14.3,
+        "close_location_pct": 71.4,
+        "range_vs_prior_median": 1.4,
+        "relative_volume_vs_prior_mean": 1.73,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -0.91,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 419.2,
+      "max_quantity_by_capital": 2,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
     },
     {
       "symbol": "BHARTIARTL",
@@ -918,7 +522,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:51.756274+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.588715+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -940,10 +544,1530 @@
       },
       "session_return_pct": -1.554,
       "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
       "latest_price": 2002.4,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "BSE",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.554550+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "DOJI_LIKE"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 4.7,
+        "upper_wick_pct_of_range": 64.7,
+        "lower_wick_pct_of_range": 30.6,
+        "close_location_pct": 35.3,
+        "range_vs_prior_median": 0.93,
+        "relative_volume_vs_prior_mean": 2.35,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 3.406,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 4317.1,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "CIPLA",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.556895+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 15.9,
+        "upper_wick_pct_of_range": 23.8,
+        "lower_wick_pct_of_range": 60.3,
+        "close_location_pct": 60.3,
+        "range_vs_prior_median": 1.8,
+        "relative_volume_vs_prior_mean": 0.83,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 4.593,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 1589.5,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "COALINDIA",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.660258+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 14.3,
+        "upper_wick_pct_of_range": 42.9,
+        "lower_wick_pct_of_range": 42.9,
+        "close_location_pct": 42.9,
+        "range_vs_prior_median": 2.33,
+        "relative_volume_vs_prior_mean": 2.11,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 0.232,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 388.15,
+      "max_quantity_by_capital": 2,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
+    },
+    {
+      "symbol": "DRREDDY",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.654186+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 46.7,
+        "upper_wick_pct_of_range": 20.0,
+        "lower_wick_pct_of_range": 33.3,
+        "close_location_pct": 80.0,
+        "range_vs_prior_median": 0.52,
+        "relative_volume_vs_prior_mean": 1.17,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -0.137,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 1385.7,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "EICHERMOT",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.658308+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "OUTSIDE_BAR"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 16.3,
+        "upper_wick_pct_of_range": 42.9,
+        "lower_wick_pct_of_range": 40.8,
+        "close_location_pct": 40.8,
+        "range_vs_prior_median": 3.16,
+        "relative_volume_vs_prior_mean": 1.66,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -0.048,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 8411.0,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "ETERNAL",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.669863+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 50.0,
+        "upper_wick_pct_of_range": 0.0,
+        "lower_wick_pct_of_range": 50.0,
+        "close_location_pct": 50.0,
+        "range_vs_prior_median": 2.75,
+        "relative_volume_vs_prior_mean": 1.7,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -0.57,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 410.25,
+      "max_quantity_by_capital": 2,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
+    },
+    {
+      "symbol": "GRASIM",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.659015+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "HAMMER_SHAPE"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 28.2,
+        "upper_wick_pct_of_range": 7.0,
+        "lower_wick_pct_of_range": 64.8,
+        "close_location_pct": 93.0,
+        "range_vs_prior_median": 1.75,
+        "relative_volume_vs_prior_mean": 2.02,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 0.923,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 3136.8,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "HCLTECH",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.696404+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "DOJI_LIKE"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 6.2,
+        "upper_wick_pct_of_range": 21.9,
+        "lower_wick_pct_of_range": 71.9,
+        "close_location_pct": 71.9,
+        "range_vs_prior_median": 1.68,
+        "relative_volume_vs_prior_mean": 2.19,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -0.076,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 1446.1,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "HDFCBANK",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.755592+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 13.6,
+        "upper_wick_pct_of_range": 50.0,
+        "lower_wick_pct_of_range": 36.4,
+        "close_location_pct": 36.4,
+        "range_vs_prior_median": 1.07,
+        "relative_volume_vs_prior_mean": 2.03,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 0.051,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 876.45,
+      "max_quantity_by_capital": 1,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.767494+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "SHOOTING_STAR_SHAPE"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 33.3,
+        "upper_wick_pct_of_range": 66.7,
+        "lower_wick_pct_of_range": 0.0,
+        "close_location_pct": 0.0,
+        "range_vs_prior_median": 2.4,
+        "relative_volume_vs_prior_mean": 3.31,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -1.241,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 596.7,
+      "max_quantity_by_capital": 1,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
+    },
+    {
+      "symbol": "HINDALCO",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.756770+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 52.4,
+        "upper_wick_pct_of_range": 2.4,
+        "lower_wick_pct_of_range": 45.2,
+        "close_location_pct": 45.2,
+        "range_vs_prior_median": 1.68,
+        "relative_volume_vs_prior_mean": 1.23,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -0.043,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 925.6,
+      "max_quantity_by_capital": 1,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.763125+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 50.0,
+        "upper_wick_pct_of_range": 17.9,
+        "lower_wick_pct_of_range": 32.1,
+        "close_location_pct": 82.1,
+        "range_vs_prior_median": 1.12,
+        "relative_volume_vs_prior_mean": 2.65,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 0.392,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 2177.6,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "ICICIBANK",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.762149+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "OUTSIDE_BAR"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 43.9,
+        "upper_wick_pct_of_range": 53.7,
+        "lower_wick_pct_of_range": 2.4,
+        "close_location_pct": 2.4,
+        "range_vs_prior_median": 2.83,
+        "relative_volume_vs_prior_mean": 2.04,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -1.166,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 1636.3,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "INDIGO",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.792670+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 77.8,
+        "upper_wick_pct_of_range": 14.8,
+        "lower_wick_pct_of_range": 7.4,
+        "close_location_pct": 85.2,
+        "range_vs_prior_median": 1.86,
+        "relative_volume_vs_prior_mean": 1.65,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 1.288,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 5582.0,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "INFY",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.853940+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 62.1,
+        "upper_wick_pct_of_range": 3.4,
+        "lower_wick_pct_of_range": 34.5,
+        "close_location_pct": 96.6,
+        "range_vs_prior_median": 1.71,
+        "relative_volume_vs_prior_mean": 2.61,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -0.381,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 1098.9,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "ITC",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.893270+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "MARUBOZU_LIKE"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 92.3,
+        "upper_wick_pct_of_range": 0.0,
+        "lower_wick_pct_of_range": 7.7,
+        "close_location_pct": 100.0,
+        "range_vs_prior_median": 1.86,
+        "relative_volume_vs_prior_mean": 3.55,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 0.66,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 305.0,
+      "max_quantity_by_capital": 3,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
+    },
+    {
+      "symbol": "JIOFIN",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.862971+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 34.8,
+        "upper_wick_pct_of_range": 19.6,
+        "lower_wick_pct_of_range": 45.7,
+        "close_location_pct": 45.7,
+        "range_vs_prior_median": 2.3,
+        "relative_volume_vs_prior_mean": 2.35,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -0.784,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 210.12,
+      "max_quantity_by_capital": 4,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
+    },
+    {
+      "symbol": "JSWSTEEL",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.861806+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 30.8,
+        "upper_wick_pct_of_range": 35.9,
+        "lower_wick_pct_of_range": 33.3,
+        "close_location_pct": 64.1,
+        "range_vs_prior_median": 2.36,
+        "relative_volume_vs_prior_mean": 2.27,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 0.768,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 1325.4,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.868907+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "OUTSIDE_BAR"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 25.0,
+        "upper_wick_pct_of_range": 57.1,
+        "lower_wick_pct_of_range": 17.9,
+        "close_location_pct": 42.9,
+        "range_vs_prior_median": 2.43,
+        "relative_volume_vs_prior_mean": 2.74,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 0.163,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 520.85,
+      "max_quantity_by_capital": 1,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
+    },
+    {
+      "symbol": "LT",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.904305+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "DOJI_LIKE"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 7.6,
+        "upper_wick_pct_of_range": 38.0,
+        "lower_wick_pct_of_range": 54.4,
+        "close_location_pct": 62.0,
+        "range_vs_prior_median": 2.39,
+        "relative_volume_vs_prior_mean": 3.58,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -0.005,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 4324.8,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "M&M",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.950527+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "OUTSIDE_BAR"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 44.9,
+        "upper_wick_pct_of_range": 0.0,
+        "lower_wick_pct_of_range": 55.1,
+        "close_location_pct": 100.0,
+        "range_vs_prior_median": 2.17,
+        "relative_volume_vs_prior_mean": 1.7,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -0.02,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 3462.0,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "MARUTI",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.961963+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 16.1,
+        "upper_wick_pct_of_range": 29.0,
+        "lower_wick_pct_of_range": 54.8,
+        "close_location_pct": 54.8,
+        "range_vs_prior_median": 2.58,
+        "relative_volume_vs_prior_mean": 1.54,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 0.333,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 13576.0,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "MAXHEALTH",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.978306+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 46.2,
+        "upper_wick_pct_of_range": 46.2,
+        "lower_wick_pct_of_range": 7.7,
+        "close_location_pct": 7.7,
+        "range_vs_prior_median": 0.96,
+        "relative_volume_vs_prior_mean": 2.66,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 1.052,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 1142.9,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "NESTLEIND",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:41.968942+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 64.0,
+        "upper_wick_pct_of_range": 36.0,
+        "lower_wick_pct_of_range": 0.0,
+        "close_location_pct": 64.0,
+        "range_vs_prior_median": 1.52,
+        "relative_volume_vs_prior_mean": 2.84,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 1.004,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 1318.1,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "NTPC",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:42.180451+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "SHOOTING_STAR_SHAPE"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 20.0,
+        "upper_wick_pct_of_range": 80.0,
+        "lower_wick_pct_of_range": 0.0,
+        "close_location_pct": 0.0,
+        "range_vs_prior_median": 0.91,
+        "relative_volume_vs_prior_mean": 2.4,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 1.272,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 322.55,
+      "max_quantity_by_capital": 3,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
+    },
+    {
+      "symbol": "ONGC",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:42.178434+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "OUTSIDE_BAR"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 21.4,
+        "upper_wick_pct_of_range": 35.7,
+        "lower_wick_pct_of_range": 42.9,
+        "close_location_pct": 64.3,
+        "range_vs_prior_median": 2.21,
+        "relative_volume_vs_prior_mean": 2.3,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 0.496,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 217.0,
+      "max_quantity_by_capital": 4,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
+    },
+    {
+      "symbol": "POWERGRID",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:42.185490+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 70.0,
+        "upper_wick_pct_of_range": 30.0,
+        "lower_wick_pct_of_range": 0.0,
+        "close_location_pct": 0.0,
+        "range_vs_prior_median": 4.0,
+        "relative_volume_vs_prior_mean": 2.99,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -0.243,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 266.4,
+      "max_quantity_by_capital": 3,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
+    },
+    {
+      "symbol": "RELIANCE",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:42.208930+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "BEARISH_ENGULFING"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 81.3,
+        "upper_wick_pct_of_range": 18.7,
+        "lower_wick_pct_of_range": 0.0,
+        "close_location_pct": 0.0,
+        "range_vs_prior_median": 1.33,
+        "relative_volume_vs_prior_mean": 2.06,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -0.04,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 1246.0,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "SBILIFE",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:42.229860+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "OUTSIDE_BAR"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 25.5,
+        "upper_wick_pct_of_range": 31.8,
+        "lower_wick_pct_of_range": 42.7,
+        "close_location_pct": 42.7,
+        "range_vs_prior_median": 4.4,
+        "relative_volume_vs_prior_mean": 2.81,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -0.254,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 1809.7,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "SBIN",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:42.263590+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 43.5,
+        "upper_wick_pct_of_range": 56.5,
+        "lower_wick_pct_of_range": 0.0,
+        "close_location_pct": 43.5,
+        "range_vs_prior_median": 1.21,
+        "relative_volume_vs_prior_mean": 1.45,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 2.574,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 1112.0,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "SHRIRAMFIN",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:42.280754+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "OUTSIDE_BAR"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 25.7,
+        "upper_wick_pct_of_range": 55.7,
+        "lower_wick_pct_of_range": 18.6,
+        "close_location_pct": 44.3,
+        "range_vs_prior_median": 1.37,
+        "relative_volume_vs_prior_mean": 3.5,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 0.571,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 889.0,
+      "max_quantity_by_capital": 1,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:42.286020+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 66.0,
+        "upper_wick_pct_of_range": 34.0,
+        "lower_wick_pct_of_range": 0.0,
+        "close_location_pct": 0.0,
+        "range_vs_prior_median": 1.38,
+        "relative_volume_vs_prior_mean": 1.14,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 4.481,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 2170.8,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "TATACONSUM",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:42.317100+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 70.6,
+        "upper_wick_pct_of_range": 23.5,
+        "lower_wick_pct_of_range": 5.9,
+        "close_location_pct": 76.5,
+        "range_vs_prior_median": 1.31,
+        "relative_volume_vs_prior_mean": 2.41,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 1.568,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 1166.2,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "TATASTEEL",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:42.333410+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 25.8,
+        "upper_wick_pct_of_range": 19.4,
+        "lower_wick_pct_of_range": 54.8,
+        "close_location_pct": 80.6,
+        "range_vs_prior_median": 2.48,
+        "relative_volume_vs_prior_mean": 2.88,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 0.661,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 163.04,
+      "max_quantity_by_capital": 6,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
+    },
+    {
+      "symbol": "TCS",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:42.359130+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "OUTSIDE_BAR"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 31.8,
+        "upper_wick_pct_of_range": 41.2,
+        "lower_wick_pct_of_range": 27.1,
+        "close_location_pct": 58.8,
+        "range_vs_prior_median": 2.88,
+        "relative_volume_vs_prior_mean": 3.01,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 1.6,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 2540.0,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "TECHM",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:42.377488+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "OUTSIDE_BAR"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 14.0,
+        "upper_wick_pct_of_range": 34.9,
+        "lower_wick_pct_of_range": 51.2,
+        "close_location_pct": 65.1,
+        "range_vs_prior_median": 1.69,
+        "relative_volume_vs_prior_mean": 1.37,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 1.737,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 960.8,
+      "max_quantity_by_capital": 1,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
     },
     {
       "symbol": "TITAN",
@@ -953,7 +2077,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:52.059428+00:00",
+      "retrieved_at": "2026-12-20T03:21:42.387687+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -976,10 +2100,186 @@
       },
       "session_return_pct": -0.889,
       "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
       "latest_price": 4662.6,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "TMPV",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:42.420324+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "DOJI_LIKE"
+        ],
+        "direction": "NEUTRAL",
+        "body_pct_of_range": 0.0,
+        "upper_wick_pct_of_range": 30.0,
+        "lower_wick_pct_of_range": 70.0,
+        "close_location_pct": 70.0,
+        "range_vs_prior_median": 1.25,
+        "relative_volume_vs_prior_mean": 1.62,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 1.061,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 257.1,
+      "max_quantity_by_capital": 3,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
+    },
+    {
+      "symbol": "TRENT",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:42.413522+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "BULLISH_ENGULFING"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 65.2,
+        "upper_wick_pct_of_range": 9.6,
+        "lower_wick_pct_of_range": 25.2,
+        "close_location_pct": 90.4,
+        "range_vs_prior_median": 2.63,
+        "relative_volume_vs_prior_mean": 2.22,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -0.804,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 3195.9,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "ULTRACEMCO",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:42.472430+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BULLISH",
+        "body_pct_of_range": 85.3,
+        "upper_wick_pct_of_range": 14.7,
+        "lower_wick_pct_of_range": 0.0,
+        "close_location_pct": 85.3,
+        "range_vs_prior_median": 2.83,
+        "relative_volume_vs_prior_mean": 2.02,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": 0.899,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 12119.0,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+    },
+    {
+      "symbol": "WIPRO",
+      "decision": "WAIT",
+      "reason": "Insufficient current-session candles; historical daily bars cannot substitute.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 76,
+      "latest_candle_at": "2026-12-18T10:00:00+00:00",
+      "retrieved_at": "2026-12-20T03:21:42.463009+00:00",
+      "probability": null,
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-18T09:55:00+00:00",
+        "used_previous_nonzero_range_candle": true,
+        "labels": [
+          "DOJI_LIKE"
+        ],
+        "direction": "NEUTRAL",
+        "body_pct_of_range": 0.0,
+        "upper_wick_pct_of_range": 56.0,
+        "lower_wick_pct_of_range": 44.0,
+        "close_location_pct": 44.0,
+        "range_vs_prior_median": 2.22,
+        "relative_volume_vs_prior_mean": 1.83,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "session_return_pct": -0.876,
+      "signal_valid": false,
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Insufficient current-session candles; historical daily bars cannot substitute."
+      },
+      "latest_price": 186.8,
+      "max_quantity_by_capital": 5,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
     }
   ],
   "fetch_errors": {}
