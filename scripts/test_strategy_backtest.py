@@ -179,6 +179,23 @@ class StrategyBacktestTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "direction"):
             estimate_groww_intraday_charges(100.0, 98.0, 1, direction="SIDEWAYS")
 
+    def test_missing_interval_censors_exit_instead_of_skipping_forward(self):
+        from datetime import datetime
+        bars = [
+            {"timestamp":datetime.fromisoformat("2026-12-01T10:00:00+05:30"),
+             "open":100,"high":101,"low":99,"close":100.5},
+            {"timestamp":datetime.fromisoformat("2026-12-01T10:10:00+05:30"),
+             "open":100.5,"high":101.5,"low":100,"close":101},
+        ]
+        result = simulate_exit(bars, 0, 98, 104)
+        self.assertEqual(result["exit_reason"], "data_gap_censored")
+        self.assertEqual(result["exit_price"], 100.5)
+
+    def test_portfolio_selection_excludes_data_gap_censored_candidates(self):
+        row = candidate("09:30", "09:35", "09:45", 5)
+        row["backtest_eligible"] = False
+        self.assertEqual(select_portfolio_trades([row], require_cost_eligible=False), [])
+
     def test_position_is_manually_squared_off_before_broker_cutoff(self):
         from datetime import datetime
         bars = [{"timestamp":datetime.fromisoformat("2026-12-01T15:10:00+05:30"),
