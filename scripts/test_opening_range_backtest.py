@@ -141,6 +141,11 @@ class OpeningRangeBacktestTests(unittest.TestCase):
         self.assertIsNotNone(required)
         self.assertGreater(required, 3.0)
         self.assertLessEqual(required, 4.0)
+        stressed = minimum_reward_multiple_for_cost_gate(
+            100.0, 99.0, 10, "LONG", slippage_bps_per_side=10.0
+        )
+        self.assertIsNotNone(stressed)
+        self.assertGreaterEqual(stressed, required)
 
 
     def test_real_money_gate_fails_closed_without_live_data_and_shadow_validation(self):
