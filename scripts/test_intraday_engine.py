@@ -227,6 +227,32 @@ class IntradayEngineTests(unittest.TestCase):
         self.assertLessEqual(result["expected_net_target_profit"], 0)
 
 
+    def test_short_target_profit_is_calculated_in_the_correct_direction(self):
+        result = evaluate_intraday(sample_short_candles(), "2026-12-19T11:45:00+05:30",
+                                   market_context=bearish_context(), enforce_cost_gate=False,
+                                   direction="SHORT")
+        self.assertEqual(result["decision"], "SHORT_CANDIDATE")
+        self.assertGreater(result["gross_target_profit"], 0)
+        self.assertLess(result["target_2R"], result["entry_reference"])
+        self.assertAlmostEqual(
+            result["expected_net_target_profit"],
+            result["gross_target_profit"] - result["estimated_round_trip_costs"] - result["estimated_slippage_2bps"],
+            places=2,
+        )
+
+    def test_short_after_cost_stop_and_target_charges_use_correct_trade_sides(self):
+        from trading_costs import estimate_groww_intraday_charges
+        entry, target, quantity = 100.0, 98.0, 1
+        short = estimate_groww_intraday_charges(entry, target, quantity, direction="SHORT")
+        self.assertAlmostEqual(short["stt"], round(entry * 0.00025, 2))
+        self.assertAlmostEqual(short["stamp_duty"], round(target * 0.00003, 2))
+
+    def test_cost_gate_requires_minimum_one_to_one_after_cost_reward_risk(self):
+        result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30",
+                                   market_context=bullish_context())
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("after-cost stop risk", result["reason"])
+
     def test_new_entries_stop_before_broker_squareoff_cutoff(self):
         candles = sample_candles()
         shift = timedelta(hours=3, minutes=30)
