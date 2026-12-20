@@ -695,6 +695,12 @@ async function loadCandleResearch() {
     line.textContent=p.pattern_trend_context.replaceAll("|"," · ")+" · 15m · Test n="+p.test_n+" / "+p.test_sessions_n+" sessions · Raw mean "+(p.test_mean_pct==null?"—":p.test_mean_pct+"%")+" · Positive "+(p.test_positive_rate_pct==null?"—":p.test_positive_rate_pct+"%");
     card.appendChild(line);
    });
+   const volatilityTitle=document.createElement("strong");volatilityTitle.textContent="Exploratory volatility-regime splits (range expansion / compression; raw returns only)";card.appendChild(volatilityTitle);
+   (item.research?.horizon_volatility_contexts||[]).filter(p=>p.test_sample_quality!=="LOW"&&p.horizon_bars===3).forEach(p=>{
+    const line=document.createElement("p");line.className="muted";
+    line.textContent=p.pattern_volatility_context.replaceAll("|"," · ")+ " · 15m · Test n="+p.test_n+" / "+p.test_sessions_n+" sessions · Raw mean "+(p.test_mean_pct==null?"—":p.test_mean_pct+"%")+" · Positive "+(p.test_positive_rate_pct==null?"—":p.test_positive_rate_pct+"%");
+    card.appendChild(line);
+   });
    const marketContextTitle=document.createElement("strong");marketContextTitle.textContent="Market context alone (trend + VWAP + relative volume; compared with same-session baseline)";card.appendChild(marketContextTitle);
    (item.research?.market_contexts||[]).filter(p=>p.test_sample_quality!=="LOW").forEach(p=>{
     const line=document.createElement("p");line.className="muted";
