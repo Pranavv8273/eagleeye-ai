@@ -232,7 +232,8 @@ def apply_benjamini_hochberg(result_rows: list[dict]) -> None:
 
 def add_paired_baseline(rows: list[dict], group_key: str, pattern_rows: list[dict],
                        baseline_rows: list[dict], cutoff: str,
-                       return_key: str = "forward_3bar_return_pct") -> None:
+                       return_key: str = "forward_3bar_return_pct",
+                       match_control_group: bool = False) -> None:
     """Compare each event with same-session/time-bucket controls, excluding itself."""
     for split_name, is_train in (("train", True), ("test", False)):
         baseline_by_day_bucket=defaultdict(list)
@@ -263,6 +264,8 @@ def add_paired_baseline(rows: list[dict], group_key: str, pattern_rows: list[dic
                     controls=[control for control in controls
                               if not ((event_stamp is not None and control.get("timestamp")==event_stamp)
                                       or (event_stamp is None and control is item))]
+                if match_control_group:
+                    controls=[control for control in controls if control.get(group_key)==row[group_key]]
                 if controls:
                     control_mean=mean(x[return_key] for x in controls)
                     matched_by_day[day].append(item[return_key]-control_mean)
@@ -378,7 +381,7 @@ def summarize_false_breakouts(observations: list[dict], cutoff: str) -> list[dic
             directional_baseline.extend(kind_controls)
         directional_rows=summarize_groups(directional_events,"false_breakout_type",cutoff,"directional_return_pct")
         add_paired_baseline(directional_rows,"false_breakout_type",directional_events,
-                            directional_baseline,cutoff,"directional_return_pct")
+                            directional_baseline,cutoff,"directional_return_pct",match_control_group=True)
         directional_map={row["false_breakout_type"]:row for row in directional_rows}
         for row in rows:
             directional=directional_map.get(row["false_breakout_type"],{})
@@ -417,7 +420,7 @@ def summarize_false_breakout_volume_context(observations: list[dict], cutoff: st
         for item in controls:
             item["false_breakout_volume_group"]=item["false_breakout_type"]+"|"+item.get("relative_volume_band","volume_unknown")
         rows=summarize_groups(events,"false_breakout_volume_group",cutoff,"directional_return_pct")
-        add_paired_baseline(rows,"false_breakout_volume_group",events,controls,cutoff,"directional_return_pct")
+        add_paired_baseline(rows,"false_breakout_volume_group",events,controls,cutoff,"directional_return_pct",match_control_group=True)
         for row in rows:
             row["horizon_bars"]=horizon
             row["horizon_minutes"]=horizon*5
