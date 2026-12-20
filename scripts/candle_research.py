@@ -77,6 +77,25 @@ def market_context(day_items: list[tuple], index: int) -> str:
     return "|".join((trend,vwap_side,relative))
 
 
+def volatility_context(day_items: list[tuple], index: int) -> str:
+    """Classify current 5-minute range against the prior 20 bars; descriptive only."""
+    current = day_items[index][1]
+    prior_ranges = [
+        float(item[1]["high"]) - float(item[1]["low"])
+        for item in day_items[index-20:index]
+    ]
+    baseline = median(prior_ranges) if prior_ranges else 0.0
+    current_range = float(current["high"]) - float(current["low"])
+    if baseline <= 0:
+        return "range_unknown"
+    ratio = current_range / baseline
+    if ratio >= 1.5:
+        return "range_expansion"
+    if ratio <= 0.7:
+        return "range_compression"
+    return "range_normal"
+
+
 def build_observations(candles: list[dict], symbol: str) -> list[dict]:
     parsed=[]
     for row in candles:
@@ -116,10 +135,11 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
             trend_context=context.split("|",1)[0]
             minute=stamp.hour*60+stamp.minute
             time_bucket=f"{(minute-555)//30:02d}"
-            base={"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"time_bucket":time_bucket,"context":context,"trend_context":trend_context,"candle_structure":classify_candle_structure(bar),**forward_returns}
+            volatility=volatility_context(items,i)
+            base={"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"time_bucket":time_bucket,"context":context,"trend_context":trend_context,"volatility_context":volatility,"candle_structure":classify_candle_structure(bar),**forward_returns}
             observations.append({**base,"pattern":"__baseline__"})
             for label in labels:
-                observations.append({**base,"pattern":label,"pattern_context":label+"|"+context,"pattern_trend_context":label+"|"+trend_context})
+                observations.append({**base,"pattern":label,"pattern_context":label+"|"+context,"pattern_trend_context":label+"|"+trend_context,"pattern_volatility_context":label+"|"+volatility})
     return observations
 
 
@@ -281,6 +301,22 @@ def summarize_horizon_contexts(observations: list[dict], cutoff: str) -> list[di
     return output
 
 
+def summarize_horizon_volatility_contexts(observations: list[dict], cutoff: str) -> list[dict]:
+    """Exploratory pattern cohorts split by range expansion/compression and horizon."""
+    pattern_rows=[x for x in observations if x.get("pattern")!="__baseline__" and "pattern_volatility_context" in x]
+    output=[]
+    for horizon in HORIZONS:
+        return_key=f"forward_{horizon}bar_return_pct"
+        if not any(return_key in item for item in pattern_rows):
+            continue
+        rows=summarize_groups(pattern_rows,"pattern_volatility_context",cutoff,return_key)
+        for row in rows:
+            row["horizon_bars"]=horizon
+            row["horizon_minutes"]=horizon*5
+        output.extend(rows)
+    return output
+
+
 def summarize(observations: list[dict]) -> dict:
     days=sorted({x["date"] for x in observations})
     if len(days)<5:
@@ -305,6 +341,7 @@ def summarize(observations: list[dict]) -> dict:
             "patterns":patterns,
             "horizon_patterns":summarize_horizons(observations,cutoff),
             "horizon_contexts":summarize_horizon_contexts(observations,cutoff),
+            "horizon_volatility_contexts":summarize_horizon_volatility_contexts(observations,cutoff),
             "market_contexts":market_contexts,
             "candle_structures":candle_structures,
             "contextual_patterns":contexts}
