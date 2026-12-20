@@ -625,6 +625,39 @@ async function loadCandleResearch() {
   const report=await fetchDataSnapshot("intraday-research.json");
   const researchGenerated=new Date(report.generated_at),researchAge=Date.now()-researchGenerated.getTime(),researchStale=!Number.isFinite(researchGenerated.getTime())||researchAge>72*60*60*1000||researchAge< -60*1000;
   status.textContent=(researchStale?"STALE RESEARCH · ":"Generated: ")+(Number.isFinite(researchGenerated.getTime())?researchGenerated.toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}):"unknown")+" · Historical 5-minute data · "+(report.results||[]).length+" symbols";
+  const cross=report.cross_symbol_summary;
+  if(cross){
+   const heading=document.createElement("strong");heading.textContent="Cross-symbol research synthesis · "+(cross.significant_cohorts??0)+" / "+(cross.hypotheses_tested??0)+" FDR-screened cohorts at q<"+(cross.fdr_q_threshold??0.05);root.appendChild(heading);
+   const note=document.createElement("p");note.className="muted";note.textContent="Holdout paired-excess sessions per significant cohort: "+(cross.holdout_session_count_range||[]).join("–")+". These are associations, not probabilities or executable signals.";root.appendChild(note);
+   const table=document.createElement("table");table.className="data-table";
+   const header=document.createElement("tr");
+   ["Horizon","Tests","q<0.05","Positive excess","Negative excess"].forEach(label=>{const cell=document.createElement("th");cell.textContent=label;header.appendChild(cell);});
+   table.appendChild(header);
+   Object.entries(cross.by_horizon||{}).forEach(([horizon,data])=>{
+    const row=document.createElement("tr");
+    [horizon,String(data.hypotheses_tested??0),String(data.significant_cohorts??0),String(data.positive_excess_cohorts??0),String(data.negative_excess_cohorts??0)].forEach(value=>{const cell=document.createElement("td");cell.textContent=value;row.appendChild(cell);});
+    table.appendChild(row);
+   });
+   root.appendChild(table);
+   const patternTitle=document.createElement("strong");patternTitle.textContent="Pattern recurrence across symbols and horizons";root.appendChild(patternTitle);
+   const patternTable=document.createElement("table");patternTable.className="data-table";
+   const patternHeader=document.createElement("tr");
+   ["Pattern","Tests","Significant","Positive / negative","Repeat-sign symbols"].forEach(label=>{const cell=document.createElement("th");cell.textContent=label;patternHeader.appendChild(cell);});
+   patternTable.appendChild(patternHeader);
+   Object.entries(cross.by_pattern||{}).sort((a,b)=>(b[1].significant_cohorts??0)-(a[1].significant_cohorts??0)).forEach(([name,data])=>{
+    const row=document.createElement("tr");
+    [name,String(data.hypotheses_tested??0),String(data.significant_cohorts??0),String(data.positive_excess_cohorts??0)+" / "+String(data.negative_excess_cohorts??0),String(data.symbols_with_repeat_significance??0)+" / "+String(data.repeat_sign_consistent_symbols??0)].forEach(value=>{const cell=document.createElement("td");cell.textContent=value;row.appendChild(cell);});
+    patternTable.appendChild(row);
+   });
+   root.appendChild(patternTable);
+   const examplesTitle=document.createElement("strong");examplesTitle.textContent="Strongest corrected historical associations · top 10";root.appendChild(examplesTitle);
+   (cross.strongest_examples||[]).slice(0,10).forEach(item=>{
+    const line=document.createElement("p");line.className="muted";
+    line.textContent=item.symbol+" · "+item.pattern+" · "+item.horizon_minutes+"m · Paired excess "+item.paired_excess_mean_pct+"% · FDR q "+item.fdr_q_value+" · "+item.event_count+" events / "+item.holdout_sessions+" sessions";
+    root.appendChild(line);
+   });
+   const interpretation=document.createElement("p");interpretation.className="muted";interpretation.textContent=cross.interpretation||"Historical associations only; not predictive probabilities or net-of-cost trading results.";root.appendChild(interpretation);
+  }
   const patternRows=(report.results||[]).flatMap(item=>(item.research?.patterns||[]).map(pattern=>({...pattern,symbol:item.symbol})));
   const significant=patternRows.filter(pattern=>pattern.test_sign_fdr_q_value!=null&&Number(pattern.test_sign_fdr_q_value)<0.05&&pattern.test_paired_excess_mean_pct!=null&&Number.isFinite(Number(pattern.test_paired_excess_mean_pct)));
   if(significant.length){
