@@ -27,12 +27,12 @@ def sample_candles():
 def sample_short_candles():
     start = datetime.fromisoformat("2026-12-19T09:15:00+05:30")
     rows = []
-    closes = [100.0] * 21 + [100.0, 99.98, 99.95, 99.92, 99.88, 99.82, 99.75, 99.65, 99.50]
+    closes = [100.2] * 21 + [100.2, 100.18, 100.16, 100.14, 100.12, 100.10, 100.08, 99.95, 99.80]
     for i, close in enumerate(closes):
         rows.append({
             "timestamp": (start + timedelta(minutes=5 * i)).isoformat(),
             "open": close + 0.05, "high": close + 0.10,
-            "low": close - 0.10, "close": close,
+            "low": 100.0 if i < 3 else close - 0.10, "close": close,
             "volume": 200 if i == 29 else 100,
         })
     return rows
