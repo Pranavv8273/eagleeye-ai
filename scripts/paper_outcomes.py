@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -35,7 +35,16 @@ def candidate_signal_id(record: dict, item: dict) -> str:
 
 def first_barrier(bars: list[dict], direction: str, stop: float, target: float) -> dict:
     for bar in bars:
+        open_price = float(bar["open"])
         high, low = float(bar["high"]), float(bar["low"])
+        if direction == "LONG" and open_price <= stop:
+            return {"event": "STOP_GAP", "timestamp": bar["timestamp"], "ambiguous_same_bar": False}
+        if direction == "LONG" and open_price >= target:
+            return {"event": "TARGET_GAP", "timestamp": bar["timestamp"], "ambiguous_same_bar": False}
+        if direction == "SHORT" and open_price >= stop:
+            return {"event": "STOP_GAP", "timestamp": bar["timestamp"], "ambiguous_same_bar": False}
+        if direction == "SHORT" and open_price <= target:
+            return {"event": "TARGET_GAP", "timestamp": bar["timestamp"], "ambiguous_same_bar": False}
         stop_hit = low <= stop if direction == "LONG" else high >= stop
         target_hit = high >= target if direction == "LONG" else low <= target
         if stop_hit:
@@ -56,26 +65,34 @@ def calculate_horizon_outcome(item: dict, bars: list[dict], horizon: int) -> dic
         return None
     signal_stamp = parse_stamp(item["latest_candle_at"])
     future = []
+    previous_stamp = signal_stamp
     for bar in sorted(bars, key=lambda row: row["timestamp"]):
         stamp = parse_stamp(bar["timestamp"])
         if stamp <= signal_stamp or stamp.astimezone(IST).date() != signal_stamp.astimezone(IST).date():
             continue
+        # Do not silently treat missing 5-minute intervals as consecutive observations.
+        if stamp - previous_stamp != timedelta(minutes=5):
+            break
         future.append(bar)
+        previous_stamp = stamp
     if len(future) < horizon:
         return None
     window = future[:horizon]
     sign = 1 if direction == "LONG" else -1
+    # The next bar open is the first observable execution reference after the signal candle.
+    execution_reference = float(window[0]["open"])
     closes = float(window[-1]["close"])
     high = max(float(bar["high"]) for bar in window)
     low = min(float(bar["low"]) for bar in window)
-    favourable = (high - entry) if direction == "LONG" else (entry - low)
-    adverse = (entry - low) if direction == "LONG" else (high - entry)
+    favourable = (high - execution_reference) if direction == "LONG" else (execution_reference - low)
+    adverse = (execution_reference - low) if direction == "LONG" else (high - execution_reference)
     barrier = first_barrier(window, direction, stop, target)
     return {
         "horizon_bars": horizon,
         "horizon_minutes": horizon * 5,
         "observed_through": window[-1]["timestamp"],
-        "reference_entry": round(entry, 4),
+        "signal_close_reference": round(entry, 4),
+        "reference_entry": round(execution_reference, 4),
         "reference_close": round(closes, 4),
         "directional_return_pct": round(sign * (closes / entry - 1) * 100, 5),
         "max_favourable_excursion_pct": round(max(0.0, favourable) / entry * 100, 5),
