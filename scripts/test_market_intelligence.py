@@ -26,6 +26,15 @@ class MarketIntelligenceTests(unittest.TestCase):
         self.assertIn("HAMMER_SHAPE", result["labels"])
         self.assertIn("not a trade signal", result["warning"])
 
+    def test_zero_range_terminal_bar_falls_back_to_last_meaningful_candle(self):
+        rows = candles({"open": 100, "high": 101, "low": 99, "close": 100.5, "volume": 120})
+        rows.append({"timestamp": "2026-12-19T11:20:00+05:30", "open": 100.5,
+                     "high": 100.5, "low": 100.5, "close": 100.5, "volume": 0})
+        result = analyze_candle_intelligence(rows)
+        self.assertEqual(result["status"], "descriptive_features")
+        self.assertTrue(result["used_previous_nonzero_range_candle"])
+        self.assertEqual(result["feature_candle_timestamp"], rows[-2]["timestamp"])
+
     def test_inside_bar(self):
         rows = candles({"open": 100, "high": 100.8, "low": 99.2, "close": 100.3, "volume": 100})
         rows[-2].update({"open": 100, "high": 101, "low": 99, "close": 100.1})
