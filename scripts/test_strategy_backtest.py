@@ -1,6 +1,6 @@
 import unittest
 
-from strategy_backtest import size_position, simulate_exit, metrics, select_portfolio_trades, slippage_sensitivity, sequential_holdout_folds
+from strategy_backtest import size_position, simulate_exit, metrics, select_portfolio_trades, slippage_sensitivity, sequential_holdout_folds, passes_cost_gate
 from trading_costs import estimate_groww_intraday_charges, estimate_slippage
 
 
@@ -26,6 +26,12 @@ def candidate(signal, entry, exit_time, pnl, strength=0.1):
 
 
 class StrategyBacktestTests(unittest.TestCase):
+    def test_cost_gate_requires_positive_net_reward_and_at_least_one_to_one_net_rr(self):
+        self.assertTrue(passes_cost_gate(12.0, 10.0))
+        self.assertFalse(passes_cost_gate(0.5, 18.64))
+        self.assertFalse(passes_cost_gate(-1.0, 2.0))
+        self.assertFalse(passes_cost_gate(5.0, 0.0))
+
     def test_sequential_holdout_folds_are_non_overlapping_and_chronological(self):
         from datetime import date, timedelta
         dates = [date(2026, 1, 1) + timedelta(days=index) for index in range(60)]
