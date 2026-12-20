@@ -186,7 +186,7 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
     stock_session_return = ((last["close"] / bars[0]["open"]) - 1) * 100 if bars[0]["open"] else 0.0
     relative_strength = stock_session_return - nifty_return
     if (direction == "LONG" and relative_strength <= 0) or (direction == "SHORT" and relative_strength >= 0):
-        return wait("Stock relative strength does not support the requested direction versus NIFTY.")
+        return wait("Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.")
 
     if len(closes) < 21:
         return wait("Insufficient candles for trend filters.")
