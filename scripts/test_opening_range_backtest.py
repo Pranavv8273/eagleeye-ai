@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timedelta
 
-from opening_range_backtest import build_trade_candidate, select_portfolio, trade_metrics, walk_forward_folds, minimum_reward_multiple_for_cost_gate
+from opening_range_backtest import build_trade_candidate, select_portfolio, trade_metrics, walk_forward_folds, minimum_reward_multiple_for_cost_gate, assess_real_money_readiness
 
 
 class OpeningRangeBacktestTests(unittest.TestCase):
@@ -141,6 +141,32 @@ class OpeningRangeBacktestTests(unittest.TestCase):
         self.assertIsNotNone(required)
         self.assertGreater(required, 3.0)
         self.assertLessEqual(required, 4.0)
+
+
+    def test_real_money_gate_fails_closed_without_live_data_and_shadow_validation(self):
+        metrics={"trades":150,"sessions":70,"net_pnl_inr":500.0,"profit_factor":1.5}
+        folds=[{"trades":10,"net_pnl_inr":5.0} for _ in range(12)]
+        result=assess_real_money_readiness(metrics,folds)
+        self.assertEqual(result["status"],"BLOCKED")
+        self.assertFalse(result["real_money_signals_authorised"])
+        self.assertIn("licensed_live_market_data",result["failed_checks"])
+        self.assertIn("live_shadow_sessions",result["failed_checks"])
+        self.assertIn("broker_fill_reconciliation",result["failed_checks"])
+
+    def test_real_money_gate_requires_all_evidence_even_when_metrics_pass(self):
+        metrics={"trades":150,"sessions":70,"net_pnl_inr":500.0,"profit_factor":1.5}
+        folds=[{"trades":10,"net_pnl_inr":5.0} for _ in range(12)]
+        result=assess_real_money_readiness(metrics,folds,True,60,True)
+        self.assertEqual(result["status"],"ELIGIBLE_FOR_MANUAL_REVIEW")
+        self.assertFalse(result["real_money_signals_authorised"])
+
+    def test_real_money_gate_rejects_inconsistent_walk_forward_folds(self):
+        metrics={"trades":150,"sessions":70,"net_pnl_inr":500.0,"profit_factor":1.5}
+        folds=[{"trades":10,"net_pnl_inr":5.0} for _ in range(8)]
+        folds += [{"trades":10,"net_pnl_inr":-5.0} for _ in range(4)]
+        result=assess_real_money_readiness(metrics,folds,True,60,True)
+        self.assertEqual(result["status"],"BLOCKED")
+        self.assertIn("walk_forward_consistency",result["failed_checks"])
 
 if __name__ == "__main__":
     unittest.main()
