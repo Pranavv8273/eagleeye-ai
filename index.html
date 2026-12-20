@@ -412,27 +412,34 @@ async function loadAutomatedOutcomes(date) {
    if(values.length<2)return null;
    const average=values.reduce((sum,value)=>sum+value,0)/values.length;
    const variance=values.reduce((sum,value)=>sum+(value-average)**2,0)/(values.length-1);
-   const tCritical=values.length<30?({2:12.706,3:4.303,4:3.182,5:2.776,6:2.571,7:2.447,8:2.365,9:2.306,10:2.262,11:2.228,12:2.201,13:2.179,14:2.160,15:2.145,16:2.131,17:2.120,18:2.110,19:2.101,20:2.093,21:2.086,22:2.080,23:2.074,24:2.069,25:2.064,26:2.060,27:2.056,28:2.052,29:2.048}[values.length]||1.96):1.96;
-   const margin=tCritical*Math.sqrt(variance/values.length);
+   const critical=({2:12.706,3:4.303,4:3.182,5:2.776,6:2.571,7:2.447,8:2.365,9:2.306,10:2.262,11:2.228,12:2.201,13:2.179,14:2.160,15:2.145,16:2.131,17:2.120,18:2.110,19:2.101,20:2.093,21:2.086,22:2.080,23:2.074,24:2.069,25:2.064,26:2.060,27:2.056,28:2.052,29:2.048}[values.length]||1.96);
+   const margin=critical*Math.sqrt(variance/values.length);
    return [average-margin,average+margin];
   };
   [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([key,items])=>{
    const returns=items.map(row=>Number(row.directional_return_pct)).filter(Number.isFinite);
    const positive=returns.filter(value=>value>0).length;
    const average=returns.length?returns.reduce((sum,value)=>sum+value,0)/returns.length:0;
-   const positiveCI=wilson(positive,returns.length);
-   const averageCI=meanInterval(returns);
-   const signalCount=new Set(items.map(row=>row.signal_id).filter(Boolean)).size;
-   const symbols=new Set(items.map(row=>row.symbol).filter(Boolean)).size;
-   const sampleLabel=returns.length<30?"INSUFFICIENT SAMPLE":returns.length<100?"PRELIMINARY SAMPLE":"LARGER SAMPLE · STILL UNVALIDATED";
+   const bySession=new Map();
+   items.forEach(row=>{
+    const value=Number(row.directional_return_pct),session=row.market_date_ist||String(row.signal_id||"").split("|")[0];
+    if(!Number.isFinite(value)||!session)return;
+    if(!bySession.has(session))bySession.set(session,[]);
+    bySession.get(session).push(value);
+   });
+   const sessionMeans=[...bySession.values()].map(values=>values.reduce((sum,value)=>sum+value,0)/values.length);
+   const positiveSessions=sessionMeans.filter(value=>value>0).length;
+   const sessionCI=meanInterval(sessionMeans);
+   const positiveSessionCI=wilson(positiveSessions,sessionMeans.length);
+   const sampleLabel=sessionMeans.length<20?"INSUFFICIENT SESSION SAMPLE":sessionMeans.length<40?"PRELIMINARY SESSION SAMPLE":"LARGER SESSION SAMPLE · STILL UNVALIDATED";
    const barriers={STOP:0,STOP_GAP:0,TARGET:0,TARGET_GAP:0,NOT_REACHED:0};
    items.forEach(row=>{const event=row.first_barrier?.event;if(event in barriers)barriers[event]++;});
    const line=document.createElement("p");line.className="muted";
-   line.textContent=key+" · n="+returns.length+" · "+sampleLabel+" · positive="+(returns.length?(positive/returns.length*100).toFixed(1)+"%":"—")+(positiveCI?" (nominal 95% Wilson "+positiveCI[0].toFixed(1)+"–"+positiveCI[1].toFixed(1)+"%)":"")+" · mean="+(returns.length?average.toFixed(3)+"%":"—")+(averageCI?" (nominal 95% t interval "+averageCI[0].toFixed(3)+" to "+averageCI[1].toFixed(3)+"%)":"")+" · signals="+signalCount+" · symbols="+symbols+" · stop="+barriers.STOP+" / gap="+barriers.STOP_GAP+" · target="+barriers.TARGET+" / gap="+barriers.TARGET_GAP+" · neither="+barriers.NOT_REACHED;
+   line.textContent=key+" · events="+returns.length+" · sessions="+sessionMeans.length+" · "+sampleLabel+" · event-positive="+(returns.length?(positive/returns.length*100).toFixed(1)+"%":"—")+" · mean event return="+(returns.length?average.toFixed(3)+"%":"—")+" · positive sessions="+(sessionMeans.length?(positiveSessions/sessionMeans.length*100).toFixed(1)+"%":"—")+(positiveSessionCI?" (nominal 95% Wilson "+positiveSessionCI[0].toFixed(1)+"–"+positiveSessionCI[1].toFixed(1)+"%)":"")+" · mean session return="+(sessionMeans.length?(sessionMeans.reduce((sum,value)=>sum+value,0)/sessionMeans.length).toFixed(3)+"%":"—")+(sessionCI?" (nominal 95% t interval "+sessionCI[0].toFixed(3)+" to "+sessionCI[1].toFixed(3)+"%)":"")+" · stop="+barriers.STOP+" / gap="+barriers.STOP_GAP+" · target="+barriers.TARGET+" / gap="+barriers.TARGET_GAP+" · neither="+barriers.NOT_REACHED;
    root.appendChild(line);
   });
   const disclaimer=document.createElement("p");disclaimer.className="muted";
-  disclaimer.textContent="Intervals are descriptive, nominal 95% intervals only; repeated signals, overlapping horizons and shared market conditions are dependent, so these are not valid calibrated confidence or prediction probabilities. Fewer than 30 observations is insufficient for an edge claim; 30–99 is preliminary; 100+ is not automatic validation. Outcomes use the next 5-minute bar open as a theoretical reference, assume stop-first when both barriers touch in one bar, and exclude transaction costs, spread, slippage and executable fills.";
+  disclaimer.textContent="Uncertainty intervals are calculated across session-level averages or positive-session shares to reduce within-session dependence; they remain nominal and do not correct for overlapping horizons, cross-symbol correlation or repeated market regimes. Fewer than 20 sessions is insufficient; 20–39 is preliminary; 40+ is not automatic validation. Event-level return summaries are descriptive. Outcomes use the next 5-minute bar open as a theoretical reference, assume stop-first when both barriers touch in one bar, and exclude transaction costs, spread, slippage and executable fills.";
   root.appendChild(disclaimer);
  } catch(error) {
   root.textContent="No forward outcome file published for this session yet.";
