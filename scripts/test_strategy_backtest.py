@@ -1,6 +1,6 @@
 import unittest
 
-from strategy_backtest import size_position, simulate_exit, metrics, select_portfolio_trades, slippage_sensitivity, sequential_holdout_folds, passes_cost_gate
+from strategy_backtest import size_position, simulate_exit, metrics, select_portfolio_trades, slippage_sensitivity, sequential_holdout_folds, passes_cost_gate, directional_summary
 from trading_costs import estimate_groww_intraday_charges, estimate_slippage
 
 
@@ -26,6 +26,18 @@ def candidate(signal, entry, exit_time, pnl, strength=0.1):
 
 
 class StrategyBacktestTests(unittest.TestCase):
+    def test_directional_summary_keeps_long_and_short_separate(self):
+        long_row = candidate("09:30", "09:35", "09:45", 4)
+        long_row.update({"direction": "LONG", "cost_gate_pass": True})
+        short_row = candidate("09:40", "09:45", "09:55", -3)
+        short_row.update({"direction": "SHORT", "cost_gate_pass": False})
+        result = directional_summary([long_row, short_row], [long_row], "2026-12-02")
+        self.assertEqual(result["long"]["candidate_events"], 1)
+        self.assertEqual(result["long"]["test"]["trades"], 1)
+        self.assertEqual(result["short"]["candidate_events"], 1)
+        self.assertEqual(result["short"]["cost_eligible_candidate_events"], 0)
+        self.assertEqual(result["short"]["test"]["trades"], 0)
+
     def test_cost_gate_requires_positive_net_reward_and_at_least_one_to_one_net_rr(self):
         self.assertTrue(passes_cost_gate(12.0, 10.0))
         self.assertFalse(passes_cost_gate(0.5, 18.64))
