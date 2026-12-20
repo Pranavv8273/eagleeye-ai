@@ -26,7 +26,7 @@ def parse_stamp(value: str) -> datetime:
 
 def candidate_signal_id(record: dict, item: dict) -> str:
     return "|".join((
-        str(record.get("scan_id", "")),
+        str(record.get("market_date_ist", "")),
         str(item.get("symbol", "")),
         str(item.get("decision", "")),
         str(item.get("latest_candle_at", "")),
@@ -115,6 +115,7 @@ def build_outcome_events(journal_records: list[dict], candles_by_symbol: dict,
                     **outcome,
                     "warning": "Unofficial Yahoo candles; reference-price observation, not a fill or calibrated probability.",
                 })
+                existing_keys.add(key)
     return events
 
 
