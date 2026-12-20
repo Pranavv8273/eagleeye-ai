@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timedelta
 
-from opening_range_backtest import build_trade_candidate, select_portfolio, trade_metrics
+from opening_range_backtest import build_trade_candidate, select_portfolio, trade_metrics, walk_forward_folds
 
 
 class OpeningRangeBacktestTests(unittest.TestCase):
@@ -98,6 +98,22 @@ class OpeningRangeBacktestTests(unittest.TestCase):
         self.assertEqual(result["win_rate_pct"], 50.0)
         self.assertEqual(result["profit_factor"], 2.0)
 
+
+
+    def test_walk_forward_folds_are_non_overlapping_and_skip_initial_history(self):
+        sessions=[f"2026-12-{day:02d}" for day in range(1,42)]
+        trades=[
+            {"date":day,"net_pnl":1.0,"gross_pnl":2.0,"charges":0.5,"slippage":0.5,
+             "exit_timestamp":day+"T10:00:00+05:30"}
+            for day in sessions
+        ]
+        folds=walk_forward_folds(trades,sessions,initial_sessions=30,test_window=5)
+        self.assertEqual(len(folds),3)
+        self.assertEqual(folds[0]["test_from"],sessions[30])
+        self.assertEqual(folds[0]["test_through"],sessions[34])
+        self.assertEqual(folds[0]["trades"],5)
+        self.assertEqual(folds[1]["test_from"],sessions[35])
+        self.assertEqual(folds[2]["test_from"],sessions[40])
 
 if __name__ == "__main__":
     unittest.main()
