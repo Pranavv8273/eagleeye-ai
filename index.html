@@ -636,6 +636,11 @@ async function loadCandleResearch() {
     const line=document.createElement("p");line.className="muted";
     line.textContent=result.strategy.replaceAll("_"," ")+" · Raw events "+result.raw_events+" · Cost eligible "+result.cost_eligible_events+" · Cost blocked "+result.cost_blocked_events+" · Selected "+result.selected_trades+" · Train net ₹"+result.train.net_pnl_inr+" ("+result.train.trades+" trades) · Holdout net ₹"+result.test.net_pnl_inr+" ("+result.test.trades+" trades) · Holdout PF "+(result.test.profit_factor??"—");
     root.appendChild(line);
+    (result.walk_forward_folds||[]).forEach(fold=>{
+     const foldLine=document.createElement("p");foldLine.className="muted";
+     foldLine.textContent="  Forward fold "+fold.test_from+" to "+fold.test_through+" · "+fold.sessions+" sessions · "+fold.trades+" trades · Net ₹"+fold.net_pnl_inr+" · Win rate "+(fold.win_rate_pct??"—")+"% · PF "+(fold.profit_factor??"—");
+     root.appendChild(foldLine);
+    });
    });
    const executionWarning=document.createElement("p");executionWarning.className="muted";executionWarning.textContent=executionReport.warning||"Execution backtest only; not a live signal.";root.appendChild(executionWarning);
   }
