@@ -1,111 +1,142 @@
-"""Scheduled paper-only intraday monitor. Yahoo data is unofficial, not licensed live."""
+"""Scheduled market-wide paper monitor. Provider is unofficial Yahoo Finance data."""
 from __future__ import annotations
 import json
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import math
 from pathlib import Path
+
 from intraday_data import fetch_intraday_candles
 from intraday_engine import evaluate_intraday, evaluate_market_regime
+from market_intelligence import analyze_candle_intelligence, summarize_market_regimes
 
 ROOT = Path(__file__).resolve().parents[1]
 WATCHLIST = ROOT / "config" / "intraday_watchlist.json"
 OUTPUT = ROOT / "intraday-state.json"
+PROVIDER = "Yahoo Finance chart API (unofficial; not licensed live data)"
 
 
 def capital_affordability(price: float, capital: float = 1000) -> dict:
-    """Whole-share cash affordability; excludes broker charges and slippage."""
     try:
         value = float(price)
     except (TypeError, ValueError):
         value = float("nan")
     if not math.isfinite(value) or value <= 0:
-        return {
-            "latest_price": None,
-            "max_quantity_by_capital": 0,
-            "capital_affordable_whole_share": False,
-            "capital_note": "Valid latest price unavailable.",
-        }
+        return {"latest_price": None, "max_quantity_by_capital": 0,
+                "capital_affordable_whole_share": False, "capital_note": "Valid latest price unavailable."}
     quantity = max(0, int(capital // value))
-    return {
-        "latest_price": round(value, 2),
-        "max_quantity_by_capital": quantity,
-        "capital_affordable_whole_share": quantity > 0,
-        "capital_note": None if quantity > 0 else f"One whole share exceeds the ₹{capital:,.0f} cash-capital limit.",
-    }
+    return {"latest_price": round(value, 2), "max_quantity_by_capital": quantity,
+            "capital_affordable_whole_share": quantity > 0,
+            "capital_note": None if quantity else f"One whole share exceeds the ₹{capital:,.0f} cash-capital limit."}
+
+
+def fetch_universe(symbols: list[str], workers: int = 6) -> tuple[dict, dict]:
+    """Fetch each unique index/stock once; isolate provider failures per instrument."""
+    data, errors = {}, {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(fetch_intraday_candles, symbol): symbol for symbol in sorted(set(symbols))}
+        for future in as_completed(futures):
+            symbol = futures[future]
+            try:
+                data[symbol] = future.result()
+            except Exception as exc:
+                errors[symbol] = f"{type(exc).__name__}: {str(exc)[:140]}"
+    return data, errors
+
+
+def market_breadth(results: list[dict]) -> dict:
+    returns = [item.get("session_return_pct") for item in results
+               if isinstance(item.get("session_return_pct"), (int, float))]
+    up = sum(value > 0 for value in returns)
+    down = sum(value < 0 for value in returns)
+    flat = sum(value == 0 for value in returns)
+    total = len(returns)
+    return {"stocks_with_return_data": total, "advancing": up, "declining": down, "unchanged": flat,
+            "advance_decline_ratio": round(up / down, 2) if down else (None if not up else "INF"),
+            "advance_pct": round(up / total * 100, 1) if total else None,
+            "warning": "Breadth is calculated only from successfully fetched watch-universe stocks; it is not full NSE breadth."}
 
 
 def main() -> None:
     now = datetime.now(timezone.utc)
     config = json.loads(WATCHLIST.read_text())
-    symbols = config.get("symbols", [])
-    results = []
-    try:
-        nifty_context = evaluate_market_regime(fetch_intraday_candles("NIFTY50"), now)
-    except Exception as exc:
-        nifty_context = {"regime": "UNAVAILABLE", "reason": f"Benchmark unavailable: {type(exc).__name__}"}
-    sector_indices = sorted({entry.get("sector_index") for entry in symbols
-                             if isinstance(entry, dict) and entry.get("sector_index")})
-    sector_contexts = {}
-    for sector_index in sector_indices:
+    entries = config.get("symbols", [])
+    index_symbols = config.get("indices", ["NIFTY50", "SENSEX", "NIFTYBANK"])
+    sector_symbols = sorted({entry.get("sector_index") for entry in entries if entry.get("sector_index")})
+    requested = list(index_symbols) + sector_symbols + [entry["symbol"] for entry in entries]
+    fetched, errors = fetch_universe(requested)
+
+    index_contexts = {}
+    for symbol in index_symbols:
         try:
-            sector_contexts[sector_index] = evaluate_market_regime(fetch_intraday_candles(sector_index), now)
+            index_contexts[symbol] = evaluate_market_regime(fetched[symbol], now) if symbol in fetched else {
+                "regime": "UNAVAILABLE", "reason": errors.get(symbol, "Index data unavailable.")}
         except Exception as exc:
-            sector_contexts[sector_index] = {"regime": "UNAVAILABLE",
-                                             "reason": f"Sector benchmark unavailable: {type(exc).__name__}"}
-    for entry in symbols:
-        symbol = entry["symbol"] if isinstance(entry, dict) else entry
-        sector_index = entry.get("sector_index") if isinstance(entry, dict) else None
-        sector_context = sector_contexts.get(
-            sector_index, {"regime": "UNAVAILABLE", "reason": "No sector index configured."}
-        )
-        market_context = dict(nifty_context)
-        market_context["sector"] = sector_context
-        item = {
-            "symbol": symbol,
-            "decision": "WAIT",
-            "reason": "No verified candle set available.",
-            "data_status": "unavailable",
-            "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-            "candles_received": 0,
-            "latest_candle_at": None,
-            "retrieved_at": now.isoformat(),
-            "probability": None,
-        }
+            index_contexts[symbol] = {"regime": "UNAVAILABLE", "reason": type(exc).__name__}
+    nifty_context = index_contexts.get("NIFTY50", {"regime": "UNAVAILABLE", "reason": "NIFTY 50 context missing."})
+    sector_contexts = {}
+    for symbol in sector_symbols:
         try:
-            candles = fetch_intraday_candles(symbol)
-            item["candles_received"] = len(candles)
-            item["latest_candle_at"] = candles[-1]["timestamp"]
-            item["retrieved_at"] = candles[-1]["retrieved_at"]
-            item["provider"] = candles[-1]["provider"]
+            sector_contexts[symbol] = evaluate_market_regime(fetched[symbol], now) if symbol in fetched else {
+                "regime": "UNAVAILABLE", "reason": errors.get(symbol, "Sector data unavailable.")}
+        except Exception as exc:
+            sector_contexts[symbol] = {"regime": "UNAVAILABLE", "reason": type(exc).__name__}
+
+    results = []
+    for entry in entries:
+        symbol, sector_index = entry["symbol"], entry["sector_index"]
+        candles = fetched.get(symbol)
+        item = {"symbol": symbol, "decision": "WAIT", "reason": errors.get(symbol, "No verified candle set available."),
+                "data_status": "unavailable", "provider": PROVIDER, "candles_received": 0,
+                "latest_candle_at": None, "retrieved_at": now.isoformat(), "probability": None}
+        if candles:
+            item.update({"candles_received": len(candles), "latest_candle_at": candles[-1]["timestamp"],
+                         "retrieved_at": candles[-1]["retrieved_at"], "provider": candles[-1]["provider"],
+                         "candle_intelligence": analyze_candle_intelligence(candles)})
+            first_open, last_close = float(candles[0]["open"]), float(candles[-1]["close"])
+            if first_open > 0:
+                item["session_return_pct"] = round((last_close / first_open - 1) * 100, 3)
+            market_context = dict(nifty_context)
+            market_context["sector"] = sector_contexts.get(sector_index, {"regime": "UNAVAILABLE"})
             result = evaluate_intraday(candles, now, market_context=market_context)
             item.update(result)
             item["symbol"] = symbol
-            item.update(capital_affordability(candles[-1]["close"], capital=1000))
+            item.update(capital_affordability(last_close, capital=1000))
             item["candles_received"] = len(candles)
             item["latest_candle_at"] = candles[-1]["timestamp"]
             item["retrieved_at"] = candles[-1]["retrieved_at"]
             item["provider"] = candles[-1]["provider"]
             if result.get("data_status") == "timestamped_intraday_candles":
                 item["data_status"] = "unofficial_intraday_candles"
-        except Exception as exc:
-            item["reason"] = f"Data unavailable: {type(exc).__name__}"
-            item["error_detail"] = str(exc)[:180]
+            metrics = result.get("metrics", {})
+            if result.get("decision") == "LONG_CANDIDATE":
+                relvol = min(float(metrics.get("relative_volume", 0)), 3.0) / 3.0
+                relstrength = min(max(float(metrics.get("relative_strength_vs_nifty_pct", 0)), 0), 2.0) / 2.0
+                close_location = float(item["candle_intelligence"].get("close_location_pct", 0)) / 100
+                item["confluence_score"] = round(25 + 20 * relvol + 15 * relstrength + 10 * close_location, 1)
+                item["score_type"] = "rule_confluence_not_probability"
         results.append(item)
 
+    candidates = sorted((x for x in results if x.get("decision") == "LONG_CANDIDATE"),
+                        key=lambda x: x.get("confluence_score", 0), reverse=True)
+    breadth = market_breadth(results)
     payload = {
-        "generated_at": now.isoformat(),
-        "market_session": "IST 09:15–15:30, weekdays",
+        "generated_at": now.isoformat(), "market_session": "IST 09:15–15:30, weekdays",
         "mode": "PAPER_ONLY",
+        "universe_name": config.get("universe_name", "Configured liquid NSE universe"),
+        "universe_note": config.get("universe_note", "Configured watchlist; not complete NSE coverage."),
+        "universe_configured": len(entries), "universe_fetched": sum(bool(fetched.get(x["symbol"])) for x in entries),
+        "index_surveillance": index_contexts, "sector_surveillance": sector_contexts,
+        "market_consensus": summarize_market_regimes(index_contexts), "market_breadth": breadth,
+        "ranked_long_candidates": [x["symbol"] for x in candidates],
         "source_warning": "Yahoo Finance chart API is unofficial, may be delayed or rate-limited, and is not an exchange-licensed live feed.",
-        "automation_warning": "GitHub scheduled jobs can be delayed. This is not continuous surveillance or a real-time trading signal. Groww executions and realised P&L are not connected, so daily trade/loss limits are not enforced by this monitor.",
-        "capital_model_inr": 1000,
-        "planned_daily_loss_limit_inr": 20,
-        "max_planned_risk_per_trade_inr": 10,
-        "max_trades_per_day": 2,
+        "automation_warning": "GitHub scheduled jobs can be delayed. This is not continuous surveillance or a real-time trading signal. Groww executions and realised P&L are not connected.",
+        "capital_model_inr": 1000, "planned_daily_loss_limit_inr": 20,
+        "max_planned_risk_per_trade_inr": 10, "max_trades_per_day": 2,
         "risk_controls_enforced": False,
-        "risk_control_limitation": "No Groww order or realised-P&L connection; the limits above are model defaults, not broker-enforced controls.",
-        "market_regime": nifty_context,
-        "results": results,
+        "risk_control_limitation": "No Groww order or realised-P&L connection; limits are model defaults, not broker-enforced controls.",
+        "market_regime": nifty_context, "results": results,
+        "fetch_errors": errors
     }
     OUTPUT.write_text(json.dumps(payload, indent=2) + "\n")
 
