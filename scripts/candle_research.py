@@ -252,6 +252,10 @@ def summarize_horizons(observations: list[dict], cutoff: str) -> list[dict]:
     output=[]
     for horizon in HORIZONS:
         return_key=f"forward_{horizon}bar_return_pct"
+        # Older/synthetic fixtures may contain only the original 15-minute field.
+        # Do not manufacture missing-horizon rows or fail legacy summary tests.
+        if not any(return_key in item for item in pattern_rows):
+            continue
         rows=summarize_groups(pattern_rows,"pattern",cutoff,return_key)
         add_paired_baseline(rows,"pattern",pattern_rows,baseline_rows,cutoff,return_key)
         for row in rows:
