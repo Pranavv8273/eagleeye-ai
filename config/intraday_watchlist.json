@@ -1,24 +1,32 @@
 {
+  "universe_name": "EagleEye curated liquid NSE pilot universe",
+  "universe_note": "This is a 25-stock liquid large-cap watch universe, not the complete NIFTY 50 or all-NSE constituent list. Index surveillance is broader and separate.",
+  "indices": ["NIFTY50", "SENSEX", "NIFTYBANK", "NIFTYIT", "NIFTYENERGY", "NIFTYAUTO", "NIFTYPHARMA", "NIFTYMETAL", "NIFTYFMCG", "NIFTYREALTY", "NIFTYFINANCIAL"],
   "symbols": [
-    {
-      "symbol": "RELIANCE",
-      "sector_index": "NIFTYENERGY"
-    },
-    {
-      "symbol": "HDFCBANK",
-      "sector_index": "NIFTYBANK"
-    },
-    {
-      "symbol": "ICICIBANK",
-      "sector_index": "NIFTYBANK"
-    },
-    {
-      "symbol": "INFY",
-      "sector_index": "NIFTYIT"
-    },
-    {
-      "symbol": "SBIN",
-      "sector_index": "NIFTYBANK"
-    }
+    {"symbol":"RELIANCE","sector_index":"NIFTYENERGY"},
+    {"symbol":"HDFCBANK","sector_index":"NIFTYBANK"},
+    {"symbol":"ICICIBANK","sector_index":"NIFTYBANK"},
+    {"symbol":"SBIN","sector_index":"NIFTYBANK"},
+    {"symbol":"AXISBANK","sector_index":"NIFTYBANK"},
+    {"symbol":"KOTAKBANK","sector_index":"NIFTYBANK"},
+    {"symbol":"TCS","sector_index":"NIFTYIT"},
+    {"symbol":"INFY","sector_index":"NIFTYIT"},
+    {"symbol":"HCLTECH","sector_index":"NIFTYIT"},
+    {"symbol":"WIPRO","sector_index":"NIFTYIT"},
+    {"symbol":"ITC","sector_index":"NIFTYFMCG"},
+    {"symbol":"HINDUNILVR","sector_index":"NIFTYFMCG"},
+    {"symbol":"SUNPHARMA","sector_index":"NIFTYPHARMA"},
+    {"symbol":"DRREDDY","sector_index":"NIFTYPHARMA"},
+    {"symbol":"MARUTI","sector_index":"NIFTYAUTO"},
+    {"symbol":"M&M","sector_index":"NIFTYAUTO"},
+    {"symbol":"TATAMOTORS","sector_index":"NIFTYAUTO"},
+    {"symbol":"TATASTEEL","sector_index":"NIFTYMETAL"},
+    {"symbol":"HINDALCO","sector_index":"NIFTYMETAL"},
+    {"symbol":"NTPC","sector_index":"NIFTYENERGY"},
+    {"symbol":"ONGC","sector_index":"NIFTYENERGY"},
+    {"symbol":"LT","sector_index":"NIFTY50"},
+    {"symbol":"BAJFINANCE","sector_index":"NIFTYFINANCIAL"},
+    {"symbol":"BHARTIARTL","sector_index":"NIFTY50"},
+    {"symbol":"TITAN","sector_index":"NIFTY50"}
   ]
 }
