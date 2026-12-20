@@ -88,6 +88,13 @@ def evaluate_market_regime(candles: list[dict], now: str | datetime) -> dict:
     except (KeyError, TypeError, ValueError, OverflowError):
         return {"regime": "UNAVAILABLE", "reason": "benchmark data is malformed."}
 
+def passes_after_cost_reward_risk(expected_net_target_profit: float, worst_case_stop_net_loss: float) -> bool:
+    """Require positive after-cost target reward at least equal to after-cost stop risk."""
+    return (isfinite(expected_net_target_profit) and isfinite(worst_case_stop_net_loss)
+            and expected_net_target_profit > 0 and worst_case_stop_net_loss > 0
+            and expected_net_target_profit >= worst_case_stop_net_loss)
+
+
 def evaluate_intraday(candles: list[dict], now: str | datetime,
                       realised_pnl: float = 0.0, trades_taken: int = 0,
                       market_context: dict | None = None,
@@ -285,7 +292,7 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
                        "gross_target_profit": round(gross_target_profit, 2),
                        "expected_net_target_profit": round(expected_net_target_profit, 2)})
         return result
-    if enforce_cost_gate and expected_net_target_profit < worst_case_stop_net_loss:
+    if enforce_cost_gate and not passes_after_cost_reward_risk(expected_net_target_profit, worst_case_stop_net_loss):
         result = wait("After-cost target reward is below the after-cost stop risk; minimum 1:1 net reward-to-risk not met.")
         result.update({"planned_risk": round(planned_risk, 2),
                        "estimated_round_trip_costs": estimated_costs["total"],
