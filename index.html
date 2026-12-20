@@ -625,6 +625,20 @@ async function loadCandleResearch() {
   const report=await fetchDataSnapshot("intraday-research.json");
   const researchGenerated=new Date(report.generated_at),researchAge=Date.now()-researchGenerated.getTime(),researchStale=!Number.isFinite(researchGenerated.getTime())||researchAge>72*60*60*1000||researchAge< -60*1000;
   status.textContent=(researchStale?"STALE RESEARCH · ":"Generated: ")+(Number.isFinite(researchGenerated.getTime())?researchGenerated.toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}):"unknown")+" · Historical 5-minute data · "+(report.results||[]).length+" symbols";
+  let executionReport=null;
+  try { executionReport=await fetchDataSnapshot("opening-range-backtest.json"); } catch (_) {}
+  if(executionReport){
+   const executionTitle=document.createElement("strong");executionTitle.textContent="Opening-range failure · execution-aware backtest";root.appendChild(executionTitle);
+   const executionMeta=document.createElement("p");executionMeta.className="muted";
+   executionMeta.textContent="Generated "+new Date(executionReport.generated_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" · "+executionReport.sessions+" sessions · "+executionReport.symbols_fetched+"/"+executionReport.symbols_configured+" symbols · next-bar entries · 2R · Groww charges + 2 bps/side";
+   root.appendChild(executionMeta);
+   (executionReport.results||[]).forEach(result=>{
+    const line=document.createElement("p");line.className="muted";
+    line.textContent=result.strategy.replaceAll("_"," ")+" · Raw events "+result.raw_events+" · Cost eligible "+result.cost_eligible_events+" · Cost blocked "+result.cost_blocked_events+" · Selected "+result.selected_trades+" · Train net ₹"+result.train.net_pnl_inr+" ("+result.train.trades+" trades) · Holdout net ₹"+result.test.net_pnl_inr+" ("+result.test.trades+" trades) · Holdout PF "+(result.test.profit_factor??"—");
+    root.appendChild(line);
+   });
+   const executionWarning=document.createElement("p");executionWarning.className="muted";executionWarning.textContent=executionReport.warning||"Execution backtest only; not a live signal.";root.appendChild(executionWarning);
+  }
   const cross=report.cross_symbol_summary;
   if(cross){
    const heading=document.createElement("strong");heading.textContent="Cross-symbol research synthesis · "+(cross.significant_cohorts??0)+" / "+(cross.hypotheses_tested??0)+" FDR-screened cohorts at q<"+(cross.fdr_q_threshold??0.05);root.appendChild(heading);
