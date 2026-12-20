@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T15:06:00.997569+05:30",
+  "generated_at": "2026-12-20T15:08:23.489678+05:30",
   "mode": "FIRST_TOUCH_OPENING_RANGE_FAILURE_EXECUTION_BACKTEST",
   "provider": "Yahoo Finance 5-minute history (unofficial; not exchange-licensed)",
   "symbols_configured": 25,
@@ -33,7 +33,10 @@
         "position_size_zero": 538
       },
       "reward_multiple": 2.0,
+      "minimum_cost_covering_r_median": 12.88,
+      "minimum_cost_covering_r_p90": 18.5,
       "selected_trades": 0,
+      "portfolio_rejected_events": 0,
       "train": {
         "trades": 0,
         "status": "NO_TRADES",
@@ -150,7 +153,10 @@
         "position_size_zero": 538
       },
       "reward_multiple": 3.0,
+      "minimum_cost_covering_r_median": 12.88,
+      "minimum_cost_covering_r_p90": 18.5,
       "selected_trades": 0,
+      "portfolio_rejected_events": 0,
       "train": {
         "trades": 0,
         "status": "NO_TRADES",
@@ -267,7 +273,10 @@
         "position_size_zero": 538
       },
       "reward_multiple": 4.0,
+      "minimum_cost_covering_r_median": 12.88,
+      "minimum_cost_covering_r_p90": 18.5,
       "selected_trades": 0,
+      "portfolio_rejected_events": 0,
       "train": {
         "trades": 0,
         "status": "NO_TRADES",
@@ -383,7 +392,10 @@
         "position_size_zero": 50
       },
       "reward_multiple": 2.0,
+      "minimum_cost_covering_r_median": 14.5,
+      "minimum_cost_covering_r_p90": 18.25,
       "selected_trades": 0,
+      "portfolio_rejected_events": 0,
       "train": {
         "trades": 0,
         "status": "NO_TRADES",
@@ -499,7 +511,10 @@
         "position_size_zero": 50
       },
       "reward_multiple": 3.0,
+      "minimum_cost_covering_r_median": 14.5,
+      "minimum_cost_covering_r_p90": 18.25,
       "selected_trades": 0,
+      "portfolio_rejected_events": 0,
       "train": {
         "trades": 0,
         "status": "NO_TRADES",
@@ -615,7 +630,10 @@
         "position_size_zero": 50
       },
       "reward_multiple": 4.0,
+      "minimum_cost_covering_r_median": 14.5,
+      "minimum_cost_covering_r_p90": 18.25,
       "selected_trades": 0,
+      "portfolio_rejected_events": 0,
       "train": {
         "trades": 0,
         "status": "NO_TRADES",
