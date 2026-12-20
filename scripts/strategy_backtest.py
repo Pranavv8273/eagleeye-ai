@@ -54,6 +54,74 @@ def parse_sessions(candles: list[dict]) -> dict:
     return dict(sessions)
 
 
+def data_coverage_audit(sessions_by_symbol: dict) -> dict:
+    """Audit expected 5-minute NSE session slots without silently filling gaps."""
+    expected_minutes = list(range(9 * 60 + 15, 15 * 60 + 30, 5))
+    expected_count = len(expected_minutes)
+    symbols = {}
+    total_expected = total_observed = total_missing = total_interior_gaps = 0
+    total_sessions = 0
+    for symbol, sessions in sorted(sessions_by_symbol.items()):
+        session_rows = []
+        symbol_expected = symbol_observed = symbol_missing = symbol_interior = 0
+        for day, bars in sorted(sessions.items()):
+            stamps = [row["timestamp"] for row in bars if row.get("timestamp") is not None]
+            unique = sorted(set(stamps))
+            minute_slots = {stamp.hour * 60 + stamp.minute for stamp in unique}
+            observed = sum(1 for minute in expected_minutes if minute in minute_slots)
+            missing = max(0, expected_count - observed)
+            interior = 0
+            if minute_slots:
+                first, last = min(minute_slots), max(minute_slots)
+                interior = sum(1 for minute in expected_minutes
+                               if first < minute < last and minute not in minute_slots)
+            coverage = round(observed / expected_count * 100, 2)
+            session_rows.append({
+                "date": day.isoformat(),
+                "observed_bars": observed,
+                "expected_bars": expected_count,
+                "missing_slots": missing,
+                "interior_missing_slots": interior,
+                "duplicate_timestamps": len(stamps) - len(set(stamps)),
+                "coverage_pct": coverage,
+                "quality": "COMPLETE" if observed == expected_count and len(stamps) == len(set(stamps))
+                           else "PARTIAL" if observed else "NO_DATA",
+            })
+            symbol_expected += expected_count
+            symbol_observed += observed
+            symbol_missing += missing
+            symbol_interior += interior
+        session_count = len(session_rows)
+        symbols[symbol] = {
+            "sessions": session_count,
+            "expected_bars": symbol_expected,
+            "observed_bars": symbol_observed,
+            "missing_slots": symbol_missing,
+            "interior_missing_slots": symbol_interior,
+            "coverage_pct": round(symbol_observed / symbol_expected * 100, 2) if symbol_expected else None,
+            "complete_sessions": sum(1 for row in session_rows if row["quality"] == "COMPLETE"),
+            "partial_sessions": sum(1 for row in session_rows if row["quality"] == "PARTIAL"),
+            "sessions_detail": session_rows,
+        }
+        total_sessions += session_count
+        total_expected += symbol_expected
+        total_observed += symbol_observed
+        total_missing += symbol_missing
+        total_interior_gaps += symbol_interior
+    return {
+        "expected_bars_per_session": expected_count,
+        "symbols_audited": len(symbols),
+        "symbol_sessions_audited": total_sessions,
+        "expected_bars": total_expected,
+        "observed_bars": total_observed,
+        "missing_slots": total_missing,
+        "interior_missing_slots": total_interior_gaps,
+        "coverage_pct": round(total_observed / total_expected * 100, 2) if total_expected else None,
+        "symbols": symbols,
+        "warning": "Coverage is measured against 75 regular-session five-minute slots (09:15–15:25 IST). Partial first/last sessions and provider omissions reduce coverage; this audit does not impute missing candles.",
+    }
+
+
 def size_position(entry: float, stop: float) -> int:
     """Size either direction by absolute stop distance and cash-notional cap."""
     if not isfinite(entry) or not isfinite(stop) or entry <= 0 or stop <= 0 or entry == stop:
@@ -426,6 +494,7 @@ def main() -> None:
         "provider": "Yahoo Finance unofficial; not exchange-licensed",
         "symbols": symbols,
         "sessions": len(dates),
+        "data_coverage_audit": data_coverage_audit(all_sessions),
         "train_through": train_through,
         "test_from": cutoff,
         "candidate_events": len(candidates),
