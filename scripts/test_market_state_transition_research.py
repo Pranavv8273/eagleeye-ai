@@ -30,7 +30,7 @@ class MarketStateTransitionTests(unittest.TestCase):
         events = [x for x in obs if x["is_transition"]]
         self.assertTrue(events)
         event = events[0]
-        self.assertIn(" -> ", event["transition"])
+        self.assertTrue(event["transition_components"])\n        self.assertIn("trend_flip", event["transition_components"])
         event_index = next(i for i, row in enumerate(rows) if row["timestamp"] == event["timestamp"])
         self.assertEqual(event["timestamp"], rows[event_index]["timestamp"])
         self.assertIn("forward_1bar_return_pct", event)
