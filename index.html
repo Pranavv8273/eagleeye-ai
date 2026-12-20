@@ -393,6 +393,7 @@ async function loadAutomatedAudit() {
   const date=paperJournalDateKey();
   const raw=await fetchTextSnapshot("paper-journal/"+date+".jsonl");
   const records=raw.split(/\r?\n/).filter(line=>line.trim()).map(line=>JSON.parse(line));
+  if(!records.length){status.textContent="No automated scans have been recorded for "+date+" yet.";return;}
   const latest=records[records.length-1];
   status.textContent=records.length+" scan snapshots recorded for "+date+" · Latest "+new Date(latest.scan_id).toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"})+" IST · "+latest.instrument_count+" instruments · "+latest.candidate_count+" candidates · "+latest.wait_count+" WAIT.";
   records.slice(-5).reverse().forEach(record=>{
