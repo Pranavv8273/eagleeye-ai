@@ -156,7 +156,11 @@ class StrategyBacktestTests(unittest.TestCase):
         self.assertEqual(result["trades"],3)
         self.assertEqual(result["win_rate_pct"],33.33)
         self.assertEqual(result["gross_pnl_inr"],25)
+        self.assertEqual(result["gross_wins"],2)
+        self.assertEqual(result["gross_losses"],1)
+        self.assertEqual(result["gross_win_rate_pct"],66.67)
         self.assertEqual(result["estimated_charges_inr"],30)
+        self.assertEqual(result["total_cost_drag_inr"],30)
         self.assertEqual(result["net_pnl_inr"],-5)
         self.assertEqual(result["max_drawdown_inr"],15)
 
