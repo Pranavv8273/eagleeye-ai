@@ -131,7 +131,7 @@ class PaperOutcomeTests(unittest.TestCase):
         events = build_outcome_events([record], candles, set())
         self.assertEqual(len(events), 2)
         self.assertTrue(all(row["decision"] == "COST_BLOCKED" for row in events))
-        self.assertTrue(all(row["outcome_basis"].startswith("signal candle close") for row in events))
+        self.assertTrue(all(row["outcome_basis"].startswith("next 5-minute bar open") for row in events))
 
     def test_repeated_scans_of_same_candle_do_not_duplicate_signal_outcomes(self):
         first = {"scan_id": "2026-12-21T04:00:00+00:00",
