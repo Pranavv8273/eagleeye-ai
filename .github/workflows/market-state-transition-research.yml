@@ -1,0 +1,43 @@
+name: EagleEye Market-State Transition Research
+
+on:
+  schedule:
+    - cron: "55 12 * * 1-5"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/market_state_transition_research.py"
+      - "scripts/test_market_state_transition_research.py"
+      - "scripts/historical_intraday_data.py"
+      - "scripts/publish_data_branch.sh"
+      - ".github/workflows/market-state-transition-research.yml"
+      - "config/intraday_watchlist.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eagleeye-data-publisher
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate publisher
+        run: bash -n scripts/publish_data_branch.sh
+      - name: Run full test suite
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
+      - name: Build market-state transition research
+        run: |
+          cd scripts
+          python market_state_transition_research.py
+      - name: Publish research snapshot
+        run: bash scripts/publish_data_branch.sh market-state-transition-research.json
