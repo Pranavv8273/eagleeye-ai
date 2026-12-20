@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T15:08:23.489678+05:30",
+  "generated_at": "2026-12-20T15:09:40.074016+05:30",
   "mode": "FIRST_TOUCH_OPENING_RANGE_FAILURE_EXECUTION_BACKTEST",
   "provider": "Yahoo Finance 5-minute history (unofficial; not exchange-licensed)",
   "symbols_configured": 25,
@@ -15,7 +15,7 @@
     "sizing": "Maximum \u20b91000.0 notional and \u20b910.0 planned risk per trade.",
     "portfolio": "One open position at a time, maximum 2 trades per session, stop new entries when realised daily net P&L reaches \u20b920.0.",
     "costs": "Indicative Groww equity intraday charges plus 2.0 bps per-side slippage; spread and market impact not separately modelled.",
-    "cost_gate": "Block unless 2R target reward after estimated round-trip charges and slippage is positive and at least the estimated net stop loss.",
+    "cost_gate": "For each reward-multiple variant, block unless that variant's target reward after estimated round-trip charges and slippage is positive and at least the estimated net stop loss.",
     "validation": "Fixed 70/30 chronological split plus non-overlapping 5-session holdout folds after 30 initial sessions; no parameter optimisation. Reward-multiple variants are sensitivity analysis, not a tuning search. Small holdout samples are not proof of edge."
   },
   "results": [
