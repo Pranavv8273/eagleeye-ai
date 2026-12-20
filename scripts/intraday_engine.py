@@ -268,42 +268,52 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
     gross_target_profit = quantity * ((target - entry) if direction == "LONG" else (entry - target))
     estimated_slippage = estimate_slippage(entry, target, quantity, 2.0)
     expected_net_target_profit = gross_target_profit - estimated_costs["total"] - estimated_slippage
+
+    def blocked_setup(reason: str, block_status: str) -> dict:
+        result = wait(reason)
+        result.update({
+            "setup_detected": True,
+            "setup_block_status": block_status,
+            "raw_setup": {
+                "direction": direction,
+                "entry_reference": round(entry, 2),
+                "stop_loss": round(stop, 2),
+                "target_2R": round(target, 2),
+                "quantity": quantity,
+                "planned_risk": round(planned_risk, 2),
+                "gross_target_profit": round(gross_target_profit, 2),
+                "estimated_round_trip_costs": estimated_costs["total"],
+                "estimated_slippage_2bps": round(estimated_slippage, 2),
+                "expected_net_target_profit": round(expected_net_target_profit, 2),
+                "worst_case_stop_net_loss": round(worst_case_stop_net_loss, 2),
+                "remaining_daily_loss_budget": round(remaining_daily_loss, 2),
+                "block_status": block_status,
+                "metrics": {
+                    "close": round(last["close"], 2), "vwap": round(vwap, 2),
+                    "ema9": round(ema9, 2), "ema20": round(ema20, 2),
+                    "relative_volume": round(relative_volume, 2), "atr14": round(atr, 2),
+                    "stock_session_return_pct": round(stock_session_return, 3),
+                    "nifty_session_return_pct": round(nifty_return, 3),
+                    "relative_strength_vs_nifty_pct": round(relative_strength, 3),
+                },
+            },
+        })
+        return result
     if enforce_cost_gate and worst_case_stop_net_loss > remaining_daily_loss:
-        result = wait("Worst-case stop loss including estimated charges and slippage exceeds the remaining daily loss budget.")
-        result.update({"planned_risk": round(planned_risk, 2),
-                       "estimated_round_trip_costs": estimated_costs["total"],
-                       "estimated_slippage_2bps": round(estimated_slippage, 2),
-                       "estimated_stop_round_trip_costs": stop_costs["total"],
-                       "estimated_stop_slippage_2bps": round(stop_slippage, 2),
-                       "gross_target_profit": round(gross_target_profit, 2),
-                       "expected_net_target_profit": round(expected_net_target_profit, 2),
-                       "worst_case_stop_net_loss": round(worst_case_stop_net_loss, 2),
-                       "remaining_daily_loss_budget": round(remaining_daily_loss, 2)})
-        return result
+        return blocked_setup(
+            "Worst-case stop loss including estimated charges and slippage exceeds the remaining daily loss budget.",
+            "DAILY_RISK_BLOCKED",
+        )
     if enforce_cost_gate and expected_net_target_profit <= 0:
-        result = wait("Estimated Groww round-trip charges exceed the 2R target reward; no cost-positive setup.")
-        result.update({"planned_risk": round(planned_risk, 2),
-                       "estimated_round_trip_costs": estimated_costs["total"],
-                       "estimated_slippage_2bps": round(estimated_slippage, 2),
-                       "estimated_stop_round_trip_costs": stop_costs["total"],
-                       "estimated_stop_slippage_2bps": round(stop_slippage, 2),
-                       "worst_case_stop_net_loss": round(worst_case_stop_net_loss, 2),
-                       "remaining_daily_loss_budget": round(remaining_daily_loss, 2),
-                       "gross_target_profit": round(gross_target_profit, 2),
-                       "expected_net_target_profit": round(expected_net_target_profit, 2)})
-        return result
+        return blocked_setup(
+            "Estimated Groww round-trip charges exceed the 2R target reward; no cost-positive setup.",
+            "COST_BLOCKED",
+        )
     if enforce_cost_gate and not passes_after_cost_reward_risk(expected_net_target_profit, worst_case_stop_net_loss):
-        result = wait("After-cost target reward is below the after-cost stop risk; minimum 1:1 net reward-to-risk not met.")
-        result.update({"planned_risk": round(planned_risk, 2),
-                       "estimated_round_trip_costs": estimated_costs["total"],
-                       "estimated_slippage_2bps": round(estimated_slippage, 2),
-                       "estimated_stop_round_trip_costs": stop_costs["total"],
-                       "estimated_stop_slippage_2bps": round(stop_slippage, 2),
-                       "worst_case_stop_net_loss": round(worst_case_stop_net_loss, 2),
-                       "remaining_daily_loss_budget": round(remaining_daily_loss, 2),
-                       "gross_target_profit": round(gross_target_profit, 2),
-                       "expected_net_target_profit": round(expected_net_target_profit, 2)})
-        return result
+        return blocked_setup(
+            "After-cost target reward is below the after-cost stop risk; minimum 1:1 net reward-to-risk not met.",
+            "COST_BLOCKED",
+        )
     return {
         "decision": candidate_name, "direction": direction,
         "reason": f"All {direction.lower()} rule-based filters and estimated cost gate passed; paper trade only.",
