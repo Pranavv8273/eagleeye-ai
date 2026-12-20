@@ -206,7 +206,7 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
     if atr <= 0:
         return wait("Volatility estimate is invalid.")
 
-    # Long-only cash candidate. No probability is inferred from these rules.
+    # Directional cash-market candidate. No probability is inferred from these rules.
     trend_ok = (ema9 > ema20 and last["close"] > vwap) if direction == "LONG" else (ema9 < ema20 and last["close"] < vwap)
     # Require a recent crossing, not merely a price that remains above the opening range
     # long after the initial move. This reduces late, chase-prone entries.
@@ -253,12 +253,12 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
         return wait("NO TRADE: one share exceeds the ₹10 planned risk or ₹1,000 cash limit.")
     target = entry + 2 * risk_per_share if direction == "LONG" else entry - 2 * risk_per_share
     planned_risk = quantity * risk_per_share
-    stop_costs = estimate_groww_intraday_charges(entry, stop, quantity)
+    stop_costs = estimate_groww_intraday_charges(entry, stop, quantity, direction=direction)
     stop_slippage = estimate_slippage(entry, stop, quantity, 2.0)
     worst_case_stop_net_loss = planned_risk + stop_costs["total"] + stop_slippage
     remaining_daily_loss = DAILY_LOSS_LIMIT + float(realised_pnl)
-    estimated_costs = estimate_groww_intraday_charges(entry, target, quantity)
-    gross_target_profit = quantity * (target - entry)
+    estimated_costs = estimate_groww_intraday_charges(entry, target, quantity, direction=direction)
+    gross_target_profit = quantity * ((target - entry) if direction == "LONG" else (entry - target))
     estimated_slippage = estimate_slippage(entry, target, quantity, 2.0)
     expected_net_target_profit = gross_target_profit - estimated_costs["total"] - estimated_slippage
     if enforce_cost_gate and worst_case_stop_net_loss > remaining_daily_loss:
@@ -275,6 +275,18 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
         return result
     if enforce_cost_gate and expected_net_target_profit <= 0:
         result = wait("Estimated Groww round-trip charges exceed the 2R target reward; no cost-positive setup.")
+        result.update({"planned_risk": round(planned_risk, 2),
+                       "estimated_round_trip_costs": estimated_costs["total"],
+                       "estimated_slippage_2bps": round(estimated_slippage, 2),
+                       "estimated_stop_round_trip_costs": stop_costs["total"],
+                       "estimated_stop_slippage_2bps": round(stop_slippage, 2),
+                       "worst_case_stop_net_loss": round(worst_case_stop_net_loss, 2),
+                       "remaining_daily_loss_budget": round(remaining_daily_loss, 2),
+                       "gross_target_profit": round(gross_target_profit, 2),
+                       "expected_net_target_profit": round(expected_net_target_profit, 2)})
+        return result
+    if enforce_cost_gate and expected_net_target_profit < worst_case_stop_net_loss:
+        result = wait("After-cost target reward is below the after-cost stop risk; minimum 1:1 net reward-to-risk not met.")
         result.update({"planned_risk": round(planned_risk, 2),
                        "estimated_round_trip_costs": estimated_costs["total"],
                        "estimated_slippage_2bps": round(estimated_slippage, 2),
