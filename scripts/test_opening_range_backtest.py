@@ -1,0 +1,103 @@
+import unittest
+from datetime import datetime, timedelta
+
+from opening_range_backtest import build_trade_candidate, select_portfolio, trade_metrics
+
+
+class OpeningRangeBacktestTests(unittest.TestCase):
+    def test_failed_upside_enters_short_on_next_bar_open(self):
+        start = datetime.fromisoformat("2026-12-01T10:00:00+05:30")
+        bars = [
+            {"timestamp": start, "open": 100.0, "high": 101.0, "low": 99.5, "close": 100.5},
+            {"timestamp": start + timedelta(minutes=5), "open": 100.4, "high": 100.5,
+             "low": 99.0, "close": 99.2},
+            {"timestamp": start + timedelta(minutes=10), "open": 99.2, "high": 99.4,
+             "low": 98.8, "close": 99.0},
+        ]
+        event = {
+            "timestamp": start.isoformat(),
+            "opening_range_event_type": "failed_upside_breakout",
+            "relative_volume_band": "volume_high",
+            "relative_volume_ratio": 1.8,
+        }
+        result = build_trade_candidate("TEST", bars, event, "all_first_failed_breakouts")
+        self.assertEqual(result["side"], "SHORT")
+        self.assertEqual(result["entry"], 100.4)
+        self.assertEqual(result["stop"], 101.0)
+        self.assertEqual(result["target"], 99.2)
+        self.assertEqual(result["quantity"], 9)
+        self.assertIn(result["status"], {"COST_ELIGIBLE", "COST_BLOCKED"})
+
+    def test_failed_downside_enters_long_on_next_bar_open(self):
+        start = datetime.fromisoformat("2026-12-01T10:00:00+05:30")
+        bars = [
+            {"timestamp": start, "open": 100.0, "high": 100.5, "low": 99.0, "close": 99.5},
+            {"timestamp": start + timedelta(minutes=5), "open": 99.6, "high": 101.0,
+             "low": 99.5, "close": 100.8},
+        ]
+        event = {"timestamp": start.isoformat(),
+                 "opening_range_event_type": "failed_downside_breakout"}
+        result = build_trade_candidate("TEST", bars, event, "all_first_failed_breakouts")
+        self.assertEqual(result["side"], "LONG")
+        self.assertEqual(result["entry"], 99.6)
+        self.assertEqual(result["stop"], 99.0)
+        self.assertEqual(result["target"], 100.8)
+
+    def test_gap_through_stop_invalidates_next_bar_entry(self):
+        start = datetime.fromisoformat("2026-12-01T10:00:00+05:30")
+        bars = [
+            {"timestamp": start, "open": 100.0, "high": 101.0, "low": 99.5, "close": 100.5},
+            {"timestamp": start + timedelta(minutes=5), "open": 101.2, "high": 101.5,
+             "low": 100.8, "close": 101.0},
+        ]
+        event = {"timestamp": start.isoformat(),
+                 "opening_range_event_type": "failed_upside_breakout"}
+        result = build_trade_candidate("TEST", bars, event, "all_first_failed_breakouts")
+        self.assertEqual(result["status"], "invalid_gap_entry")
+
+    def test_entry_requires_consecutive_five_minute_bar(self):
+        start = datetime.fromisoformat("2026-12-01T10:00:00+05:30")
+        bars = [
+            {"timestamp": start, "open": 100.0, "high": 101.0, "low": 99.5, "close": 100.5},
+            {"timestamp": start + timedelta(minutes=10), "open": 100.4, "high": 100.5,
+             "low": 99.0, "close": 99.2},
+        ]
+        event = {"timestamp": start.isoformat(),
+                 "opening_range_event_type": "failed_upside_breakout"}
+        result = build_trade_candidate("TEST", bars, event, "all_first_failed_breakouts")
+        self.assertEqual(result["status"], "entry_gap")
+
+    def test_portfolio_rejects_overlapping_and_excess_daily_trades(self):
+        base = {
+            "date": "2026-12-01",
+            "net_pnl": 2.0,
+            "net_stop_loss_after_costs": 8.0,
+        }
+        trades = [
+            {**base, "symbol": "A", "entry_timestamp": "2026-12-01T10:05:00+05:30",
+             "exit_timestamp": "2026-12-01T10:20:00+05:30"},
+            {**base, "symbol": "B", "entry_timestamp": "2026-12-01T10:10:00+05:30",
+             "exit_timestamp": "2026-12-01T10:25:00+05:30"},
+            {**base, "symbol": "C", "entry_timestamp": "2026-12-01T10:25:00+05:30",
+             "exit_timestamp": "2026-12-01T10:40:00+05:30"},
+        ]
+        selected = select_portfolio(trades)
+        self.assertEqual([row["symbol"] for row in selected], ["A", "C"])
+
+    def test_metrics_are_net_of_charges_and_slippage(self):
+        trades = [
+            {"net_pnl": 2.0, "gross_pnl": 5.0, "charges": 2.0, "slippage": 1.0,
+             "exit_timestamp": "2026-12-01T10:20:00+05:30"},
+            {"net_pnl": -1.0, "gross_pnl": 2.0, "charges": 2.0, "slippage": 1.0,
+             "exit_timestamp": "2026-12-01T10:40:00+05:30"},
+        ]
+        result = trade_metrics(trades)
+        self.assertEqual(result["net_pnl_inr"], 1.0)
+        self.assertEqual(result["charges_inr"], 4.0)
+        self.assertEqual(result["slippage_inr"], 2.0)
+        self.assertEqual(result["win_rate_pct"], 50.0)
+        self.assertEqual(result["profit_factor"], 2.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
