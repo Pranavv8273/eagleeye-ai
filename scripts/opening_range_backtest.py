@@ -113,11 +113,11 @@ def select_portfolio(candidates: list[dict]) -> list[dict]:
         day = trade["date"]
         if daily_count[day] >= MAX_TRADES_PER_DAY:
             continue
-        if daily_net[day] <= DAILY_LOSS_LIMIT:
+        if daily_net[day] <= -DAILY_LOSS_LIMIT:
             continue
         if day in last_exit and trade["entry_timestamp"] <= last_exit[day]:
             continue
-        if daily_net[day] - trade["net_stop_loss_after_costs"] < DAILY_LOSS_LIMIT:
+        if daily_net[day] - trade["net_stop_loss_after_costs"] < -DAILY_LOSS_LIMIT:
             continue
         selected.append(trade)
         daily_count[day] += 1
