@@ -386,4 +386,51 @@ class CandleResearchTests(unittest.TestCase):
         self.assertEqual(row["test_paired_excess_mean_pct"],-3.0)
         self.assertIn("no future bars used to label",row["definition"])
 
+
+    def test_false_breakout_direction_is_oriented_to_reversal_side(self):
+        from candle_research import summarize_false_breakouts
+        observations=[]
+        for day in range(1,9):
+            date=f"2026-12-{day:02d}"
+            for kind,raw in (("failed_upside_breakout",-0.20),("failed_downside_breakout",0.20)):
+                event={"date":date,"timestamp":f"{date}T10:00:00+05:30","time_bucket":"01",
+                       "pattern":"__baseline__","false_breakout_type":kind}
+                control={"date":date,"timestamp":f"{date}T10:05:00+05:30","time_bucket":"01",
+                         "pattern":"__baseline__","false_breakout_type":None}
+                for horizon in (1,2,3,6):
+                    event[f"forward_{horizon}bar_return_pct"]=raw*horizon
+                    control[f"forward_{horizon}bar_return_pct"]=0.0
+                observations.extend([event,control])
+        rows=summarize_false_breakouts(observations,"2026-12-06")
+        row=next(x for x in rows if x["horizon_bars"]==3 and x["false_breakout_type"]=="failed_upside_breakout")
+        self.assertEqual(row["directional_trade_side"],"SHORT")
+        self.assertAlmostEqual(row["directional_test_mean_pct"],0.60)
+        self.assertAlmostEqual(row["directional_test_paired_excess_mean_pct"],0.60)
+        down=next(x for x in rows if x["horizon_bars"]==3 and x["false_breakout_type"]=="failed_downside_breakout")
+        self.assertEqual(down["directional_trade_side"],"LONG")
+        self.assertAlmostEqual(down["directional_test_mean_pct"],0.60)
+
+    def test_false_breakout_volume_context_is_directional_and_stratified(self):
+        from candle_research import summarize_false_breakout_volume_context
+        observations=[]
+        for day in range(1,9):
+            date=f"2026-12-{day:02d}"
+            for kind,band,ret in (("failed_upside_breakout","volume_high",-0.2),
+                                  ("failed_downside_breakout","volume_low",0.1)):
+                event={"date":date,"timestamp":f"{date}T10:00:00+05:30","time_bucket":"01",
+                       "pattern":"__baseline__","false_breakout_type":kind,
+                       "relative_volume_band":band}
+                control={"date":date,"timestamp":f"{date}T10:05:00+05:30","time_bucket":"01",
+                         "pattern":"__baseline__","false_breakout_type":None,
+                         "relative_volume_band":band}
+                for horizon in (1,2,3,6):
+                    event[f"forward_{horizon}bar_return_pct"]=ret*horizon
+                    control[f"forward_{horizon}bar_return_pct"]=0.0
+                observations.extend([event,control])
+        rows=summarize_false_breakout_volume_context(observations,"2026-12-06")
+        self.assertEqual(len(rows),8)
+        upside=next(x for x in rows if x["horizon_bars"]==3 and x["false_breakout_volume_group"]=="failed_upside_breakout|volume_high")
+        self.assertAlmostEqual(upside["test_mean_pct"],0.6)
+        self.assertAlmostEqual(upside["test_paired_excess_mean_pct"],0.6)
+
 if __name__=="__main__": unittest.main()
