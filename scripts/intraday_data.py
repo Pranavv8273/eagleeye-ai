@@ -11,7 +11,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 BASE = "https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=1d&interval=5m"
-INDEX_TICKERS = {"NIFTY50": "^NSEI", "NIFTYBANK": "^NSEBANK", "NIFTYIT": "^CNXIT", "NIFTYENERGY": "^CNXENERGY"}
+INDEX_TICKERS = {"NIFTY50": "^NSEI", "SENSEX": "^BSESN", "NIFTYBANK": "^NSEBANK", "NIFTYIT": "^CNXIT", "NIFTYENERGY": "^CNXENERGY", "NIFTYAUTO": "^CNXAUTO", "NIFTYPHARMA": "^CNXPHARMA", "NIFTYMETAL": "^CNXMETAL", "NIFTYFMCG": "^CNXFMCG", "NIFTYREALTY": "^CNXREALTY", "NIFTYFINANCIAL": "^CNXFINANCE"}
 UA = "Mozilla/5.0 (compatible; EagleEyeAI/1.0; personal research)"
 
 
