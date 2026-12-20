@@ -51,6 +51,7 @@ def build_scan_record(state: dict) -> dict:
             "metrics": item.get("metrics"),
             "long_evaluation": item.get("long_evaluation"),
             "short_evaluation": item.get("short_evaluation"),
+            "raw_setups": item.get("raw_setups", []),
         })
     return {
         "scan_id": generated.isoformat(),
@@ -68,6 +69,9 @@ def build_scan_record(state: dict) -> dict:
         "fetch_errors": state.get("fetch_errors", {}),
         "instrument_count": len(instruments),
         "candidate_count": sum(x["decision"] in {"LONG_CANDIDATE", "SHORT_CANDIDATE"} for x in instruments),
+        "raw_setup_count": sum(len(x.get("raw_setups", [])) for x in instruments),
+        "cost_blocked_setup_count": sum(1 for x in instruments for setup in x.get("raw_setups", [])
+                                        if setup.get("block_status") == "COST_BLOCKED"),
         "wait_count": sum(x["decision"] == "WAIT" for x in instruments),
         "instruments": instruments,
     }
