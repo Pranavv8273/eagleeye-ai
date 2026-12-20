@@ -77,6 +77,14 @@ class PaperOutcomeTests(unittest.TestCase):
         self.assertEqual(result["reference_entry"], 101.0)
         self.assertAlmostEqual(result["directional_return_pct"], 0.49505, places=4)
 
+    def test_excursions_are_normalized_to_next_bar_open_reference(self):
+        item = candidate("LONG")
+        result = calculate_horizon_outcome(item, bars(
+            (5, 101, 102, 100.5, 101.5),
+        ), 1)
+        self.assertAlmostEqual(result["max_favourable_excursion_pct"], 100 / 101, places=4)
+        self.assertAlmostEqual(result["max_adverse_excursion_pct"], 0.5 / 101 * 100, places=4)
+
     def test_missing_forward_interval_is_not_treated_as_consecutive_bars(self):
         item = candidate("LONG")
         result = calculate_horizon_outcome(item, bars(
