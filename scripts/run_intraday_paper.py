@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 from intraday_data import fetch_intraday_candles
 from intraday_engine import evaluate_intraday, evaluate_market_regime
-from market_intelligence import analyze_candle_intelligence, summarize_market_regimes
+from market_intelligence import analyze_candle_intelligence, analyze_orderflow_proxy, summarize_market_regimes
 
 ROOT = Path(__file__).resolve().parents[1]
 WATCHLIST = ROOT / "config" / "intraday_watchlist.json"
@@ -165,7 +165,8 @@ def main() -> None:
         if candles:
             item.update({"candles_received": len(candles), "latest_candle_at": candles[-1]["timestamp"],
                          "retrieved_at": candles[-1]["retrieved_at"], "provider": candles[-1]["provider"],
-                         "candle_intelligence": analyze_candle_intelligence(candles)})
+                         "candle_intelligence": analyze_candle_intelligence(candles),
+                         "orderflow_proxy": analyze_orderflow_proxy(candles)})
             first_open, last_close = float(candles[0]["open"]), float(candles[-1]["close"])
             if first_open > 0:
                 item["session_return_pct"] = round((last_close / first_open - 1) * 100, 3)
