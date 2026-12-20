@@ -630,12 +630,12 @@ async function loadCandleResearch() {
   if(executionReport){
    const executionTitle=document.createElement("strong");executionTitle.textContent="Opening-range failure · execution-aware backtest";root.appendChild(executionTitle);
    const executionMeta=document.createElement("p");executionMeta.className="muted";
-   executionMeta.textContent="Generated "+new Date(executionReport.generated_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" · "+executionReport.sessions+" sessions · "+executionReport.symbols_fetched+"/"+executionReport.symbols_configured+" symbols · next-bar entries · 2R · Groww charges + 2 bps/side";
+   executionMeta.textContent="Generated "+new Date(executionReport.generated_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" · "+executionReport.sessions+" sessions · "+executionReport.symbols_fetched+"/"+executionReport.symbols_configured+" symbols · next-bar entries · 2R/3R/4R · Groww charges + 2/5/10 bps/side stress tests";
    root.appendChild(executionMeta);
    (executionReport.results||[]).forEach(result=>{
     const line=document.createElement("p");line.className="muted";
     const reasons=result.blocked_reasons||{};
-    line.textContent=result.strategy.replaceAll("_"," ")+" · Raw events "+result.raw_events+" · Cost eligible "+result.cost_eligible_events+" · Cost blocked "+result.cost_blocked_events+" · Cost-covering R median / p90 "+(result.minimum_cost_covering_r_median??"—")+"/"+(result.minimum_cost_covering_r_p90??"—")+" · Size zero "+(reasons.position_size_zero??0)+" · Invalid gap entry "+(reasons.invalid_gap_entry??0)+" · Selected "+result.selected_trades+" · Portfolio blocked "+(result.portfolio_rejected_events??"not reported")+" · Train net ₹"+result.train.net_pnl_inr+" ("+result.train.trades+" trades) · Holdout net ₹"+result.test.net_pnl_inr+" ("+result.test.trades+" trades) · Holdout PF "+(result.test.profit_factor??"—");
+    line.textContent=result.strategy.replaceAll("_"," ")+" · Slippage "+(result.slippage_bps_per_side??"—")+" bps/side · Raw events "+result.raw_events+" · Cost eligible "+result.cost_eligible_events+" · Cost blocked "+result.cost_blocked_events+" · Cost-covering R median / p90 "+(result.minimum_cost_covering_r_median??"—")+"/"+(result.minimum_cost_covering_r_p90??"—")+" · Size zero "+(reasons.position_size_zero??0)+" · Invalid gap entry "+(reasons.invalid_gap_entry??0)+" · Selected "+result.selected_trades+" · Portfolio blocked "+(result.portfolio_rejected_events??"not reported")+" · Train net ₹"+result.train.net_pnl_inr+" ("+result.train.trades+" trades) · Holdout net ₹"+result.test.net_pnl_inr+" ("+result.test.trades+" trades) · Holdout PF "+(result.test.profit_factor??"—");
     root.appendChild(line);
     const gate=result.real_money_readiness||{};
     const gateLine=document.createElement("p");gateLine.className="muted";
