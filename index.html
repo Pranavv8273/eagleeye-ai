@@ -186,6 +186,14 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
     <div id="paperMonitorResults"></div>
   </section>
 
+  <section class="card" id="automatedAuditCard">
+    <h2>Automated paper-scan audit trail</h2>
+    <p class="muted">Append-only scan history from scheduled runs. Records WAIT reasons, candidate context, source timestamps and data-quality status. This is not a broker execution ledger.</p>
+    <div class="action-row"><button id="refreshAutomatedAudit" type="button">Refresh scan audit</button></div>
+    <p id="automatedAuditStatus" class="muted" role="status">Loading automated scan history…</p>
+    <div id="automatedAuditResults"></div>
+  </section>
+
   <section class="card" id="paperJournalCard">
     <h2>Manual Groww trade journal</h2>
     <p class="muted">Local to this browser only; not connected to Groww and cannot verify fills. After you execute a paper-monitor candidate manually, mark it taken here. Keep one open trade at a time; record the net P&L shown by Groww after closing.</p>
@@ -211,7 +219,7 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
   <section class="card" id="strategyBacktestCard">
     <h2>Historical rule-engine backtest</h2>
     <div class="status">● WALK-FORWARD HOLDOUT · PAPER RESEARCH ONLY</div>
-    <p class="muted">Tests the existing long-only setup on historical 5-minute candles. Entries use the next bar open; ambiguous stop/target bars assume the stop first. Results are gross before brokerage, taxes, spread, slippage and market impact. This is not a live signal.</p>
+    <p class="muted">Tests the existing two-sided LONG/SHORT rule set on historical 5-minute candles. Entries use the next bar open; ambiguous stop/target bars assume the stop first. Net results deduct indicative Groww charges and 1/2/5 bps per-side slippage scenarios. Short availability, actual spread and market impact remain unmodelled. This is not a live signal.</p>
     <div class="action-row"><button id="refreshStrategyBacktest" type="button">Refresh strategy backtest</button></div>
     <p id="strategyBacktestStatus" class="muted" role="status">Loading historical strategy test…</p>
     <div id="strategyBacktestResults"></div>
@@ -359,6 +367,65 @@ function cancelLatestPaperTrade() {
  if(writePaperJournal(entries)){renderPaperJournal();loadPaperMonitor();}
 }
 
+async function fetchTextSnapshot(filename) {
+ const path=filename.split("/").map(encodeURIComponent).join("/");
+ const rawUrl="https://raw.githubusercontent.com/Pranavv8273/eagleeye-ai/intraday-data/"+path+"?ts="+Date.now();
+ try {
+  const response=await fetch(rawUrl,{cache:"no-store"});
+  if(response.ok)return await response.text();
+ } catch(error) {
+  // Fall through to the GitHub Contents API.
+ }
+ const apiUrl="https://api.github.com/repos/Pranavv8273/eagleeye-ai/contents/"+path+"?ref=intraday-data&ts="+Date.now();
+ const response=await fetch(apiUrl,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
+ if(!response.ok)throw new Error("Audit snapshot unavailable: "+filename);
+ const file=await response.json();
+ const binary=atob(String(file.content||"").replace(/\s/g,""));
+ const bytes=Uint8Array.from(binary,character=>character.charCodeAt(0));
+ return new TextDecoder("utf-8").decode(bytes);
+}
+async function loadAutomatedAudit() {
+ const status=document.getElementById("automatedAuditStatus");
+ const root=document.getElementById("automatedAuditResults");
+ if(!status||!root)return;
+ status.textContent="Loading append-only scan history…";root.replaceChildren();
+ try {
+  const date=paperJournalDateKey();
+  const raw=await fetchTextSnapshot("paper-journal/"+date+".jsonl");
+  const records=raw.split(/\r?\n/).filter(line=>line.trim()).map(line=>JSON.parse(line));
+  const latest=records[records.length-1];
+  status.textContent=records.length+" scan snapshots recorded for "+date+" · Latest "+new Date(latest.scan_id).toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"})+" IST · "+latest.instrument_count+" instruments · "+latest.candidate_count+" candidates · "+latest.wait_count+" WAIT.";
+  records.slice(-5).reverse().forEach(record=>{
+   const card=document.createElement("div");card.className="news-item";
+   const title=document.createElement("strong");
+   title.textContent=new Date(record.scan_id).toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"})+" IST · "+record.candidate_count+" candidates · "+record.wait_count+" WAIT · NIFTY "+(record.market_regime?.regime||"UNAVAILABLE");
+   const detail=document.createElement("p");detail.className="muted";
+   detail.textContent="Data fetched: "+(record.universe_fetched??0)+"/"+(record.universe_configured??0)+" · Provider: unofficial Yahoo Finance · Fetch errors: "+Object.keys(record.fetch_errors||{}).length+".";
+   card.append(title,detail);
+   const waits=record.instruments.filter(item=>item.decision==="WAIT");
+   const reasonCounts=new Map();
+   waits.forEach(item=>{const reason=item.reason||"No reason recorded";reasonCounts.set(reason,(reasonCounts.get(reason)||0)+1);});
+   const reasons=[...reasonCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3);
+   if(reasons.length){
+    const reasonLine=document.createElement("p");reasonLine.className="muted";
+    reasonLine.textContent="Top WAIT reasons: "+reasons.map(([reason,count])=>count+"× "+reason).join(" · ");
+    card.appendChild(reasonLine);
+   }
+   const candidates=record.instruments.filter(item=>["LONG_CANDIDATE","SHORT_CANDIDATE"].includes(item.decision));
+   if(candidates.length){
+    const candidateLine=document.createElement("p");candidateLine.className="muted";
+    candidateLine.textContent="Candidates: "+candidates.map(item=>item.symbol+" "+item.decision+" · "+(item.latest_candle_at||"timestamp unavailable")).join(" | ");
+    card.appendChild(candidateLine);
+   }
+   root.appendChild(card);
+  });
+  const note=document.createElement("p");note.className="muted";
+  note.textContent="Audit history preserves every scan decision, including WAIT. A recorded candidate is not a verified fill, a probability or a recommendation.";
+  root.appendChild(note);
+ } catch(error) {
+  status.textContent=error.message||"Automated scan audit unavailable.";
+ }
+}
 async function loadPaperMonitor() {
   const status = document.getElementById("paperMonitorStatus");
   const root = document.getElementById("paperMonitorResults");
@@ -546,7 +613,9 @@ document.getElementById("closePaperTrade")?.addEventListener("click", closeLates
 document.getElementById("cancelPaperTrade")?.addEventListener("click", cancelLatestPaperTrade);
 renderPaperJournal();
 document.getElementById("refreshPaperMonitor")?.addEventListener("click", loadPaperMonitor);
+document.getElementById("refreshAutomatedAudit")?.addEventListener("click", loadAutomatedAudit);
 loadPaperMonitor();
+loadAutomatedAudit();
 
 async function loadStrategyBacktest() {
  const status=document.getElementById("strategyBacktestStatus"),root=document.getElementById("strategyBacktestResults");
@@ -572,8 +641,17 @@ async function loadStrategyBacktest() {
    root.appendChild(note);
   }
   if((report.cost_blocked_candidate_events??0)>0){
-   const note=document.createElement("p");note.className="muted";note.textContent="COST GATE: "+report.cost_blocked_candidate_events+" raw candidate(s) were blocked because estimated round-trip charges plus a 2 bps per-side slippage haircut exceeded the 2R target reward.";
+   const note=document.createElement("p");note.className="muted";note.textContent="AFTER-COST GATE: "+report.cost_blocked_candidate_events+" raw candidate(s) were blocked because estimated net target reward was non-positive or below estimated net stop risk after charges and 2 bps per-side slippage.";
    root.appendChild(note);
+  }
+  if(report.directional_summary){
+   const heading=document.createElement("strong");heading.textContent="Direction-separated results · no pooled edge assumption";root.appendChild(heading);
+   for(const side of ["long","short"]){
+    const data=report.directional_summary[side]||{};
+    const line=document.createElement("p");line.className="muted";
+    line.textContent=side.toUpperCase()+" · "+(data.candidate_events??0)+" candidates · "+(data.cost_eligible_candidate_events??0)+" cost-eligible · "+(data.selected_trades??0)+" selected · Holdout net "+formatMoney(data.test?.net_pnl_inr)+" across "+(data.test?.trades??0)+" trades.";
+    root.appendChild(line);
+   }
   }
   if(report.slippage_sensitivity){
    const heading=document.createElement("strong");heading.textContent="Execution-cost sensitivity · 1 / 2 / 5 bps per side";root.appendChild(heading);
