@@ -58,19 +58,19 @@ def evaluate_market_regime(candles: list[dict], now: str | datetime) -> dict:
             close = float(row["close"])
             open_price = float(row["open"])
             if not isfinite(close) or not isfinite(open_price) or close <= 0 or open_price <= 0:
-                return {"regime": "UNAVAILABLE", "reason": "NIFTY benchmark contains non-finite or non-positive OHLC values."}
+                return {"regime": "UNAVAILABLE", "reason": "benchmark contains non-finite or non-positive OHLC values."}
             if stamp.date() == current.date() and time(9, 15) <= stamp.time() <= time(15, 30):
                 parsed.append((stamp, close, float(row["open"])))
         parsed.sort(key=lambda item: item[0])
         if len(parsed) < 30:
-            return {"regime": "UNAVAILABLE", "reason": "Insufficient current-session NIFTY candles."}
+            return {"regime": "UNAVAILABLE", "reason": "Insufficient current-session benchmark candles."}
         if any(parsed[i][0] == parsed[i-1][0] for i in range(1, len(parsed))):
-            return {"regime": "UNAVAILABLE", "reason": "NIFTY benchmark contains duplicate five-minute timestamps."}
+            return {"regime": "UNAVAILABLE", "reason": "benchmark contains duplicate five-minute timestamps."}
         if any(parsed[i][0] - parsed[i-1][0] != timedelta(minutes=5) for i in range(1, len(parsed))):
-            return {"regime": "UNAVAILABLE", "reason": "NIFTY benchmark has missing five-minute intervals."}
+            return {"regime": "UNAVAILABLE", "reason": "benchmark has missing five-minute intervals."}
         stamp, last_close, _ = parsed[-1]
         if current - stamp > MAX_CANDLE_AGE or stamp > current:
-            return {"regime": "UNAVAILABLE", "reason": "NIFTY benchmark candles are stale or future-dated."}
+            return {"regime": "UNAVAILABLE", "reason": "benchmark candles are stale or future-dated."}
         closes = [value for _, value, _ in parsed]
         session_open = parsed[0][2]
         session_return = ((last_close / session_open) - 1) * 100 if session_open else 0.0
@@ -86,7 +86,7 @@ def evaluate_market_regime(candles: list[dict], now: str | datetime) -> dict:
                             "ema9": round(fast, 2), "ema20": round(slow, 2),
                             "session_return_pct": round(session_return, 3)}}
     except (KeyError, TypeError, ValueError, OverflowError):
-        return {"regime": "UNAVAILABLE", "reason": "NIFTY benchmark data is malformed."}
+        return {"regime": "UNAVAILABLE", "reason": "benchmark data is malformed."}
 
 def evaluate_intraday(candles: list[dict], now: str | datetime,
                       realised_pnl: float = 0.0, trades_taken: int = 0,
@@ -154,12 +154,12 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
     try:
         benchmark_time = datetime.fromisoformat(str(market_context["timestamp"]).replace("Z", "+00:00"))
         if benchmark_time.tzinfo is None or benchmark_time.astimezone(IST).date() != session_date:
-            return wait("NIFTY benchmark timestamp is invalid or from another session.")
+            return wait("benchmark timestamp is invalid or from another session.")
         benchmark_time = benchmark_time.astimezone(IST)
         if current - benchmark_time > MAX_CANDLE_AGE or benchmark_time > current:
-            return wait("NIFTY benchmark is stale; long setup blocked.")
+            return wait("benchmark is stale; long setup blocked.")
     except (KeyError, TypeError, ValueError):
-        return wait("NIFTY benchmark timestamp is missing or invalid.")
+        return wait("benchmark timestamp is missing or invalid.")
     sector_context = market_context.get("sector") if isinstance(market_context, dict) else None
     if not isinstance(sector_context, dict) or sector_context.get("regime") != "BULLISH":
         sector_regime = sector_context.get("regime", "UNAVAILABLE") if isinstance(sector_context, dict) else "UNAVAILABLE"
