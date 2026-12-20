@@ -216,11 +216,11 @@ def main() -> None:
         "ranked_long_candidates": [x["symbol"] for x in candidates if x.get("decision") == "LONG_CANDIDATE"],
         "ranked_short_candidates": [x["symbol"] for x in candidates if x.get("decision") == "SHORT_CANDIDATE"],
         "source_warning": "Yahoo Finance chart API is unofficial, may be delayed or rate-limited, and is not an exchange-licensed live feed.",
-        "automation_warning": "GitHub scheduled jobs can be delayed. This is not continuous surveillance or a real-time trading signal. Groww executions and realised P&L are not connected.",
+        "automation_warning": "GitHub scheduled jobs run periodically and can be delayed; this is paper-only analysis, not continuous exchange surveillance. Every candidate requires manual verification and execution in Groww.",
         "capital_model_inr": 1000, "planned_daily_loss_limit_inr": 20,
         "max_planned_risk_per_trade_inr": 10, "max_trades_per_day": 2,
         "risk_controls_enforced": False,
-        "risk_control_limitation": "No Groww order or realised-P&L connection; limits are model defaults, not broker-enforced controls.",
+        "risk_control_limitation": "Risk limits are model-side planning rules only; they are not enforced by the broker. Record actual fills and realised P&L in the paper journal.",
         "market_regime": nifty_context, "results": results,
         "fetch_errors": errors
     }
