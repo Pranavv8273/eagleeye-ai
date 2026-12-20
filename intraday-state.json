@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T07:15:01.020663+00:00",
-  "market_session": "IST 09:15\u201315:30, weekdays",
+  "generated_at": "2026-12-20T07:15:18.835833+00:00",
+  "market_session": "IST 09:15–15:30, weekdays",
   "mode": "PAPER_ONLY",
   "universe_name": "Official NSE NIFTY 50 constituents + curated liquid NSE extensions",
   "universe_note": "NIFTY 50 constituent CSV is refreshed on each scan when NSE access succeeds; curated extensions are merged. This is not the complete NSE cash-market universe.",
@@ -142,7 +142,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.689464+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.564708+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -186,7 +186,7 @@
       "latest_price": 2385.8,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "ADANIPORTS",
@@ -196,7 +196,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.688246+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.563096+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -241,7 +241,7 @@
       "latest_price": 1825.4,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "APOLLOHOSP",
@@ -251,7 +251,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.694969+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.569898+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -295,7 +295,7 @@
       "latest_price": 9628.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "ASIANPAINT",
@@ -305,7 +305,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.692334+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.571570+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -349,7 +349,7 @@
       "latest_price": 2536.7,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "AXISBANK",
@@ -359,7 +359,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.691033+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.567853+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -403,7 +403,7 @@
       "latest_price": 1405.4,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "BAJAJ-AUTO",
@@ -413,7 +413,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.686861+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.568688+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -457,7 +457,7 @@
       "latest_price": 10351.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "BAJAJFINSV",
@@ -467,7 +467,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.753023+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.675528+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -511,7 +511,7 @@
       "latest_price": 1860.1,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "BAJFINANCE",
@@ -521,7 +521,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.747713+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.680195+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -566,7 +566,7 @@
       "latest_price": 1088.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "BEL",
@@ -576,7 +576,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.749626+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.683370+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -630,7 +630,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.751307+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.681355+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -675,7 +675,7 @@
       "latest_price": 2002.4,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "BSE",
@@ -685,7 +685,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.756014+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.682650+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -729,7 +729,7 @@
       "latest_price": 4317.1,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "CIPLA",
@@ -739,7 +739,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.757734+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.679072+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -783,7 +783,7 @@
       "latest_price": 1589.5,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "COALINDIA",
@@ -793,7 +793,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.808519+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.849317+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -847,7 +847,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.810795+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.793215+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -891,7 +891,7 @@
       "latest_price": 1385.7,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "EICHERMOT",
@@ -901,7 +901,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.813190+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.797506+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -945,7 +945,7 @@
       "latest_price": 8411.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "ETERNAL",
@@ -955,7 +955,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.818997+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.796600+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1009,7 +1009,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.812347+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.794477+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1053,7 +1053,7 @@
       "latest_price": 3136.8,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "HCLTECH",
@@ -1063,7 +1063,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.818137+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.792082+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1107,7 +1107,7 @@
       "latest_price": 1446.1,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "HDFCBANK",
@@ -1117,7 +1117,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.868152+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.908089+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1171,7 +1171,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.869404+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.906211+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1225,7 +1225,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.873390+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.904827+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1279,7 +1279,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.875133+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.909245+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1323,7 +1323,7 @@
       "latest_price": 2177.6,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "ICICIBANK",
@@ -1333,7 +1333,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.879863+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.915814+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1377,7 +1377,7 @@
       "latest_price": 1636.3,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "INDIGO",
@@ -1387,7 +1387,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.875934+00:00",
+      "retrieved_at": "2026-12-20T07:15:19.960249+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1431,7 +1431,7 @@
       "latest_price": 5582.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "INFY",
@@ -1441,7 +1441,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.929703+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.014303+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1485,7 +1485,7 @@
       "latest_price": 1098.9,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "ITC",
@@ -1495,7 +1495,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.928293+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.016201+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1549,7 +1549,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.934611+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.020911+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1603,7 +1603,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.932366+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.021923+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1647,7 +1647,7 @@
       "latest_price": 1325.4,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "KOTAKBANK",
@@ -1657,7 +1657,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.933322+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.030547+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1711,7 +1711,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.939012+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.070021+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1755,7 +1755,7 @@
       "latest_price": 4324.8,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "M&M",
@@ -1765,7 +1765,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.986683+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.126038+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1809,7 +1809,7 @@
       "latest_price": 3462.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "MARUTI",
@@ -1819,7 +1819,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.985508+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.127915+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1863,7 +1863,7 @@
       "latest_price": 13576.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "MAXHEALTH",
@@ -1873,7 +1873,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.991038+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.134334+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1917,7 +1917,7 @@
       "latest_price": 1142.9,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "NESTLEIND",
@@ -1927,7 +1927,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:01.989850+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.132950+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -1971,7 +1971,7 @@
       "latest_price": 1318.1,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "NTPC",
@@ -1981,7 +1981,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:02.112684+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.352634+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -2035,7 +2035,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:02.111432+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.354169+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -2089,7 +2089,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:02.110464+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.355094+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -2143,7 +2143,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:02.115382+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.378272+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -2187,7 +2187,7 @@
       "latest_price": 1246.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "SBILIFE",
@@ -2197,7 +2197,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:02.124289+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.402389+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -2241,7 +2241,7 @@
       "latest_price": 1809.7,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "SBIN",
@@ -2251,7 +2251,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:02.169434+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.452182+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -2295,7 +2295,7 @@
       "latest_price": 1112.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "SHRIRAMFIN",
@@ -2305,7 +2305,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:02.168109+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.463474+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -2359,7 +2359,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:02.172727+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.468189+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -2403,7 +2403,7 @@
       "latest_price": 2170.8,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "TATACONSUM",
@@ -2413,7 +2413,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:02.177705+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.485889+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -2457,7 +2457,7 @@
       "latest_price": 1166.2,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "TATASTEEL",
@@ -2467,7 +2467,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:02.186844+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.512891+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -2521,7 +2521,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:02.228904+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.561082+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -2565,7 +2565,7 @@
       "latest_price": 2540.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "TECHM",
@@ -2575,7 +2575,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:02.225377+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.571568+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -2629,7 +2629,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:02.233188+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.572362+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -2675,7 +2675,7 @@
       "latest_price": 4662.6,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "TMPV",
@@ -2685,7 +2685,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:02.238473+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.580821+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -2739,7 +2739,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:02.237040+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.594578+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -2783,7 +2783,7 @@
       "latest_price": 3195.9,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "ULTRACEMCO",
@@ -2793,7 +2793,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:02.245695+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.621348+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -2837,7 +2837,7 @@
       "latest_price": 12119.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
       "symbol": "WIPRO",
@@ -2847,7 +2847,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T07:15:02.284048+00:00",
+      "retrieved_at": "2026-12-20T07:15:20.669943+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -2894,5 +2894,15 @@
       "capital_note": null
     }
   ],
-  "fetch_errors": {}
+  "fetch_errors": {},
+  "journal": {
+    "status": "APPENDED",
+    "scan_id": "2026-12-20T07:15:18.835833+00:00",
+    "market_date_ist": "2026-12-20",
+    "instrument_count": 51,
+    "candidate_count": 0,
+    "wait_count": 51,
+    "journal_file": "/home/runner/work/eagleeye-ai/eagleeye-ai/paper-journal/2026-12-20.jsonl",
+    "warning": "Append-only scan audit; paper decisions only. No broker fills or realised P&L are inferred."
+  }
 }
