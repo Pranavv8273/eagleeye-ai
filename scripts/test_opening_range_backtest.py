@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timedelta
 
-from opening_range_backtest import build_trade_candidate, select_portfolio, trade_metrics, walk_forward_folds
+from opening_range_backtest import build_trade_candidate, select_portfolio, trade_metrics, walk_forward_folds, minimum_reward_multiple_for_cost_gate
 
 
 class OpeningRangeBacktestTests(unittest.TestCase):
@@ -134,6 +134,13 @@ class OpeningRangeBacktestTests(unittest.TestCase):
         self.assertAlmostEqual(two_r["target"], 99.2)
         self.assertAlmostEqual(four_r["target"], 98.0)
         self.assertEqual(four_r["reward_multiple"], 4.0)
+
+
+    def test_minimum_reward_multiple_accounts_for_round_trip_costs(self):
+        required = minimum_reward_multiple_for_cost_gate(100.0, 99.0, 10, "LONG")
+        self.assertIsNotNone(required)
+        self.assertGreater(required, 3.0)
+        self.assertLessEqual(required, 4.0)
 
 if __name__ == "__main__":
     unittest.main()
