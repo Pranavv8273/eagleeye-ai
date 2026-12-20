@@ -127,7 +127,9 @@ class CandleResearchTests(unittest.TestCase):
             rows.append({"timestamp":stamp.isoformat(),"open":100,"high":101,"low":99,"close":100.01,"volume":100})
         del rows[10]
         obs=build_observations(rows,"TEST")
-        self.assertFalse([x for x in obs if x["pattern"]=="__baseline__"])
+        baseline=[x for x in obs if x["pattern"]=="__baseline__"]
+        self.assertEqual(len(baseline),1)
+        self.assertEqual(baseline[0]["timestamp"],(start+timedelta(minutes=15)).isoformat())
 
 
     def test_candle_structure_uses_body_and_close_location(self):
@@ -158,7 +160,9 @@ class CandleResearchTests(unittest.TestCase):
             rows.append({"timestamp":stamp.isoformat(),"open":100,"high":101,"low":99,"close":100.01,"volume":100})
         rows[10]["close"]=float("nan")
         obs=build_observations(rows,"TEST")
-        self.assertFalse([x for x in obs if x["pattern"]=="__baseline__"])
+        baseline=[x for x in obs if x["pattern"]=="__baseline__"]
+        self.assertEqual(len(baseline),1)
+        self.assertEqual(baseline[0]["timestamp"],(start+timedelta(minutes=15)).isoformat())
 
     def test_historical_research_rejects_timezone_naive_timestamps(self):
         from datetime import datetime, timedelta
