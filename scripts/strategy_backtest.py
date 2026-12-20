@@ -333,6 +333,23 @@ def sequential_holdout_folds(candidates: list[dict], dates: list, warmup_session
     return folds
 
 
+
+def directional_summary(candidates: list[dict], selected: list[dict], cutoff: str) -> dict:
+    """Report long and short performance separately; never infer edge from pooled results."""
+    output = {}
+    for direction in ("LONG", "SHORT"):
+        side_candidates = [row for row in candidates if row.get("direction") == direction]
+        side_selected = [row for row in selected if row.get("direction") == direction]
+        output[direction.lower()] = {
+            "candidate_events": len(side_candidates),
+            "cost_eligible_candidate_events": sum(1 for row in side_candidates if row.get("cost_gate_pass", False)),
+            "selected_trades": len(side_selected),
+            "train": metrics([row for row in side_selected if row["date"] < cutoff]),
+            "test": metrics([row for row in side_selected if row["date"] >= cutoff]),
+        }
+    return output
+
+
 def main() -> None:
     config = json.loads(WATCHLIST.read_text())
     entries = config.get("symbols", [])
@@ -397,6 +414,7 @@ def main() -> None:
         "train": metrics(train),
         "test": metrics(test),
         "slippage_sensitivity": slippage_sensitivity(candidates, cutoff),
+        "directional_summary": directional_summary(candidates, selected, cutoff),
         "sequential_holdout_folds": sequential_holdout_folds(candidates, dates),
         "walk_forward_method": "Fixed rule set; no parameter fitting. First 30 sessions provide initial history context, followed by non-overlapping 10-session holdout windows.",
         "raw_trades": raw_selected[-100:],
