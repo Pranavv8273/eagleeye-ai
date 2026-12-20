@@ -1,6 +1,6 @@
 """Tests for contextual candle and index intelligence."""
 import unittest
-from market_intelligence import analyze_candle_intelligence, summarize_market_regimes
+from market_intelligence import analyze_candle_intelligence, analyze_orderflow_proxy, summarize_market_regimes
 from run_intraday_paper import market_breadth, resolve_universe
 from unittest.mock import patch
 from datetime import datetime
@@ -77,6 +77,21 @@ class MarketIntelligenceTests(unittest.TestCase):
             rows, source = resolve_universe(config)
         self.assertEqual([row["symbol"] for row in rows], ["RELIANCE"])
         self.assertEqual(source["status"], "FALLBACK_CURATED_UNIVERSE")
+
+    def test_orderflow_proxy_detects_close_location_weighted_buy_pressure(self):
+        rows = []
+        for i in range(5):
+            rows.append({"timestamp": f"2026-12-19T10:{i*5:02d}:00+05:30",
+                         "open": 100, "high": 101, "low": 99,
+                         "close": 100.8, "volume": 100})
+        result = analyze_orderflow_proxy(rows)
+        self.assertEqual(result["status"], "ohlcv_pressure_proxy")
+        self.assertEqual(result["bias"], "BUYING_PRESSURE_PROXY")
+        self.assertGreater(result["signed_pressure_pct"], 0)
+        self.assertIn("not true bid/ask", result["warning"])
+
+    def test_orderflow_proxy_rejects_insufficient_data(self):
+        self.assertEqual(analyze_orderflow_proxy([])["status"], "insufficient_ohlcv")
 
     def test_index_consensus_and_missing_data(self):
         result = summarize_market_regimes({"NIFTY50": {"regime": "BULLISH"},
