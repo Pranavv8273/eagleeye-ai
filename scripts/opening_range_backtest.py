@@ -154,8 +154,27 @@ def trade_metrics(trades: list[dict]) -> dict:
     }
 
 
+def walk_forward_folds(trades: list[dict], ordered_sessions: list[str],
+                        initial_sessions: int = 30, test_window: int = 5) -> list[dict]:
+    """Report fixed-rule, non-overlapping forward test windows after initial history."""
+    folds = []
+    for start in range(initial_sessions, len(ordered_sessions), test_window):
+        test_days = ordered_sessions[start:start + test_window]
+        if not test_days:
+            continue
+        day_set = set(test_days)
+        fold_trades = [row for row in trades if row["date"] in day_set]
+        folds.append({
+            "test_from": test_days[0],
+            "test_through": test_days[-1],
+            "sessions": len(test_days),
+            **trade_metrics(fold_trades),
+        })
+    return folds
+
+
 def evaluate_strategy(strategy: str, raw_candidates: list[dict],
-                      cutoff: str) -> dict:
+                      cutoff: str, ordered_sessions: list[str] | None = None) -> dict:
     candidates = [row for row in raw_candidates if row.get("strategy") == strategy]
     eligible = [row for row in candidates if row["status"] == "COST_ELIGIBLE"]
     selected = select_portfolio(eligible)
@@ -173,6 +192,7 @@ def evaluate_strategy(strategy: str, raw_candidates: list[dict],
         "selected_trades": len(selected),
         "train": trade_metrics(train),
         "test": trade_metrics(test),
+        "walk_forward_folds": walk_forward_folds(selected, ordered_sessions or []),
         "trades": selected[-100:],
     }
 
@@ -211,7 +231,7 @@ def main() -> None:
     cutoff = ordered_days[split] if split else None
     strategies = []
     for strategy in ("all_first_failed_breakouts", "high_relative_volume_failed_breakouts"):
-        strategies.append(evaluate_strategy(strategy, all_candidates, cutoff or "9999-12-31"))
+        strategies.append(evaluate_strategy(strategy, all_candidates, cutoff or "9999-12-31", ordered_days))
     OUTPUT.write_text(json.dumps({
         "generated_at": datetime.now(IST).isoformat(),
         "mode": "FIRST_TOUCH_OPENING_RANGE_FAILURE_EXECUTION_BACKTEST",
