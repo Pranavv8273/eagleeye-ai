@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T03:16:38.158363+00:00",
+  "generated_at": "2026-12-20T03:16:51.684880+00:00",
   "market_session": "IST 09:15\u201315:30, weekdays",
   "mode": "PAPER_ONLY",
   "universe_name": "EagleEye curated liquid NSE pilot universe",
@@ -135,7 +135,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.509960+00:00",
+      "retrieved_at": "2026-12-20T03:16:52.002469+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -169,7 +169,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.311809+00:00",
+      "retrieved_at": "2026-12-20T03:16:51.819491+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -203,7 +203,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.321723+00:00",
+      "retrieved_at": "2026-12-20T03:16:51.831075+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -237,7 +237,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.519605+00:00",
+      "retrieved_at": "2026-12-20T03:16:52.011716+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -271,7 +271,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.261008+00:00",
+      "retrieved_at": "2026-12-20T03:16:51.757068+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -305,7 +305,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.370874+00:00",
+      "retrieved_at": "2026-12-20T03:16:51.877796+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -339,7 +339,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.548418+00:00",
+      "retrieved_at": "2026-12-20T03:16:52.057971+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -373,7 +373,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.323339+00:00",
+      "retrieved_at": "2026-12-20T03:16:51.815089+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -407,7 +407,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.259589+00:00",
+      "retrieved_at": "2026-12-20T03:16:51.760074+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -441,7 +441,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.573645+00:00",
+      "retrieved_at": "2026-12-20T03:16:52.069703+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -475,7 +475,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.348601+00:00",
+      "retrieved_at": "2026-12-20T03:16:51.825437+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -509,7 +509,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.324131+00:00",
+      "retrieved_at": "2026-12-20T03:16:51.820502+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -543,7 +543,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.531284+00:00",
+      "retrieved_at": "2026-12-20T03:16:52.053224+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -577,7 +577,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.295322+00:00",
+      "retrieved_at": "2026-12-20T03:16:51.755054+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -611,7 +611,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.376372+00:00",
+      "retrieved_at": "2026-12-20T03:16:51.883922+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -645,7 +645,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.372356+00:00",
+      "retrieved_at": "2026-12-20T03:16:51.880198+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -679,7 +679,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.263450+00:00",
+      "retrieved_at": "2026-12-20T03:16:51.758494+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -713,7 +713,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.535204+00:00",
+      "retrieved_at": "2026-12-20T03:16:52.056897+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -747,7 +747,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.398162+00:00",
+      "retrieved_at": "2026-12-20T03:16:51.813938+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -781,7 +781,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.481002+00:00",
+      "retrieved_at": "2026-12-20T03:16:51.995129+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -815,7 +815,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.496712+00:00",
+      "retrieved_at": "2026-12-20T03:16:52.001660+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -849,7 +849,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.377056+00:00",
+      "retrieved_at": "2026-12-20T03:16:51.879037+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -883,7 +883,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.262544+00:00",
+      "retrieved_at": "2026-12-20T03:16:51.759400+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -918,7 +918,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.262035+00:00",
+      "retrieved_at": "2026-12-20T03:16:51.756274+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
@@ -953,7 +953,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:16:38.565982+00:00",
+      "retrieved_at": "2026-12-20T03:16:52.059428+00:00",
       "probability": null,
       "candle_intelligence": {
         "status": "descriptive_features",
