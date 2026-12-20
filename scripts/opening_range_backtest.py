@@ -35,11 +35,11 @@ def build_trade_candidate(symbol: str, bars: list[dict], event: dict,
     event_stamp = datetime.fromisoformat(event["timestamp"])
     event_index = stamps.get(event_stamp.isoformat())
     if event_index is None or event_index + 1 >= len(bars):
-        return {"status": "missing_next_bar", "strategy": strategy, "symbol": symbol}
+        return {"status": "missing_next_bar", "strategy": strategy, "reward_multiple": reward_multiple, "symbol": symbol}
     entry_index = event_index + 1
     event_bar, entry_bar = bars[event_index], bars[entry_index]
     if entry_bar["timestamp"] - event_bar["timestamp"] != BAR:
-        return {"status": "entry_gap", "strategy": strategy, "symbol": symbol}
+        return {"status": "entry_gap", "strategy": strategy, "reward_multiple": reward_multiple, "symbol": symbol}
     kind = event.get("opening_range_event_type") or event.get("false_breakout_type")
     if kind == "failed_upside_breakout":
         side = "SHORT"
@@ -48,13 +48,13 @@ def build_trade_candidate(symbol: str, bars: list[dict], event: dict,
         side = "LONG"
         stop = float(event_bar["low"])
     else:
-        return {"status": "unsupported_event", "strategy": strategy, "symbol": symbol}
+        return {"status": "unsupported_event", "strategy": strategy, "reward_multiple": reward_multiple, "symbol": symbol}
     entry = float(entry_bar["open"])
     if (side == "LONG" and entry <= stop) or (side == "SHORT" and entry >= stop):
-        return {"status": "invalid_gap_entry", "strategy": strategy, "symbol": symbol}
+        return {"status": "invalid_gap_entry", "strategy": strategy, "reward_multiple": reward_multiple, "symbol": symbol}
     quantity = size_position(entry, stop)
     if quantity <= 0:
-        return {"status": "position_size_zero", "strategy": strategy, "symbol": symbol}
+        return {"status": "position_size_zero", "strategy": strategy, "reward_multiple": reward_multiple, "symbol": symbol}
     risk_per_share = abs(entry - stop)
     if reward_multiple <= 0:
         raise ValueError("reward_multiple must be positive")
@@ -68,7 +68,7 @@ def build_trade_candidate(symbol: str, bars: list[dict], event: dict,
     cost_eligible = net_target_reward > 0 and net_target_reward >= net_stop_loss
     exit_result = simulate_exit(bars, entry_index, stop, target, side)
     if exit_result["exit_reason"] == "data_gap_censored":
-        return {"status": "data_gap_censored", "strategy": strategy, "symbol": symbol}
+        return {"status": "data_gap_censored", "strategy": strategy, "reward_multiple": reward_multiple, "symbol": symbol}
     exit_price = float(exit_result["exit_price"])
     direction_sign = 1.0 if side == "LONG" else -1.0
     gross_pnl = (exit_price - entry) * quantity * direction_sign
