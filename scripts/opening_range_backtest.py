@@ -1,0 +1,242 @@
+"""Execution-aware backtest of first-touch opening-range failure setups.
+
+Uses next 5-minute bar open, event-candle extreme as stop, fixed 2R target,
+₹1,000 notional cap, ₹10 planned risk, Groww indicative charges and 2 bps
+per-side slippage. Historical Yahoo data is unofficial. Research only.
+"""
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from datetime import datetime, timedelta
+from pathlib import Path
+from statistics import mean
+from zoneinfo import ZoneInfo
+
+from candle_research import build_observations
+from historical_intraday_data import fetch_historical_intraday_candles
+from intraday_engine import CAPITAL, DAILY_LOSS_LIMIT, MAX_TRADES_PER_DAY, RISK_PER_TRADE
+from strategy_backtest import parse_sessions, simulate_exit, size_position
+from trading_costs import estimate_groww_intraday_charges, estimate_slippage
+
+IST = ZoneInfo("Asia/Kolkata")
+ROOT = Path(__file__).resolve().parents[1]
+WATCHLIST = ROOT / "config" / "intraday_watchlist.json"
+OUTPUT = ROOT / "opening-range-backtest.json"
+BAR = timedelta(minutes=5)
+REWARD_R = 2.0
+SLIPPAGE_BPS_PER_SIDE = 2.0
+
+
+def build_trade_candidate(symbol: str, bars: list[dict], event: dict,
+                          strategy: str) -> dict:
+    """Create a next-bar-open trade; all signal fields are known at event close."""
+    stamps = {row["timestamp"].isoformat(): index for index, row in enumerate(bars)}
+    event_stamp = datetime.fromisoformat(event["timestamp"])
+    event_index = stamps.get(event_stamp.isoformat())
+    if event_index is None or event_index + 1 >= len(bars):
+        return {"status": "missing_next_bar"}
+    entry_index = event_index + 1
+    event_bar, entry_bar = bars[event_index], bars[entry_index]
+    if entry_bar["timestamp"] - event_bar["timestamp"] != BAR:
+        return {"status": "entry_gap"}
+    kind = event.get("opening_range_event_type") or event.get("false_breakout_type")
+    if kind == "failed_upside_breakout":
+        side = "SHORT"
+        stop = float(event_bar["high"])
+    elif kind == "failed_downside_breakout":
+        side = "LONG"
+        stop = float(event_bar["low"])
+    else:
+        return {"status": "unsupported_event"}
+    entry = float(entry_bar["open"])
+    if (side == "LONG" and entry <= stop) or (side == "SHORT" and entry >= stop):
+        return {"status": "invalid_gap_entry"}
+    quantity = size_position(entry, stop)
+    if quantity <= 0:
+        return {"status": "position_size_zero"}
+    risk_per_share = abs(entry - stop)
+    target = entry + (REWARD_R * risk_per_share if side == "LONG" else -REWARD_R * risk_per_share)
+    target_charges = estimate_groww_intraday_charges(entry, target, quantity, side)["total"]
+    stop_charges = estimate_groww_intraday_charges(entry, stop, quantity, side)["total"]
+    target_slippage = estimate_slippage(entry, target, quantity, SLIPPAGE_BPS_PER_SIDE)
+    stop_slippage = estimate_slippage(entry, stop, quantity, SLIPPAGE_BPS_PER_SIDE)
+    net_target_reward = abs(target - entry) * quantity - target_charges - target_slippage
+    net_stop_loss = abs(entry - stop) * quantity + stop_charges + stop_slippage
+    cost_eligible = net_target_reward > 0 and net_target_reward >= net_stop_loss
+    exit_result = simulate_exit(bars, entry_index, stop, target, side)
+    if exit_result["exit_reason"] == "data_gap_censored":
+        return {"status": "data_gap_censored"}
+    exit_price = float(exit_result["exit_price"])
+    direction_sign = 1.0 if side == "LONG" else -1.0
+    gross_pnl = (exit_price - entry) * quantity * direction_sign
+    charges = estimate_groww_intraday_charges(entry, exit_price, quantity, side)["total"]
+    slippage = estimate_slippage(entry, exit_price, quantity, SLIPPAGE_BPS_PER_SIDE)
+    exit_index = int(exit_result["exit_index"])
+    return {
+        "status": "COST_ELIGIBLE" if cost_eligible else "COST_BLOCKED",
+        "strategy": strategy,
+        "symbol": symbol,
+        "date": event_stamp.date().isoformat(),
+        "signal_timestamp": event_stamp.isoformat(),
+        "entry_timestamp": entry_bar["timestamp"].isoformat(),
+        "exit_timestamp": bars[exit_index]["timestamp"].isoformat(),
+        "side": side,
+        "event_type": kind,
+        "relative_volume_ratio": event.get("relative_volume_ratio"),
+        "relative_volume_band": event.get("relative_volume_band"),
+        "entry": round(entry, 4),
+        "stop": round(stop, 4),
+        "target": round(target, 4),
+        "exit": round(exit_price, 4),
+        "quantity": quantity,
+        "notional": round(entry * quantity, 2),
+        "planned_risk": round(risk_per_share * quantity, 2),
+        "net_target_reward_after_costs": round(net_target_reward, 2),
+        "net_stop_loss_after_costs": round(net_stop_loss, 2),
+        "gross_pnl": round(gross_pnl, 2),
+        "charges": round(charges, 2),
+        "slippage": round(slippage, 2),
+        "net_pnl": round(gross_pnl - charges - slippage, 2),
+        "exit_reason": exit_result["exit_reason"],
+        "cost_eligible": cost_eligible,
+    }
+
+
+def select_portfolio(candidates: list[dict]) -> list[dict]:
+    """Apply one-position-at-a-time, two-trades/day and daily-loss controls."""
+    selected = []
+    daily_net = defaultdict(float)
+    daily_count = defaultdict(int)
+    last_exit = {}
+    for trade in sorted(candidates, key=lambda row: (row["entry_timestamp"], row["symbol"])):
+        day = trade["date"]
+        if daily_count[day] >= MAX_TRADES_PER_DAY:
+            continue
+        if daily_net[day] <= DAILY_LOSS_LIMIT:
+            continue
+        if day in last_exit and trade["entry_timestamp"] <= last_exit[day]:
+            continue
+        if daily_net[day] - trade["net_stop_loss_after_costs"] < DAILY_LOSS_LIMIT:
+            continue
+        selected.append(trade)
+        daily_count[day] += 1
+        daily_net[day] += trade["net_pnl"]
+        last_exit[day] = trade["exit_timestamp"]
+    return selected
+
+
+def trade_metrics(trades: list[dict]) -> dict:
+    if not trades:
+        return {"trades": 0, "status": "NO_TRADES", "gross_pnl_inr": 0.0,
+                "charges_inr": 0.0, "slippage_inr": 0.0, "net_pnl_inr": 0.0,
+                "win_rate_pct": None, "profit_factor": None}
+    wins = [row for row in trades if row["net_pnl"] > 0]
+    gross_wins = sum(row["net_pnl"] for row in trades if row["net_pnl"] > 0)
+    gross_losses = abs(sum(row["net_pnl"] for row in trades if row["net_pnl"] < 0))
+    equity = peak = drawdown = 0.0
+    for row in sorted(trades, key=lambda item: item["exit_timestamp"]):
+        equity += row["net_pnl"]
+        peak = max(peak, equity)
+        drawdown = max(drawdown, peak - equity)
+    return {
+        "trades": len(trades),
+        "status": "INITIAL_SAMPLE" if len(trades) < 100 else "RESEARCH_SAMPLE",
+        "wins": len(wins),
+        "win_rate_pct": round(len(wins) / len(trades) * 100, 2),
+        "gross_pnl_inr": round(sum(row["gross_pnl"] for row in trades), 2),
+        "charges_inr": round(sum(row["charges"] for row in trades), 2),
+        "slippage_inr": round(sum(row["slippage"] for row in trades), 2),
+        "net_pnl_inr": round(sum(row["net_pnl"] for row in trades), 2),
+        "average_net_pnl_inr": round(mean(row["net_pnl"] for row in trades), 2),
+        "profit_factor": round(gross_wins / gross_losses, 3) if gross_losses else None,
+        "max_drawdown_inr": round(drawdown, 2),
+    }
+
+
+def evaluate_strategy(strategy: str, raw_candidates: list[dict],
+                      cutoff: str) -> dict:
+    candidates = [row for row in raw_candidates if row.get("strategy") == strategy]
+    eligible = [row for row in candidates if row["status"] == "COST_ELIGIBLE"]
+    selected = select_portfolio(eligible)
+    train = [row for row in selected if row["date"] < cutoff]
+    test = [row for row in selected if row["date"] >= cutoff]
+    return {
+        "strategy": strategy,
+        "raw_events": len(candidates),
+        "cost_eligible_events": len(eligible),
+        "cost_blocked_events": sum(row["status"] == "COST_BLOCKED" for row in candidates),
+        "position_size_or_entry_blocked": sum(row["status"] in {
+            "position_size_zero", "invalid_gap_entry", "entry_gap", "missing_next_bar"
+        } for row in candidates),
+        "data_gap_censored": sum(row["status"] == "data_gap_censored" for row in candidates),
+        "selected_trades": len(selected),
+        "train": trade_metrics(train),
+        "test": trade_metrics(test),
+        "trades": selected[-100:],
+    }
+
+
+def main() -> None:
+    config = json.loads(WATCHLIST.read_text())
+    symbols = [item["symbol"] if isinstance(item, dict) else item
+               for item in config.get("symbols", [])]
+    all_candidates = []
+    errors = []
+    sessions = set()
+    fetched = 0
+    for symbol in symbols:
+        try:
+            candles = fetch_historical_intraday_candles(symbol)
+            by_day = parse_sessions(candles)
+            observations = build_observations(candles, symbol)
+            events = [row for row in observations if row.get("pattern") == "__baseline__"
+                      and row.get("opening_range_event_type") in {
+                          "failed_upside_breakout", "failed_downside_breakout"
+                      }]
+            fetched += 1
+            sessions.update(day.isoformat() for day in by_day)
+            for event in events:
+                for strategy in ("all_first_failed_breakouts", "high_relative_volume_failed_breakouts"):
+                    if strategy.startswith("high_") and event.get("relative_volume_band") != "volume_high":
+                        continue
+                    bars = by_day.get(datetime.fromisoformat(event["timestamp"]).date(), [])
+                    result = build_trade_candidate(symbol, bars, event, strategy)
+                    if result.get("status") != "unsupported_event":
+                        all_candidates.append(result)
+        except Exception as exc:
+            errors.append({"symbol": symbol, "error": type(exc).__name__})
+    ordered_days = sorted(sessions)
+    split = max(1, min(len(ordered_days) - 1, int(len(ordered_days) * 0.7))) if len(ordered_days) >= 2 else 0
+    cutoff = ordered_days[split] if split else None
+    strategies = []
+    for strategy in ("all_first_failed_breakouts", "high_relative_volume_failed_breakouts"):
+        strategies.append(evaluate_strategy(strategy, all_candidates, cutoff or "9999-12-31"))
+    OUTPUT.write_text(json.dumps({
+        "generated_at": datetime.now(IST).isoformat(),
+        "mode": "FIRST_TOUCH_OPENING_RANGE_FAILURE_EXECUTION_BACKTEST",
+        "provider": "Yahoo Finance 5-minute history (unofficial; not exchange-licensed)",
+        "symbols_configured": len(symbols),
+        "symbols_fetched": fetched,
+        "sessions": len(ordered_days),
+        "train_through": ordered_days[split - 1] if split else None,
+        "test_from": cutoff,
+        "assumptions": {
+            "event": "Only first opening-range boundary breach per side per session; failed means close returns inside the first 15-minute range. Two-sided sweeps excluded.",
+            "entry": "Next consecutive 5-minute candle open after event candle close.",
+            "stop": "Event candle high for failed upside (short) and event candle low for failed downside (long); no discretionary buffer.",
+            "target": f"Fixed {REWARD_R:.1f}R target.",
+            "sizing": f"Maximum ₹{CAPITAL} notional and ₹{RISK_PER_TRADE} planned risk per trade.",
+            "portfolio": f"One open position at a time, maximum {MAX_TRADES_PER_DAY} trades per session, stop new entries when realised daily net P&L reaches ₹{DAILY_LOSS_LIMIT}.",
+            "costs": f"Indicative Groww equity intraday charges plus {SLIPPAGE_BPS_PER_SIDE} bps per-side slippage; spread and market impact not separately modelled.",
+            "cost_gate": "Block unless 2R target reward after estimated round-trip charges and slippage is positive and at least the estimated net stop loss.",
+            "validation": "Fixed 70/30 chronological split; no parameter optimisation. Small holdout samples are not proof of edge.",
+        },
+        "results": strategies,
+        "errors": errors,
+        "warning": "Research only. Yahoo data is unofficial. No live feed, no broker fills, no predictive probabilities, no real-money approval. Actual slippage, spread, gaps, fees and short availability can differ.",
+    }, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()
