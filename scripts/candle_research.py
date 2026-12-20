@@ -70,7 +70,8 @@ def market_context(day_items: list[tuple], index: int) -> str:
     volume=float(bars[-1]["volume"])
     prior_volumes=[float(x["volume"]) for x in bars[-21:-1]]
     avg_volume=mean(prior_volumes) if prior_volumes else 0
-    relative="relvol_high" if avg_volume>0 and volume/avg_volume>=1.5 else "relvol_normal"
+    relative=("relvol_unknown" if len(prior_volumes)<20 else
+              "relvol_high" if avg_volume>0 and volume/avg_volume>=1.5 else "relvol_normal")
     total_volume=sum(float(x["volume"]) for x in bars)
     vwap=(sum(((float(x["high"])+float(x["low"])+float(x["close"]))/3)*float(x["volume"]) for x in bars)/total_volume) if total_volume>0 else closes[-1]
     vwap_side="above_vwap" if closes[-1]>vwap else "below_vwap"
@@ -82,8 +83,10 @@ def volatility_context(day_items: list[tuple], index: int) -> str:
     current = day_items[index][1]
     prior_ranges = [
         float(item[1]["high"]) - float(item[1]["low"])
-        for item in day_items[index-20:index]
+        for item in day_items[max(0,index-20):index]
     ]
+    if len(prior_ranges) < 20:
+        return "range_unknown"
     baseline = median(prior_ranges) if prior_ranges else 0.0
     current_range = float(current["high"]) - float(current["low"])
     if baseline <= 0:
@@ -120,10 +123,10 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
     observations=[]
     for day,items in sorted(by_day.items()):
         seen_opening_sides=set()
-        for i in range(20,len(items)-HORIZON):
+        for i in range(3,len(items)-HORIZON):
             stamp,bar=items[i]
             future=items[i+HORIZON]
-            if any((items[j+1][0]-items[j][0])!=timedelta(minutes=5) for j in range(i-20,i)):
+            if any((items[j+1][0]-items[j][0])!=timedelta(minutes=5) for j in range(max(0,i-20),i)):
                 continue
             if any((items[j+1][0]-items[j][0])!=timedelta(minutes=5) for j in range(i,i+HORIZON)):
                 continue
@@ -142,6 +145,8 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
             relative_volume=(float(bar["volume"])/prior_volume_mean) if prior_volume_mean>0 else None
             if relative_volume is None:
                 relative_volume_band="volume_unknown"
+            elif len(prior_volume_values)<20:
+                relative_volume_band="volume_insufficient"
             elif relative_volume<0.8:
                 relative_volume_band="volume_low"
             elif relative_volume<1.5:
