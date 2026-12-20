@@ -397,7 +397,7 @@ async function loadAutomatedOutcomes(date) {
   if(!rows.length){root.textContent="No forward outcomes matured for this session yet.";return;}
   const groups=new Map();
   rows.forEach(row=>{
-   const key=row.direction+" · "+row.horizon_minutes+"m";
+   const key=row.direction+" · "+(row.decision||"SETUP")+" · "+row.horizon_minutes+"m";
    if(!groups.has(key))groups.set(key,[]);
    groups.get(key).push(row);
   });
