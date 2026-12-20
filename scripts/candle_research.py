@@ -119,6 +119,7 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
             by_day[stamp.date()].append((stamp,bar))
     observations=[]
     for day,items in sorted(by_day.items()):
+        seen_opening_sides=set()
         for i in range(20,len(items)-HORIZON):
             stamp,bar=items[i]
             future=items[i+HORIZON]
@@ -151,11 +152,26 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
             opening_high=max(x[1]["high"] for x in opening)
             opening_low=min(x[1]["low"] for x in opening)
             false_breakout_type=None
-            if bar["high"]>opening_high and bar["close"]<=opening_high:
-                false_breakout_type="failed_upside_breakout"
-            elif bar["low"]<opening_low and bar["close"]>=opening_low:
-                false_breakout_type="failed_downside_breakout"
-            base={"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"time_bucket":time_bucket,"context":context,"trend_context":trend_context,"volatility_context":volatility,"relative_volume_ratio":round(relative_volume,4) if relative_volume is not None else None,"relative_volume_band":relative_volume_band,"candle_structure":classify_candle_structure(bar),"false_breakout_type":false_breakout_type,**forward_returns}
+            opening_range_event_type=None
+            broke_up=bar["high"]>opening_high
+            broke_down=bar["low"]<opening_low
+            if broke_up and broke_down:
+                # Two-sided sweeps are ambiguous; consume both first-break attempts but do not label a direction.
+                seen_opening_sides.update(("up","down"))
+                opening_range_event_type="two_sided_opening_range_sweep"
+            elif broke_up and "up" not in seen_opening_sides:
+                seen_opening_sides.add("up")
+                opening_range_event_type=("confirmed_upside_breakout" if bar["close"]>opening_high
+                                          else "failed_upside_breakout")
+                if opening_range_event_type=="failed_upside_breakout":
+                    false_breakout_type=opening_range_event_type
+            elif broke_down and "down" not in seen_opening_sides:
+                seen_opening_sides.add("down")
+                opening_range_event_type=("confirmed_downside_breakout" if bar["close"]<opening_low
+                                          else "failed_downside_breakout")
+                if opening_range_event_type=="failed_downside_breakout":
+                    false_breakout_type=opening_range_event_type
+            base={"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"time_bucket":time_bucket,"context":context,"trend_context":trend_context,"volatility_context":volatility,"relative_volume_ratio":round(relative_volume,4) if relative_volume is not None else None,"relative_volume_band":relative_volume_band,"candle_structure":classify_candle_structure(bar),"false_breakout_type":false_breakout_type,"opening_range_event_type":opening_range_event_type,**forward_returns}
             observations.append({**base,"pattern":"__baseline__"})
             for label in labels:
                 observations.append({**base,"pattern":label,"pattern_context":label+"|"+context,"pattern_trend_context":label+"|"+trend_context,"pattern_volatility_context":label+"|"+volatility})
