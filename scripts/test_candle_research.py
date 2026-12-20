@@ -294,4 +294,27 @@ class CandleResearchTests(unittest.TestCase):
         self.assertEqual(up[-1]["test_mean_pct"],6.0)
         self.assertEqual(down[-1]["test_mean_pct"],-6.0)
 
+
+    def test_end_to_end_summary_includes_horizons_and_trend_splits(self):
+        obs=[]
+        for day in range(1,11):
+            date=f"2026-12-{day:02d}"
+            base={"date":date,"timestamp":f"{date}T10:00:00+05:30","time_bucket":"01",
+                  "pattern":"__baseline__","context":"trend_up|above_vwap|relvol_normal",
+                  "candle_structure":"bullish_control_close","trend_context":"trend_up"}
+            control={**base,"timestamp":f"{date}T10:05:00+05:30"}
+            event={"date":date,"timestamp":base["timestamp"],"time_bucket":"01",
+                   "pattern":"hammer","pattern_context":"hammer|trend_up|above_vwap|relvol_normal",
+                   "pattern_trend_context":"hammer|trend_up","context":"trend_up|above_vwap|relvol_normal"}
+            for horizon in (1,2,3,6):
+                key=f"forward_{horizon}bar_return_pct"
+                base[key]=float(horizon)
+                control[key]=0.0
+                event[key]=float(horizon)
+            obs.extend([base,control,event])
+        result=summarize(obs)
+        self.assertEqual({row["horizon_bars"] for row in result["horizon_patterns"]},{1,2,3,6})
+        self.assertEqual({row["horizon_bars"] for row in result["horizon_contexts"]},{1,2,3,6})
+        self.assertEqual(result["horizon_patterns"][0]["test_paired_excess_sessions_n"],3)
+
 if __name__=="__main__": unittest.main()
