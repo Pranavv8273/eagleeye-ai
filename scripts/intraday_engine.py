@@ -256,9 +256,31 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
     stop = entry - risk_distance if direction == "LONG" else entry + risk_distance
     risk_per_share = abs(entry - stop)
     quantity = min(floor(RISK_PER_TRADE / risk_per_share), floor(CAPITAL / entry))
-    if quantity < 1:
-        return wait("NO TRADE: one share exceeds the ₹10 planned risk or ₹1,000 cash limit.")
     target = entry + 2 * risk_per_share if direction == "LONG" else entry - 2 * risk_per_share
+    if quantity < 1:
+        result = wait("NO TRADE: one share exceeds the ₹10 planned risk or ₹1,000 cash limit.")
+        result.update({
+            "setup_detected": True,
+            "setup_block_status": "POSITION_SIZE_BLOCKED",
+            "raw_setup": {
+                "direction": direction,
+                "entry_reference": round(entry, 2),
+                "stop_loss": round(stop, 2),
+                "target_2R": round(target, 2),
+                "quantity": 0,
+                "planned_risk": round(risk_per_share, 2),
+                "block_status": "POSITION_SIZE_BLOCKED",
+                "metrics": {
+                    "close": round(last["close"], 2), "vwap": round(vwap, 2),
+                    "ema9": round(ema9, 2), "ema20": round(ema20, 2),
+                    "relative_volume": round(relative_volume, 2), "atr14": round(atr, 2),
+                    "stock_session_return_pct": round(stock_session_return, 3),
+                    "nifty_session_return_pct": round(nifty_return, 3),
+                    "relative_strength_vs_nifty_pct": round(relative_strength, 3),
+                },
+            },
+        })
+        return result
     planned_risk = quantity * risk_per_share
     stop_costs = estimate_groww_intraday_charges(entry, stop, quantity, direction=direction)
     stop_slippage = estimate_slippage(entry, stop, quantity, 2.0)
