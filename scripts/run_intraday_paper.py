@@ -161,7 +161,7 @@ def main() -> None:
     CANDLES_OUTPUT.write_text(json.dumps({
         symbol: rows for symbol, rows in fetched.items()
         if symbol not in index_symbols and symbol not in sector_symbols
-    }, separators=(",", ":")) + "\\n")
+    }, separators=(",", ":")) + "\n")
 
     results = []
     for entry in entries:
