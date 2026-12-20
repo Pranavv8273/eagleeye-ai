@@ -384,7 +384,11 @@ async function loadPaperMonitor() {
     overviewDetail.textContent = indexText + " · Watch-universe breadth (" + (breadth.status || "UNKNOWN") + ", " + (breadth.as_of_session || "date unavailable") + "): " + (breadth.advancing ?? "—") + " advancing / " + (breadth.declining ?? "—") + " declining / " + (breadth.unchanged ?? "—") + " unchanged.";
     const overviewNote = document.createElement("p");
     overviewNote.className = "muted";
-    overviewNote.textContent = (state.universe_name || "Configured universe") + " · " + (state.universe_note || "Not complete NSE coverage.");
+    const universeSource = state.universe_source || {};
+    const sourceSummary = universeSource.status === "SUCCESS"
+      ? "NSE official constituent refresh: " + (universeSource.constituents || "—") + " constituents."
+      : "Universe fallback: " + (universeSource.status || "source status unknown") + ".";
+    overviewNote.textContent = (state.universe_name || "Configured universe") + " · " + sourceSummary + " " + (state.universe_note || "Coverage details unavailable.");
     overview.append(overviewTitle, overviewDetail, overviewNote);
     root.appendChild(overview);
     [...(state.results || [])].sort((a,b) => {
