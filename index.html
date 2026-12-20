@@ -707,6 +707,12 @@ async function loadCandleResearch() {
     line.textContent=p.false_breakout_type.replaceAll("_"," ")+ " · "+p.directional_trade_side+" · 15m · Test n="+p.test_n+" / "+p.test_sessions_n+" sessions · Directional mean "+(p.directional_test_mean_pct==null?"—":p.directional_test_mean_pct+"%")+" · Directional paired excess "+(p.directional_test_paired_excess_mean_pct==null?"—":p.directional_test_paired_excess_mean_pct+"%")+" · CI95 "+(p.directional_test_paired_excess_ci95_low_pct==null?"—":p.directional_test_paired_excess_ci95_low_pct+"% to "+p.directional_test_paired_excess_ci95_high_pct+"%");
     card.appendChild(line);
    });
+   const openingRangeTitle=document.createElement("strong");openingRangeTitle.textContent="First opening-range break: failed reversal vs confirmed continuation (directional, exploratory)";card.appendChild(openingRangeTitle);
+   (item.research?.opening_range_breakouts||[]).filter(p=>p.horizon_bars===3).forEach(p=>{
+    const line=document.createElement("p");line.className="muted";
+    line.textContent=p.false_breakout_type.replaceAll("_"," ")+ " · "+p.directional_trade_side+" · 15m · Test n="+p.test_n+" / "+p.test_sessions_n+" sessions · Directional mean "+(p.test_mean_pct==null?"—":p.test_mean_pct+"%")+" · Paired excess "+(p.test_paired_excess_mean_pct==null?"—":p.test_paired_excess_mean_pct+"%")+" · CI95 "+(p.test_paired_excess_ci95_low_pct==null?"—":p.test_paired_excess_ci95_low_pct+"% to "+p.test_paired_excess_ci95_high_pct+"%");
+    card.appendChild(line);
+   });
    const falseBreakoutVolumeTitle=document.createElement("strong");falseBreakoutVolumeTitle.textContent="False-breakout direction by relative volume (exploratory; directional returns)";card.appendChild(falseBreakoutVolumeTitle);
    (item.research?.false_breakout_volume_contexts||[]).filter(p=>p.horizon_bars===3&&p.test_n>=20&&p.test_sessions_n>=5).forEach(p=>{
     const line=document.createElement("p");line.className="muted";
