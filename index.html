@@ -682,7 +682,7 @@ async function loadStrategyBacktest() {
   const addMetrics=(title,data)=>{
    const heading=document.createElement("strong");heading.textContent=title+" · "+(data?.status||"NO SAMPLE");root.appendChild(heading);
    const line=document.createElement("p");line.className="muted";
-   line.textContent="Trades "+(data?.trades??0)+" · Net win rate "+(data?.win_rate_pct==null?"—":data.win_rate_pct+"%")+" · Gross "+formatMoney(data?.gross_pnl_inr)+" · Est. charges "+formatMoney(data?.estimated_charges_inr)+" · 2 bps slippage "+formatMoney(data?.estimated_slippage_inr)+" · Net P&L "+formatMoney(data?.net_pnl_inr)+" · Avg net/trade "+formatMoney(data?.average_net_pnl_per_trade_inr)+" · Avg net R "+(data?.average_net_r_multiple??"—")+" · Profit factor "+(data?.profit_factor??"—")+" · Max net drawdown "+formatMoney(data?.max_drawdown_inr);
+   line.textContent="Trades "+(data?.trades??0)+" · Gross win rate "+(data?.gross_win_rate_pct==null?"—":data.gross_win_rate_pct+"%")+" · Net win rate "+(data?.win_rate_pct==null?"—":data.win_rate_pct+"%")+" · Gross "+formatMoney(data?.gross_pnl_inr)+" · Est. charges "+formatMoney(data?.estimated_charges_inr)+" · 2 bps slippage "+formatMoney(data?.estimated_slippage_inr)+" · Total cost drag "+formatMoney(data?.total_cost_drag_inr)+" · Net P&L "+formatMoney(data?.net_pnl_inr)+" · Gross PF "+(data?.gross_profit_factor??"—")+" · Net PF "+(data?.profit_factor??"—")+" · Max net drawdown "+formatMoney(data?.max_drawdown_inr);
    root.appendChild(line);
   };
   addMetrics("Raw rule signals · training · "+(report.train_through||"—")+" (diagnostic; cost gate bypassed)",report.pre_cost_gate_train||{});
