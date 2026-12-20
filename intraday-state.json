@@ -1,15 +1,134 @@
 {
-  "generated_at": "2026-12-20T03:14:17.757591+00:00",
+  "generated_at": "2026-12-20T03:14:33.459224+00:00",
   "market_session": "IST 09:15\u201315:30, weekdays",
   "mode": "PAPER_ONLY",
+  "universe_name": "EagleEye curated liquid NSE pilot universe",
+  "universe_note": "This is a 25-stock liquid large-cap watch universe, not the complete NIFTY 50 or all-NSE constituent list. Index surveillance is broader and separate.",
+  "universe_configured": 25,
+  "universe_fetched": 24,
+  "index_surveillance": {
+    "NIFTY50": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    },
+    "SENSEX": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    },
+    "NIFTYBANK": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    },
+    "NIFTYIT": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    },
+    "NIFTYENERGY": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    },
+    "NIFTYAUTO": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    },
+    "NIFTYPHARMA": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    },
+    "NIFTYMETAL": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    },
+    "NIFTYFMCG": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    },
+    "NIFTYREALTY": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    },
+    "NIFTYFINANCIAL": {
+      "regime": "UNAVAILABLE",
+      "reason": "HTTPError: HTTP Error 404: Not Found"
+    }
+  },
+  "sector_surveillance": {
+    "NIFTY50": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    },
+    "NIFTYAUTO": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    },
+    "NIFTYBANK": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    },
+    "NIFTYENERGY": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    },
+    "NIFTYFINANCIAL": {
+      "regime": "UNAVAILABLE",
+      "reason": "HTTPError: HTTP Error 404: Not Found"
+    },
+    "NIFTYFMCG": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    },
+    "NIFTYIT": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    },
+    "NIFTYMETAL": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    },
+    "NIFTYPHARMA": {
+      "regime": "UNAVAILABLE",
+      "reason": "Insufficient current-session NIFTY candles."
+    }
+  },
+  "market_consensus": {
+    "consensus": "UNAVAILABLE",
+    "available_indices": 0,
+    "bullish_indices": 0,
+    "bearish_indices": 0,
+    "neutral_indices": 0,
+    "index_regimes": {
+      "NIFTY50": "UNAVAILABLE",
+      "SENSEX": "UNAVAILABLE",
+      "NIFTYBANK": "UNAVAILABLE",
+      "NIFTYIT": "UNAVAILABLE",
+      "NIFTYENERGY": "UNAVAILABLE",
+      "NIFTYAUTO": "UNAVAILABLE",
+      "NIFTYPHARMA": "UNAVAILABLE",
+      "NIFTYMETAL": "UNAVAILABLE",
+      "NIFTYFMCG": "UNAVAILABLE",
+      "NIFTYREALTY": "UNAVAILABLE",
+      "NIFTYFINANCIAL": "UNAVAILABLE"
+    },
+    "warning": "Index agreement is contextual evidence, not a standalone direction forecast."
+  },
+  "market_breadth": {
+    "stocks_with_return_data": 24,
+    "advancing": 12,
+    "declining": 12,
+    "unchanged": 0,
+    "advance_decline_ratio": 1.0,
+    "advance_pct": 50.0,
+    "warning": "Breadth is calculated only from successfully fetched watch-universe stocks; it is not full NSE breadth."
+  },
+  "ranked_long_candidates": [],
   "source_warning": "Yahoo Finance chart API is unofficial, may be delayed or rate-limited, and is not an exchange-licensed live feed.",
-  "automation_warning": "GitHub scheduled jobs can be delayed. This is not continuous surveillance or a real-time trading signal. Groww executions and realised P&L are not connected, so daily trade/loss limits are not enforced by this monitor.",
+  "automation_warning": "GitHub scheduled jobs can be delayed. This is not continuous surveillance or a real-time trading signal. Groww executions and realised P&L are not connected.",
   "capital_model_inr": 1000,
   "planned_daily_loss_limit_inr": 20,
   "max_planned_risk_per_trade_inr": 10,
   "max_trades_per_day": 2,
   "risk_controls_enforced": false,
-  "risk_control_limitation": "No Groww order or realised-P&L connection; the limits above are model defaults, not broker-enforced controls.",
+  "risk_control_limitation": "No Groww order or realised-P&L connection; limits are model defaults, not broker-enforced controls.",
   "market_regime": {
     "regime": "UNAVAILABLE",
     "reason": "Insufficient current-session NIFTY candles."
@@ -23,8 +142,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:18.360951+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.521966+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": -0.04,
       "signal_valid": false,
       "latest_price": 1246.0,
       "max_quantity_by_capital": 0,
@@ -39,8 +163,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:18.414343+00:00",
+      "retrieved_at": "2026-12-20T03:14:33.889510+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": 0.051,
       "signal_valid": false,
       "latest_price": 876.45,
       "max_quantity_by_capital": 1,
@@ -55,8 +184,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:18.471306+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.047878+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": -1.166,
       "signal_valid": false,
       "latest_price": 1636.3,
       "max_quantity_by_capital": 0,
@@ -71,8 +205,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:18.528874+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.583944+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": 2.574,
       "signal_valid": false,
       "latest_price": 1112.0,
       "max_quantity_by_capital": 0,
@@ -87,8 +226,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:18.579025+00:00",
+      "retrieved_at": "2026-12-20T03:14:33.916137+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": -2.049,
       "signal_valid": false,
       "latest_price": 1405.4,
       "max_quantity_by_capital": 0,
@@ -103,8 +247,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:18.639446+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.062207+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": 0.163,
       "signal_valid": false,
       "latest_price": 520.85,
       "max_quantity_by_capital": 1,
@@ -119,8 +268,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:18.701252+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.680507+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": 1.6,
       "signal_valid": false,
       "latest_price": 2540.0,
       "max_quantity_by_capital": 0,
@@ -135,8 +289,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:18.750980+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.075606+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": -0.381,
       "signal_valid": false,
       "latest_price": 1098.9,
       "max_quantity_by_capital": 0,
@@ -151,8 +310,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:18.820027+00:00",
+      "retrieved_at": "2026-12-20T03:14:33.886071+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": -0.076,
       "signal_valid": false,
       "latest_price": 1446.1,
       "max_quantity_by_capital": 0,
@@ -167,8 +331,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:18.872837+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.749525+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": -0.876,
       "signal_valid": false,
       "latest_price": 186.8,
       "max_quantity_by_capital": 5,
@@ -183,8 +352,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:18.932424+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.088232+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": 0.66,
       "signal_valid": false,
       "latest_price": 305.0,
       "max_quantity_by_capital": 3,
@@ -199,8 +373,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:18.993184+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.053696+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": 0.392,
       "signal_valid": false,
       "latest_price": 2177.6,
       "max_quantity_by_capital": 0,
@@ -215,8 +394,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:19.047952+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.628302+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": 4.481,
       "signal_valid": false,
       "latest_price": 2170.8,
       "max_quantity_by_capital": 0,
@@ -231,8 +415,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:19.129546+00:00",
+      "retrieved_at": "2026-12-20T03:14:33.914664+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": -0.137,
       "signal_valid": false,
       "latest_price": 1385.7,
       "max_quantity_by_capital": 0,
@@ -247,8 +436,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:19.181542+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.216906+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": 0.333,
       "signal_valid": false,
       "latest_price": 13576.0,
       "max_quantity_by_capital": 0,
@@ -263,8 +457,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:19.233912+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.180356+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": -0.02,
       "signal_valid": false,
       "latest_price": 3462.0,
       "max_quantity_by_capital": 0,
@@ -274,14 +473,13 @@
     {
       "symbol": "TATAMOTORS",
       "decision": "WAIT",
-      "reason": "Data unavailable: HTTPError",
+      "reason": "HTTPError: HTTP Error 404: Not Found",
       "data_status": "unavailable",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 0,
       "latest_candle_at": null,
-      "retrieved_at": "2026-12-20T03:14:17.757591+00:00",
-      "probability": null,
-      "error_detail": "HTTP Error 404: Not Found"
+      "retrieved_at": "2026-12-20T03:14:33.459224+00:00",
+      "probability": null
     },
     {
       "symbol": "TATASTEEL",
@@ -291,8 +489,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:19.335276+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.696634+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": 0.661,
       "signal_valid": false,
       "latest_price": 163.04,
       "max_quantity_by_capital": 6,
@@ -307,8 +510,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:19.402097+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.023311+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": -0.043,
       "signal_valid": false,
       "latest_price": 925.6,
       "max_quantity_by_capital": 1,
@@ -323,8 +531,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:19.461936+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.514829+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": 1.272,
       "signal_valid": false,
       "latest_price": 322.55,
       "max_quantity_by_capital": 3,
@@ -339,8 +552,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:19.517198+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.524617+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": 0.496,
       "signal_valid": false,
       "latest_price": 217.0,
       "max_quantity_by_capital": 4,
@@ -355,8 +573,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:19.577887+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.185133+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": -0.005,
       "signal_valid": false,
       "latest_price": 4324.8,
       "max_quantity_by_capital": 0,
@@ -371,8 +594,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:19.647356+00:00",
+      "retrieved_at": "2026-12-20T03:14:33.921496+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": 1.749,
       "signal_valid": false,
       "latest_price": 1088.0,
       "max_quantity_by_capital": 0,
@@ -387,8 +615,13 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:19.713595+00:00",
+      "retrieved_at": "2026-12-20T03:14:33.896261+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": -1.554,
       "signal_valid": false,
       "latest_price": 2002.4,
       "max_quantity_by_capital": 0,
@@ -403,13 +636,22 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 76,
       "latest_candle_at": "2026-12-18T10:00:00+00:00",
-      "retrieved_at": "2026-12-20T03:14:19.779231+00:00",
+      "retrieved_at": "2026-12-20T03:14:34.820066+00:00",
       "probability": null,
+      "candle_intelligence": {
+        "status": "unavailable",
+        "reason": "Latest candle has zero range."
+      },
+      "session_return_pct": -0.889,
       "signal_valid": false,
       "latest_price": 4662.6,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the \u20b91,000 cash-capital limit."
     }
-  ]
+  ],
+  "fetch_errors": {
+    "NIFTYFINANCIAL": "HTTPError: HTTP Error 404: Not Found",
+    "TATAMOTORS": "HTTPError: HTTP Error 404: Not Found"
+  }
 }
