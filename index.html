@@ -381,7 +381,7 @@ async function loadPaperMonitor() {
     overviewTitle.textContent = "Whole-market context · " + (consensus.consensus || "UNAVAILABLE");
     const overviewDetail = document.createElement("p");
     overviewDetail.className = "muted";
-    overviewDetail.textContent = indexText + " · Watch-universe breadth: " + (breadth.advancing ?? "—") + " advancing / " + (breadth.declining ?? "—") + " declining / " + (breadth.unchanged ?? "—") + " unchanged.";
+    overviewDetail.textContent = indexText + " · Watch-universe breadth (" + (breadth.status || "UNKNOWN") + ", " + (breadth.as_of_session || "date unavailable") + "): " + (breadth.advancing ?? "—") + " advancing / " + (breadth.declining ?? "—") + " declining / " + (breadth.unchanged ?? "—") + " unchanged.";
     const overviewNote = document.createElement("p");
     overviewNote.className = "muted";
     overviewNote.textContent = (state.universe_name || "Configured universe") + " · " + (state.universe_note || "Not complete NSE coverage.");
