@@ -60,7 +60,7 @@ def build_trade_candidate(symbol: str, bars: list[dict], event: dict,
     event_stamp = datetime.fromisoformat(event["timestamp"])
     event_index = stamps.get(event_stamp.isoformat())
     if event_index is None or event_index + 1 >= len(bars):
-        return {"status": "missing_next_bar", "strategy": strategy, "reward_multiple": reward_multiple, "symbol": symbol}
+        return {"status": "missing_next_bar", "strategy": strategy, "reward_multiple": reward_multiple, "slippage_bps_per_side": slippage_bps_per_side, "symbol": symbol}
     entry_index = event_index + 1
     event_bar, entry_bar = bars[event_index], bars[entry_index]
     if entry_bar["timestamp"] - event_bar["timestamp"] != BAR:
