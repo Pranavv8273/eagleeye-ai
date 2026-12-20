@@ -169,6 +169,7 @@ def trade_metrics(trades: list[dict]) -> dict:
         drawdown = max(drawdown, peak - equity)
     return {
         "trades": len(trades),
+        "sessions": len({row.get("date") for row in trades if row.get("date")}),
         "status": "INITIAL_SAMPLE" if len(trades) < 100 else "RESEARCH_SAMPLE",
         "wins": len(wins),
         "win_rate_pct": round(len(wins) / len(trades) * 100, 2),
@@ -179,6 +180,40 @@ def trade_metrics(trades: list[dict]) -> dict:
         "average_net_pnl_inr": round(mean(row["net_pnl"] for row in trades), 2),
         "profit_factor": round(gross_wins / gross_losses, 3) if gross_losses else None,
         "max_drawdown_inr": round(drawdown, 2),
+    }
+
+
+def assess_real_money_readiness(test_metrics: dict, folds: list[dict],
+                                 licensed_live_feed: bool = False,
+                                 live_shadow_sessions: int = 0,
+                                 broker_fill_reconciliation: bool = False) -> dict:
+    """Fail-closed gate; historical backtest alone can never authorise live signals."""
+    positive_folds = sum(
+        fold.get("trades", 0) > 0 and fold.get("net_pnl_inr", 0) > 0
+        for fold in folds
+    )
+    evaluated_folds = sum(fold.get("trades", 0) > 0 for fold in folds)
+    positive_fold_share = positive_folds / evaluated_folds if evaluated_folds else 0.0
+    checks = {
+        "holdout_trade_count": test_metrics.get("trades", 0) >= 100,
+        "holdout_session_count": test_metrics.get("sessions", 0) >= 60,
+        "holdout_net_expectancy": test_metrics.get("net_pnl_inr", 0) > 0,
+        "holdout_profit_factor": (test_metrics.get("profit_factor") or 0) >= 1.2,
+        "walk_forward_fold_count": evaluated_folds >= 12,
+        "walk_forward_consistency": evaluated_folds >= 12 and positive_fold_share >= 0.80,
+        "licensed_live_market_data": licensed_live_feed,
+        "live_shadow_sessions": live_shadow_sessions >= 60,
+        "broker_fill_reconciliation": broker_fill_reconciliation,
+    }
+    return {
+        "status": "ELIGIBLE_FOR_MANUAL_REVIEW" if all(checks.values()) else "BLOCKED",
+        "real_money_signals_authorised": False,
+        "checks": checks,
+        "positive_walk_forward_folds": positive_folds,
+        "evaluated_walk_forward_folds": evaluated_folds,
+        "positive_fold_share_pct": round(positive_fold_share * 100, 2),
+        "failed_checks": [name for name, passed in checks.items() if not passed],
+        "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability.",
     }
 
 
@@ -211,8 +246,16 @@ def evaluate_strategy(strategy: str, raw_candidates: list[dict],
     selected = select_portfolio(eligible)
     train = [row for row in selected if row["date"] < cutoff]
     test = [row for row in selected if row["date"] >= cutoff]
+    folds = walk_forward_folds(selected, ordered_sessions or [])
+    readiness = assess_real_money_readiness(
+        test, folds,
+        licensed_live_feed=False,
+        live_shadow_sessions=0,
+        broker_fill_reconciliation=False,
+    )
     return {
         "strategy": strategy,
+        "real_money_readiness": readiness,
         "raw_events": len(candidates),
         "cost_eligible_events": len(eligible),
         "cost_blocked_events": sum(row["status"] == "COST_BLOCKED" for row in candidates),
@@ -228,7 +271,7 @@ def evaluate_strategy(strategy: str, raw_candidates: list[dict],
         "portfolio_rejected_events": max(0, len(eligible) - len(selected)),
         "train": trade_metrics(train),
         "test": trade_metrics(test),
-        "walk_forward_folds": walk_forward_folds(selected, ordered_sessions or []),
+        "walk_forward_folds": folds,
         "trades": selected[-100:],
     }
 
@@ -297,6 +340,7 @@ def main() -> None:
         },
         "results": strategies,
         "errors": errors,
+        "real_money_policy": "No real-money signals are authorised by this engine. Each strategy must pass the fail-closed historical, walk-forward, licensed-feed, live-shadow and broker-reconciliation checks before independent manual review.",
         "warning": "Research only. Yahoo data is unofficial. No live feed, no broker fills, no predictive probabilities, no real-money approval. Actual slippage, spread, gaps, fees and short availability can differ.",
     }, indent=2) + "\n")
 
