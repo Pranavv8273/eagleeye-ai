@@ -31,8 +31,23 @@ class MarketStateTransitionTests(unittest.TestCase):
         self.assertTrue(events)
         event = events[0]
         self.assertIn(" -> ", event["transition"])
-        self.assertEqual(event["timestamp"], rows[int(event["timestamp"].split("T")[1][:2]) * 0]["timestamp"] if False else event["timestamp"])
+        event_index = next(i for i, row in enumerate(rows) if row["timestamp"] == event["timestamp"])
+        self.assertEqual(event["timestamp"], rows[event_index]["timestamp"])
         self.assertIn("forward_1bar_return_pct", event)
+        # Alter bars strictly after the event: the event's state labels must not change.
+        altered = [dict(row) for row in rows]
+        for row in altered[event_index + 1:]:
+            row["close"] += 25
+            row["high"] += 25
+            row["low"] += 25
+            row["open"] += 25
+        from market_state_transition_research import _valid_candles
+        original_bars = _valid_candles(rows)[datetime.fromisoformat(event["timestamp"]).date()][:]
+        altered_bars = _valid_candles(altered)[datetime.fromisoformat(event["timestamp"]).date()][:]
+        self.assertEqual(
+            classify_market_state(original_bars, event_index),
+            classify_market_state(altered_bars, event_index),
+        )
 
     def test_controls_must_match_destination_state_and_time(self):
         event = {"date":"2026-12-01","time_bucket":"02","current_state":"trend_up","timestamp":"event","forward_1bar_return_pct":2.0}
