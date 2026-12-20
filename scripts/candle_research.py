@@ -310,6 +310,75 @@ def summarize(observations: list[dict]) -> dict:
             "contextual_patterns":contexts}
 
 
+def build_cross_symbol_summary(result_rows: list[dict], q_threshold: float = 0.05) -> dict:
+    """Summarize globally FDR-corrected horizon findings without turning them into signals."""
+    tested = []
+    for result in result_rows:
+        research = result.get("research", {})
+        for row in research.get("horizon_patterns", []):
+            if row.get("test_sign_p_value") is not None:
+                tested.append({**row, "symbol": result.get("symbol")})
+    significant = [row for row in tested
+                   if row.get("test_sign_fdr_q_value") is not None
+                   and float(row["test_sign_fdr_q_value"]) < q_threshold
+                   and row.get("test_paired_excess_mean_pct") is not None]
+    by_horizon = {}
+    for horizon in HORIZONS:
+        group = [row for row in tested if row.get("horizon_bars") == horizon]
+        selected = [row for row in significant if row.get("horizon_bars") == horizon]
+        by_horizon[str(horizon * 5) + "m"] = {
+            "hypotheses_tested": len(group),
+            "significant_cohorts": len(selected),
+            "positive_excess_cohorts": sum(float(row["test_paired_excess_mean_pct"]) > 0 for row in selected),
+            "negative_excess_cohorts": sum(float(row["test_paired_excess_mean_pct"]) < 0 for row in selected),
+            "median_holdout_sessions": round(median([row.get("test_paired_excess_sessions_n", 0) for row in group]), 1) if group else None,
+        }
+    by_pattern = {}
+    for pattern in sorted({row.get("pattern") for row in tested}):
+        group = [row for row in tested if row.get("pattern") == pattern]
+        selected = [row for row in significant if row.get("pattern") == pattern]
+        by_symbol = defaultdict(list)
+        for row in selected:
+            by_symbol[row.get("symbol")].append(float(row["test_paired_excess_mean_pct"]))
+        repeated = [values for values in by_symbol.values() if len(values) >= 2]
+        by_pattern[pattern] = {
+            "hypotheses_tested": len(group),
+            "significant_cohorts": len(selected),
+            "positive_excess_cohorts": sum(float(row["test_paired_excess_mean_pct"]) > 0 for row in selected),
+            "negative_excess_cohorts": sum(float(row["test_paired_excess_mean_pct"]) < 0 for row in selected),
+            "mean_significant_paired_excess_pct": round(mean([float(row["test_paired_excess_mean_pct"]) for row in selected]), 4) if selected else None,
+            "symbols_with_repeat_significance": len(repeated),
+            "repeat_sign_consistent_symbols": sum(
+                all(value > 0 for value in values) or all(value < 0 for value in values)
+                for values in repeated
+            ),
+        }
+    examples = sorted(significant, key=lambda row: (float(row["test_sign_fdr_q_value"]), -abs(float(row["test_paired_excess_mean_pct"]))))[:20]
+    return {
+        "status": "RESEARCH_ONLY",
+        "fdr_q_threshold": q_threshold,
+        "hypotheses_tested": len(tested),
+        "significant_cohorts": len(significant),
+        "not_significant_cohorts": len(tested) - len(significant),
+        "holdout_session_count_range": [
+            min((int(row.get("test_paired_excess_sessions_n", 0)) for row in significant), default=0),
+            max((int(row.get("test_paired_excess_sessions_n", 0)) for row in significant), default=0),
+        ],
+        "by_horizon": by_horizon,
+        "by_pattern": by_pattern,
+        "strongest_examples": [{
+            "symbol": row.get("symbol"),
+            "pattern": row.get("pattern"),
+            "horizon_minutes": row.get("horizon_minutes"),
+            "paired_excess_mean_pct": row.get("test_paired_excess_mean_pct"),
+            "fdr_q_value": row.get("test_sign_fdr_q_value"),
+            "event_count": row.get("test_n"),
+            "holdout_sessions": row.get("test_paired_excess_sessions_n"),
+        } for row in examples],
+        "interpretation": "FDR-screened historical associations only. The 5/10/15/30-minute horizons overlap, symbols are correlated, and holdout samples cover a short regime window. Significance is not a probability of profit, causal effect, tradable edge, or net-of-cost return.",
+    }
+
+
 def main():
     config=json.loads(WATCHLIST.read_text())
     symbols=[x["symbol"] if isinstance(x,dict) else x for x in config.get("symbols",[])]
@@ -331,6 +400,7 @@ def main():
             match=by_pattern.get(row.get("pattern"))
             if match is not None and "test_sign_fdr_q_value" in match:
                 row["test_sign_fdr_q_value"]=match["test_sign_fdr_q_value"]
-    OUTPUT.write_text(json.dumps({"generated_at":datetime.now(IST).isoformat(),"mode":"HISTORICAL_CANDLE_CONTEXT_RESEARCH","multiple_testing":"Exact two-sided session-level sign tests; Benjamini-Hochberg FDR applied across all available stock x candle-pattern x horizon holdout tests (5, 10, 15 and 30 minutes). Trend-stratified horizon cohorts are exploratory raw-return summaries and are not included as independent discoveries. Screening correction, not proof of predictability.","warning":"Descriptive historical cohorts, not predictive probabilities. Forward horizons are 5, 10, 15 and 30 minutes. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Trend-stratified horizon cohorts show raw returns and are exploratory; they are not paired-control estimates. Approximate 95% intervals use session-level means and a small-sample t critical value to reduce within-session dependence. Paired excess compares each event with other unconditional baseline observations in the same session and 30-minute time-of-day bucket, explicitly excluding the event itself; if no same-bucket controls remain, it falls back to other observations in that session. These are not formal proof. Many patterns and contexts are tested, so multiple-comparison bias is possible. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.","results":all_results},indent=2)+"\n")
+    cross_symbol_summary=build_cross_symbol_summary(all_results)
+    OUTPUT.write_text(json.dumps({"generated_at":datetime.now(IST).isoformat(),"mode":"HISTORICAL_CANDLE_CONTEXT_RESEARCH","cross_symbol_summary":cross_symbol_summary,"multiple_testing":"Exact two-sided session-level sign tests; Benjamini-Hochberg FDR applied across all available stock x candle-pattern x horizon holdout tests (5, 10, 15 and 30 minutes). Trend-stratified horizon cohorts are exploratory raw-return summaries and are not included as independent discoveries. Screening correction, not proof of predictability.","warning":"Descriptive historical cohorts, not predictive probabilities. Forward horizons are 5, 10, 15 and 30 minutes. Context buckets use trailing EMA9/EMA20, session VWAP and current volume versus prior 20 bars. Trend-stratified horizon cohorts show raw returns and are exploratory; they are not paired-control estimates. Approximate 95% intervals use session-level means and a small-sample t critical value to reduce within-session dependence. Paired excess compares each event with other unconditional baseline observations in the same session and 30-minute time-of-day bucket, explicitly excluding the event itself; if no same-bucket controls remain, it falls back to other observations in that session. These are not formal proof. Many patterns and contexts are tested, so multiple-comparison bias is possible. Yahoo intraday history is unofficial and may be incomplete. Returns exclude fees, spread, slippage and market impact. Small samples are not evidence of an edge.","results":all_results},indent=2)+"\n")
 
 if __name__=="__main__": main()
