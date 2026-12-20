@@ -43,6 +43,35 @@ class StrategyBacktestTests(unittest.TestCase):
         self.assertEqual(size_position(2000, 1990), 0)
         self.assertEqual(size_position(100, 100), 0)
 
+    def test_short_position_size_respects_risk_and_cash_limits(self):
+        self.assertEqual(size_position(100, 102), 5)
+        self.assertEqual(size_position(2000, 2010), 0)
+        self.assertEqual(size_position(100, 100), 0)
+
+    def test_short_stop_is_assumed_first_when_both_levels_hit(self):
+        bars = [{"open":100,"high":105,"low":95,"close":99}]
+        result = simulate_exit(bars, 0, 102, 96, direction="SHORT")
+        self.assertEqual(result["exit_reason"], "both_hit_stop_first")
+        self.assertEqual(result["exit_price"], 102)
+
+    def test_short_gap_through_stop_exits_at_open(self):
+        bars = [{"open":103,"high":105,"low":101,"close":104}]
+        result = simulate_exit(bars, 0, 102, 96, direction="SHORT")
+        self.assertEqual(result["exit_reason"], "gap_through_stop")
+        self.assertEqual(result["exit_price"], 103)
+
+    def test_short_gap_through_target_exits_at_open(self):
+        bars = [{"open":95,"high":98,"low":93,"close":96}]
+        result = simulate_exit(bars, 0, 102, 96, direction="SHORT")
+        self.assertEqual(result["exit_reason"], "gap_through_target")
+        self.assertEqual(result["exit_price"], 95)
+
+    def test_short_target_hit_exits_at_target(self):
+        bars = [{"open":100,"high":101,"low":95,"close":96}]
+        result = simulate_exit(bars, 0, 102, 96, direction="SHORT")
+        self.assertEqual(result["exit_reason"], "target")
+        self.assertEqual(result["exit_price"], 96)
+
     def test_stop_is_assumed_first_when_both_levels_hit(self):
         bars = [{"open":100,"high":105,"low":95,"close":101}]
         result = simulate_exit(bars, 0, 98, 104)
