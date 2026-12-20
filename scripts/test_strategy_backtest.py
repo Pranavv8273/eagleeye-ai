@@ -168,6 +168,13 @@ class StrategyBacktestTests(unittest.TestCase):
         self.assertLess(charges["total"],13.0)
 
 
+    def test_short_groww_charges_apply_stt_to_entry_sell_and_stamp_to_exit_buy(self):
+        charges = estimate_groww_intraday_charges(100.0, 98.0, 1, direction="SHORT")
+        self.assertEqual(charges["stt"], 0.03)
+        self.assertEqual(charges["stamp_duty"], 0.0)
+        with self.assertRaisesRegex(ValueError, "direction"):
+            estimate_groww_intraday_charges(100.0, 98.0, 1, direction="SIDEWAYS")
+
     def test_position_is_manually_squared_off_before_broker_cutoff(self):
         from datetime import datetime
         bars = [{"timestamp":datetime.fromisoformat("2026-12-01T15:10:00+05:30"),
