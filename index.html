@@ -192,6 +192,9 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
     <div class="action-row"><button id="refreshAutomatedAudit" type="button">Refresh scan audit</button></div>
     <p id="automatedAuditStatus" class="muted" role="status">Loading automated scan history…</p>
     <div id="automatedAuditResults"></div>
+    <h3>Forward outcome evidence</h3>
+    <p class="muted">Reference-price outcomes after 5, 10, 15 and 30 minutes. These are historical observations, not executable returns or probabilities.</p>
+    <div id="automatedOutcomeResults"></div>
   </section>
 
   <section class="card" id="paperJournalCard">
@@ -384,6 +387,37 @@ async function fetchTextSnapshot(filename) {
  const bytes=Uint8Array.from(binary,character=>character.charCodeAt(0));
  return new TextDecoder("utf-8").decode(bytes);
 }
+async function loadAutomatedOutcomes(date) {
+ const root=document.getElementById("automatedOutcomeResults");
+ if(!root)return;
+ root.replaceChildren();
+ try {
+  const raw=await fetchTextSnapshot("paper-outcomes/"+date+".jsonl");
+  const rows=raw.split(/\r?\n/).filter(line=>line.trim()).map(line=>JSON.parse(line));
+  if(!rows.length){root.textContent="No forward outcomes matured for this session yet.";return;}
+  const groups=new Map();
+  rows.forEach(row=>{
+   const key=row.direction+" · "+row.horizon_minutes+"m";
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(row);
+  });
+  [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([key,items])=>{
+   const returns=items.map(row=>Number(row.directional_return_pct)).filter(Number.isFinite);
+   const positive=returns.filter(value=>value>0).length;
+   const average=returns.reduce((sum,value)=>sum+value,0)/Math.max(returns.length,1);
+   const barriers={STOP:0,TARGET:0,NOT_REACHED:0};
+   items.forEach(row=>{const event=row.first_barrier?.event;if(event in barriers)barriers[event]++;});
+   const line=document.createElement("p");line.className="muted";
+   line.textContent=key+" · n="+items.length+" · positive="+(positive/Math.max(returns.length,1)*100).toFixed(1)+"% · mean directional return="+average.toFixed(3)+"% · stop="+barriers.STOP+" · target="+barriers.TARGET+" · neither="+barriers.NOT_REACHED;
+   root.appendChild(line);
+  });
+  const disclaimer=document.createElement("p");disclaimer.className="muted";
+  disclaimer.textContent="Small samples are descriptive only. Outcomes use the signal candle close as a reference, assume stop-first when both barriers touch in one bar, and exclude transaction costs, spread, slippage and executable fills.";
+  root.appendChild(disclaimer);
+ } catch(error) {
+  root.textContent="No forward outcome file published for this session yet.";
+ }
+}
 async function loadAutomatedAudit() {
  const status=document.getElementById("automatedAuditStatus");
  const root=document.getElementById("automatedAuditResults");
@@ -423,6 +457,7 @@ async function loadAutomatedAudit() {
   const note=document.createElement("p");note.className="muted";
   note.textContent="Audit history preserves every scan decision, including WAIT. A recorded candidate is not a verified fill, a probability or a recommendation.";
   root.appendChild(note);
+  await loadAutomatedOutcomes(date);
  } catch(error) {
   status.textContent=error.message||"Automated scan audit unavailable.";
  }
