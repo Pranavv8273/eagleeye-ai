@@ -553,6 +553,17 @@ async function loadPaperMonitor() {
           flow.sell_pressure_weight_pct + "%. OHLCV proxy, not actual bid/ask order flow.";
         card.appendChild(flowDetail);
       }
+      (item.raw_setups || []).forEach(setup => {
+        const raw = document.createElement("p");
+        raw.className = "muted";
+        raw.textContent = "Research-only raw setup · " + setup.direction + " · " + setup.block_status +
+          " · Reference entry ₹" + Number(setup.entry_reference).toFixed(2) +
+          " · Stop ₹" + Number(setup.stop_loss).toFixed(2) +
+          " · 2R target ₹" + Number(setup.target_2R).toFixed(2) +
+          (setup.expected_net_target_profit != null ? " · Estimated net target ₹" + Number(setup.expected_net_target_profit).toFixed(2) : "") +
+          ". Not an executable candidate; tracked only to measure forward behaviour.";
+        card.appendChild(raw);
+      });
       if (item.confluence_score != null) {
         const score = document.createElement("p");
         score.className = "muted";
