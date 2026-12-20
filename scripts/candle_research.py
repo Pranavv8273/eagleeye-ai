@@ -265,6 +265,22 @@ def summarize_horizons(observations: list[dict], cutoff: str) -> list[dict]:
     return output
 
 
+def summarize_horizon_contexts(observations: list[dict], cutoff: str) -> list[dict]:
+    """Exploratory raw-return cohorts split by candle pattern, trend regime and horizon."""
+    pattern_rows=[x for x in observations if x.get("pattern")!="__baseline__" and "pattern_trend_context" in x]
+    output=[]
+    for horizon in HORIZONS:
+        return_key=f"forward_{horizon}bar_return_pct"
+        if not any(return_key in item for item in pattern_rows):
+            continue
+        rows=summarize_groups(pattern_rows,"pattern_trend_context",cutoff,return_key)
+        for row in rows:
+            row["horizon_bars"]=horizon
+            row["horizon_minutes"]=horizon*5
+        output.extend(rows)
+    return output
+
+
 def summarize(observations: list[dict]) -> dict:
     days=sorted({x["date"] for x in observations})
     if len(days)<5:
@@ -288,6 +304,7 @@ def summarize(observations: list[dict]) -> dict:
             "unconditional_baseline":baseline,
             "patterns":patterns,
             "horizon_patterns":summarize_horizons(observations,cutoff),
+            "horizon_contexts":summarize_horizon_contexts(observations,cutoff),
             "market_contexts":market_contexts,
             "candle_structures":candle_structures,
             "contextual_patterns":contexts}
