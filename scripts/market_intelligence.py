@@ -70,6 +70,64 @@ def analyze_candle_intelligence(candles: list[dict]) -> dict:
         return {"status": "unavailable", "reason": "Malformed candle data."}
 
 
+
+def analyze_orderflow_proxy(candles: list[dict], lookback: int = 20) -> dict:
+    """Estimate candle-close-location-weighted buying/selling pressure from OHLCV only.
+
+    This is an OHLCV proxy. It is not bid/ask aggressor classification, market depth,
+    queue position, or exchange order flow.
+    """
+    try:
+        rows = sorted(candles, key=lambda x: x["timestamp"])
+        valid = []
+        for row in rows[-lookback:]:
+            o, h, low, close, volume = (float(row[k]) for k in ("open", "high", "low", "close", "volume"))
+            if not all(map(lambda x: x == x and abs(x) != float("inf"), (o, h, low, close, volume))):
+                continue
+            if min(o, h, low, close) <= 0 or volume <= 0 or h <= low:
+                continue
+            if h < max(o, close, low) or low > min(o, close):
+                continue
+            clv = max(-1.0, min(1.0, (2 * close - h - low) / (h - low)))
+            valid.append({"clv": clv, "volume": volume, "range": h - low,
+                          "close": close, "open": o, "timestamp": row["timestamp"]})
+        if len(valid) < 3:
+            return {"status": "insufficient_ohlcv", "reason": "At least three valid positive-volume candles are required."}
+        total_volume = sum(x["volume"] for x in valid)
+        if total_volume <= 0:
+            return {"status": "insufficient_ohlcv", "reason": "No positive volume in the lookback."}
+        signed = sum(x["clv"] * x["volume"] for x in valid)
+        pressure = signed / total_volume * 100
+        buy_weight = sum(max(x["clv"], 0) * x["volume"] for x in valid) / total_volume * 100
+        sell_weight = sum(max(-x["clv"], 0) * x["volume"] for x in valid) / total_volume * 100
+        recent = valid[-3:]
+        recent_volume = sum(x["volume"] for x in recent)
+        recent_pressure = (sum(x["clv"] * x["volume"] for x in recent) / recent_volume * 100
+                           if recent_volume else 0.0)
+        average_range_per_volume = sum(x["range"] for x in valid) / total_volume
+        latest = valid[-1]
+        if pressure >= 20:
+            bias = "BUYING_PRESSURE_PROXY"
+        elif pressure <= -20:
+            bias = "SELLING_PRESSURE_PROXY"
+        else:
+            bias = "BALANCED_PRESSURE_PROXY"
+        return {
+            "status": "ohlcv_pressure_proxy",
+            "bias": bias,
+            "signed_pressure_pct": round(pressure, 1),
+            "buy_pressure_weight_pct": round(buy_weight, 1),
+            "sell_pressure_weight_pct": round(sell_weight, 1),
+            "last_three_candles_pressure_pct": round(recent_pressure, 1),
+            "range_per_volume_proxy": round(average_range_per_volume, 8),
+            "latest_close_location_pct": round((latest["clv"] + 1) * 50, 1),
+            "candles_used": len(valid),
+            "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
+        }
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return {"status": "insufficient_ohlcv", "reason": "Malformed OHLCV input."}
+
+
 def summarize_market_regimes(contexts: dict) -> dict:
     """Summarise index regime agreement without treating it as a validated forecast."""
     usable = {name: value.get("regime", "UNAVAILABLE")
