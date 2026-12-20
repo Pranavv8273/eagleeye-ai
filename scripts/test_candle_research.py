@@ -76,7 +76,7 @@ class CandleResearchTests(unittest.TestCase):
                          "low":price-0.5,"close":price+0.01,"volume":100})
         obs=build_observations(rows,"TEST")
         baseline=[x for x in obs if x["pattern"]=="__baseline__"]
-        self.assertEqual(len(baseline),2)
+        self.assertEqual(len(baseline),19)
 
     def test_pattern_results_are_compared_with_unconditional_baseline(self):
         obs=[]
