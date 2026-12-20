@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T11:01:54.658051+05:30",
+  "generated_at": "2026-12-20T12:41:55.392605+05:30",
   "mode": "HISTORICAL_TWO_SIDED_RULE_STRATEGY_BACKTEST",
   "status": "RESEARCH_ONLY",
   "provider": "Yahoo Finance unofficial; not exchange-licensed",
@@ -36,10 +36,10 @@
   "candidate_events": 84,
   "long_candidate_events": 41,
   "short_candidate_events": 43,
-  "cost_eligible_candidate_events": 1,
-  "cost_blocked_candidate_events": 83,
+  "cost_eligible_candidate_events": 0,
+  "cost_blocked_candidate_events": 84,
   "raw_selected_trades": 43,
-  "selected_trades": 1,
+  "selected_trades": 0,
   "pre_cost_gate_train": {
     "trades": 29,
     "status": "INITIAL_SAMPLE",
@@ -90,28 +90,16 @@
     "net_pnl_inr": 0.0
   },
   "test": {
-    "trades": 1,
-    "status": "INITIAL_SAMPLE",
-    "wins": 0,
-    "losses": 1,
-    "win_rate_pct": 0.0,
-    "gross_pnl_inr": -6.12,
-    "estimated_charges_inr": 12.14,
-    "estimated_slippage_inr": 0.38,
-    "net_pnl_inr": -18.64,
-    "average_gross_pnl_per_trade_inr": -6.12,
-    "average_net_pnl_per_trade_inr": -18.64,
-    "average_net_r_multiple": -3.046,
-    "profit_factor": 0.0,
-    "max_drawdown_inr": 18.64,
-    "exit_reasons": {
-      "stop": 1
-    }
+    "trades": 0,
+    "status": "NO_TRADES",
+    "gross_pnl_inr": 0.0,
+    "estimated_charges_inr": 0.0,
+    "net_pnl_inr": 0.0
   },
   "slippage_sensitivity": {
     "1bps_per_side": {
-      "cost_eligible_candidate_events": 1,
-      "selected_trades": 1,
+      "cost_eligible_candidate_events": 0,
+      "selected_trades": 0,
       "train": {
         "trades": 0,
         "status": "NO_TRADES",
@@ -120,28 +108,16 @@
         "net_pnl_inr": 0.0
       },
       "test": {
-        "trades": 1,
-        "status": "INITIAL_SAMPLE",
-        "wins": 0,
-        "losses": 1,
-        "win_rate_pct": 0.0,
-        "gross_pnl_inr": -6.12,
-        "estimated_charges_inr": 12.14,
-        "estimated_slippage_inr": 0.19,
-        "net_pnl_inr": -18.45,
-        "average_gross_pnl_per_trade_inr": -6.12,
-        "average_net_pnl_per_trade_inr": -18.45,
-        "average_net_r_multiple": -3.015,
-        "profit_factor": 0.0,
-        "max_drawdown_inr": 18.45,
-        "exit_reasons": {
-          "stop": 1
-        }
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "estimated_charges_inr": 0.0,
+        "net_pnl_inr": 0.0
       }
     },
     "2bps_per_side": {
-      "cost_eligible_candidate_events": 1,
-      "selected_trades": 1,
+      "cost_eligible_candidate_events": 0,
+      "selected_trades": 0,
       "train": {
         "trades": 0,
         "status": "NO_TRADES",
@@ -150,26 +126,54 @@
         "net_pnl_inr": 0.0
       },
       "test": {
-        "trades": 1,
-        "status": "INITIAL_SAMPLE",
-        "wins": 0,
-        "losses": 1,
-        "win_rate_pct": 0.0,
-        "gross_pnl_inr": -6.12,
-        "estimated_charges_inr": 12.14,
-        "estimated_slippage_inr": 0.38,
-        "net_pnl_inr": -18.64,
-        "average_gross_pnl_per_trade_inr": -6.12,
-        "average_net_pnl_per_trade_inr": -18.64,
-        "average_net_r_multiple": -3.046,
-        "profit_factor": 0.0,
-        "max_drawdown_inr": 18.64,
-        "exit_reasons": {
-          "stop": 1
-        }
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "estimated_charges_inr": 0.0,
+        "net_pnl_inr": 0.0
       }
     },
     "5bps_per_side": {
+      "cost_eligible_candidate_events": 0,
+      "selected_trades": 0,
+      "train": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "estimated_charges_inr": 0.0,
+        "net_pnl_inr": 0.0
+      },
+      "test": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "estimated_charges_inr": 0.0,
+        "net_pnl_inr": 0.0
+      }
+    }
+  },
+  "directional_summary": {
+    "long": {
+      "candidate_events": 41,
+      "cost_eligible_candidate_events": 0,
+      "selected_trades": 0,
+      "train": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "estimated_charges_inr": 0.0,
+        "net_pnl_inr": 0.0
+      },
+      "test": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "estimated_charges_inr": 0.0,
+        "net_pnl_inr": 0.0
+      }
+    },
+    "short": {
+      "candidate_events": 43,
       "cost_eligible_candidate_events": 0,
       "selected_trades": 0,
       "train": {
@@ -236,9 +240,9 @@
       "test_through": "2026-12-04",
       "test_sessions": 10,
       "candidate_events": 11,
-      "cost_eligible_candidate_events": 1,
+      "cost_eligible_candidate_events": 0,
       "raw_selected_trades": 6,
-      "selected_trades": 1,
+      "selected_trades": 0,
       "pre_cost_gate": {
         "trades": 6,
         "status": "INITIAL_SAMPLE",
@@ -261,23 +265,11 @@
         }
       },
       "net_after_costs": {
-        "trades": 1,
-        "status": "INITIAL_SAMPLE",
-        "wins": 0,
-        "losses": 1,
-        "win_rate_pct": 0.0,
-        "gross_pnl_inr": -6.12,
-        "estimated_charges_inr": 12.14,
-        "estimated_slippage_inr": 0.38,
-        "net_pnl_inr": -18.64,
-        "average_gross_pnl_per_trade_inr": -6.12,
-        "average_net_pnl_per_trade_inr": -18.64,
-        "average_net_r_multiple": -3.046,
-        "profit_factor": 0.0,
-        "max_drawdown_inr": 18.64,
-        "exit_reasons": {
-          "stop": 1
-        }
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "estimated_charges_inr": 0.0,
+        "net_pnl_inr": 0.0
       }
     },
     {
@@ -2259,53 +2251,7 @@
       "split": "test"
     }
   ],
-  "trades": [
-    {
-      "symbol": "TATASTEEL",
-      "direction": "SHORT",
-      "date": "2026-11-25",
-      "signal_time": "2026-11-25T12:55:00+05:30",
-      "entry_time": "2026-11-25T13:00:00+05:30",
-      "exit_time": "2026-11-25T13:20:00+05:30",
-      "entry": 158.64,
-      "stop": 159.66,
-      "target": 156.47,
-      "exit": 159.66,
-      "quantity": 6,
-      "planned_risk": 6.12,
-      "gross_pnl": -6.12,
-      "estimated_charges": {
-        "brokerage": 10.0,
-        "stt": 0.24,
-        "stamp_duty": 0.03,
-        "exchange": 0.06,
-        "sebi": 0.0,
-        "ipft": 0.0,
-        "gst": 1.81,
-        "total": 12.14
-      },
-      "estimated_total_charges": 12.14,
-      "estimated_slippage_1bps": 0.191,
-      "estimated_slippage_2bps": 0.382,
-      "estimated_slippage_inr": 0.382,
-      "estimated_slippage_5bps": 0.9549,
-      "net_pnl_1bps": -18.45,
-      "net_pnl": -18.64,
-      "net_pnl_5bps": -19.21,
-      "worst_case_stop_net_loss": 18.64,
-      "expected_net_target_profit": 0.5,
-      "target_total_charges": 12.14,
-      "stop_total_charges": 12.14,
-      "cost_gate_pass": true,
-      "cost_gate_slippage_assumption_bps": 2.0,
-      "gross_r_multiple": -1.0,
-      "net_r_multiple": -3.046,
-      "exit_reason": "stop",
-      "relative_strength_vs_nifty_pct": -2.419,
-      "relative_volume": 1.79,
-      "split": "test"
-    }
-  ],
+  "trades": [],
   "assumptions": {
     "signal": "Existing EagleEye two-sided long/short rule engine; no parameter fitting",
     "entry": "Next consecutive 5-minute candle open after a valid signal close",
@@ -2315,7 +2261,7 @@
     "sizing": "\u20b91,000 notional cap per trade; \u20b910 planned risk/trade for both directions; short borrow/availability and broker execution are not simulated",
     "costs": "Indicative Groww standard-balance NSE intraday brokerage and statutory charges plus a 2 bps per-side slippage haircut are deducted; UPI-mandate pricing may differ; spread and market impact remain unmodelled",
     "slippage_sensitivity": "Each trade also records 1 bps and 5 bps per-side execution-cost scenarios; the 2 bps scenario is used for net P&L and selection",
-    "cost_gate": "A setup is blocked when the 2R target reward does not exceed estimated round-trip charges plus 2 bps per-side slippage",
+    "cost_gate": "A setup is blocked unless estimated net reward at the 2R target is positive and at least equal to the estimated net stop loss (minimum 1:1 after-cost reward-to-risk), including round-trip charges and 2 bps per-side slippage",
     "daily_loss_guard": "Before selecting a trade, block it if its planned stop plus estimated charges and 2 bps slippage would push realised daily net P&L below -\u20b920; gaps can still exceed this limit",
     "data": "Unofficial Yahoo 5-minute history; incomplete or delayed data may distort results"
   },
