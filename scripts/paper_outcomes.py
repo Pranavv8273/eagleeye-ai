@@ -1,0 +1,157 @@
+"""Forward outcome measurement for historical paper candidates.
+
+Uses subsequent unofficial 5-minute OHLCV bars. Reference-price outcomes are
+research observations, not broker fills, executable P&L, or calibrated probabilities.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+JOURNAL_PATH = ROOT / "paper-journal.jsonl"
+CANDLES_PATH = ROOT / "intraday-candles.json"
+IST = ZoneInfo("Asia/Kolkata")
+HORIZONS = (1, 2, 3, 6)
+
+
+def parse_stamp(value: str) -> datetime:
+    stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    if stamp.tzinfo is None:
+        raise ValueError("Candle timestamps must include timezone information")
+    return stamp
+
+
+def candidate_signal_id(record: dict, item: dict) -> str:
+    return "|".join((
+        str(record.get("scan_id", "")),
+        str(item.get("symbol", "")),
+        str(item.get("decision", "")),
+        str(item.get("latest_candle_at", "")),
+    ))
+
+
+def first_barrier(bars: list[dict], direction: str, stop: float, target: float) -> dict:
+    for bar in bars:
+        high, low = float(bar["high"]), float(bar["low"])
+        stop_hit = low <= stop if direction == "LONG" else high >= stop
+        target_hit = high >= target if direction == "LONG" else low <= target
+        if stop_hit:
+            return {"event": "STOP", "timestamp": bar["timestamp"],
+                    "ambiguous_same_bar": bool(target_hit)}
+        if target_hit:
+            return {"event": "TARGET", "timestamp": bar["timestamp"],
+                    "ambiguous_same_bar": False}
+    return {"event": "NOT_REACHED", "timestamp": None, "ambiguous_same_bar": False}
+
+
+def calculate_horizon_outcome(item: dict, bars: list[dict], horizon: int) -> dict | None:
+    direction = str(item.get("direction", "")).upper()
+    entry = float(item.get("entry_reference") or 0)
+    stop = float(item.get("stop_loss") or 0)
+    target = float(item.get("target_2R") or 0)
+    if direction not in {"LONG", "SHORT"} or min(entry, stop, target) <= 0:
+        return None
+    signal_stamp = parse_stamp(item["latest_candle_at"])
+    future = []
+    for bar in sorted(bars, key=lambda row: row["timestamp"]):
+        stamp = parse_stamp(bar["timestamp"])
+        if stamp <= signal_stamp or stamp.astimezone(IST).date() != signal_stamp.astimezone(IST).date():
+            continue
+        future.append(bar)
+    if len(future) < horizon:
+        return None
+    window = future[:horizon]
+    sign = 1 if direction == "LONG" else -1
+    closes = float(window[-1]["close"])
+    high = max(float(bar["high"]) for bar in window)
+    low = min(float(bar["low"]) for bar in window)
+    favourable = (high - entry) if direction == "LONG" else (entry - low)
+    adverse = (entry - low) if direction == "LONG" else (high - entry)
+    barrier = first_barrier(window, direction, stop, target)
+    return {
+        "horizon_bars": horizon,
+        "horizon_minutes": horizon * 5,
+        "observed_through": window[-1]["timestamp"],
+        "reference_entry": round(entry, 4),
+        "reference_close": round(closes, 4),
+        "directional_return_pct": round(sign * (closes / entry - 1) * 100, 5),
+        "max_favourable_excursion_pct": round(max(0.0, favourable) / entry * 100, 5),
+        "max_adverse_excursion_pct": round(max(0.0, adverse) / entry * 100, 5),
+        "first_barrier": barrier,
+        "outcome_basis": "signal candle close reference; not next-bar executable fill",
+        "provider": item.get("provider"),
+    }
+
+
+def build_outcome_events(journal_records: list[dict], candles_by_symbol: dict,
+                         existing_keys: set[str]) -> list[dict]:
+    events = []
+    for record in journal_records:
+        for item in record.get("instruments", []):
+            if item.get("decision") not in {"LONG_CANDIDATE", "SHORT_CANDIDATE"}:
+                continue
+            symbol = item.get("symbol")
+            signal_id = candidate_signal_id(record, item)
+            for horizon in HORIZONS:
+                key = f"{signal_id}|{horizon}"
+                if key in existing_keys:
+                    continue
+                outcome = calculate_horizon_outcome(item, candles_by_symbol.get(symbol, []), horizon)
+                if outcome is None:
+                    continue
+                events.append({
+                    "outcome_id": key,
+                    "signal_id": signal_id,
+                    "scan_id": record.get("scan_id"),
+                    "market_date_ist": record.get("market_date_ist"),
+                    "symbol": symbol,
+                    "direction": item.get("direction"),
+                    "decision": item.get("decision"),
+                    "confluence_score": item.get("confluence_score"),
+                    "score_type": item.get("score_type"),
+                    **outcome,
+                    "warning": "Unofficial Yahoo candles; reference-price observation, not a fill or calibrated probability.",
+                })
+    return events
+
+
+def run_outcome_measurement(journal_path: Path, candles_path: Path, outcomes_path: Path) -> dict:
+    journal_records = [json.loads(line) for line in journal_path.read_text().splitlines() if line.strip()]
+    candles_by_symbol = json.loads(candles_path.read_text())
+    existing_keys = set()
+    if outcomes_path.exists():
+        for line in outcomes_path.read_text().splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            existing_keys.add(row["outcome_id"])
+    events = build_outcome_events(journal_records, candles_by_symbol, existing_keys)
+    outcomes_path.parent.mkdir(parents=True, exist_ok=True)
+    with outcomes_path.open("a", encoding="utf-8") as handle:
+        for event in events:
+            handle.write(json.dumps(event, separators=(",", ":"), ensure_ascii=False) + "\n")
+    return {
+        "status": "APPENDED" if events else "NO_MATURED_OUTCOMES",
+        "new_outcomes": len(events),
+        "total_outcomes": len(existing_keys) + len(events),
+        "horizons_minutes": list(HORIZONS[i] * 5 for i in range(len(HORIZONS))),
+        "outcomes_file": str(outcomes_path),
+        "warning": "No candidate outcomes are invented when forward candles are missing.",
+    }
+
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        raise SystemExit("Usage: python paper_outcomes.py <daily-outcomes-jsonl-path>")
+    path = Path(sys.argv[1])
+    if not path.is_absolute():
+        path = ROOT / path
+    print(json.dumps(run_outcome_measurement(JOURNAL_PATH, CANDLES_PATH, path), ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
