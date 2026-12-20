@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import math
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from intraday_data import fetch_intraday_candles
 from intraday_engine import evaluate_intraday, evaluate_market_regime
@@ -44,17 +45,29 @@ def fetch_universe(symbols: list[str], workers: int = 6) -> tuple[dict, dict]:
     return data, errors
 
 
-def market_breadth(results: list[dict]) -> dict:
+def market_breadth(results: list[dict], now: datetime) -> dict:
     returns = [item.get("session_return_pct") for item in results
                if isinstance(item.get("session_return_pct"), (int, float))]
+    dates = []
+    for item in results:
+        try:
+            stamp = datetime.fromisoformat(str(item["latest_candle_at"]).replace("Z", "+00:00"))
+            if stamp.tzinfo is not None:
+                dates.append(stamp.astimezone(ZoneInfo("Asia/Kolkata")).date().isoformat())
+        except (KeyError, TypeError, ValueError):
+            continue
+    as_of = max(dates) if dates else None
+    today = now.astimezone(ZoneInfo("Asia/Kolkata")).date().isoformat()
+    status = "CURRENT_SESSION" if as_of == today else "LAST_AVAILABLE_SESSION" if as_of else "UNAVAILABLE"
     up = sum(value > 0 for value in returns)
     down = sum(value < 0 for value in returns)
     flat = sum(value == 0 for value in returns)
     total = len(returns)
-    return {"stocks_with_return_data": total, "advancing": up, "declining": down, "unchanged": flat,
+    return {"status": status, "as_of_session": as_of, "stocks_with_return_data": total,
+            "advancing": up, "declining": down, "unchanged": flat,
             "advance_decline_ratio": round(up / down, 2) if down else (None if not up else "INF"),
             "advance_pct": round(up / total * 100, 1) if total else None,
-            "warning": "Breadth is calculated only from successfully fetched watch-universe stocks; it is not full NSE breadth."}
+            "warning": "Breadth covers only successfully fetched configured stocks. It is historical last-session breadth when status is LAST_AVAILABLE_SESSION, not live NSE breadth."}
 
 
 def main() -> None:
@@ -119,7 +132,7 @@ def main() -> None:
 
     candidates = sorted((x for x in results if x.get("decision") == "LONG_CANDIDATE"),
                         key=lambda x: x.get("confluence_score", 0), reverse=True)
-    breadth = market_breadth(results)
+    breadth = market_breadth(results, now)
     payload = {
         "generated_at": now.isoformat(), "market_session": "IST 09:15–15:30, weekdays",
         "mode": "PAPER_ONLY",
