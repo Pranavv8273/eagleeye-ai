@@ -1,6 +1,8 @@
 """Tests for contextual candle and index intelligence."""
 import unittest
 from market_intelligence import analyze_candle_intelligence, summarize_market_regimes
+from run_intraday_paper import market_breadth
+from datetime import datetime
 
 
 def candles(last):
@@ -44,6 +46,17 @@ class MarketIntelligenceTests(unittest.TestCase):
     def test_empty_and_malformed_data_rejected(self):
         self.assertEqual(analyze_candle_intelligence([])["status"], "unavailable")
         self.assertEqual(analyze_candle_intelligence([{"timestamp": "x"}])["status"], "unavailable")
+
+    def test_breadth_marks_previous_session_as_historical_not_current(self):
+        rows = [
+            {"session_return_pct": 1.0, "latest_candle_at": "2026-12-18T10:00:00+00:00"},
+            {"session_return_pct": -0.5, "latest_candle_at": "2026-12-18T10:00:00+00:00"}
+        ]
+        result = market_breadth(rows, datetime.fromisoformat("2026-12-20T09:00:00+05:30"))
+        self.assertEqual(result["status"], "LAST_AVAILABLE_SESSION")
+        self.assertEqual(result["as_of_session"], "2026-12-18")
+        self.assertEqual(result["advancing"], 1)
+        self.assertEqual(result["declining"], 1)
 
     def test_index_consensus_and_missing_data(self):
         result = summarize_market_regimes({"NIFTY50": {"regime": "BULLISH"},
