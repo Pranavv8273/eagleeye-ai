@@ -175,7 +175,7 @@ def build_candidates(symbol: str, stock_sessions: dict, nifty_sessions: dict,
                     "expected_net_target_profit": round(expected_net_target, 2),
                     "target_total_charges": round(target_charges["total"], 4),
                     "stop_total_charges": round(stop_charges["total"], 4),
-                    "cost_gate_pass": expected_net_target > 0,
+                    "cost_gate_pass": passes_cost_gate(expected_net_target, worst_stop_loss),
                     "cost_gate_slippage_assumption_bps": 2.0,
                     "gross_r_multiple": round(pnl / risk, 3) if risk > 0 else None,
                     "net_r_multiple": round((pnl - charges["total"] - slip2) / risk, 3) if risk > 0 else None,
@@ -184,6 +184,14 @@ def build_candidates(symbol: str, stock_sessions: dict, nifty_sessions: dict,
                     "relative_volume": result.get("metrics", {}).get("relative_volume", 0),
                 })
     return candidates
+
+def passes_cost_gate(expected_net_target_profit: float, worst_case_stop_net_loss: float) -> bool:
+    """Require at least 1:1 net reward-to-risk after estimated costs."""
+    return (isfinite(expected_net_target_profit) and isfinite(worst_case_stop_net_loss)
+            and expected_net_target_profit > 0
+            and worst_case_stop_net_loss > 0
+            and expected_net_target_profit >= worst_case_stop_net_loss)
+
 
 def select_portfolio_trades(candidates: list[dict], require_cost_eligible: bool = True) -> list[dict]:
     """Apply cost gate, one-position-at-a-time, two-trades/day and daily-loss controls."""
@@ -282,7 +290,7 @@ def slippage_sensitivity(candidates: list[dict], cutoff: str) -> dict:
             row["expected_net_target_profit"] = round(
                 abs(target - entry) * quantity - float(row["target_total_charges"]) - target_cost, 2
             )
-            row["cost_gate_pass"] = row["expected_net_target_profit"] > 0
+            row["cost_gate_pass"] = passes_cost_gate(row["expected_net_target_profit"], row["worst_case_stop_net_loss"])
             scenario.append(row)
         selected = select_portfolio_trades(scenario, require_cost_eligible=True)
         output[f"{bps}bps_per_side"] = {
@@ -402,7 +410,7 @@ def main() -> None:
             "sizing": "₹1,000 notional cap per trade; ₹10 planned risk/trade for both directions; short borrow/availability and broker execution are not simulated",
             "costs": "Indicative Groww standard-balance NSE intraday brokerage and statutory charges plus a 2 bps per-side slippage haircut are deducted; UPI-mandate pricing may differ; spread and market impact remain unmodelled",
             "slippage_sensitivity": "Each trade also records 1 bps and 5 bps per-side execution-cost scenarios; the 2 bps scenario is used for net P&L and selection",
-            "cost_gate": "A setup is blocked when the 2R target reward does not exceed estimated round-trip charges plus 2 bps per-side slippage",
+            "cost_gate": "A setup is blocked unless estimated net reward at the 2R target is positive and at least equal to the estimated net stop loss (minimum 1:1 after-cost reward-to-risk), including round-trip charges and 2 bps per-side slippage",
             "daily_loss_guard": "Before selecting a trade, block it if its planned stop plus estimated charges and 2 bps slippage would push realised daily net P&L below -₹20; gaps can still exceed this limit",
             "data": "Unofficial Yahoo 5-minute history; incomplete or delayed data may distort results"
         },
