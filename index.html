@@ -429,13 +429,13 @@ async function loadAutomatedAudit() {
   const records=raw.split(/\r?\n/).filter(line=>line.trim()).map(line=>JSON.parse(line));
   if(!records.length){status.textContent="No automated scans have been recorded for "+date+" yet.";return;}
   const latest=records[records.length-1];
-  status.textContent=records.length+" scan snapshots recorded for "+date+" · Latest "+new Date(latest.scan_id).toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"})+" IST · "+latest.instrument_count+" instruments · "+latest.candidate_count+" candidates · "+latest.wait_count+" WAIT.";
+  status.textContent=records.length+" scan snapshots recorded for "+date+" · Latest "+new Date(latest.scan_id).toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"})+" IST · "+latest.instrument_count+" instruments · "+(latest.raw_setup_count??0)+" raw setups · "+(latest.cost_blocked_setup_count??0)+" cost-blocked · "+latest.candidate_count+" executable candidates · "+latest.wait_count+" WAIT.";
   records.slice(-5).reverse().forEach(record=>{
    const card=document.createElement("div");card.className="news-item";
    const title=document.createElement("strong");
    title.textContent=new Date(record.scan_id).toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"})+" IST · "+record.candidate_count+" candidates · "+record.wait_count+" WAIT · NIFTY "+(record.market_regime?.regime||"UNAVAILABLE");
    const detail=document.createElement("p");detail.className="muted";
-   detail.textContent="Data fetched: "+(record.universe_fetched??0)+"/"+(record.universe_configured??0)+" · Provider: unofficial Yahoo Finance · Fetch errors: "+Object.keys(record.fetch_errors||{}).length+".";
+   detail.textContent="Data fetched: "+(record.universe_fetched??0)+"/"+(record.universe_configured??0)+" · Raw setups: "+(record.raw_setup_count??0)+" · Cost-blocked: "+(record.cost_blocked_setup_count??0)+" · Provider: unofficial Yahoo Finance · Fetch errors: "+Object.keys(record.fetch_errors||{}).length+".";
    card.append(title,detail);
    const waits=record.instruments.filter(item=>item.decision==="WAIT");
    const reasonCounts=new Map();
@@ -449,8 +449,14 @@ async function loadAutomatedAudit() {
    const candidates=record.instruments.filter(item=>["LONG_CANDIDATE","SHORT_CANDIDATE"].includes(item.decision));
    if(candidates.length){
     const candidateLine=document.createElement("p");candidateLine.className="muted";
-    candidateLine.textContent="Candidates: "+candidates.map(item=>item.symbol+" "+item.decision+" · "+(item.latest_candle_at||"timestamp unavailable")).join(" | ");
+    candidateLine.textContent="Executable candidates: "+candidates.map(item=>item.symbol+" "+item.decision+" · "+(item.latest_candle_at||"timestamp unavailable")).join(" | ");
     card.appendChild(candidateLine);
+   }
+   const rawSetups=record.instruments.flatMap(item=>(item.raw_setups||[]).map(setup=>({symbol:item.symbol,...setup})));
+   if(rawSetups.length){
+    const rawLine=document.createElement("p");rawLine.className="muted";
+    rawLine.textContent="Research-only setups: "+rawSetups.map(item=>item.symbol+" "+item.direction+" · "+item.block_status+" · entry "+item.entry_reference).join(" | ");
+    card.appendChild(rawLine);
    }
    root.appendChild(card);
   });
