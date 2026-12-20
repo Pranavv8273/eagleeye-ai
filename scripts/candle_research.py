@@ -370,7 +370,12 @@ def summarize_false_breakouts(observations: list[dict], cutoff: str) -> list[dic
             continue
         rows=summarize_groups(events,"false_breakout_type",cutoff,return_key)
         add_paired_baseline(rows,"false_breakout_type",events,baseline,cutoff,return_key)
-        directional_events,directional_baseline=_directional_false_breakout_rows(observations,return_key)
+        directional_events=[]
+        directional_baseline=[]
+        for kind in ("failed_upside_breakout","failed_downside_breakout"):
+            kind_events,kind_controls=_directional_false_breakout_rows(observations,return_key,kind)
+            directional_events.extend(kind_events)
+            directional_baseline.extend(kind_controls)
         directional_rows=summarize_groups(directional_events,"false_breakout_type",cutoff,"directional_return_pct")
         add_paired_baseline(directional_rows,"false_breakout_type",directional_events,
                             directional_baseline,cutoff,"directional_return_pct")
