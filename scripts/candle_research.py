@@ -362,7 +362,7 @@ def _directional_false_breakout_rows(observations: list[dict], return_key: str,
     events=[]
     controls=[]
     for item in observations:
-        kind=item.get("false_breakout_type")
+        kind=item.get("opening_range_event_type") or item.get("false_breakout_type")
         if event_type is not None:
             if item.get("pattern")=="__baseline__" and kind is None:
                 sign=sign_by_type[event_type]
@@ -370,7 +370,8 @@ def _directional_false_breakout_rows(observations: list[dict], return_key: str,
                                  "directional_return_pct":sign*float(item[return_key])})
             elif kind==event_type and item.get("pattern")=="__baseline__":
                 sign=sign_by_type[kind]
-                events.append({**item,"directional_return_pct":sign*float(item[return_key])})
+                events.append({**item,"false_breakout_type":kind,
+                               "directional_return_pct":sign*float(item[return_key])})
         elif kind in sign_by_type and item.get("pattern")=="__baseline__":
             events.append({**item,"false_breakout_type":kind,
                            "directional_return_pct":sign_by_type[kind]*float(item[return_key])})
@@ -413,6 +414,46 @@ def summarize_false_breakouts(observations: list[dict], cutoff: str) -> list[dic
             row["horizon_bars"]=horizon
             row["horizon_minutes"]=horizon*5
             row["definition"]="Current candle trades beyond the first 15-minute opening-range boundary but closes back inside; no future bars used to label the event. Directional return assumes short after failed upside and long after failed downside, with no execution model."
+        output.extend(rows)
+    return output
+
+
+def summarize_opening_range_breakouts(observations: list[dict], cutoff: str) -> list[dict]:
+    """Compare first failed and confirmed opening-range breaks using directional returns."""
+    sign_by_type={
+        "failed_upside_breakout":-1.0,
+        "failed_downside_breakout":1.0,
+        "confirmed_upside_breakout":1.0,
+        "confirmed_downside_breakout":-1.0,
+    }
+    output=[]
+    for horizon in HORIZONS:
+        return_key=f"forward_{horizon}bar_return_pct"
+        events=[]
+        controls=[]
+        for kind,sign in sign_by_type.items():
+            for item in observations:
+                if item.get("pattern")!="__baseline__":
+                    continue
+                event_kind=item.get("opening_range_event_type") or item.get("false_breakout_type")
+                if event_kind==kind:
+                    events.append({**item,"false_breakout_type":kind,
+                                   "directional_return_pct":sign*float(item[return_key])})
+                elif event_kind is None:
+                    controls.append({**item,"false_breakout_type":kind,
+                                     "directional_return_pct":sign*float(item[return_key])})
+        if not events:
+            continue
+        rows=summarize_groups(events,"false_breakout_type",cutoff,"directional_return_pct")
+        add_paired_baseline(rows,"false_breakout_type",events,controls,cutoff,
+                            "directional_return_pct",match_control_group=True)
+        for row in rows:
+            kind=row["false_breakout_type"]
+            row["directional_trade_side"]="LONG" if kind in {
+                "failed_downside_breakout","confirmed_upside_breakout"} else "SHORT"
+            row["horizon_bars"]=horizon
+            row["horizon_minutes"]=horizon*5
+            row["definition"]="Only the first opening-range boundary breach per direction per session is classified. Confirmed means candle closes beyond the boundary; failed means it closes back inside. Two-sided sweeps are excluded. Directional returns start at event-candle close and are descriptive, not executable."
         output.extend(rows)
     return output
 
@@ -472,6 +513,7 @@ def summarize(observations: list[dict]) -> dict:
             "horizon_contexts":summarize_horizon_contexts(observations,cutoff),
             "horizon_volatility_contexts":summarize_horizon_volatility_contexts(observations,cutoff),
             "false_breakouts":summarize_false_breakouts(observations,cutoff),
+            "opening_range_breakouts":summarize_opening_range_breakouts(observations,cutoff),
             "false_breakout_volume_contexts":summarize_false_breakout_volume_context(observations,cutoff),
             "market_contexts":market_contexts,
             "candle_structures":candle_structures,
