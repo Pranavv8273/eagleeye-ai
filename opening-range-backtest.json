@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-12-20T15:00:29.961424+05:30",
+  "mode": "FIRST_TOUCH_OPENING_RANGE_FAILURE_EXECUTION_BACKTEST",
+  "provider": "Yahoo Finance 5-minute history (unofficial; not exchange-licensed)",
+  "symbols_configured": 25,
+  "symbols_fetched": 25,
+  "sessions": 60,
+  "train_through": "2026-11-23",
+  "test_from": "2026-11-25",
+  "assumptions": {
+    "event": "Only first opening-range boundary breach per side per session; failed means close returns inside the first 15-minute range. Two-sided sweeps excluded.",
+    "entry": "Next consecutive 5-minute candle open after event candle close.",
+    "stop": "Event candle high for failed upside (short) and event candle low for failed downside (long); no discretionary buffer.",
+    "target": "Fixed 2.0R target.",
+    "sizing": "Maximum \u20b91000.0 notional and \u20b910.0 planned risk per trade.",
+    "portfolio": "One open position at a time, maximum 2 trades per session, stop new entries when realised daily net P&L reaches \u20b920.0.",
+    "costs": "Indicative Groww equity intraday charges plus 2.0 bps per-side slippage; spread and market impact not separately modelled.",
+    "cost_gate": "Block unless 2R target reward after estimated round-trip charges and slippage is positive and at least the estimated net stop loss.",
+    "validation": "Fixed 70/30 chronological split; no parameter optimisation. Small holdout samples are not proof of edge."
+  },
+  "results": [
+    {
+      "strategy": "all_first_failed_breakouts",
+      "raw_events": 149,
+      "cost_eligible_events": 0,
+      "cost_blocked_events": 149,
+      "position_size_or_entry_blocked": 0,
+      "data_gap_censored": 0,
+      "selected_trades": 0,
+      "train": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "charges_inr": 0.0,
+        "slippage_inr": 0.0,
+        "net_pnl_inr": 0.0,
+        "win_rate_pct": null,
+        "profit_factor": null
+      },
+      "test": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "charges_inr": 0.0,
+        "slippage_inr": 0.0,
+        "net_pnl_inr": 0.0,
+        "win_rate_pct": null,
+        "profit_factor": null
+      },
+      "trades": []
+    },
+    {
+      "strategy": "high_relative_volume_failed_breakouts",
+      "raw_events": 54,
+      "cost_eligible_events": 0,
+      "cost_blocked_events": 54,
+      "position_size_or_entry_blocked": 0,
+      "data_gap_censored": 0,
+      "selected_trades": 0,
+      "train": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "charges_inr": 0.0,
+        "slippage_inr": 0.0,
+        "net_pnl_inr": 0.0,
+        "win_rate_pct": null,
+        "profit_factor": null
+      },
+      "test": {
+        "trades": 0,
+        "status": "NO_TRADES",
+        "gross_pnl_inr": 0.0,
+        "charges_inr": 0.0,
+        "slippage_inr": 0.0,
+        "net_pnl_inr": 0.0,
+        "win_rate_pct": null,
+        "profit_factor": null
+      },
+      "trades": []
+    }
+  ],
+  "errors": [],
+  "warning": "Research only. Yahoo data is unofficial. No live feed, no broker fills, no predictive probabilities, no real-money approval. Actual slippage, spread, gaps, fees and short availability can differ."
+}
