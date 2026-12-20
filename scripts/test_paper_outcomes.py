@@ -64,9 +64,32 @@ class PaperOutcomeTests(unittest.TestCase):
         self.assertTrue(result["first_barrier"]["ambiguous_same_bar"])
 
     def test_target_barrier_detected_for_short(self):
-        barrier = first_barrier([{"timestamp": "t", "high": 100.5, "low": 97.5}],
+        barrier = first_barrier([{"timestamp": "t", "open": 99.5, "high": 100.5, "low": 97.5}],
                                 "SHORT", 101, 98)
         self.assertEqual(barrier["event"], "TARGET")
+
+    def test_uses_next_bar_open_as_forward_execution_reference(self):
+        item = candidate("LONG")
+        result = calculate_horizon_outcome(item, bars(
+            (5, 101, 102, 100.5, 101.5),
+        ), 1)
+        self.assertEqual(result["signal_close_reference"], 100.0)
+        self.assertEqual(result["reference_entry"], 101.0)
+        self.assertAlmostEqual(result["directional_return_pct"], 0.49505, places=4)
+
+    def test_missing_forward_interval_is_not_treated_as_consecutive_bars(self):
+        item = candidate("LONG")
+        result = calculate_horizon_outcome(item, bars(
+            (5, 100, 101, 99.5, 100.5),
+            (15, 100.5, 101.5, 100, 101),
+        ), 2)
+        self.assertIsNone(result)
+
+    def test_open_gap_through_stop_is_recorded_separately(self):
+        barrier = first_barrier([{"timestamp": "t", "open": 98.5, "high": 100,
+                                  "low": 98, "close": 99}],
+                                "LONG", 99, 102)
+        self.assertEqual(barrier["event"], "STOP_GAP")
 
     def test_no_outcome_without_enough_forward_bars(self):
         self.assertIsNone(calculate_horizon_outcome(candidate(), bars(
