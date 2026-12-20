@@ -100,7 +100,7 @@ def build_trade_candidate(symbol: str, bars: list[dict], event: dict,
     direction_sign = 1.0 if side == "LONG" else -1.0
     gross_pnl = (exit_price - entry) * quantity * direction_sign
     charges = estimate_groww_intraday_charges(entry, exit_price, quantity, side)["total"]
-    slippage = estimate_slippage(entry, exit_price, quantity, SLIPPAGE_BPS_PER_SIDE)
+    slippage = estimate_slippage(entry, exit_price, quantity, slippage_bps_per_side)
     exit_index = int(exit_result["exit_index"])
     return {
         "status": "COST_ELIGIBLE" if cost_eligible else "COST_BLOCKED",
@@ -252,7 +252,7 @@ def evaluate_strategy(strategy: str, raw_candidates: list[dict],
     test = [row for row in selected if row["date"] >= cutoff]
     folds = walk_forward_folds(selected, ordered_sessions or [])
     readiness = assess_real_money_readiness(
-        test, folds,
+        trade_metrics(test), folds,
         licensed_live_feed=False,
         live_shadow_sessions=0,
         broker_fill_reconciliation=False,
