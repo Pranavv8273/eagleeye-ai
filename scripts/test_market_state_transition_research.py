@@ -67,6 +67,17 @@ class MarketStateTransitionTests(unittest.TestCase):
         self.assertEqual(rows[2]["fdr_q_value"], 0.04)
         self.assertEqual(rows[1]["fdr_q_value"], 0.04)
 
+    def test_transition_cohorts_are_component_level_not_sparse_full_states(self):
+        rows = [
+            {"date":"2026-12-01","is_transition":True,"transition_components":["trend_flip","vol_expansion"],
+             "current_state":"trend_up|above_vwap","forward_1bar_return_pct":0.2},
+            {"date":"2026-12-02","is_transition":False,"current_state":"trend_up|above_vwap",
+             "forward_1bar_return_pct":0.1},
+        ]
+        from market_state_transition_research import summarize_symbol
+        result = summarize_symbol(rows * 10, "TEST")
+        self.assertTrue(all(x["transition"] in {"trend_flip","vol_expansion"} for x in result))
+
 
 if __name__ == "__main__":
     unittest.main()
