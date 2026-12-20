@@ -10,7 +10,7 @@ import json
 from collections import defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 from zoneinfo import ZoneInfo
 
 from candle_research import build_observations
@@ -26,6 +26,29 @@ OUTPUT = ROOT / "opening-range-backtest.json"
 BAR = timedelta(minutes=5)
 REWARD_R = 2.0
 SLIPPAGE_BPS_PER_SIDE = 2.0
+
+
+def minimum_reward_multiple_for_cost_gate(entry: float, stop: float,
+                                                quantity: int, side: str,
+                                                max_multiple: float = 20.0,
+                                                step: float = 0.25) -> float | None:
+    """Find the smallest reward multiple on a fixed grid that clears round-trip costs."""
+    risk_per_share = abs(entry - stop)
+    stop_charges = estimate_groww_intraday_charges(entry, stop, quantity, side)["total"]
+    stop_slippage = estimate_slippage(entry, stop, quantity, SLIPPAGE_BPS_PER_SIDE)
+    net_stop_loss = risk_per_share * quantity + stop_charges + stop_slippage
+    steps = int(max_multiple / step)
+    for index in range(1, steps + 1):
+        multiple = index * step
+        target = entry + (multiple * risk_per_share if side == "LONG" else -multiple * risk_per_share)
+        if target <= 0:
+            continue
+        target_charges = estimate_groww_intraday_charges(entry, target, quantity, side)["total"]
+        target_slippage = estimate_slippage(entry, target, quantity, SLIPPAGE_BPS_PER_SIDE)
+        net_target_reward = multiple * risk_per_share * quantity - target_charges - target_slippage
+        if net_target_reward > 0 and net_target_reward >= net_stop_loss:
+            return round(multiple, 2)
+    return None
 
 
 def build_trade_candidate(symbol: str, bars: list[dict], event: dict,
@@ -66,6 +89,7 @@ def build_trade_candidate(symbol: str, bars: list[dict], event: dict,
     net_target_reward = abs(target - entry) * quantity - target_charges - target_slippage
     net_stop_loss = abs(entry - stop) * quantity + stop_charges + stop_slippage
     cost_eligible = net_target_reward > 0 and net_target_reward >= net_stop_loss
+    minimum_r = minimum_reward_multiple_for_cost_gate(entry, stop, quantity, side)
     exit_result = simulate_exit(bars, entry_index, stop, target, side)
     if exit_result["exit_reason"] == "data_gap_censored":
         return {"status": "data_gap_censored", "strategy": strategy, "reward_multiple": reward_multiple, "symbol": symbol}
@@ -97,6 +121,7 @@ def build_trade_candidate(symbol: str, bars: list[dict], event: dict,
         "planned_risk": round(risk_per_share * quantity, 2),
         "net_target_reward_after_costs": round(net_target_reward, 2),
         "net_stop_loss_after_costs": round(net_stop_loss, 2),
+        "minimum_reward_multiple_for_cost_gate": minimum_r,
         "gross_pnl": round(gross_pnl, 2),
         "charges": round(charges, 2),
         "slippage": round(slippage, 2),
@@ -197,6 +222,8 @@ def evaluate_strategy(strategy: str, raw_candidates: list[dict],
         "data_gap_censored": sum(row["status"] == "data_gap_censored" for row in candidates),
         "blocked_reasons": dict(sorted(status_counts.items())),
         "reward_multiple": candidates[0].get("reward_multiple") if candidates else None,
+        "minimum_cost_covering_r_median": round(median([row["minimum_reward_multiple_for_cost_gate"] for row in candidates if row.get("minimum_reward_multiple_for_cost_gate") is not None]), 2) if any(row.get("minimum_reward_multiple_for_cost_gate") is not None for row in candidates) else None,
+        "minimum_cost_covering_r_p90": round(sorted([row["minimum_reward_multiple_for_cost_gate"] for row in candidates if row.get("minimum_reward_multiple_for_cost_gate") is not None])[int((len([row for row in candidates if row.get("minimum_reward_multiple_for_cost_gate") is not None])-1)*0.9)], 2) if any(row.get("minimum_reward_multiple_for_cost_gate") is not None for row in candidates) else None,
         "selected_trades": len(selected),
         "portfolio_rejected_events": max(0, len(eligible) - len(selected)),
         "train": trade_metrics(train),
