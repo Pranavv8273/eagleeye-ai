@@ -12,7 +12,6 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-JOURNAL_PATH = ROOT / "paper-journal.jsonl"
 CANDLES_PATH = ROOT / "intraday-candles.json"
 IST = ZoneInfo("Asia/Kolkata")
 HORIZONS = (1, 2, 3, 6)
@@ -145,12 +144,15 @@ def run_outcome_measurement(journal_path: Path, candles_path: Path, outcomes_pat
 
 
 def main() -> None:
-    if len(sys.argv) != 2:
-        raise SystemExit("Usage: python paper_outcomes.py <daily-outcomes-jsonl-path>")
-    path = Path(sys.argv[1])
-    if not path.is_absolute():
-        path = ROOT / path
-    print(json.dumps(run_outcome_measurement(JOURNAL_PATH, CANDLES_PATH, path), ensure_ascii=False))
+    if len(sys.argv) != 3:
+        raise SystemExit("Usage: python paper_outcomes.py <daily-scan-journal-jsonl-path> <daily-outcomes-jsonl-path>")
+    journal_path = Path(sys.argv[1])
+    outcomes_path = Path(sys.argv[2])
+    if not journal_path.is_absolute():
+        journal_path = ROOT / journal_path
+    if not outcomes_path.is_absolute():
+        outcomes_path = ROOT / outcomes_path
+    print(json.dumps(run_outcome_measurement(journal_path, CANDLES_PATH, outcomes_path), ensure_ascii=False))
 
 
 if __name__ == "__main__":
