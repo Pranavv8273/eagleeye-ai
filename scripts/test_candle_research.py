@@ -348,8 +348,6 @@ class CandleResearchTests(unittest.TestCase):
         self.assertEqual({row["horizon_bars"] for row in result["horizon_contexts"]},{1,2,3,6})
         self.assertEqual(result["horizon_patterns"][0]["test_paired_excess_sessions_n"],3)
 
-if __name__=="__main__": unittest.main()
-
     def test_volatility_context_labels_range_expansion_and_compression(self):
         from candle_research import volatility_context
         from datetime import datetime, timedelta
@@ -364,3 +362,5 @@ if __name__=="__main__": unittest.main()
         self.assertEqual(volatility_context(rows,20),"range_expansion")
         rows[20]=(rows[20][0],{"open":100.0,"high":100.2,"low":99.8,"close":100.0,"volume":100})
         self.assertEqual(volatility_context(rows,20),"range_compression")
+
+if __name__=="__main__": unittest.main()
