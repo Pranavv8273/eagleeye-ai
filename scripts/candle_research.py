@@ -136,6 +136,17 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
             minute=stamp.hour*60+stamp.minute
             time_bucket=f"{(minute-555)//30:02d}"
             volatility=volatility_context(items,i)
+            prior_volume_values=[float(x[1]["volume"]) for x in items[max(0,i-20):i]]
+            prior_volume_mean=mean(prior_volume_values) if prior_volume_values else 0.0
+            relative_volume=(float(bar["volume"])/prior_volume_mean) if prior_volume_mean>0 else None
+            if relative_volume is None:
+                relative_volume_band="volume_unknown"
+            elif relative_volume<0.8:
+                relative_volume_band="volume_low"
+            elif relative_volume<1.5:
+                relative_volume_band="volume_normal"
+            else:
+                relative_volume_band="volume_high"
             opening=items[:3]
             opening_high=max(x[1]["high"] for x in opening)
             opening_low=min(x[1]["low"] for x in opening)
@@ -144,7 +155,7 @@ def build_observations(candles: list[dict], symbol: str) -> list[dict]:
                 false_breakout_type="failed_upside_breakout"
             elif bar["low"]<opening_low and bar["close"]>=opening_low:
                 false_breakout_type="failed_downside_breakout"
-            base={"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"time_bucket":time_bucket,"context":context,"trend_context":trend_context,"volatility_context":volatility,"candle_structure":classify_candle_structure(bar),"false_breakout_type":false_breakout_type,**forward_returns}
+            base={"symbol":symbol,"date":day.isoformat(),"timestamp":stamp.isoformat(),"time_bucket":time_bucket,"context":context,"trend_context":trend_context,"volatility_context":volatility,"relative_volume_ratio":round(relative_volume,4) if relative_volume is not None else None,"relative_volume_band":relative_volume_band,"candle_structure":classify_candle_structure(bar),"false_breakout_type":false_breakout_type,**forward_returns}
             observations.append({**base,"pattern":"__baseline__"})
             for label in labels:
                 observations.append({**base,"pattern":label,"pattern_context":label+"|"+context,"pattern_trend_context":label+"|"+trend_context,"pattern_volatility_context":label+"|"+volatility})
@@ -325,6 +336,28 @@ def summarize_horizon_volatility_contexts(observations: list[dict], cutoff: str)
     return output
 
 
+def _directional_false_breakout_rows(observations: list[dict], return_key: str,
+                                      event_type: str | None = None) -> tuple[list[dict], list[dict]]:
+    """Orient failed-upside events short and failed-downside events long."""
+    sign_by_type={"failed_upside_breakout":-1.0,"failed_downside_breakout":1.0}
+    events=[]
+    controls=[]
+    for item in observations:
+        kind=item.get("false_breakout_type")
+        if event_type is not None:
+            if item.get("pattern")=="__baseline__" and kind is None:
+                sign=sign_by_type[event_type]
+                controls.append({**item,"false_breakout_type":event_type,
+                                 "directional_return_pct":sign*float(item[return_key])})
+            elif kind==event_type:
+                sign=sign_by_type[kind]
+                events.append({**item,"directional_return_pct":sign*float(item[return_key])})
+        elif kind in sign_by_type:
+            events.append({**item,"false_breakout_type":kind,
+                           "directional_return_pct":sign_by_type[kind]*float(item[return_key])})
+    return events,controls
+
+
 def summarize_false_breakouts(observations: list[dict], cutoff: str) -> list[dict]:
     """Study opening-range wick rejections; event is known at the signal candle close."""
     events=[x for x in observations if x.get("false_breakout_type") in {
@@ -337,10 +370,54 @@ def summarize_false_breakouts(observations: list[dict], cutoff: str) -> list[dic
             continue
         rows=summarize_groups(events,"false_breakout_type",cutoff,return_key)
         add_paired_baseline(rows,"false_breakout_type",events,baseline,cutoff,return_key)
+        directional_events,directional_baseline=_directional_false_breakout_rows(observations,return_key)
+        directional_rows=summarize_groups(directional_events,"false_breakout_type",cutoff,"directional_return_pct")
+        add_paired_baseline(directional_rows,"false_breakout_type",directional_events,
+                            directional_baseline,cutoff,"directional_return_pct")
+        directional_map={row["false_breakout_type"]:row for row in directional_rows}
+        for row in rows:
+            directional=directional_map.get(row["false_breakout_type"],{})
+            for key in ("train_mean_pct","test_mean_pct","test_median_pct",
+                        "test_positive_rate_pct","test_session_mean_pct",
+                        "test_session_ci95_low_pct","test_session_ci95_high_pct",
+                        "test_paired_excess_mean_pct","test_paired_excess_ci95_low_pct",
+                        "test_paired_excess_ci95_high_pct","test_paired_positive_sessions_n",
+                        "test_paired_negative_sessions_n","test_sign_p_value"):
+                if key in directional:
+                    row["directional_"+key]=directional[key]
+            row["directional_trade_side"]="SHORT" if row["false_breakout_type"]=="failed_upside_breakout" else "LONG"
+            row["horizon_bars"]=horizon
+            row["horizon_minutes"]=horizon*5
+            row["definition"]="Current candle trades beyond the first 15-minute opening-range boundary but closes back inside; no future bars used to label the event. Directional return assumes short after failed upside and long after failed downside, with no execution model."
+        output.extend(rows)
+    return output
+
+
+def summarize_false_breakout_volume_context(observations: list[dict], cutoff: str) -> list[dict]:
+    """Directional false-breakout cohorts split by prior-20-bar relative-volume band."""
+    output=[]
+    for horizon in HORIZONS:
+        return_key=f"forward_{horizon}bar_return_pct"
+        if not any(x.get("false_breakout_type") in {"failed_upside_breakout","failed_downside_breakout"}
+                   and return_key in x for x in observations):
+            continue
+        events=[]
+        controls=[]
+        for kind in ("failed_upside_breakout","failed_downside_breakout"):
+            directional,matched_controls=_directional_false_breakout_rows(observations,return_key,kind)
+            events.extend(directional)
+            controls.extend(matched_controls)
+        for item in events:
+            item["false_breakout_volume_group"]=item["false_breakout_type"]+"|"+item.get("relative_volume_band","volume_unknown")
+        for item in controls:
+            item["false_breakout_volume_group"]=item["false_breakout_type"]+"|"+item.get("relative_volume_band","volume_unknown")
+        rows=summarize_groups(events,"false_breakout_volume_group",cutoff,"directional_return_pct")
+        add_paired_baseline(rows,"false_breakout_volume_group",events,controls,cutoff,"directional_return_pct")
         for row in rows:
             row["horizon_bars"]=horizon
             row["horizon_minutes"]=horizon*5
-            row["definition"]="Current candle trades beyond the first 15-minute opening-range boundary but closes back inside; no future bars used to label the event."
+            row["directional_return_definition"]="SHORT for failed upside; LONG for failed downside."
+            row["volume_definition"]="Current completed 5-minute volume divided by mean volume of prior 20 completed bars; bands <0.8, 0.8–1.5, and >=1.5."
         output.extend(rows)
     return output
 
@@ -371,6 +448,7 @@ def summarize(observations: list[dict]) -> dict:
             "horizon_contexts":summarize_horizon_contexts(observations,cutoff),
             "horizon_volatility_contexts":summarize_horizon_volatility_contexts(observations,cutoff),
             "false_breakouts":summarize_false_breakouts(observations,cutoff),
+            "false_breakout_volume_contexts":summarize_false_breakout_volume_context(observations,cutoff),
             "market_contexts":market_contexts,
             "candle_structures":candle_structures,
             "contextual_patterns":contexts}
