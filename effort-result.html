@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>EagleEye | Effort–Result Research</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26354b;--muted:#9eacc0;--text:#edf3fb;--accent:#8db7ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:auto;padding:24px 16px 56px}a{color:var(--accent)}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}.eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(25px,5vw,38px);line-height:1.15;margin:8px 0}h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.metric{background:#0d1728;border:1px solid var(--line);border-radius:10px;padding:13px;min-width:0}.metric b{display:block;font-size:25px;font-variant-numeric:tabular-nums}.metric span{font-size:12px;color:var(--muted)}.warning{border-left:3px solid #d5a34d;padding-left:12px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:700px;font-size:13px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}td.num{text-align:right;font-variant-numeric:tabular-nums}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 8px;font-size:11px;color:var(--muted)}.links{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:13px}.status{font-size:13px;color:var(--muted);margin-top:10px}@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:14px}.metric b{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div><div class="eyebrow">EagleEye AI · Research Lab</div><h1>Effort–Result Intelligence</h1><div class="muted">Does trading activity produce meaningful price movement?</div></div>
+    <span class="pill">HISTORICAL · RESEARCH ONLY</span>
+  </div>
+  <section class="panel">
+    <h2>Latest experiment</h2>
+    <div class="grid">
+      <div class="metric"><b id="symbols">—</b><span>Stocks fetched</span></div>
+      <div class="metric"><b id="cohorts">—</b><span>State cohorts</span></div>
+      <div class="metric"><b id="tests">—</b><span>Sample-adequate tests</span></div>
+      <div class="metric"><b id="significant">—</b><span>FDR-significant results</span></div>
+    </div>
+    <div id="generated" class="status">Loading research snapshot…</div>
+  </section>
+  <section class="panel">
+    <h2>What is being tested</h2>
+    <p>We compare candle-pattern outcomes with other candles from the same stock, same effort–result state, same session and same 30-minute time bucket. The event candle is excluded from its controls. Statistical screening uses session-level paired differences and one global Benjamini–Hochberg correction.</p>
+    <ul>
+      <li><b>High effort / low result:</b> high relative volume with compressed price range.</li>
+      <li><b>High effort / high result:</b> high relative volume with expanding price range.</li>
+      <li><b>Low effort / high result:</b> low relative volume with expanding price range.</li>
+      <li><b>Low effort / low result:</b> low relative volume with compressed price range.</li>
+    </ul>
+    <p class="muted">This is a volume/range proxy. It does not identify actual bid/ask absorption, institutional orders, liquidity or order-book imbalance.</p>
+  </section>
+  <section class="panel">
+    <h2>Largest exploratory differences</h2>
+    <p class="muted">Ranked by absolute holdout paired excess. These are not approved signals, and a large difference can be noise.</p>
+    <div class="table-wrap"><table><thead><tr><th>Stock</th><th>Pattern</th><th>State</th><th>Horizon</th><th>Events</th><th>Sessions</th><th>Excess</th><th>FDR q</th></tr></thead><tbody id="rows"><tr><td colspan="8">Waiting for data…</td></tr></tbody></table></div>
+  </section>
+  <section class="panel warning">
+    <b>Interpretation rule</b>
+    <p id="warning">No strategy or trade signal is approved by this experiment. Results exclude execution costs and use unofficial Yahoo historical data. A statistically significant association would still require independent out-of-sample and net-of-cost validation.</p>
+  </section>
+  <div class="links"><a href="./">Main dashboard</a><a href="https://github.com/Pranavv8273/eagleeye-ai/actions/workflows/effort-result-research.yml">Research workflow</a><a href="https://raw.githubusercontent.com/Pranavv8273/eagleeye-ai/intraday-data/effort-result-research.json">Raw research JSON</a></div>
+</main>
+<script>
+const DATA_URL="https://raw.githubusercontent.com/Pranavv8273/eagleeye-ai/intraday-data/effort-result-research.json";
+const $=id=>document.getElementById(id);
+function cell(row,value,cls){const td=document.createElement("td");td.textContent=value??"—";if(cls)td.className=cls;row.appendChild(td);}
+async function load(){
+  try{
+    const response=await fetch(DATA_URL,{cache:"no-store"});
+    if(!response.ok)throw new Error("Research snapshot unavailable ("+response.status+")");
+    const data=await response.json();
+    $("symbols").textContent=(data.symbols_fetched??0)+"/"+(data.symbols_configured??0);
+    $("cohorts").textContent=data.cohorts_reported??0;
+    $("tests").textContent=data.hypotheses_tested??0;
+    $("significant").textContent=data.significant_cohorts??0;
+    $("generated").textContent="Generated: "+(data.generated_at??"unknown")+" · Provider: "+(data.provider??"unknown");
+    const ranked=(data.results??[]).filter(x=>x.sample_adequate_for_screen).sort((a,b)=>Math.abs(b.paired_excess_mean_pct??0)-Math.abs(a.paired_excess_mean_pct??0)).slice(0,25);
+    const body=$("rows");body.replaceChildren();
+    if(!ranked.length){const tr=document.createElement("tr");const td=document.createElement("td");td.colSpan=8;td.textContent="No cohorts met the minimum sample threshold.";tr.appendChild(td);body.appendChild(tr);}
+    for(const item of ranked){const tr=document.createElement("tr");cell(tr,item.symbol);cell(tr,item.pattern);cell(tr,item.effort_result_state);cell(tr,(item.horizon_minutes??"—")+"m","num");cell(tr,item.matched_events,"num");cell(tr,item.holdout_sessions,"num");cell(tr,item.paired_excess_mean_pct==null?"—":item.paired_excess_mean_pct.toFixed(4)+"%","num");cell(tr,item.fdr_q_value==null?"—":item.fdr_q_value.toFixed(4),"num");body.appendChild(tr);}
+    if((data.significant_cohorts??0)===0)$("warning").textContent="No cohort passed the global 5% FDR screen in this run. That is a valid negative result—not a reason to loosen thresholds. This experiment is not a trading signal; the data is unofficial and the sample remains limited.";
+  }catch(error){$("generated").textContent=error.message;$("rows").replaceChildren();const tr=document.createElement("tr");const td=document.createElement("td");td.colSpan=8;td.textContent="Research data could not be loaded.";tr.appendChild(td);$("rows").appendChild(tr);}
+}
+load();
+</script>
+</body>
+</html>
