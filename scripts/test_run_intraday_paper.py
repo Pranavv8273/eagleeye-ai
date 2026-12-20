@@ -1,6 +1,6 @@
 import unittest
 
-from run_intraday_paper import capital_affordability
+from run_intraday_paper import capital_affordability, extract_raw_setup
 
 
 class CapitalAffordabilityTests(unittest.TestCase):
@@ -21,6 +21,35 @@ class CapitalAffordabilityTests(unittest.TestCase):
         self.assertFalse(result["capital_affordable_whole_share"])
         self.assertIn("unavailable", result["capital_note"])
 
+
+
+
+class RawSetupExtractionTests(unittest.TestCase):
+    def test_cost_blocked_setup_is_kept_for_research(self):
+        result = {
+            "decision": "WAIT",
+            "setup_block_status": "COST_BLOCKED",
+            "raw_setup": {"direction": "SHORT", "entry_reference": 100.0,
+                          "stop_loss": 101.0, "target_2R": 98.0},
+        }
+        setup = extract_raw_setup(result, "SHORT")
+        self.assertEqual(setup["direction"], "SHORT")
+        self.assertEqual(setup["block_status"], "COST_BLOCKED")
+        self.assertEqual(setup["target_2R"], 98.0)
+
+    def test_executable_candidate_is_normalised_as_raw_setup(self):
+        result = {"decision": "LONG_CANDIDATE", "entry_reference": 100.0,
+                  "stop_loss": 99.0, "target_2R": 102.0, "quantity": 1,
+                  "planned_risk": 1.0, "metrics": {"relative_volume": 2.0}}
+        setup = extract_raw_setup(result, "LONG")
+        self.assertEqual(setup["block_status"], "EXECUTION_GATE_PASSED")
+        self.assertEqual(setup["direction"], "LONG")
+        self.assertEqual(setup["entry_reference"], 100.0)
+
+    def test_filter_wait_is_not_mislabelled_as_a_raw_setup(self):
+        self.assertIsNone(extract_raw_setup(
+            {"decision": "WAIT", "reason": "Filters not satisfied"}, "LONG"
+        ))
 
 if __name__ == "__main__":
     unittest.main()
