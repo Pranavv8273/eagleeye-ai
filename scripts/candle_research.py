@@ -429,11 +429,13 @@ def summarize_opening_range_breakouts(observations: list[dict], cutoff: str) -> 
     output=[]
     for horizon in HORIZONS:
         return_key=f"forward_{horizon}bar_return_pct"
+        if not any(return_key in item for item in observations):
+            continue
         events=[]
         controls=[]
         for kind,sign in sign_by_type.items():
             for item in observations:
-                if item.get("pattern")!="__baseline__":
+                if item.get("pattern")!="__baseline__" or return_key not in item:
                     continue
                 event_kind=item.get("opening_range_event_type") or item.get("false_breakout_type")
                 if event_kind==kind:
