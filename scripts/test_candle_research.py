@@ -1,5 +1,5 @@
 import unittest
-from candle_research import classify_candle, classify_candle_structure, build_observations, summarize, market_context, sign_test_p_value, apply_benjamini_hochberg, summarize_horizons
+from candle_research import classify_candle, classify_candle_structure, build_observations, summarize, market_context, sign_test_p_value, apply_benjamini_hochberg, summarize_horizons, summarize_horizon_contexts
 
 class CandleResearchTests(unittest.TestCase):
     def test_doji_classification(self):
@@ -274,5 +274,24 @@ class CandleResearchTests(unittest.TestCase):
         values=[x["test_sign_fdr_q_value"] for x in rows[0]["research"]["horizon_patterns"]]
         self.assertEqual(values,[0.02,0.04])
         self.assertNotIn("test_sign_fdr_q_value",rows[0]["research"]["patterns"][0])
+
+
+    def test_horizon_contexts_split_pattern_by_trend_regime(self):
+        obs=[]
+        for day in range(1,11):
+            date=f"2026-12-{day:02d}"
+            for trend,scale in (("trend_up",1.0),("trend_down",-1.0)):
+                row={"date":date,"pattern":"hammer","pattern_trend_context":"hammer|"+trend}
+                for horizon in (1,2,3,6):
+                    row[f"forward_{horizon}bar_return_pct"]=scale*horizon
+                obs.append(row)
+        rows=summarize_horizon_contexts(obs,"2026-12-08")
+        self.assertEqual(len(rows),8)
+        up=[row for row in rows if row["pattern_trend_context"]=="hammer|trend_up"]
+        down=[row for row in rows if row["pattern_trend_context"]=="hammer|trend_down"]
+        self.assertEqual(len(up),4)
+        self.assertEqual(len(down),4)
+        self.assertEqual(up[-1]["test_mean_pct"],6.0)
+        self.assertEqual(down[-1]["test_mean_pct"],-6.0)
 
 if __name__=="__main__": unittest.main()
