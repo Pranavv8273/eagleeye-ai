@@ -1,0 +1,42 @@
+name: EagleEye Effort-Result State Research
+
+on:
+  schedule:
+    - cron: "40 12 * * 1-5"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/effort_result_research.py"
+      - "scripts/test_effort_result_research.py"
+      - "scripts/candle_research.py"
+      - "scripts/historical_intraday_data.py"
+      - "scripts/publish_data_branch.sh"
+      - ".github/workflows/effort-result-research.yml"
+      - "config/intraday_watchlist.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eagleeye-data-publisher
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run full test suite
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
+      - name: Build effort-result state interaction research
+        run: |
+          cd scripts
+          python effort_result_research.py
+      - name: Publish research snapshot
+        run: bash scripts/publish_data_branch.sh effort-result-research.json
