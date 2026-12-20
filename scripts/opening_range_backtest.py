@@ -31,11 +31,12 @@ SLIPPAGE_BPS_PER_SIDE = 2.0
 def minimum_reward_multiple_for_cost_gate(entry: float, stop: float,
                                                 quantity: int, side: str,
                                                 max_multiple: float = 20.0,
-                                                step: float = 0.25) -> float | None:
+                                                step: float = 0.25,
+                                                slippage_bps_per_side: float = SLIPPAGE_BPS_PER_SIDE) -> float | None:
     """Find the smallest reward multiple on a fixed grid that clears round-trip costs."""
     risk_per_share = abs(entry - stop)
     stop_charges = estimate_groww_intraday_charges(entry, stop, quantity, side)["total"]
-    stop_slippage = estimate_slippage(entry, stop, quantity, SLIPPAGE_BPS_PER_SIDE)
+    stop_slippage = estimate_slippage(entry, stop, quantity, slippage_bps_per_side)
     net_stop_loss = risk_per_share * quantity + stop_charges + stop_slippage
     steps = int(max_multiple / step)
     for index in range(1, steps + 1):
@@ -44,7 +45,7 @@ def minimum_reward_multiple_for_cost_gate(entry: float, stop: float,
         if target <= 0:
             continue
         target_charges = estimate_groww_intraday_charges(entry, target, quantity, side)["total"]
-        target_slippage = estimate_slippage(entry, target, quantity, SLIPPAGE_BPS_PER_SIDE)
+        target_slippage = estimate_slippage(entry, target, quantity, slippage_bps_per_side)
         net_target_reward = multiple * risk_per_share * quantity - target_charges - target_slippage
         if net_target_reward > 0 and net_target_reward >= net_stop_loss:
             return round(multiple, 2)
@@ -52,7 +53,8 @@ def minimum_reward_multiple_for_cost_gate(entry: float, stop: float,
 
 
 def build_trade_candidate(symbol: str, bars: list[dict], event: dict,
-                          strategy: str, reward_multiple: float = REWARD_R) -> dict:
+                          strategy: str, reward_multiple: float = REWARD_R,
+                          slippage_bps_per_side: float = SLIPPAGE_BPS_PER_SIDE) -> dict:
     """Create a next-bar-open trade; all signal fields are known at event close."""
     stamps = {row["timestamp"].isoformat(): index for index, row in enumerate(bars)}
     event_stamp = datetime.fromisoformat(event["timestamp"])
@@ -84,12 +86,13 @@ def build_trade_candidate(symbol: str, bars: list[dict], event: dict,
     target = entry + (reward_multiple * risk_per_share if side == "LONG" else -reward_multiple * risk_per_share)
     target_charges = estimate_groww_intraday_charges(entry, target, quantity, side)["total"]
     stop_charges = estimate_groww_intraday_charges(entry, stop, quantity, side)["total"]
-    target_slippage = estimate_slippage(entry, target, quantity, SLIPPAGE_BPS_PER_SIDE)
-    stop_slippage = estimate_slippage(entry, stop, quantity, SLIPPAGE_BPS_PER_SIDE)
+    target_slippage = estimate_slippage(entry, target, quantity, slippage_bps_per_side)
+    stop_slippage = estimate_slippage(entry, stop, quantity, slippage_bps_per_side)
     net_target_reward = abs(target - entry) * quantity - target_charges - target_slippage
     net_stop_loss = abs(entry - stop) * quantity + stop_charges + stop_slippage
     cost_eligible = net_target_reward > 0 and net_target_reward >= net_stop_loss
-    minimum_r = minimum_reward_multiple_for_cost_gate(entry, stop, quantity, side)
+    minimum_r = minimum_reward_multiple_for_cost_gate(entry, stop, quantity, side,
+                                                       slippage_bps_per_side=slippage_bps_per_side)
     exit_result = simulate_exit(bars, entry_index, stop, target, side)
     if exit_result["exit_reason"] == "data_gap_censored":
         return {"status": "data_gap_censored", "strategy": strategy, "reward_multiple": reward_multiple, "symbol": symbol}
@@ -103,6 +106,7 @@ def build_trade_candidate(symbol: str, bars: list[dict], event: dict,
         "status": "COST_ELIGIBLE" if cost_eligible else "COST_BLOCKED",
         "strategy": strategy,
         "reward_multiple": reward_multiple,
+        "slippage_bps_per_side": slippage_bps_per_side,
         "symbol": symbol,
         "date": event_stamp.date().isoformat(),
         "signal_timestamp": event_stamp.isoformat(),
@@ -265,6 +269,7 @@ def evaluate_strategy(strategy: str, raw_candidates: list[dict],
         "data_gap_censored": sum(row["status"] == "data_gap_censored" for row in candidates),
         "blocked_reasons": dict(sorted(status_counts.items())),
         "reward_multiple": candidates[0].get("reward_multiple") if candidates else None,
+        "slippage_bps_per_side": candidates[0].get("slippage_bps_per_side") if candidates else None,
         "minimum_cost_covering_r_median": round(median([row["minimum_reward_multiple_for_cost_gate"] for row in candidates if row.get("minimum_reward_multiple_for_cost_gate") is not None]), 2) if any(row.get("minimum_reward_multiple_for_cost_gate") is not None for row in candidates) else None,
         "minimum_cost_covering_r_p90": round(sorted([row["minimum_reward_multiple_for_cost_gate"] for row in candidates if row.get("minimum_reward_multiple_for_cost_gate") is not None])[int((len([row for row in candidates if row.get("minimum_reward_multiple_for_cost_gate") is not None])-1)*0.9)], 2) if any(row.get("minimum_reward_multiple_for_cost_gate") is not None for row in candidates) else None,
         "selected_trades": len(selected),
@@ -301,10 +306,13 @@ def main() -> None:
                         continue
                     bars = by_day.get(datetime.fromisoformat(event["timestamp"]).date(), [])
                     for reward_multiple in (2.0, 3.0, 4.0):
-                        strategy = f"{base_strategy}_{int(reward_multiple)}r"
-                        result = build_trade_candidate(symbol, bars, event, strategy, reward_multiple)
-                        if result.get("status") != "unsupported_event":
-                            all_candidates.append(result)
+                        for slippage_bps in (2.0, 5.0, 10.0):
+                            strategy = f"{base_strategy}_{int(reward_multiple)}r_{int(slippage_bps)}bps"
+                            result = build_trade_candidate(
+                                symbol, bars, event, strategy, reward_multiple, slippage_bps
+                            )
+                            if result.get("status") != "unsupported_event":
+                                all_candidates.append(result)
         except Exception as exc:
             errors.append({"symbol": symbol, "error": type(exc).__name__})
     ordered_days = sorted(sessions)
@@ -312,9 +320,10 @@ def main() -> None:
     cutoff = ordered_days[split] if split else None
     strategies = []
     strategy_names = [
-        f"{base}_{int(reward_multiple)}r"
+        f"{base}_{int(reward_multiple)}r_{int(slippage_bps)}bps"
         for base in ("all_first_failed_breakouts", "high_relative_volume_failed_breakouts")
         for reward_multiple in (2.0, 3.0, 4.0)
+        for slippage_bps in (2.0, 5.0, 10.0)
     ]
     for strategy in strategy_names:
         strategies.append(evaluate_strategy(strategy, all_candidates, cutoff or "9999-12-31", ordered_days))
@@ -331,11 +340,11 @@ def main() -> None:
             "event": "Only first opening-range boundary breach per side per session; failed means close returns inside the first 15-minute range. Two-sided sweeps excluded.",
             "entry": "Next consecutive 5-minute candle open after event candle close.",
             "stop": "Event candle high for failed upside (short) and event candle low for failed downside (long); no discretionary buffer.",
-            "target_sensitivity": "Predefined 2R, 3R and 4R variants; reported side by side, not optimised or selected as a winner.",
+            "target_sensitivity": "Predefined 2R, 3R and 4R variants across 2, 5 and 10 bps per-side slippage; reported side by side, not optimised or selected as a winner.",
             "sizing": f"Maximum ₹{CAPITAL} notional and ₹{RISK_PER_TRADE} planned risk per trade.",
             "portfolio": f"One open position at a time, maximum {MAX_TRADES_PER_DAY} trades per session, stop new entries when realised daily net P&L reaches ₹{DAILY_LOSS_LIMIT}.",
-            "costs": f"Indicative Groww equity intraday charges plus {SLIPPAGE_BPS_PER_SIDE} bps per-side slippage; spread and market impact not separately modelled.",
-            "cost_gate": "For each reward-multiple variant, block unless that variant's target reward after estimated round-trip charges and slippage is positive and at least the estimated net stop loss.",
+            "costs": "Indicative Groww equity intraday charges with 2, 5 and 10 bps per-side slippage stress variants; spread and market impact are not separately modelled.",
+            "cost_gate": "Each reward-multiple and slippage-stress variant is evaluated separately; block unless its target reward after estimated round-trip charges and slippage is positive and at least the estimated net stop loss.",
             "validation": "Fixed 70/30 chronological split plus non-overlapping 5-session holdout folds after 30 initial sessions; no parameter optimisation. Reward-multiple variants are sensitivity analysis, not a tuning search. Small holdout samples are not proof of edge.",
         },
         "results": strategies,
