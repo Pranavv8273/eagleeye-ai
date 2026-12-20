@@ -115,5 +115,25 @@ class OpeningRangeBacktestTests(unittest.TestCase):
         self.assertEqual(folds[1]["test_from"],sessions[35])
         self.assertEqual(folds[2]["test_from"],sessions[40])
 
+
+    def test_reward_multiple_sensitivity_changes_target_without_changing_entry(self):
+        start = datetime.fromisoformat("2026-12-01T10:00:00+05:30")
+        bars = [
+            {"timestamp": start, "open": 100.0, "high": 101.0, "low": 99.5, "close": 100.5},
+            {"timestamp": start + timedelta(minutes=5), "open": 100.4, "high": 100.5,
+             "low": 99.0, "close": 99.2},
+            {"timestamp": start + timedelta(minutes=10), "open": 99.2, "high": 99.4,
+             "low": 98.8, "close": 99.0},
+        ]
+        event = {"timestamp": start.isoformat(),
+                 "opening_range_event_type": "failed_upside_breakout"}
+        two_r = build_trade_candidate("TEST", bars, event, "test_2r", 2.0)
+        four_r = build_trade_candidate("TEST", bars, event, "test_4r", 4.0)
+        self.assertEqual(two_r["entry"], four_r["entry"])
+        self.assertEqual(two_r["stop"], four_r["stop"])
+        self.assertAlmostEqual(two_r["target"], 99.2)
+        self.assertAlmostEqual(four_r["target"], 98.0)
+        self.assertEqual(four_r["reward_multiple"], 4.0)
+
 if __name__ == "__main__":
     unittest.main()
