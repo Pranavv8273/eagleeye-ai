@@ -716,6 +716,25 @@ async function loadStrategyBacktest() {
   addMetrics("Raw rule signals · unseen holdout · "+(report.test_from||"—")+" (diagnostic; cost gate bypassed)",report.pre_cost_gate_test||{});
   addMetrics("Cost-aware engine · training",report.train||{});
   addMetrics("Cost-aware engine · unseen holdout",report.test||{});
+  if(report.data_coverage_audit){
+   const audit=report.data_coverage_audit;
+   const heading=document.createElement("strong");heading.textContent="Historical candle data quality · "+(audit.coverage_pct??"—")+"% aggregate coverage";root.appendChild(heading);
+   const summary=document.createElement("p");summary.className="muted";
+   summary.textContent=(audit.symbols_audited??0)+" symbols · "+(audit.symbol_sessions_audited??0)+" symbol-sessions · "+(audit.observed_bars??0)+" / "+(audit.expected_bars??0)+" expected bars · "+(audit.missing_slots??0)+" missing slots · "+(audit.interior_missing_slots??0)+" interior gaps · "+(audit.expected_bars_per_session??75)+" expected bars/session.";
+   root.appendChild(summary);
+   const table=document.createElement("table");table.className="data-table";
+   const header=document.createElement("tr");
+   ["Symbol","Sessions","Coverage","Complete","Partial","Missing","Interior gaps"].forEach(label=>{const cell=document.createElement("th");cell.textContent=label;header.appendChild(cell);});
+   table.appendChild(header);
+   Object.entries(audit.symbols||{}).sort((a,b)=>(a[1].coverage_pct??100)-(b[1].coverage_pct??100)).slice(0,12).forEach(([symbol,data])=>{
+    const row=document.createElement("tr");
+    [symbol,String(data.sessions??0),(data.coverage_pct==null?"—":data.coverage_pct+"%"),String(data.complete_sessions??0),String(data.partial_sessions??0),String(data.missing_slots??0),String(data.interior_missing_slots??0)].forEach(value=>{const cell=document.createElement("td");cell.textContent=value;row.appendChild(cell);});
+    table.appendChild(row);
+   });
+   root.appendChild(table);
+   const note=document.createElement("p");note.className="muted";note.textContent=audit.warning||"Coverage is measured against expected regular-session 5-minute bars; missing bars are never imputed.";
+   root.appendChild(note);
+  }
   if((report.pre_cost_gate_test?.trades??0)<30){
    const note=document.createElement("p");note.className="muted";note.textContent="LOW SAMPLE: raw holdout contains fewer than 30 trades. It cannot establish a reliable edge.";
    root.appendChild(note);
