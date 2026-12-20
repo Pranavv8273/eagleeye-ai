@@ -53,6 +53,6 @@ jobs:
       - name: Append auditable WAIT and candidate decisions
         run: python scripts/paper_journal.py "$EAGLEEYE_JOURNAL_FILE"
       - name: Measure forward outcomes for prior candidates
-        run: python scripts/paper_outcomes.py "$EAGLEEYE_OUTCOMES_FILE"
+        run: python scripts/paper_outcomes.py "$EAGLEEYE_JOURNAL_FILE" "$EAGLEEYE_OUTCOMES_FILE"
       - name: Publish paper state, scan journal and outcome journal
         run: bash scripts/publish_data_branch.sh intraday-state.json "$EAGLEEYE_JOURNAL_FILE" "$EAGLEEYE_OUTCOMES_FILE"
