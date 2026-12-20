@@ -248,12 +248,15 @@ class CandleResearchTests(unittest.TestCase):
             date=f"2026-12-{day:02d}"
             base={"date":date,"timestamp":f"{date}T10:00:00+05:30","time_bucket":"01",
                   "pattern":"__baseline__"}
+            control={"date":date,"timestamp":f"{date}T10:05:00+05:30","time_bucket":"01",
+                     "pattern":"__baseline__"}
             event={**base,"pattern":"hammer"}
             for horizon in (1,2,3,6):
                 key=f"forward_{horizon}bar_return_pct"
-                base[key]=0.0
+                base[key]=float(horizon)
+                control[key]=0.0
                 event[key]=float(horizon)
-            obs.extend([base,event])
+            obs.extend([base,control,event])
         rows=summarize_horizons(obs,"2026-12-08")
         self.assertEqual(len(rows),4)
         by_horizon={row["horizon_bars"]:row for row in rows}
