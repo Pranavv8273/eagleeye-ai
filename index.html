@@ -637,6 +637,10 @@ async function loadCandleResearch() {
     const reasons=result.blocked_reasons||{};
     line.textContent=result.strategy.replaceAll("_"," ")+" · Raw events "+result.raw_events+" · Cost eligible "+result.cost_eligible_events+" · Cost blocked "+result.cost_blocked_events+" · Cost-covering R median / p90 "+(result.minimum_cost_covering_r_median??"—")+"/"+(result.minimum_cost_covering_r_p90??"—")+" · Size zero "+(reasons.position_size_zero??0)+" · Invalid gap entry "+(reasons.invalid_gap_entry??0)+" · Selected "+result.selected_trades+" · Portfolio blocked "+(result.portfolio_rejected_events??"not reported")+" · Train net ₹"+result.train.net_pnl_inr+" ("+result.train.trades+" trades) · Holdout net ₹"+result.test.net_pnl_inr+" ("+result.test.trades+" trades) · Holdout PF "+(result.test.profit_factor??"—");
     root.appendChild(line);
+    const gate=result.real_money_readiness||{};
+    const gateLine=document.createElement("p");gateLine.className="muted";
+    gateLine.textContent="Real-money gate: "+(gate.status||"NOT REPORTED")+" · Authorised signals: NO · Failed evidence checks: "+((gate.failed_checks||[]).join(", ")||"none");
+    root.appendChild(gateLine);
     (result.walk_forward_folds||[]).forEach(fold=>{
      const foldLine=document.createElement("p");foldLine.className="muted";
      foldLine.textContent="  Forward fold "+fold.test_from+" to "+fold.test_through+" · "+fold.sessions+" sessions · "+fold.trades+" trades · Net ₹"+fold.net_pnl_inr+" · Win rate "+(fold.win_rate_pct??"—")+"% · PF "+(fold.profit_factor??"—");
