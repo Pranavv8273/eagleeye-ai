@@ -29,7 +29,7 @@ SLIPPAGE_BPS_PER_SIDE = 2.0
 
 
 def build_trade_candidate(symbol: str, bars: list[dict], event: dict,
-                          strategy: str) -> dict:
+                          strategy: str, reward_multiple: float = REWARD_R) -> dict:
     """Create a next-bar-open trade; all signal fields are known at event close."""
     stamps = {row["timestamp"].isoformat(): index for index, row in enumerate(bars)}
     event_stamp = datetime.fromisoformat(event["timestamp"])
@@ -56,7 +56,9 @@ def build_trade_candidate(symbol: str, bars: list[dict], event: dict,
     if quantity <= 0:
         return {"status": "position_size_zero", "strategy": strategy, "symbol": symbol}
     risk_per_share = abs(entry - stop)
-    target = entry + (REWARD_R * risk_per_share if side == "LONG" else -REWARD_R * risk_per_share)
+    if reward_multiple <= 0:
+        raise ValueError("reward_multiple must be positive")
+    target = entry + (reward_multiple * risk_per_share if side == "LONG" else -reward_multiple * risk_per_share)
     target_charges = estimate_groww_intraday_charges(entry, target, quantity, side)["total"]
     stop_charges = estimate_groww_intraday_charges(entry, stop, quantity, side)["total"]
     target_slippage = estimate_slippage(entry, target, quantity, SLIPPAGE_BPS_PER_SIDE)
@@ -76,6 +78,7 @@ def build_trade_candidate(symbol: str, bars: list[dict], event: dict,
     return {
         "status": "COST_ELIGIBLE" if cost_eligible else "COST_BLOCKED",
         "strategy": strategy,
+        "reward_multiple": reward_multiple,
         "symbol": symbol,
         "date": event_stamp.date().isoformat(),
         "signal_timestamp": event_stamp.isoformat(),
@@ -177,6 +180,9 @@ def evaluate_strategy(strategy: str, raw_candidates: list[dict],
                       cutoff: str, ordered_sessions: list[str] | None = None) -> dict:
     candidates = [row for row in raw_candidates if row.get("strategy") == strategy]
     eligible = [row for row in candidates if row["status"] == "COST_ELIGIBLE"]
+    status_counts = defaultdict(int)
+    for row in candidates:
+        status_counts[row["status"]] += 1
     selected = select_portfolio(eligible)
     train = [row for row in selected if row["date"] < cutoff]
     test = [row for row in selected if row["date"] >= cutoff]
@@ -189,6 +195,8 @@ def evaluate_strategy(strategy: str, raw_candidates: list[dict],
             "position_size_zero", "invalid_gap_entry", "entry_gap", "missing_next_bar"
         } for row in candidates),
         "data_gap_censored": sum(row["status"] == "data_gap_censored" for row in candidates),
+        "blocked_reasons": dict(sorted(status_counts.items())),
+        "reward_multiple": candidates[0].get("reward_multiple") if candidates else None,
         "selected_trades": len(selected),
         "train": trade_metrics(train),
         "test": trade_metrics(test),
@@ -217,20 +225,27 @@ def main() -> None:
             fetched += 1
             sessions.update(day.isoformat() for day in by_day)
             for event in events:
-                for strategy in ("all_first_failed_breakouts", "high_relative_volume_failed_breakouts"):
-                    if strategy.startswith("high_") and event.get("relative_volume_band") != "volume_high":
+                for base_strategy in ("all_first_failed_breakouts", "high_relative_volume_failed_breakouts"):
+                    if base_strategy.startswith("high_") and event.get("relative_volume_band") != "volume_high":
                         continue
                     bars = by_day.get(datetime.fromisoformat(event["timestamp"]).date(), [])
-                    result = build_trade_candidate(symbol, bars, event, strategy)
-                    if result.get("status") != "unsupported_event":
-                        all_candidates.append(result)
+                    for reward_multiple in (2.0, 3.0, 4.0):
+                        strategy = f"{base_strategy}_{int(reward_multiple)}r"
+                        result = build_trade_candidate(symbol, bars, event, strategy, reward_multiple)
+                        if result.get("status") != "unsupported_event":
+                            all_candidates.append(result)
         except Exception as exc:
             errors.append({"symbol": symbol, "error": type(exc).__name__})
     ordered_days = sorted(sessions)
     split = max(1, min(len(ordered_days) - 1, int(len(ordered_days) * 0.7))) if len(ordered_days) >= 2 else 0
     cutoff = ordered_days[split] if split else None
     strategies = []
-    for strategy in ("all_first_failed_breakouts", "high_relative_volume_failed_breakouts"):
+    strategy_names = [
+        f"{base}_{int(reward_multiple)}r"
+        for base in ("all_first_failed_breakouts", "high_relative_volume_failed_breakouts")
+        for reward_multiple in (2.0, 3.0, 4.0)
+    ]
+    for strategy in strategy_names:
         strategies.append(evaluate_strategy(strategy, all_candidates, cutoff or "9999-12-31", ordered_days))
     OUTPUT.write_text(json.dumps({
         "generated_at": datetime.now(IST).isoformat(),
@@ -245,12 +260,12 @@ def main() -> None:
             "event": "Only first opening-range boundary breach per side per session; failed means close returns inside the first 15-minute range. Two-sided sweeps excluded.",
             "entry": "Next consecutive 5-minute candle open after event candle close.",
             "stop": "Event candle high for failed upside (short) and event candle low for failed downside (long); no discretionary buffer.",
-            "target": f"Fixed {REWARD_R:.1f}R target.",
+            "target_sensitivity": "Predefined 2R, 3R and 4R variants; reported side by side, not optimised or selected as a winner.",
             "sizing": f"Maximum ₹{CAPITAL} notional and ₹{RISK_PER_TRADE} planned risk per trade.",
             "portfolio": f"One open position at a time, maximum {MAX_TRADES_PER_DAY} trades per session, stop new entries when realised daily net P&L reaches ₹{DAILY_LOSS_LIMIT}.",
             "costs": f"Indicative Groww equity intraday charges plus {SLIPPAGE_BPS_PER_SIDE} bps per-side slippage; spread and market impact not separately modelled.",
             "cost_gate": "Block unless 2R target reward after estimated round-trip charges and slippage is positive and at least the estimated net stop loss.",
-            "validation": "Fixed 70/30 chronological split; no parameter optimisation. Small holdout samples are not proof of edge.",
+            "validation": "Fixed 70/30 chronological split plus non-overlapping 5-session holdout folds after 30 initial sessions; no parameter optimisation. Reward-multiple variants are sensitivity analysis, not a tuning search. Small holdout samples are not proof of edge.",
         },
         "results": strategies,
         "errors": errors,
