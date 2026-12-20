@@ -70,6 +70,11 @@ def simulate_exit(bars: list[dict], entry_index: int, stop: float, target: float
         raise ValueError("direction must be LONG or SHORT")
     for index in range(entry_index, len(bars)):
         bar = bars[index]
+        if index > entry_index:
+            previous = bars[index - 1]
+            if bar["timestamp"] - previous["timestamp"] != BAR:
+                return {"exit_index": index - 1, "exit_price": float(previous["close"]),
+                        "exit_reason": "data_gap_censored"}
         opening = float(bar["open"])
         if direction == "LONG":
             if opening <= stop:
@@ -157,6 +162,7 @@ def build_candidates(symbol: str, stock_sessions: dict, nifty_sessions: dict,
                 relative_strength = float(result.get("metrics", {}).get("relative_strength_vs_nifty_pct", 0))
                 candidates.append({
                     "symbol": symbol, "direction": direction, "date": day.isoformat(),
+                    "backtest_eligible": exit_result["exit_reason"] != "data_gap_censored",
                     "signal_time": stamp.isoformat(), "entry_time": next_bar["timestamp"].isoformat(),
                     "exit_time": (bars[exit_index]["timestamp"] + BAR).isoformat(),
                     "entry": round(entry, 4), "stop": round(signal_stop, 4),
@@ -197,6 +203,8 @@ def select_portfolio_trades(candidates: list[dict], require_cost_eligible: bool 
     """Apply cost gate, one-position-at-a-time, two-trades/day and daily-loss controls."""
     by_day = defaultdict(list)
     for candidate in candidates:
+        if not candidate.get("backtest_eligible", True):
+            continue
         if require_cost_eligible and not candidate.get("cost_gate_pass", False):
             continue
         by_day[candidate["date"]].append(candidate)
@@ -421,6 +429,8 @@ def main() -> None:
         "train_through": train_through,
         "test_from": cutoff,
         "candidate_events": len(candidates),
+        "data_quality_censored_candidate_events": sum(1 for row in candidates if not row.get("backtest_eligible", True)),
+        "backtest_eligible_candidate_events": sum(1 for row in candidates if row.get("backtest_eligible", True)),
         "long_candidate_events": sum(1 for row in candidates if row["direction"] == "LONG"),
         "short_candidate_events": sum(1 for row in candidates if row["direction"] == "SHORT"),
         "cost_eligible_candidate_events": sum(1 for row in candidates if row["cost_gate_pass"]),
