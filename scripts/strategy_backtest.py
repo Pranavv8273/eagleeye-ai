@@ -320,7 +320,7 @@ def slippage_sensitivity(candidates: list[dict], cutoff: str) -> dict:
             scenario.append(row)
         selected = select_portfolio_trades(scenario, require_cost_eligible=True)
         output[f"{bps}bps_per_side"] = {
-            "cost_eligible_candidate_events": sum(1 for row in scenario if row["cost_gate_pass"]),
+            "cost_eligible_candidate_events": sum(1 for row in scenario if row.get("backtest_eligible", True) and row["cost_gate_pass"]),
             "selected_trades": len(selected),
             "train": metrics([row for row in selected if row["date"] < cutoff]),
             "test": metrics([row for row in selected if row["date"] >= cutoff]),
@@ -350,7 +350,7 @@ def sequential_holdout_folds(candidates: list[dict], dates: list, warmup_session
             "test_through": window[-1].isoformat(),
             "test_sessions": len(window),
             "candidate_events": len(fold_candidates),
-            "cost_eligible_candidate_events": sum(1 for row in fold_candidates if row.get("cost_gate_pass", False)),
+            "cost_eligible_candidate_events": sum(1 for row in fold_candidates if row.get("backtest_eligible", True) and row.get("cost_gate_pass", False)),
             "raw_selected_trades": len(raw),
             "selected_trades": len(selected),
             "pre_cost_gate": metrics(raw),
@@ -368,7 +368,7 @@ def directional_summary(candidates: list[dict], selected: list[dict], cutoff: st
         side_selected = [row for row in selected if row.get("direction") == direction]
         output[direction.lower()] = {
             "candidate_events": len(side_candidates),
-            "cost_eligible_candidate_events": sum(1 for row in side_candidates if row.get("cost_gate_pass", False)),
+            "cost_eligible_candidate_events": sum(1 for row in side_candidates if row.get("backtest_eligible", True) and row.get("cost_gate_pass", False)),
             "selected_trades": len(side_selected),
             "train": metrics([row for row in side_selected if row["date"] < cutoff]),
             "test": metrics([row for row in side_selected if row["date"] >= cutoff]),
@@ -433,8 +433,8 @@ def main() -> None:
         "backtest_eligible_candidate_events": sum(1 for row in candidates if row.get("backtest_eligible", True)),
         "long_candidate_events": sum(1 for row in candidates if row["direction"] == "LONG"),
         "short_candidate_events": sum(1 for row in candidates if row["direction"] == "SHORT"),
-        "cost_eligible_candidate_events": sum(1 for row in candidates if row["cost_gate_pass"]),
-        "cost_blocked_candidate_events": sum(1 for row in candidates if not row["cost_gate_pass"]),
+        "cost_eligible_candidate_events": sum(1 for row in candidates if row.get("backtest_eligible", True) and row["cost_gate_pass"]),
+        "cost_blocked_candidate_events": sum(1 for row in candidates if row.get("backtest_eligible", True) and not row["cost_gate_pass"]),
         "raw_selected_trades": len(raw_selected),
         "selected_trades": len(selected),
         "pre_cost_gate_train": metrics(raw_train),
