@@ -1,4 +1,4 @@
-"""Rule-based, long-only intraday setup evaluator for 5-minute OHLCV candles.
+"""Rule-based, two-sided intraday setup evaluator for 5-minute OHLCV candles.
 
 This module does not fetch data and does not claim to provide a live feed.
 Only call it with timestamped, validated candles from an authorised provider.
@@ -171,7 +171,7 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
             return wait("benchmark timestamp is invalid or from another session.")
         benchmark_time = benchmark_time.astimezone(IST)
         if current - benchmark_time > MAX_CANDLE_AGE or benchmark_time > current:
-            return wait("benchmark is stale; long setup blocked.")
+            return wait(f"benchmark is stale; {direction.lower()} setup blocked.")
     except (KeyError, TypeError, ValueError):
         return wait("benchmark timestamp is missing or invalid.")
     sector_context = market_context.get("sector") if isinstance(market_context, dict) else None
