@@ -86,6 +86,19 @@ class IntradayEngineTests(unittest.TestCase):
         self.assertEqual(result["decision"], "WAIT")
         self.assertIn("loss limit", result["reason"])
 
+    def test_cost_blocked_setup_is_preserved_for_forward_research(self):
+        result = evaluate_intraday(
+            sample_candles(), "2026-12-19T11:45:00+05:30",
+            market_context=bullish_context(), enforce_cost_gate=True,
+        )
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertTrue(result["setup_detected"])
+        self.assertEqual(result["setup_block_status"], "COST_BLOCKED")
+        self.assertEqual(result["raw_setup"]["direction"], "LONG")
+        self.assertGreater(result["raw_setup"]["entry_reference"], 0)
+        self.assertGreater(result["raw_setup"]["target_2R"], result["raw_setup"]["entry_reference"])
+        self.assertGreater(result["worst_case_stop_net_loss"], 0)
+
     def test_cost_inclusive_worst_case_stop_respects_remaining_daily_loss(self):
         result = evaluate_intraday(
             sample_candles(), "2026-12-19T11:45:00+05:30",
