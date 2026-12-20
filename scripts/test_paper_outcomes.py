@@ -90,6 +90,22 @@ class PaperOutcomeTests(unittest.TestCase):
         keys = {row["outcome_id"] for row in events}
         self.assertEqual(build_outcome_events([record], candles, keys), [])
 
+    def test_repeated_scans_of_same_candle_do_not_duplicate_signal_outcomes(self):
+        first = {"scan_id": "2026-12-21T04:00:00+00:00",
+                 "market_date_ist": "2026-12-21", "instruments": [candidate("LONG")]}
+        second = {"scan_id": "2026-12-21T04:01:00+00:00",
+                  "market_date_ist": "2026-12-21", "instruments": [candidate("LONG")]}
+        candles = {"AAA": bars(
+            (5, 100, 101, 99.5, 100.5),
+            (10, 100.5, 101.5, 100, 101),
+            (15, 101, 102.5, 100.5, 102),
+            (20, 102, 103, 101, 102.5),
+            (25, 102.5, 103, 101, 102),
+            (30, 102, 103, 101, 102.5),
+        )}
+        events = build_outcome_events([first, second], candles, set())
+        self.assertEqual(len(events), 4)
+
     def test_persisted_outcomes_append_once(self):
         record = {"scan_id": "2026-12-21T04:00:00+00:00",
                   "market_date_ist": "2026-12-21",
