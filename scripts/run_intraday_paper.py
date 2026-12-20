@@ -17,6 +17,7 @@ from market_intelligence import analyze_candle_intelligence, analyze_orderflow_p
 ROOT = Path(__file__).resolve().parents[1]
 WATCHLIST = ROOT / "config" / "intraday_watchlist.json"
 OUTPUT = ROOT / "intraday-state.json"
+CANDLES_OUTPUT = ROOT / "intraday-candles.json"
 PROVIDER = "Yahoo Finance chart API (unofficial; not licensed live data)"
 
 
@@ -154,6 +155,13 @@ def main() -> None:
                 "regime": "UNAVAILABLE", "reason": errors.get(symbol, "Sector data unavailable.")}
         except Exception as exc:
             sector_contexts[symbol] = {"regime": "UNAVAILABLE", "reason": type(exc).__name__}
+
+    # Keep a local, one-run candle snapshot so the forward-outcome evaluator can
+    # resolve prior paper candidates against subsequent bars without publishing raw feeds.
+    CANDLES_OUTPUT.write_text(json.dumps({
+        symbol: rows for symbol, rows in fetched.items()
+        if symbol not in index_symbols and symbol not in sector_symbols
+    }, separators=(",", ":")) + "\\n")
 
     results = []
     for entry in entries:
