@@ -91,12 +91,19 @@ def evaluate_market_regime(candles: list[dict], now: str | datetime) -> dict:
 def evaluate_intraday(candles: list[dict], now: str | datetime,
                       realised_pnl: float = 0.0, trades_taken: int = 0,
                       market_context: dict | None = None,
-                      enforce_cost_gate: bool = True) -> dict:
+                      enforce_cost_gate: bool = True,
+                      direction: str = "LONG") -> dict:
     """Evaluate the latest session using a strict breakout + trend + VWAP filter.
 
     Candle schema: timestamp (ISO-8601 with offset), open, high, low, close, volume.
     Expected interval: 5 minutes. Timestamps must be in IST session.
     """
+    direction = str(direction).upper()
+    if direction not in {"LONG", "SHORT"}:
+        raise ValueError("direction must be LONG or SHORT")
+    expected_regime = "BULLISH" if direction == "LONG" else "BEARISH"
+    candidate_name = "LONG_CANDIDATE" if direction == "LONG" else "SHORT_CANDIDATE"
+
     def wait(reason: str) -> dict:
         return {"decision": "WAIT", "reason": reason, "signal_valid": False,
                 "probability": None, "data_status": "unverified_until_validated"}
@@ -148,9 +155,9 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
         return wait("Daily loss limit reached; stop for the day.")
     if trades_taken >= MAX_TRADES_PER_DAY:
         return wait("Daily trade limit reached; no further setup.")
-    if not isinstance(market_context, dict) or market_context.get("regime") != "BULLISH":
+    if not isinstance(market_context, dict) or market_context.get("regime") != expected_regime:
         regime = market_context.get("regime", "UNAVAILABLE") if isinstance(market_context, dict) else "UNAVAILABLE"
-        return wait(f"NIFTY market regime is {regime}; long setup blocked.")
+        return wait(f"NIFTY market regime is {regime}; {direction.lower()} setup blocked.")
     try:
         benchmark_time = datetime.fromisoformat(str(market_context["timestamp"]).replace("Z", "+00:00"))
         if benchmark_time.tzinfo is None or benchmark_time.astimezone(IST).date() != session_date:
@@ -161,9 +168,9 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
     except (KeyError, TypeError, ValueError):
         return wait("benchmark timestamp is missing or invalid.")
     sector_context = market_context.get("sector") if isinstance(market_context, dict) else None
-    if not isinstance(sector_context, dict) or sector_context.get("regime") != "BULLISH":
+    if not isinstance(sector_context, dict) or sector_context.get("regime") != expected_regime:
         sector_regime = sector_context.get("regime", "UNAVAILABLE") if isinstance(sector_context, dict) else "UNAVAILABLE"
-        return wait(f"Sector regime is {sector_regime}; stock setup blocked.")
+        return wait(f"Sector regime is {sector_regime}; {direction.lower()} setup blocked.")
     try:
         sector_time = datetime.fromisoformat(str(sector_context["timestamp"]).replace("Z", "+00:00"))
         if sector_time.tzinfo is None or sector_time.astimezone(IST).date() != session_date:
@@ -178,8 +185,8 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
     closes = [x["close"] for x in bars]
     stock_session_return = ((last["close"] / bars[0]["open"]) - 1) * 100 if bars[0]["open"] else 0.0
     relative_strength = stock_session_return - nifty_return
-    if relative_strength <= 0:
-        return wait("Stock is not outperforming NIFTY on the current session.")
+    if (direction == "LONG" and relative_strength <= 0) or (direction == "SHORT" and relative_strength >= 0):
+        return wait("Stock relative strength does not support the requested direction versus NIFTY.")
 
     if len(closes) < 21:
         return wait("Insufficient candles for trend filters.")
@@ -190,6 +197,7 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
     vwap = sum(p * x["volume"] for p, x in zip(typical, bars)) / total_volume
     opening_range = bars[:3]
     opening_high = max(x["high"] for x in opening_range)
+    opening_low = min(x["low"] for x in opening_range)
     prior_volumes = [x["volume"] for x in bars[-21:-1]]
     avg_volume = sum(prior_volumes) / len(prior_volumes)
     relative_volume = last["volume"] / avg_volume if avg_volume else 0.0
@@ -199,23 +207,33 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
         return wait("Volatility estimate is invalid.")
 
     # Long-only cash candidate. No probability is inferred from these rules.
-    trend_ok = ema9 > ema20 and last["close"] > vwap
+    trend_ok = (ema9 > ema20 and last["close"] > vwap) if direction == "LONG" else (ema9 < ema20 and last["close"] < vwap)
     # Require a recent crossing, not merely a price that remains above the opening range
     # long after the initial move. This reduces late, chase-prone entries.
     recent_bars = bars[-3:]
-    crossed_recently = any(
-        recent_bars[j - 1]["close"] <= opening_high and recent_bars[j]["close"] > opening_high
-        for j in range(1, len(recent_bars))
-    )
-    if len(bars) >= 4:
-        crossed_recently = crossed_recently or (bars[-4]["close"] <= opening_high and recent_bars[0]["close"] > opening_high)
-    breakout = last["close"] > opening_high and crossed_recently
+    if direction == "LONG":
+        crossed_recently = any(
+            recent_bars[j - 1]["close"] <= opening_high and recent_bars[j]["close"] > opening_high
+            for j in range(1, len(recent_bars))
+        )
+        if len(bars) >= 4:
+            crossed_recently = crossed_recently or (bars[-4]["close"] <= opening_high and recent_bars[0]["close"] > opening_high)
+        breakout = last["close"] > opening_high and crossed_recently
+        momentum_ok = last["close"] > bars[-2]["close"]
+    else:
+        crossed_recently = any(
+            recent_bars[j - 1]["close"] >= opening_low and recent_bars[j]["close"] < opening_low
+            for j in range(1, len(recent_bars))
+        )
+        if len(bars) >= 4:
+            crossed_recently = crossed_recently or (bars[-4]["close"] >= opening_low and recent_bars[0]["close"] < opening_low)
+        breakout = last["close"] < opening_low and crossed_recently
+        momentum_ok = last["close"] < bars[-2]["close"]
     volume_ok = relative_volume >= 1.5
-    momentum_ok = last["close"] > bars[-2]["close"]
     if not all((trend_ok, breakout, volume_ok, momentum_ok)):
         failed = [name for name, ok in (
-            ("EMA/VWAP trend", trend_ok), ("fresh 15-minute opening-range breakout (within last 3 candles)", breakout),
-            ("relative volume >= 1.5x", volume_ok), ("positive candle momentum", momentum_ok)
+            ("directional EMA/VWAP trend", trend_ok), ("fresh 15-minute opening-range breakout (within last 3 candles)", breakout),
+            ("relative volume >= 1.5x", volume_ok), ("directional candle momentum", momentum_ok)
         ) if not ok]
         return {"decision": "WAIT", "reason": "Filters not satisfied: " + ", ".join(failed),
                 "signal_valid": False, "probability": None, "data_status": "timestamped_intraday_candles",
@@ -227,12 +245,13 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
                             "relative_strength_vs_nifty_pct": round(relative_strength, 3)}}
 
     entry = last["close"]
-    stop = entry - max(1.2 * atr, entry * 0.002)
-    risk_per_share = entry - stop
+    risk_distance = max(1.2 * atr, entry * 0.002)
+    stop = entry - risk_distance if direction == "LONG" else entry + risk_distance
+    risk_per_share = abs(entry - stop)
     quantity = min(floor(RISK_PER_TRADE / risk_per_share), floor(CAPITAL / entry))
     if quantity < 1:
         return wait("NO TRADE: one share exceeds the ₹10 planned risk or ₹1,000 cash limit.")
-    target = entry + 2 * risk_per_share
+    target = entry + 2 * risk_per_share if direction == "LONG" else entry - 2 * risk_per_share
     planned_risk = quantity * risk_per_share
     stop_costs = estimate_groww_intraday_charges(entry, stop, quantity)
     stop_slippage = estimate_slippage(entry, stop, quantity, 2.0)
@@ -267,7 +286,8 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
                        "expected_net_target_profit": round(expected_net_target_profit, 2)})
         return result
     return {
-        "decision": "LONG_CANDIDATE", "reason": "All rule-based filters and estimated cost gate passed; paper trade only.",
+        "decision": candidate_name, "direction": direction,
+        "reason": f"All {direction.lower()} rule-based filters and estimated cost gate passed; paper trade only.",
         "signal_valid": True, "probability": None, "data_status": "timestamped_intraday_candles",
         "entry_reference": round(entry, 2), "stop_loss": round(stop, 2),
         "target_2R": round(target, 2), "quantity": quantity,
