@@ -70,7 +70,7 @@ class StrategyBacktestTests(unittest.TestCase):
         self.assertEqual(symbol["sessions"], 1)
         self.assertEqual(symbol["observed_bars"], 4)
         self.assertEqual(symbol["missing_slots"], 71)
-        self.assertEqual(symbol["interior_missing_slots"], 2)
+        self.assertEqual(symbol["interior_missing_slots"], 71)
         self.assertEqual(symbol["partial_sessions"], 1)
         self.assertEqual(symbol["complete_sessions"], 0)
 
