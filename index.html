@@ -434,6 +434,16 @@ async function loadPaperMonitor() {
           "x · Range expansion " + (candleIntel.range_vs_prior_median ?? "—") + "x. Descriptive only, not a signal.";
         card.appendChild(candleDetail);
       }
+      const flow = item.orderflow_proxy || {};
+      if (flow.status === "ohlcv_pressure_proxy") {
+        const flowDetail = document.createElement("p");
+        flowDetail.className = "muted";
+        flowDetail.textContent = "Order-flow proxy: " + flow.bias + " · Signed pressure " +
+          flow.signed_pressure_pct + "% · Last 3 candles " + flow.last_three_candles_pressure_pct +
+          "% · Buy weight " + flow.buy_pressure_weight_pct + "% · Sell weight " +
+          flow.sell_pressure_weight_pct + "%. OHLCV proxy, not actual bid/ask order flow.";
+        card.appendChild(flowDetail);
+      }
       if (item.confluence_score != null) {
         const score = document.createElement("p");
         score.className = "muted";
