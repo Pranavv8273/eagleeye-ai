@@ -450,4 +450,71 @@ class CandleResearchTests(unittest.TestCase):
         self.assertEqual(event["relative_volume_ratio"],2.0)
         self.assertEqual(event["relative_volume_band"],"volume_high")
 
+
+    def test_opening_range_breakout_labels_only_first_attempt_per_side(self):
+        from datetime import datetime, timedelta
+        rows=[]
+        start=datetime.fromisoformat("2026-12-01T09:15:00+05:30")
+        for i in range(32):
+            price=100.0
+            high,low,close=100.5,99.5,100.0
+            if i<3:
+                high,low=101.0,99.0
+            if i==20:
+                high,low,close=102.0,100.0,100.8
+            if i==21:
+                high,low,close=103.0,100.0,100.9
+            if i==22:
+                high,low,close=100.0,98.0,99.2
+            if i==23:
+                high,low,close=100.0,97.5,99.1
+            rows.append({"timestamp":(start+timedelta(minutes=5*i)).isoformat(),
+                         "open":price,"high":high,"low":low,"close":close,"volume":100})
+        obs=build_observations(rows,"TEST")
+        baseline=[x for x in obs if x["pattern"]=="__baseline__"]
+        events=[x for x in baseline if x.get("opening_range_event_type")]
+        self.assertEqual([(x["timestamp"],x["opening_range_event_type"]) for x in events],[
+            ((start+timedelta(minutes=5*20)).isoformat(),"failed_upside_breakout"),
+            ((start+timedelta(minutes=5*22)).isoformat(),"failed_downside_breakout")
+        ])
+
+    def test_opening_range_confirmed_breakout_direction_is_continuation(self):
+        from datetime import datetime, timedelta
+        rows=[]
+        start=datetime.fromisoformat("2026-12-01T09:15:00+05:30")
+        for i in range(32):
+            high,low,close=100.5,99.5,100.0
+            if i<3:
+                high,low=101.0,99.0
+            if i==20:
+                high,low,close=102.0,100.0,101.5
+            rows.append({"timestamp":(start+timedelta(minutes=5*i)).isoformat(),
+                         "open":100.0,"high":high,"low":low,"close":close,"volume":100})
+        obs=build_observations(rows,"TEST")
+        event=next(x for x in obs if x["pattern"]=="__baseline__" and x.get("opening_range_event_type"))
+        self.assertEqual(event["opening_range_event_type"],"confirmed_upside_breakout")
+        self.assertIsNone(event["false_breakout_type"])
+
+    def test_opening_range_breakout_directional_summary_compares_all_four_types(self):
+        from candle_research import summarize_opening_range_breakouts
+        observations=[]
+        cases=(("failed_upside_breakout",-0.2),("failed_downside_breakout",0.2),
+               ("confirmed_upside_breakout",0.2),("confirmed_downside_breakout",-0.2))
+        for day in range(1,9):
+            date=f"2026-12-{day:02d}"
+            for kind,raw in cases:
+                event={"date":date,"timestamp":f"{date}T10:00:00+05:30","time_bucket":"01",
+                       "pattern":"__baseline__","opening_range_event_type":kind}
+                control={"date":date,"timestamp":f"{date}T10:05:00+05:30","time_bucket":"01",
+                         "pattern":"__baseline__","opening_range_event_type":None}
+                for horizon in (1,2,3,6):
+                    event[f"forward_{horizon}bar_return_pct"]=raw*horizon
+                    control[f"forward_{horizon}bar_return_pct"]=0.0
+                observations.extend([event,control])
+        rows=summarize_opening_range_breakouts(observations,"2026-12-06")
+        self.assertEqual(len([x for x in rows if x["horizon_bars"]==3]),4)
+        for row in [x for x in rows if x["horizon_bars"]==3]:
+            self.assertAlmostEqual(row["test_mean_pct"],0.6)
+            self.assertAlmostEqual(row["test_paired_excess_mean_pct"],0.6)
+
 if __name__=="__main__": unittest.main()
