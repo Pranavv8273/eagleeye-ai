@@ -1,0 +1,49 @@
+"""Tests for contextual candle and index intelligence."""
+import unittest
+from market_intelligence import analyze_candle_intelligence, summarize_market_regimes
+
+
+def candles(last):
+    rows = []
+    for i in range(25):
+        rows.append({"timestamp": f"2026-12-19T09:{15+i*5//60:02d}:{(i*5)%60:02d}+05:30",
+                     "open": 100, "high": 101, "low": 99, "close": 100.2, "volume": 100})
+    rows[-1].update(last)
+    return rows
+
+
+class MarketIntelligenceTests(unittest.TestCase):
+    def test_doji_like_candle_and_context_metrics(self):
+        result = analyze_candle_intelligence(candles({"open": 100, "high": 101, "low": 99,
+                                                       "close": 100.05, "volume": 200}))
+        self.assertIn("DOJI_LIKE", result["labels"])
+        self.assertEqual(result["direction"], "BULLISH")
+        self.assertEqual(result["relative_volume_vs_prior_mean"], 2.0)
+
+    def test_hammer_shape_is_contextual_label_not_signal(self):
+        result = analyze_candle_intelligence(candles({"open": 100.8, "high": 101, "low": 98,
+                                                       "close": 100.9, "volume": 150}))
+        self.assertIn("HAMMER_SHAPE", result["labels"])
+        self.assertIn("not a trade signal", result["warning"])
+
+    def test_inside_bar(self):
+        rows = candles({"open": 100, "high": 100.8, "low": 99.2, "close": 100.3, "volume": 100})
+        rows[-2].update({"open": 100, "high": 101, "low": 99, "close": 100.1})
+        result = analyze_candle_intelligence(rows)
+        self.assertIn("INSIDE_BAR", result["labels"])
+
+    def test_empty_and_malformed_data_rejected(self):
+        self.assertEqual(analyze_candle_intelligence([])["status"], "unavailable")
+        self.assertEqual(analyze_candle_intelligence([{"timestamp": "x"}])["status"], "unavailable")
+
+    def test_index_consensus_and_missing_data(self):
+        result = summarize_market_regimes({"NIFTY50": {"regime": "BULLISH"},
+                                           "SENSEX": {"regime": "BULLISH"},
+                                           "NIFTYBANK": {"regime": "BEARISH"}})
+        self.assertEqual(result["consensus"], "BULLISH_LEAN")
+        self.assertEqual(result["available_indices"], 3)
+        self.assertEqual(summarize_market_regimes({})["consensus"], "UNAVAILABLE")
+
+
+if __name__ == "__main__":
+    unittest.main()
