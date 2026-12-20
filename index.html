@@ -100,7 +100,7 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
       <button onclick="addStock()">Add</button>
     </div>
     <div id="stocks" style="margin-top:12px"></div>
-    <p class="muted">Your watchlist is stored in this browser on this device. It is not synchronised with a server. The automated paper monitor separately scans its configured 25-stock liquid universe plus major indices and sector indices.</p>
+    <p class="muted">Your watchlist is stored in this browser on this device. It is not synchronised with a server. The scheduled paper monitor scans the official NIFTY 50 constituents plus curated liquid NSE extensions (51 symbols in the latest successful scan), alongside major indices and sector indices. This is periodic unofficial-data research, not live surveillance.</p>
   </section>
 
  
@@ -158,19 +158,19 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
   <section class="card" id="intradaySignalEngine">
     <h2>Intraday signal engine · paper mode</h2>
     <div class="status">● ENGINE CORE IMPLEMENTED · WAITING FOR VERIFIED 5-MINUTE DATA</div>
-    <p class="muted">The rule engine requires timestamped current-session candles and checks EMA 9/20 trend, VWAP, 15-minute opening-range breakout, relative volume and momentum. It is long-only and cash-capital constrained.</p>
+    <p class="muted">The two-sided rule engine evaluates LONG and SHORT candidates using timestamped current-session candles, EMA 9/20 trend, VWAP, 15-minute opening-range breakout/breakdown, relative volume, momentum, NIFTY regime and sector alignment. It is cash-capital constrained.</p>
     <div class="grid">
       <div class="metric"><small>Current decision</small><strong>WAIT</strong></div>
       <div class="metric"><small>Probability</small><strong>Not claimed</strong></div>
       <div class="metric"><small>Capital model</small><strong>₹1,000</strong></div>
       <div class="metric"><small>Daily loss stop</small><strong>₹20</strong></div>
     </div>
-    <p class="muted">No current-session intraday feed is connected. Stored Yahoo Finance data is daily and cannot power this engine. The engine rejects stale, incomplete or malformed candles. A candidate is not a recommendation or guaranteed profit; charges, spread, slippage and gaps can change outcomes.</p>
+    <p class="muted">No exchange-licensed current-session feed is connected. The scheduled paper monitor can retrieve unofficial Yahoo Finance 5-minute candles, but these may be delayed or rate-limited and are not validated for live execution. The engine rejects stale, incomplete or malformed candles. A candidate is not a recommendation or guaranteed profit; charges, spread, slippage and gaps can change outcomes.</p>
   </section>
 
   <section class="card" id="systemReadinessCard">
     <h2>System readiness and boundaries</h2>
-    <p class="muted">Licensed live market feed: NOT CONNECTED. Historical 5-minute research uses unofficial Yahoo data and is not suitable as a live execution feed.</p>
+    <p class="muted">Licensed live market feed: NOT CONNECTED. The paper monitor uses unofficial Yahoo Finance 5-minute data when available; it is not suitable as a live execution feed.</p>
     <p class="muted">Continuous surveillance: NOT AVAILABLE. GitHub Actions runs on a schedule and can be delayed.</p>
     <p class="muted">Calibrated forward-return probabilities: NOT AVAILABLE. Candle and context studies are descriptive; no reliable predictive edge has been established.</p>
     <p class="muted">Video intelligence and transcript verification: NOT CONNECTED.</p>
