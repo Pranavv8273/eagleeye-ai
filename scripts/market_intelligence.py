@@ -9,19 +9,21 @@ def analyze_candle_intelligence(candles: list[dict]) -> dict:
         return {"status": "unavailable", "reason": "No candles supplied."}
     try:
         rows = sorted(candles, key=lambda x: x["timestamp"])
-        last = rows[-1]
+        feature_index = next((i for i in range(len(rows) - 1, -1, -1)
+                              if float(rows[i]["high"]) > float(rows[i]["low"])), None)
+        if feature_index is None:
+            return {"status": "unavailable", "reason": "No non-zero-range candle available."}
+        last = rows[feature_index]
         o, h, low, c, v = (float(last[k]) for k in ("open", "high", "low", "close", "volume"))
         if min(o, h, low, c) <= 0 or v < 0 or h < max(o, c, low) or low > min(o, c):
-            raise ValueError("Malformed latest OHLCV candle.")
+            raise ValueError("Malformed OHLCV candle.")
         span = h - low
-        if span <= 0:
-            return {"status": "unavailable", "reason": "Latest candle has zero range."}
         body = abs(c - o)
         upper = h - max(o, c)
         lower = min(o, c) - low
         close_location = (c - low) / span
         body_ratio = body / span
-        prior = rows[-21:-1]
+        prior = rows[max(0, feature_index - 20):feature_index]
         prior_ranges = [float(x["high"]) - float(x["low"]) for x in prior
                         if float(x["high"]) > float(x["low"])]
         prior_volumes = [float(x["volume"]) for x in prior if float(x["volume"]) > 0]
@@ -36,8 +38,8 @@ def analyze_candle_intelligence(candles: list[dict]) -> dict:
             labels.append("HAMMER_SHAPE")
         if upper >= 2 * max(body, span * 0.03) and lower <= max(body * 0.5, span * 0.08) and body_ratio <= 0.40:
             labels.append("SHOOTING_STAR_SHAPE")
-        if len(rows) >= 2:
-            prev = rows[-2]
+        if feature_index >= 1:
+            prev = rows[feature_index - 1]
             po, pc = float(prev["open"]), float(prev["close"])
             if c > o and pc < po and o <= pc and c >= po:
                 labels.append("BULLISH_ENGULFING")
@@ -51,6 +53,8 @@ def analyze_candle_intelligence(candles: list[dict]) -> dict:
         relative_volume = v / volume_mean if volume_mean else None
         return {
             "status": "descriptive_features",
+            "feature_candle_timestamp": last.get("timestamp"),
+            "used_previous_nonzero_range_candle": feature_index != len(rows) - 1,
             "labels": labels or ["NO_STANDARD_PATTERN"],
             "direction": "BULLISH" if c > o else "BEARISH" if c < o else "NEUTRAL",
             "body_pct_of_range": round(body_ratio * 100, 1),
