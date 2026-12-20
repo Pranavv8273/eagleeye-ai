@@ -1,6 +1,9 @@
 """Scheduled market-wide paper monitor. Provider is unofficial Yahoo Finance data."""
 from __future__ import annotations
 import json
+import csv
+import io
+from urllib.request import Request, urlopen
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import math
@@ -16,6 +19,63 @@ WATCHLIST = ROOT / "config" / "intraday_watchlist.json"
 OUTPUT = ROOT / "intraday-state.json"
 PROVIDER = "Yahoo Finance chart API (unofficial; not licensed live data)"
 
+
+
+NIFTY50_CSV_URL = "https://nsearchives.nseindia.com/content/indices/ind_nifty50list.csv"
+
+
+def fetch_official_nifty50() -> tuple[list[dict], dict]:
+    """Load current NIFTY 50 constituents from NSE's published constituent CSV."""
+    request = Request(NIFTY50_CSV_URL, headers={
+        "User-Agent": "Mozilla/5.0 EagleEye personal research",
+        "Accept": "text/csv,*/*"
+    })
+    with urlopen(request, timeout=12) as response:
+        payload = response.read().decode("utf-8-sig")
+    reader = csv.DictReader(io.StringIO(payload))
+    rows = []
+    for row in reader:
+        symbol = (row.get("Symbol") or row.get("symbol") or "").strip().upper()
+        industry = (row.get("Industry") or row.get("industry") or "").strip().lower()
+        if not symbol:
+            continue
+        if any(word in industry for word in ("bank", "financial")):
+            sector = "NIFTYBANK"
+        elif any(word in industry for word in ("information technology", "software", "it services")):
+            sector = "NIFTYIT"
+        elif any(word in industry for word in ("pharma", "healthcare", "pharmaceutical")):
+            sector = "NIFTYPHARMA"
+        elif any(word in industry for word in ("automobile", "auto", "tyre")):
+            sector = "NIFTYAUTO"
+        elif any(word in industry for word in ("metal", "steel", "mining")):
+            sector = "NIFTYMETAL"
+        elif any(word in industry for word in ("oil", "gas", "power", "energy")):
+            sector = "NIFTYENERGY"
+        elif any(word in industry for word in ("fmcg", "consumer goods", "food products")):
+            sector = "NIFTYFMCG"
+        else:
+            sector = "NIFTY50"
+        rows.append({"symbol": symbol, "sector_index": sector, "industry": industry})
+    if len(rows) < 45:
+        raise ValueError(f"NSE constituent file returned only {len(rows)} valid symbols.")
+    return rows, {"status": "SUCCESS", "source": NIFTY50_CSV_URL, "constituents": len(rows)}
+
+
+def resolve_universe(config: dict) -> tuple[list[dict], dict]:
+    """Merge official current NIFTY 50 constituents with the curated liquid pilot list."""
+    curated = {item["symbol"]: dict(item) for item in config.get("symbols", [])}
+    try:
+        official, source_status = fetch_official_nifty50()
+        merged = {item["symbol"]: item for item in official}
+        for symbol, item in curated.items():
+            merged.setdefault(symbol, item)
+        return sorted(merged.values(), key=lambda item: item["symbol"]), source_status
+    except Exception as exc:
+        return list(curated.values()), {
+            "status": "FALLBACK_CURATED_UNIVERSE",
+            "reason": f"{type(exc).__name__}: {str(exc)[:160]}",
+            "curated_symbols": len(curated)
+        }
 
 def capital_affordability(price: float, capital: float = 1000) -> dict:
     try:
@@ -73,7 +133,7 @@ def market_breadth(results: list[dict], now: datetime) -> dict:
 def main() -> None:
     now = datetime.now(timezone.utc)
     config = json.loads(WATCHLIST.read_text())
-    entries = config.get("symbols", [])
+    entries, universe_source = resolve_universe(config)
     index_symbols = config.get("indices", ["NIFTY50", "SENSEX", "NIFTYBANK"])
     sector_symbols = sorted({entry.get("sector_index") for entry in entries if entry.get("sector_index")})
     requested = list(index_symbols) + sector_symbols + [entry["symbol"] for entry in entries]
@@ -111,8 +171,15 @@ def main() -> None:
                 item["session_return_pct"] = round((last_close / first_open - 1) * 100, 3)
             market_context = dict(nifty_context)
             market_context["sector"] = sector_contexts.get(sector_index, {"regime": "UNAVAILABLE"})
-            result = evaluate_intraday(candles, now, market_context=market_context)
+            long_result = evaluate_intraday(candles, now, market_context=market_context, direction="LONG")
+            short_result = evaluate_intraday(candles, now, market_context=market_context, direction="SHORT")
+            result = long_result if long_result.get("decision") == "LONG_CANDIDATE" else (
+                short_result if short_result.get("decision") == "SHORT_CANDIDATE" else
+                (long_result if nifty_context.get("regime") != "BEARISH" else short_result)
+            )
             item.update(result)
+            item["long_evaluation"] = {"decision": long_result.get("decision"), "reason": long_result.get("reason")}
+            item["short_evaluation"] = {"decision": short_result.get("decision"), "reason": short_result.get("reason")}
             item["symbol"] = symbol
             item.update(capital_affordability(last_close, capital=1000))
             item["candles_received"] = len(candles)
@@ -122,26 +189,32 @@ def main() -> None:
             if result.get("data_status") == "timestamped_intraday_candles":
                 item["data_status"] = "unofficial_intraday_candles"
             metrics = result.get("metrics", {})
-            if result.get("decision") == "LONG_CANDIDATE":
+            if result.get("decision") in {"LONG_CANDIDATE", "SHORT_CANDIDATE"}:
                 relvol = min(float(metrics.get("relative_volume", 0)), 3.0) / 3.0
-                relstrength = min(max(float(metrics.get("relative_strength_vs_nifty_pct", 0)), 0), 2.0) / 2.0
-                close_location = float(item["candle_intelligence"].get("close_location_pct", 0)) / 100
+                raw_strength = float(metrics.get("relative_strength_vs_nifty_pct", 0))
+                relstrength = min(max(raw_strength if result["decision"] == "LONG_CANDIDATE" else -raw_strength, 0), 2.0) / 2.0
+                raw_close = float(item["candle_intelligence"].get("close_location_pct", 50)) / 100
+                close_location = raw_close if result["decision"] == "LONG_CANDIDATE" else 1 - raw_close
                 item["confluence_score"] = round(25 + 20 * relvol + 15 * relstrength + 10 * close_location, 1)
                 item["score_type"] = "rule_confluence_not_probability"
         results.append(item)
 
-    candidates = sorted((x for x in results if x.get("decision") == "LONG_CANDIDATE"),
+    candidates = sorted((x for x in results if x.get("decision") in {"LONG_CANDIDATE", "SHORT_CANDIDATE"}),
                         key=lambda x: x.get("confluence_score", 0), reverse=True)
     breadth = market_breadth(results, now)
     payload = {
         "generated_at": now.isoformat(), "market_session": "IST 09:15–15:30, weekdays",
         "mode": "PAPER_ONLY",
-        "universe_name": config.get("universe_name", "Configured liquid NSE universe"),
-        "universe_note": config.get("universe_note", "Configured watchlist; not complete NSE coverage."),
+        "universe_name": "Official NSE NIFTY 50 constituents + curated liquid NSE extensions",
+        "universe_note": "NIFTY 50 constituent CSV is refreshed on each scan when NSE access succeeds; curated extensions are merged. This is not the complete NSE cash-market universe.",
+        "universe_source": universe_source,
         "universe_configured": len(entries), "universe_fetched": sum(bool(fetched.get(x["symbol"])) for x in entries),
         "index_surveillance": index_contexts, "sector_surveillance": sector_contexts,
         "market_consensus": summarize_market_regimes(index_contexts), "market_breadth": breadth,
-        "ranked_long_candidates": [x["symbol"] for x in candidates],
+        "ranked_candidates": [{"symbol": x["symbol"], "direction": x.get("direction"),
+                               "confluence_score": x.get("confluence_score")} for x in candidates],
+        "ranked_long_candidates": [x["symbol"] for x in candidates if x.get("decision") == "LONG_CANDIDATE"],
+        "ranked_short_candidates": [x["symbol"] for x in candidates if x.get("decision") == "SHORT_CANDIDATE"],
         "source_warning": "Yahoo Finance chart API is unofficial, may be delayed or rate-limited, and is not an exchange-licensed live feed.",
         "automation_warning": "GitHub scheduled jobs can be delayed. This is not continuous surveillance or a real-time trading signal. Groww executions and realised P&L are not connected.",
         "capital_model_inr": 1000, "planned_daily_loss_limit_inr": 20,
