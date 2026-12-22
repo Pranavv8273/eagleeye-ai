@@ -33,6 +33,7 @@ class TimestampIntegrityTests(unittest.TestCase):
         self.assertTrue(result["strict_five_minute_continuity"])
         self.assertEqual(result["five_minute_intervals"], 2)
         self.assertEqual(result["non_five_minute_intervals"], 0)
+        self.assertEqual(result["latest_bar_close_at"], "2026-12-22T09:30:00+00:00")
 
     def test_gap_and_duplicate_are_reported_without_being_hidden(self):
         rows = [
