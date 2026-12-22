@@ -44,7 +44,6 @@ def bearish_context():
             "sector": {"regime": "BEARISH", "timestamp": "2026-12-19T11:40:00+05:30"}}
 
 
-
 class IntradayEngineTests(unittest.TestCase):
     def test_emits_candidate_only_when_all_filters_pass(self):
         result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30", market_context=bullish_context(), enforce_cost_gate=False)
@@ -54,6 +53,17 @@ class IntradayEngineTests(unittest.TestCase):
         self.assertLessEqual(result["planned_risk"], 10.0)
         self.assertLessEqual(result["capital_required"], 1000.0)
         self.assertGreater(result["target_2R"], result["entry_reference"])
+
+    def test_completed_bar_freshness_is_measured_from_close_time(self):
+        result = evaluate_intraday(sample_candles(), "2026-12-19T11:51:00+05:30",
+                                   market_context=bullish_context(), enforce_cost_gate=False)
+        self.assertEqual(result["decision"], "LONG_CANDIDATE")
+
+    def test_incomplete_terminal_bar_is_rejected(self):
+        result = evaluate_intraday(sample_candles(), "2026-12-19T11:44:00+05:30",
+                                   market_context=bullish_context(), enforce_cost_gate=False)
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("incomplete", result["reason"])
 
     def test_emits_short_candidate_when_bearish_filters_pass(self):
         result = evaluate_intraday(sample_short_candles(), "2026-12-19T11:45:00+05:30",
@@ -203,7 +213,6 @@ class IntradayEngineTests(unittest.TestCase):
         self.assertEqual(result["decision"], "WAIT")
         self.assertIn("Sector benchmark is stale", result["reason"])
 
-
     def test_missing_five_minute_candle_interval_blocks_signal(self):
         candles = sample_candles()
         extra = dict(candles[-1])
@@ -231,7 +240,6 @@ class IntradayEngineTests(unittest.TestCase):
         self.assertEqual(result["regime"], "UNAVAILABLE")
         self.assertIn("missing five-minute intervals", result["reason"])
 
-
     def test_non_finite_ohlcv_blocks_intraday_evaluation(self):
         candles = sample_candles()
         candles[10]["close"] = float("nan")
@@ -246,13 +254,11 @@ class IntradayEngineTests(unittest.TestCase):
         self.assertEqual(result["regime"], "UNAVAILABLE")
         self.assertIn("non-finite", result["reason"])
 
-
     def test_cost_gate_blocks_when_target_cannot_cover_groww_charges(self):
         result = evaluate_intraday(sample_candles(), "2026-12-19T11:45:00+05:30", market_context=bullish_context())
         self.assertEqual(result["decision"], "WAIT")
         self.assertGreater(result["estimated_round_trip_costs"], result["gross_target_profit"])
         self.assertLessEqual(result["expected_net_target_profit"], 0)
-
 
     def test_short_target_profit_is_calculated_in_the_correct_direction(self):
         result = evaluate_intraday(sample_short_candles(), "2026-12-19T11:45:00+05:30",
