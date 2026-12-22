@@ -23,7 +23,7 @@ class IntradayDataTests(unittest.TestCase):
         self.assertIn("unofficial", rows[0]["provider"])
         self.assertFalse(rows[0]["partial_terminal_candle_dropped"])
 
-    def test_drops_only_fresh_incomplete_terminal_candle(self):
+    def test_drops_all_incomplete_terminal_intervals(self):
         data = self.payload()
         ts = data["chart"]["result"][0]["timestamp"][-1]
         data["chart"]["result"][0]["timestamp"].append(ts + 255)
@@ -32,14 +32,14 @@ class IntradayDataTests(unittest.TestCase):
             quote[key].append(value)
         retrieved = datetime.fromtimestamp(ts + 256, timezone.utc).isoformat()
         rows = parse_intraday_payload(data, "TEST", retrieved)
-        self.assertEqual(len(rows), 2)
+        self.assertEqual(len(rows), 1)
         self.assertTrue(rows[-1]["partial_terminal_candle_dropped"])
-        self.assertEqual(rows[-1]["timestamp"], datetime.fromtimestamp(ts, timezone.utc).isoformat())
+        self.assertEqual(rows[-1]["timestamp"], datetime.fromtimestamp(ts - 300, timezone.utc).isoformat())
 
     def test_keeps_interior_gap_for_downstream_rejection(self):
         data = self.payload()
         data["chart"]["result"][0]["timestamp"][-1] += 600
-        retrieved = datetime.fromtimestamp(data["chart"]["result"][0]["timestamp"][-1] + 120, timezone.utc).isoformat()
+        retrieved = datetime.fromtimestamp(data["chart"]["result"][0]["timestamp"][-1] + 600, timezone.utc).isoformat()
         rows = parse_intraday_payload(data, "TEST", retrieved)
         self.assertEqual(len(rows), 2)
         self.assertFalse(rows[-1]["partial_terminal_candle_dropped"])
