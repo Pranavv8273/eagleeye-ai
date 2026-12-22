@@ -42,7 +42,7 @@ def timestamp_integrity(candles: list[dict], now: datetime | None = None) -> dic
     current = now or datetime.now(timezone.utc)
     if current.tzinfo is None:
         current = current.replace(tzinfo=timezone.utc)
-    age = (current.astimezone(timezone.utc) - stamps[-1]).total_seconds() if stamps else None
+    age = (current.astimezone(timezone.utc) - (stamps[-1] + BAR_INTERVAL)).total_seconds() if stamps else None
     return {
         "valid_timestamp_count": len(stamps),
         "duplicate_intervals": sum(delta == timedelta(0) for delta in deltas),
