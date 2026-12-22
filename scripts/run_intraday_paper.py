@@ -52,7 +52,9 @@ def timestamp_integrity(candles: list[dict], now: datetime | None = None) -> dic
         "largest_gap_minutes": round(max((delta.total_seconds() / 60 for delta in deltas), default=0), 3),
         "first_candle_at": stamps[0].isoformat() if stamps else None,
         "latest_candle_at": stamps[-1].isoformat() if stamps else None,
+        "latest_bar_close_at": (stamps[-1] + BAR_INTERVAL).isoformat() if stamps else None,
         "latest_candle_age_seconds_at_scan": round(age, 1) if age is not None else None,
+        "partial_terminal_candle_dropped": any(bool(row.get("partial_terminal_candle_dropped")) for row in candles),
         "strict_five_minute_continuity": bool(stamps) and len(stamps) >= 2 and not non_five,
     }
 
