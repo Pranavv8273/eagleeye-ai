@@ -5,7 +5,7 @@ import csv
 import io
 from urllib.request import Request, urlopen
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import math
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -19,10 +19,42 @@ WATCHLIST = ROOT / "config" / "intraday_watchlist.json"
 OUTPUT = ROOT / "intraday-state.json"
 CANDLES_OUTPUT = ROOT / "intraday-candles.json"
 PROVIDER = "Yahoo Finance chart API (unofficial; not licensed live data)"
-
+IST = ZoneInfo("Asia/Kolkata")
+BAR_INTERVAL = timedelta(minutes=5)
 
 
 NIFTY50_CSV_URL = "https://nsearchives.nseindia.com/content/indices/ind_nifty50list.csv"
+
+
+def timestamp_integrity(candles: list[dict], now: datetime | None = None) -> dict:
+    """Expose interval continuity diagnostics without weakening the fail-closed gate."""
+    stamps = []
+    for row in candles:
+        try:
+            stamp = datetime.fromisoformat(str(row["timestamp"]).replace("Z", "+00:00"))
+            if stamp.tzinfo is not None:
+                stamps.append(stamp.astimezone(timezone.utc))
+        except (KeyError, TypeError, ValueError):
+            continue
+    stamps.sort()
+    deltas = [(stamps[i] - stamps[i-1]) for i in range(1, len(stamps))]
+    non_five = [delta for delta in deltas if delta != BAR_INTERVAL]
+    current = now or datetime.now(timezone.utc)
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=timezone.utc)
+    age = (current.astimezone(timezone.utc) - stamps[-1]).total_seconds() if stamps else None
+    return {
+        "valid_timestamp_count": len(stamps),
+        "duplicate_intervals": sum(delta == timedelta(0) for delta in deltas),
+        "five_minute_intervals": sum(delta == BAR_INTERVAL for delta in deltas),
+        "non_five_minute_intervals": len(non_five),
+        "non_five_minute_interval_examples_minutes": [round(delta.total_seconds() / 60, 3) for delta in non_five[:8]],
+        "largest_gap_minutes": round(max((delta.total_seconds() / 60 for delta in deltas), default=0), 3),
+        "first_candle_at": stamps[0].isoformat() if stamps else None,
+        "latest_candle_at": stamps[-1].isoformat() if stamps else None,
+        "latest_candle_age_seconds_at_scan": round(age, 1) if age is not None else None,
+        "strict_five_minute_continuity": bool(stamps) and len(stamps) >= 2 and not non_five,
+    }
 
 
 def fetch_official_nifty50() -> tuple[list[dict], dict]:
@@ -78,6 +110,7 @@ def resolve_universe(config: dict) -> tuple[list[dict], dict]:
             "curated_symbols": len(curated)
         }
 
+
 def capital_affordability(price: float, capital: float = 1000) -> dict:
     try:
         value = float(price)
@@ -132,11 +165,11 @@ def market_breadth(results: list[dict], now: datetime) -> dict:
         try:
             stamp = datetime.fromisoformat(str(item["latest_candle_at"]).replace("Z", "+00:00"))
             if stamp.tzinfo is not None:
-                dates.append(stamp.astimezone(ZoneInfo("Asia/Kolkata")).date().isoformat())
+                dates.append(stamp.astimezone(IST).date().isoformat())
         except (KeyError, TypeError, ValueError):
             continue
     as_of = max(dates) if dates else None
-    today = now.astimezone(ZoneInfo("Asia/Kolkata")).date().isoformat()
+    today = now.astimezone(IST).date().isoformat()
     status = "CURRENT_SESSION" if as_of == today else "LAST_AVAILABLE_SESSION" if as_of else "UNAVAILABLE"
     up = sum(value > 0 for value in returns)
     down = sum(value < 0 for value in returns)
@@ -174,8 +207,6 @@ def main() -> None:
         except Exception as exc:
             sector_contexts[symbol] = {"regime": "UNAVAILABLE", "reason": type(exc).__name__}
 
-    # Keep a local, one-run candle snapshot so the forward-outcome evaluator can
-    # resolve prior paper candidates against subsequent bars without publishing raw feeds.
     CANDLES_OUTPUT.write_text(json.dumps({
         symbol: rows for symbol, rows in fetched.items()
         if symbol not in index_symbols and symbol not in sector_symbols
@@ -191,6 +222,7 @@ def main() -> None:
         if candles:
             item.update({"candles_received": len(candles), "latest_candle_at": candles[-1]["timestamp"],
                          "retrieved_at": candles[-1]["retrieved_at"], "provider": candles[-1]["provider"],
+                         "timestamp_integrity": timestamp_integrity(candles, now),
                          "candle_intelligence": analyze_candle_intelligence(candles),
                          "orderflow_proxy": analyze_orderflow_proxy(candles)})
             first_open, last_close = float(candles[0]["open"]), float(candles[-1]["close"])
@@ -235,6 +267,10 @@ def main() -> None:
     candidates = sorted((x for x in results if x.get("decision") in {"LONG_CANDIDATE", "SHORT_CANDIDATE"}),
                         key=lambda x: x.get("confluence_score", 0), reverse=True)
     breadth = market_breadth(results, now)
+    benchmark_diagnostics = {
+        symbol: timestamp_integrity(fetched[symbol], now)
+        for symbol in sorted(set(index_symbols + sector_symbols)) if symbol in fetched
+    }
     payload = {
         "generated_at": now.isoformat(), "market_session": "IST 09:15–15:30, weekdays",
         "mode": "PAPER_ONLY",
@@ -243,6 +279,7 @@ def main() -> None:
         "universe_source": universe_source,
         "universe_configured": len(entries), "universe_fetched": sum(bool(fetched.get(x["symbol"])) for x in entries),
         "index_surveillance": index_contexts, "sector_surveillance": sector_contexts,
+        "benchmark_timestamp_integrity": benchmark_diagnostics,
         "market_consensus": summarize_market_regimes(index_contexts), "market_breadth": breadth,
         "ranked_candidates": [{"symbol": x["symbol"], "direction": x.get("direction"),
                                "confluence_score": x.get("confluence_score")} for x in candidates],
