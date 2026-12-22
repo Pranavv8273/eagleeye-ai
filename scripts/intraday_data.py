@@ -6,13 +6,14 @@ and must never be represented as a licensed live trading feed.
 from __future__ import annotations
 import json
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 BASE = "https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=1d&interval=5m"
 INDEX_TICKERS = {"NIFTY50": "^NSEI", "SENSEX": "^BSESN", "NIFTYBANK": "^NSEBANK", "NIFTYIT": "^CNXIT", "NIFTYENERGY": "^CNXENERGY", "NIFTYAUTO": "^CNXAUTO", "NIFTYPHARMA": "^CNXPHARMA", "NIFTYMETAL": "^CNXMETAL", "NIFTYFMCG": "^CNXFMCG", "NIFTYREALTY": "^CNXREALTY"}
 UA = "Mozilla/5.0 (compatible; EagleEyeAI/1.0; personal research)"
+BAR_INTERVAL = timedelta(minutes=5)
 
 
 def parse_intraday_payload(payload: dict, symbol: str, retrieved_at: str) -> list[dict]:
@@ -28,7 +29,7 @@ def parse_intraday_payload(payload: dict, symbol: str, retrieved_at: str) -> lis
     rows = []
     for i, epoch in enumerate(timestamps):
         try:
-            stamp = datetime.fromtimestamp(int(epoch), timezone.utc).isoformat()
+            stamp = datetime.fromtimestamp(int(epoch), timezone.utc)
             values = {}
             for key in ("open", "high", "low", "close", "volume"):
                 series = quote_data.get(key) or []
@@ -42,16 +43,40 @@ def parse_intraday_payload(payload: dict, symbol: str, retrieved_at: str) -> lis
                 continue
             if values["low"] > min(values["open"], values["close"]):
                 continue
-            rows.append({"timestamp": stamp, **values})
+            rows.append({"timestamp": stamp.isoformat(), **values})
         except (TypeError, ValueError, OverflowError, OSError):
             continue
     rows.sort(key=lambda x: x["timestamp"])
     if not rows:
         raise ValueError("No valid intraday candles")
+
+    # Yahoo may append a still-forming terminal bar with a timestamp close to
+    # retrieval time (e.g. 14:44:15 after a 14:40 bar). Do not treat that
+    # partial interval as a completed 5-minute candle. Remove it only when it
+    # is the final row, its interval is positive but shorter than five minutes,
+    # and its timestamp is within 90 seconds of retrieval. Interior gaps remain
+    # untouched and are still rejected by the downstream continuity gate.
+    partial_terminal_dropped = False
+    try:
+        retrieved = datetime.fromisoformat(retrieved_at.replace("Z", "+00:00"))
+        if retrieved.tzinfo is None:
+            retrieved = retrieved.replace(tzinfo=timezone.utc)
+        if len(rows) >= 2:
+            previous = datetime.fromisoformat(rows[-2]["timestamp"])
+            latest = datetime.fromisoformat(rows[-1]["timestamp"])
+            interval = latest - previous
+            age = retrieved.astimezone(timezone.utc) - latest
+            if timedelta(0) < interval < BAR_INTERVAL and timedelta(0) <= age <= timedelta(seconds=90):
+                rows.pop()
+                partial_terminal_dropped = True
+    except (TypeError, ValueError, OverflowError):
+        pass
+
     return [{
         **row, "symbol": symbol,
         "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-        "retrieved_at": retrieved_at
+        "retrieved_at": retrieved_at,
+        "partial_terminal_candle_dropped": partial_terminal_dropped,
     } for row in rows]
 
 
