@@ -30,11 +30,11 @@ class MarketStateTransitionTests(unittest.TestCase):
         events = [x for x in obs if x["is_transition"]]
         self.assertTrue(events)
         event = events[0]
-        self.assertTrue(event["transition_components"])\n        self.assertIn("trend_flip", event["transition_components"])
+        self.assertTrue(event["transition_components"])
+        self.assertIn("trend_flip", event["transition_components"])
         event_index = next(i for i, row in enumerate(rows) if row["timestamp"] == event["timestamp"])
         self.assertEqual(event["timestamp"], rows[event_index]["timestamp"])
         self.assertIn("forward_1bar_return_pct", event)
-        # Alter bars strictly after the event: the event's state labels must not change.
         altered = [dict(row) for row in rows]
         for row in altered[event_index + 1:]:
             row["close"] += 25
@@ -42,8 +42,9 @@ class MarketStateTransitionTests(unittest.TestCase):
             row["low"] += 25
             row["open"] += 25
         from market_state_transition_research import _valid_candles
-        original_bars = _valid_candles(rows)[datetime.fromisoformat(event["timestamp"]).date()][:]
-        altered_bars = _valid_candles(altered)[datetime.fromisoformat(event["timestamp"]).date()][:]
+        session_date = datetime.fromisoformat(event["timestamp"]).date()
+        original_bars = _valid_candles(rows)[session_date]
+        altered_bars = _valid_candles(altered)[session_date]
         self.assertEqual(
             classify_market_state(original_bars, event_index),
             classify_market_state(altered_bars, event_index),
