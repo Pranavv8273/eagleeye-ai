@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime, timezone
 
 from run_intraday_paper import capital_affordability, extract_raw_setup, timestamp_integrity
 
@@ -29,11 +30,12 @@ class TimestampIntegrityTests(unittest.TestCase):
             {"timestamp":"2026-12-22T09:20:00+00:00"},
             {"timestamp":"2026-12-22T09:25:00+00:00"},
         ]
-        result = timestamp_integrity(rows)
+        result = timestamp_integrity(rows, datetime(2026, 12, 22, 9, 31, tzinfo=timezone.utc))
         self.assertTrue(result["strict_five_minute_continuity"])
         self.assertEqual(result["five_minute_intervals"], 2)
         self.assertEqual(result["non_five_minute_intervals"], 0)
         self.assertEqual(result["latest_bar_close_at"], "2026-12-22T09:30:00+00:00")
+        self.assertEqual(result["latest_candle_age_seconds_at_scan"], 60.0)
 
     def test_gap_and_duplicate_are_reported_without_being_hidden(self):
         rows = [
