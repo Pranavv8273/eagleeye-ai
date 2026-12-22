@@ -50,27 +50,27 @@ def parse_intraday_payload(payload: dict, symbol: str, retrieved_at: str) -> lis
     if not rows:
         raise ValueError("No valid intraday candles")
 
-    # Yahoo may append a still-forming terminal bar with a timestamp close to
-    # retrieval time (e.g. 14:44:15 after a 14:40 bar). Do not treat that
-    # partial interval as a completed 5-minute candle. Remove it only when it
-    # is the final row, its interval is positive but shorter than five minutes,
-    # and its timestamp is within 90 seconds of retrieval. Interior gaps remain
-    # untouched and are still rejected by the downstream continuity gate.
+    # Yahoo timestamps identify the start of each 5-minute interval. Remove
+    # every terminal bar whose five-minute close is still in the future at
+    # retrieval time. Never repair interior gaps; downstream checks reject them.
     partial_terminal_dropped = False
     try:
         retrieved = datetime.fromisoformat(retrieved_at.replace("Z", "+00:00"))
         if retrieved.tzinfo is None:
             retrieved = retrieved.replace(tzinfo=timezone.utc)
-        if len(rows) >= 2:
-            previous = datetime.fromisoformat(rows[-2]["timestamp"])
-            latest = datetime.fromisoformat(rows[-1]["timestamp"])
-            interval = latest - previous
-            age = retrieved.astimezone(timezone.utc) - latest
-            if timedelta(0) < interval < BAR_INTERVAL and timedelta(0) <= age <= timedelta(seconds=90):
-                rows.pop()
-                partial_terminal_dropped = True
+        retrieved = retrieved.astimezone(timezone.utc)
+        while rows:
+            latest = datetime.fromisoformat(rows[-1]["timestamp"]).astimezone(timezone.utc)
+            if latest + BAR_INTERVAL <= retrieved:
+                break
+            if latest > retrieved:
+                break
+            rows.pop()
+            partial_terminal_dropped = True
     except (TypeError, ValueError, OverflowError):
         pass
+    if not rows:
+        raise ValueError("No completed intraday candles")
 
     return [{
         **row, "symbol": symbol,
