@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T09:14:15.967680+00:00",
+  "generated_at": "2026-12-22T09:14:55.313719+00:00",
   "market_session": "IST 09:15–15:30, weekdays",
   "mode": "PAPER_ONLY",
   "universe_name": "Official NSE NIFTY 50 constituents + curated liquid NSE extensions",
@@ -94,12 +94,12 @@
       "five_minute_intervals": 65,
       "non_five_minute_intervals": 1,
       "non_five_minute_interval_examples_minutes": [
-        4.25
+        4.9
       ],
       "largest_gap_minutes": 5.0,
       "first_candle_at": "2026-12-22T03:45:00+00:00",
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "latest_candle_age_seconds_at_scan": 1.0,
+      "latest_candle_at": "2026-12-22T09:14:54+00:00",
+      "latest_candle_age_seconds_at_scan": 1.3,
       "strict_five_minute_continuity": false
     },
     "NIFTYAUTO": {
@@ -108,12 +108,12 @@
       "five_minute_intervals": 65,
       "non_five_minute_intervals": 1,
       "non_five_minute_interval_examples_minutes": [
-        4.25
+        4.917
       ],
       "largest_gap_minutes": 5.0,
       "first_candle_at": "2026-12-22T03:45:00+00:00",
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "latest_candle_age_seconds_at_scan": 1.0,
+      "latest_candle_at": "2026-12-22T09:14:55+00:00",
+      "latest_candle_age_seconds_at_scan": 0.3,
       "strict_five_minute_continuity": false
     },
     "NIFTYBANK": {
@@ -122,12 +122,12 @@
       "five_minute_intervals": 65,
       "non_five_minute_intervals": 1,
       "non_five_minute_interval_examples_minutes": [
-        4.25
+        4.917
       ],
       "largest_gap_minutes": 5.0,
       "first_candle_at": "2026-12-22T03:45:00+00:00",
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "latest_candle_age_seconds_at_scan": 1.0,
+      "latest_candle_at": "2026-12-22T09:14:55+00:00",
+      "latest_candle_age_seconds_at_scan": 0.3,
       "strict_five_minute_continuity": false
     },
     "NIFTYENERGY": {
@@ -136,12 +136,12 @@
       "five_minute_intervals": 65,
       "non_five_minute_intervals": 1,
       "non_five_minute_interval_examples_minutes": [
-        4.25
+        4.9
       ],
       "largest_gap_minutes": 5.0,
       "first_candle_at": "2026-12-22T03:45:00+00:00",
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "latest_candle_age_seconds_at_scan": 1.0,
+      "latest_candle_at": "2026-12-22T09:14:54+00:00",
+      "latest_candle_age_seconds_at_scan": 1.3,
       "strict_five_minute_continuity": false
     },
     "NIFTYFMCG": {
@@ -150,12 +150,12 @@
       "five_minute_intervals": 65,
       "non_five_minute_intervals": 1,
       "non_five_minute_interval_examples_minutes": [
-        4.267
+        4.917
       ],
       "largest_gap_minutes": 5.0,
       "first_candle_at": "2026-12-22T03:45:00+00:00",
-      "latest_candle_at": "2026-12-22T09:14:16+00:00",
-      "latest_candle_age_seconds_at_scan": -0.0,
+      "latest_candle_at": "2026-12-22T09:14:55+00:00",
+      "latest_candle_age_seconds_at_scan": 0.3,
       "strict_five_minute_continuity": false
     },
     "NIFTYIT": {
@@ -164,12 +164,12 @@
       "five_minute_intervals": 65,
       "non_five_minute_intervals": 1,
       "non_five_minute_interval_examples_minutes": [
-        4.267
+        4.917
       ],
       "largest_gap_minutes": 5.0,
       "first_candle_at": "2026-12-22T03:45:00+00:00",
-      "latest_candle_at": "2026-12-22T09:14:16+00:00",
-      "latest_candle_age_seconds_at_scan": -0.0,
+      "latest_candle_at": "2026-12-22T09:14:55+00:00",
+      "latest_candle_age_seconds_at_scan": 0.3,
       "strict_five_minute_continuity": false
     },
     "NIFTYMETAL": {
@@ -178,12 +178,12 @@
       "five_minute_intervals": 65,
       "non_five_minute_intervals": 1,
       "non_five_minute_interval_examples_minutes": [
-        4.25
+        4.917
       ],
       "largest_gap_minutes": 5.0,
       "first_candle_at": "2026-12-22T03:45:00+00:00",
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "latest_candle_age_seconds_at_scan": 1.0,
+      "latest_candle_at": "2026-12-22T09:14:55+00:00",
+      "latest_candle_age_seconds_at_scan": 0.3,
       "strict_five_minute_continuity": false
     },
     "NIFTYPHARMA": {
@@ -192,12 +192,12 @@
       "five_minute_intervals": 65,
       "non_five_minute_intervals": 1,
       "non_five_minute_interval_examples_minutes": [
-        4.25
+        4.917
       ],
       "largest_gap_minutes": 5.0,
       "first_candle_at": "2026-12-22T03:45:00+00:00",
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "latest_candle_age_seconds_at_scan": 1.0,
+      "latest_candle_at": "2026-12-22T09:14:55+00:00",
+      "latest_candle_age_seconds_at_scan": 0.3,
       "strict_five_minute_continuity": false
     },
     "NIFTYREALTY": {
@@ -206,12 +206,12 @@
       "five_minute_intervals": 65,
       "non_five_minute_intervals": 1,
       "non_five_minute_interval_examples_minutes": [
-        4.267
+        4.9
       ],
       "largest_gap_minutes": 5.0,
       "first_candle_at": "2026-12-22T03:45:00+00:00",
-      "latest_candle_at": "2026-12-22T09:14:16+00:00",
-      "latest_candle_age_seconds_at_scan": -0.0,
+      "latest_candle_at": "2026-12-22T09:14:54+00:00",
+      "latest_candle_age_seconds_at_scan": 1.3,
       "strict_five_minute_continuity": false
     },
     "SENSEX": {
@@ -220,12 +220,12 @@
       "five_minute_intervals": 62,
       "non_five_minute_intervals": 1,
       "non_five_minute_interval_examples_minutes": [
-        4.233
+        4.9
       ],
       "largest_gap_minutes": 5.0,
       "first_candle_at": "2026-12-22T03:45:00+00:00",
-      "latest_candle_at": "2026-12-22T08:59:14+00:00",
-      "latest_candle_age_seconds_at_scan": 902.0,
+      "latest_candle_at": "2026-12-22T08:59:54+00:00",
+      "latest_candle_age_seconds_at_scan": 901.3,
       "strict_five_minute_continuity": false
     }
   },
@@ -253,11 +253,11 @@
     "status": "CURRENT_SESSION",
     "as_of_session": "2026-12-22",
     "stocks_with_return_data": 51,
-    "advancing": 11,
-    "declining": 40,
+    "advancing": 12,
+    "declining": 39,
     "unchanged": 0,
-    "advance_decline_ratio": 0.28,
-    "advance_pct": 21.6,
+    "advance_decline_ratio": 0.31,
+    "advance_pct": 23.5,
     "warning": "Breadth covers only successfully fetched configured stocks. It is historical last-session breadth when status is LAST_AVAILABLE_SESSION, not live NSE breadth."
   },
   "ranked_candidates": [],
@@ -283,8 +283,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.441224+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:55.904673+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -292,12 +292,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -329,7 +329,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.101,
+      "session_return_pct": -0.057,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -340,7 +340,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 2271.8,
+      "latest_price": 2272.8,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -352,8 +352,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.437006+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:55.893265+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -361,12 +361,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -399,7 +399,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.975,
+      "session_return_pct": -0.992,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -410,7 +410,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 1817.3,
+      "latest_price": 1817.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -422,8 +422,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:13+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.435855+00:00",
+      "latest_candle_at": "2026-12-22T09:14:55+00:00",
+      "retrieved_at": "2026-12-22T09:14:55.896479+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -431,12 +431,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.217
+          4.917
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:13+00:00",
-        "latest_candle_age_seconds_at_scan": 3.0,
+        "latest_candle_at": "2026-12-22T09:14:55+00:00",
+        "latest_candle_age_seconds_at_scan": 0.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -468,7 +468,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": 0.286,
+      "session_return_pct": 0.26,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -479,7 +479,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 9637.5,
+      "latest_price": 9635.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -491,8 +491,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.439523+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:55.898339+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -500,12 +500,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -537,7 +537,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -2.223,
+      "session_return_pct": -2.081,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -548,7 +548,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 2485.5,
+      "latest_price": 2489.1,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -560,8 +560,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.440127+00:00",
+      "latest_candle_at": "2026-12-22T09:14:54+00:00",
+      "retrieved_at": "2026-12-22T09:14:55.894198+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -569,12 +569,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.9
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:54+00:00",
+        "latest_candle_age_seconds_at_scan": 1.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -629,8 +629,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.438204+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:55.900959+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -638,12 +638,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -675,7 +675,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.8,
+      "session_return_pct": -0.839,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -686,7 +686,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 10292.0,
+      "latest_price": 10288.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -698,8 +698,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.505196+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:55.950464+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -707,12 +707,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -745,7 +745,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.776,
+      "session_return_pct": -0.77,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -756,7 +756,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 1816.8,
+      "latest_price": 1816.9,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -768,8 +768,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:08+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.506381+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:55.952562+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -777,12 +777,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.133
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:08+00:00",
-        "latest_candle_age_seconds_at_scan": 8.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -815,7 +815,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.843,
+      "session_return_pct": -0.834,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -826,7 +826,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 1070.5,
+      "latest_price": 1070.6,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -838,8 +838,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:13+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.507796+00:00",
+      "latest_candle_at": "2026-12-22T09:14:55+00:00",
+      "retrieved_at": "2026-12-22T09:14:55.946120+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -847,12 +847,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.217
+          4.917
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:13+00:00",
-        "latest_candle_age_seconds_at_scan": 3.0,
+        "latest_candle_at": "2026-12-22T09:14:55+00:00",
+        "latest_candle_age_seconds_at_scan": 0.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -884,7 +884,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.117,
+      "session_return_pct": 0.023,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -895,7 +895,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 425.9,
+      "latest_price": 426.5,
       "max_quantity_by_capital": 2,
       "capital_affordable_whole_share": true,
       "capital_note": null
@@ -907,8 +907,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.504598+00:00",
+      "latest_candle_at": "2026-12-22T09:14:54+00:00",
+      "retrieved_at": "2026-12-22T09:14:55.948922+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -916,12 +916,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.9
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:54+00:00",
+        "latest_candle_age_seconds_at_scan": 1.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -953,7 +953,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -1.646,
+      "session_return_pct": -1.681,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -964,7 +964,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 1983.7,
+      "latest_price": 1983.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -976,8 +976,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.510390+00:00",
+      "latest_candle_at": "2026-12-22T09:14:54+00:00",
+      "retrieved_at": "2026-12-22T09:14:55.951562+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -985,12 +985,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.9
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:54+00:00",
+        "latest_candle_age_seconds_at_scan": 1.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -1023,7 +1023,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.142,
+      "session_return_pct": -0.114,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -1034,7 +1034,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 4279.9,
+      "latest_price": 4281.1,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -1046,8 +1046,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.536129+00:00",
+      "latest_candle_at": "2026-12-22T09:14:53+00:00",
+      "retrieved_at": "2026-12-22T09:14:55.959553+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -1055,12 +1055,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.883
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:53+00:00",
+        "latest_candle_age_seconds_at_scan": 2.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -1092,7 +1092,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.966,
+      "session_return_pct": -0.953,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -1103,7 +1103,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 1516.9,
+      "latest_price": 1517.1,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -1115,8 +1115,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.568400+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:55.998122+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -1124,12 +1124,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -1162,7 +1162,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": 0.142,
+      "session_return_pct": 0.181,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -1173,7 +1173,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 386.95,
+      "latest_price": 387.1,
       "max_quantity_by_capital": 2,
       "capital_affordable_whole_share": true,
       "capital_note": null
@@ -1185,8 +1185,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.575353+00:00",
+      "latest_candle_at": "2026-12-22T09:14:53+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.000990+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -1194,12 +1194,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.883
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:53+00:00",
+        "latest_candle_age_seconds_at_scan": 2.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -1231,7 +1231,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -1.598,
+      "session_return_pct": -1.583,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -1242,7 +1242,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 1311.9,
+      "latest_price": 1312.1,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -1254,8 +1254,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.584466+00:00",
+      "latest_candle_at": "2026-12-22T09:14:53+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.005390+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -1263,12 +1263,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.883
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:53+00:00",
+        "latest_candle_age_seconds_at_scan": 2.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -1300,7 +1300,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": 0.382,
+      "session_return_pct": 0.376,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -1311,7 +1311,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 8403.5,
+      "latest_price": 8403.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -1323,8 +1323,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.583146+00:00",
+      "latest_candle_at": "2026-12-22T09:14:54+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.014055+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -1332,12 +1332,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.9
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:54+00:00",
+        "latest_candle_age_seconds_at_scan": 1.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -1369,7 +1369,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.537,
+      "session_return_pct": -0.525,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -1380,7 +1380,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 397.95,
+      "latest_price": 398.0,
       "max_quantity_by_capital": 2,
       "capital_affordable_whole_share": true,
       "capital_note": null
@@ -1392,8 +1392,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.574526+00:00",
+      "latest_candle_at": "2026-12-22T09:14:54+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.006323+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -1401,12 +1401,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.9
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:54+00:00",
+        "latest_candle_age_seconds_at_scan": 1.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -1438,7 +1438,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -1.059,
+      "session_return_pct": -1.033,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -1449,7 +1449,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 3064.3,
+      "latest_price": 3065.1,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -1461,8 +1461,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.607740+00:00",
+      "latest_candle_at": "2026-12-22T09:14:55+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.012932+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -1470,12 +1470,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.917
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:55+00:00",
+        "latest_candle_age_seconds_at_scan": 0.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -1507,7 +1507,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -2.198,
+      "session_return_pct": -2.171,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -1518,7 +1518,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 1432.7,
+      "latest_price": 1433.1,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -1530,8 +1530,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.643020+00:00",
+      "latest_candle_at": "2026-12-22T09:14:54+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.055545+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -1539,12 +1539,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.9
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:54+00:00",
+        "latest_candle_age_seconds_at_scan": 1.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -1576,7 +1576,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.46,
+      "session_return_pct": -0.42,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -1587,7 +1587,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 866.0,
+      "latest_price": 866.35,
       "max_quantity_by_capital": 1,
       "capital_affordable_whole_share": true,
       "capital_note": null
@@ -1599,8 +1599,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:16+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.646038+00:00",
+      "latest_candle_at": "2026-12-22T09:14:55+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.054482+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -1608,12 +1608,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.267
+          4.917
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:16+00:00",
-        "latest_candle_age_seconds_at_scan": -0.0,
+        "latest_candle_at": "2026-12-22T09:14:55+00:00",
+        "latest_candle_age_seconds_at_scan": 0.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -1645,7 +1645,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -1.081,
+      "session_return_pct": -0.98,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -1656,7 +1656,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 585.5,
+      "latest_price": 586.1,
       "max_quantity_by_capital": 1,
       "capital_affordable_whole_share": true,
       "capital_note": null
@@ -1668,8 +1668,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.647432+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.064476+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -1677,12 +1677,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -1714,7 +1714,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.352,
+      "session_return_pct": -0.189,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -1725,7 +1725,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 920.75,
+      "latest_price": 922.25,
       "max_quantity_by_capital": 1,
       "capital_affordable_whole_share": true,
       "capital_note": null
@@ -1737,8 +1737,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.649204+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.062230+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -1746,12 +1746,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -1783,7 +1783,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.998,
+      "session_return_pct": -1.007,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -1794,7 +1794,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 2143.4,
+      "latest_price": 2143.2,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -1806,8 +1806,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.648350+00:00",
+      "latest_candle_at": "2026-12-22T09:14:54+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.072078+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -1815,12 +1815,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.9
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:54+00:00",
+        "latest_candle_age_seconds_at_scan": 1.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -1852,7 +1852,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": 0.037,
+      "session_return_pct": 0.025,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -1863,7 +1863,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 1628.0,
+      "latest_price": 1627.8,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -1875,8 +1875,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.685263+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.074494+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -1884,12 +1884,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -1921,7 +1921,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -1.524,
+      "session_return_pct": -1.515,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -1932,7 +1932,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 5459.5,
+      "latest_price": 5460.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -1944,8 +1944,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.708806+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.112751+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -1953,12 +1953,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -1990,7 +1990,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -1.183,
+      "session_return_pct": -1.165,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -2001,7 +2001,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 1110.9,
+      "latest_price": 1111.1,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -2013,8 +2013,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.709949+00:00",
+      "latest_candle_at": "2026-12-22T09:14:54+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.113571+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -2022,12 +2022,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.9
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:54+00:00",
+        "latest_candle_age_seconds_at_scan": 1.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -2059,7 +2059,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.149,
+      "session_return_pct": -0.166,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -2070,7 +2070,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 301.35,
+      "latest_price": 301.3,
       "max_quantity_by_capital": 3,
       "capital_affordable_whole_share": true,
       "capital_note": null
@@ -2082,8 +2082,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.716105+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.114464+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -2091,12 +2091,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -2128,7 +2128,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -1.642,
+      "session_return_pct": -1.613,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -2139,7 +2139,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 201.25,
+      "latest_price": 201.31,
       "max_quantity_by_capital": 4,
       "capital_affordable_whole_share": true,
       "capital_note": null
@@ -2151,8 +2151,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.713164+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.123843+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -2160,12 +2160,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -2197,7 +2197,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": 0.176,
+      "session_return_pct": 0.222,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -2208,7 +2208,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 1307.3,
+      "latest_price": 1307.9,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -2220,8 +2220,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.722404+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.127002+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -2229,12 +2229,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -2266,7 +2266,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.462,
+      "session_return_pct": -0.501,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -2277,7 +2277,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 517.05,
+      "latest_price": 516.85,
       "max_quantity_by_capital": 1,
       "capital_affordable_whole_share": true,
       "capital_note": null
@@ -2289,8 +2289,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.777847+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.127611+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -2298,12 +2298,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -2335,7 +2335,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.922,
+      "session_return_pct": -0.884,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -2346,7 +2346,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 4257.5,
+      "latest_price": 4259.1,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -2358,8 +2358,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:09+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.774964+00:00",
+      "latest_candle_at": "2026-12-22T09:14:53+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.172486+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -2367,12 +2367,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.15
+          4.883
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:09+00:00",
-        "latest_candle_age_seconds_at_scan": 7.0,
+        "latest_candle_at": "2026-12-22T09:14:53+00:00",
+        "latest_candle_age_seconds_at_scan": 2.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -2405,7 +2405,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": 0.078,
+      "session_return_pct": 0.139,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -2416,7 +2416,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 3465.5,
+      "latest_price": 3467.6,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -2428,8 +2428,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:09+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.779751+00:00",
+      "latest_candle_at": "2026-12-22T09:14:53+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.166738+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -2437,12 +2437,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.15
+          4.883
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:09+00:00",
-        "latest_candle_age_seconds_at_scan": 7.0,
+        "latest_candle_at": "2026-12-22T09:14:53+00:00",
+        "latest_candle_age_seconds_at_scan": 2.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -2475,7 +2475,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.22,
+      "session_return_pct": -0.169,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -2486,7 +2486,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 13596.0,
+      "latest_price": 13603.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -2498,8 +2498,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.779253+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.173489+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -2507,12 +2507,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -2567,8 +2567,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.781956+00:00",
+      "latest_candle_at": "2026-12-22T09:14:53+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.177690+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -2576,12 +2576,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.883
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:53+00:00",
+        "latest_candle_age_seconds_at_scan": 2.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -2614,7 +2614,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.777,
+      "session_return_pct": -0.716,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -2625,7 +2625,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 1302.7,
+      "latest_price": 1303.5,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -2637,8 +2637,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.916207+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.282185+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -2646,12 +2646,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -2684,7 +2684,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -1.257,
+      "session_return_pct": -1.226,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -2695,7 +2695,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 314.1,
+      "latest_price": 314.2,
       "max_quantity_by_capital": 3,
       "capital_affordable_whole_share": true,
       "capital_note": null
@@ -2707,8 +2707,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.917689+00:00",
+      "latest_candle_at": "2026-12-22T09:14:52+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.295059+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -2716,12 +2716,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.867
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:52+00:00",
+        "latest_candle_age_seconds_at_scan": 3.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -2753,7 +2753,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.494,
+      "session_return_pct": -0.462,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -2764,7 +2764,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 215.39,
+      "latest_price": 215.46,
       "max_quantity_by_capital": 4,
       "capital_affordable_whole_share": true,
       "capital_note": null
@@ -2776,8 +2776,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:09+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.912961+00:00",
+      "latest_candle_at": "2026-12-22T09:14:53+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.286440+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -2785,12 +2785,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.15
+          4.883
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:09+00:00",
-        "latest_candle_age_seconds_at_scan": 7.0,
+        "latest_candle_at": "2026-12-22T09:14:53+00:00",
+        "latest_candle_age_seconds_at_scan": 2.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -2822,7 +2822,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": 0.677,
+      "session_return_pct": 0.621,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -2833,7 +2833,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 267.65,
+      "latest_price": 267.5,
       "max_quantity_by_capital": 3,
       "capital_affordable_whole_share": true,
       "capital_note": null
@@ -2845,8 +2845,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:16+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.918656+00:00",
+      "latest_candle_at": "2026-12-22T09:14:54+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.294008+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -2854,12 +2854,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.267
+          4.9
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:16+00:00",
-        "latest_candle_age_seconds_at_scan": -0.0,
+        "latest_candle_at": "2026-12-22T09:14:54+00:00",
+        "latest_candle_age_seconds_at_scan": 1.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -2891,7 +2891,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.777,
+      "session_return_pct": -0.696,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -2902,7 +2902,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 1226.7,
+      "latest_price": 1227.7,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -2914,8 +2914,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.973830+00:00",
+      "latest_candle_at": "2026-12-22T09:14:55+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.309864+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -2923,12 +2923,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.917
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:55+00:00",
+        "latest_candle_age_seconds_at_scan": 0.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -2960,7 +2960,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -2.356,
+      "session_return_pct": -2.284,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -2971,7 +2971,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 1744.6,
+      "latest_price": 1745.9,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -2983,8 +2983,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.977805+00:00",
+      "latest_candle_at": "2026-12-22T09:14:54+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.339002+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -2992,12 +2992,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.9
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:54+00:00",
+        "latest_candle_age_seconds_at_scan": 1.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -3029,7 +3029,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": 0.065,
+      "session_return_pct": 0.13,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -3040,7 +3040,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 1081.7,
+      "latest_price": 1082.4,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -3052,8 +3052,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.985124+00:00",
+      "latest_candle_at": "2026-12-22T09:14:53+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.349037+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -3061,12 +3061,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.883
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:53+00:00",
+        "latest_candle_age_seconds_at_scan": 2.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -3100,7 +3100,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -1.182,
+      "session_return_pct": -1.176,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -3111,7 +3111,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 865.25,
+      "latest_price": 865.3,
       "max_quantity_by_capital": 1,
       "capital_affordable_whole_share": true,
       "capital_note": null
@@ -3123,8 +3123,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.985914+00:00",
+      "latest_candle_at": "2026-12-22T09:14:55+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.351844+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -3132,12 +3132,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.917
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:55+00:00",
+        "latest_candle_age_seconds_at_scan": 0.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -3169,7 +3169,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.436,
+      "session_return_pct": -0.441,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -3180,7 +3180,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 2146.6,
+      "latest_price": 2146.5,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -3192,8 +3192,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:10+00:00",
-      "retrieved_at": "2026-12-22T09:14:16.984044+00:00",
+      "latest_candle_at": "2026-12-22T09:14:54+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.363996+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -3201,12 +3201,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.167
+          4.9
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:10+00:00",
-        "latest_candle_age_seconds_at_scan": 6.0,
+        "latest_candle_at": "2026-12-22T09:14:54+00:00",
+        "latest_candle_age_seconds_at_scan": 1.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -3238,7 +3238,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -1.652,
+      "session_return_pct": -1.539,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -3249,7 +3249,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 1130.9,
+      "latest_price": 1132.2,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -3261,8 +3261,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:16+00:00",
-      "retrieved_at": "2026-12-22T09:14:17.041231+00:00",
+      "latest_candle_at": "2026-12-22T09:14:53+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.386036+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -3270,12 +3270,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.267
+          4.883
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:16+00:00",
-        "latest_candle_age_seconds_at_scan": -0.0,
+        "latest_candle_at": "2026-12-22T09:14:53+00:00",
+        "latest_candle_age_seconds_at_scan": 2.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -3307,7 +3307,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.817,
+      "session_return_pct": -0.768,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -3318,7 +3318,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 160.17,
+      "latest_price": 160.25,
       "max_quantity_by_capital": 6,
       "capital_affordable_whole_share": true,
       "capital_note": null
@@ -3330,8 +3330,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:17.047026+00:00",
+      "latest_candle_at": "2026-12-22T09:14:55+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.395607+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -3339,12 +3339,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.917
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:55+00:00",
+        "latest_candle_age_seconds_at_scan": 0.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -3376,7 +3376,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.718,
+      "session_return_pct": -0.75,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -3387,7 +3387,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 2516.8,
+      "latest_price": 2516.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -3399,8 +3399,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:13+00:00",
-      "retrieved_at": "2026-12-22T09:14:17.046064+00:00",
+      "latest_candle_at": "2026-12-22T09:14:54+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.466024+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -3408,12 +3408,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.217
+          4.9
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:13+00:00",
-        "latest_candle_age_seconds_at_scan": 3.0,
+        "latest_candle_at": "2026-12-22T09:14:54+00:00",
+        "latest_candle_age_seconds_at_scan": 1.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -3445,7 +3445,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -1.824,
+      "session_return_pct": -1.85,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -3456,7 +3456,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 939.4,
+      "latest_price": 939.15,
       "max_quantity_by_capital": 1,
       "capital_affordable_whole_share": true,
       "capital_note": null
@@ -3468,8 +3468,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:14+00:00",
-      "retrieved_at": "2026-12-22T09:14:17.052976+00:00",
+      "latest_candle_at": "2026-12-22T09:14:55+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.409028+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -3477,12 +3477,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.233
+          4.917
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:14+00:00",
-        "latest_candle_age_seconds_at_scan": 2.0,
+        "latest_candle_at": "2026-12-22T09:14:55+00:00",
+        "latest_candle_age_seconds_at_scan": 0.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -3514,7 +3514,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": 0.819,
+      "session_return_pct": 0.851,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -3525,7 +3525,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 4775.5,
+      "latest_price": 4777.0,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -3537,8 +3537,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:17.056759+00:00",
+      "latest_candle_at": "2026-12-22T09:14:53+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.408336+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -3546,12 +3546,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.883
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:53+00:00",
+        "latest_candle_age_seconds_at_scan": 2.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -3583,7 +3583,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.878,
+      "session_return_pct": -0.798,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -3594,7 +3594,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 248.3,
+      "latest_price": 248.5,
       "max_quantity_by_capital": 4,
       "capital_affordable_whole_share": true,
       "capital_note": null
@@ -3606,8 +3606,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:17.053652+00:00",
+      "latest_candle_at": "2026-12-22T09:14:55+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.423594+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -3615,12 +3615,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.917
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:55+00:00",
+        "latest_candle_age_seconds_at_scan": 0.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -3652,7 +3652,7 @@
         "candles_used": 19,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": 0.009,
+      "session_return_pct": 0.012,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -3663,7 +3663,7 @@
         "decision": "WAIT",
         "reason": "Missing five-minute candle intervals; refusing to evaluate."
       },
-      "latest_price": 3233.5,
+      "latest_price": 3233.6,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -3675,8 +3675,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:10+00:00",
-      "retrieved_at": "2026-12-22T09:14:17.143254+00:00",
+      "latest_candle_at": "2026-12-22T09:14:54+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.443690+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -3684,12 +3684,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.167
+          4.9
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:10+00:00",
-        "latest_candle_age_seconds_at_scan": 6.0,
+        "latest_candle_at": "2026-12-22T09:14:54+00:00",
+        "latest_candle_age_seconds_at_scan": 1.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -3744,8 +3744,8 @@
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 67,
-      "latest_candle_at": "2026-12-22T09:14:15+00:00",
-      "retrieved_at": "2026-12-22T09:14:17.117054+00:00",
+      "latest_candle_at": "2026-12-22T09:14:53+00:00",
+      "retrieved_at": "2026-12-22T09:14:56.455942+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 67,
@@ -3753,12 +3753,12 @@
         "five_minute_intervals": 65,
         "non_five_minute_intervals": 1,
         "non_five_minute_interval_examples_minutes": [
-          4.25
+          4.883
         ],
         "largest_gap_minutes": 5.0,
         "first_candle_at": "2026-12-22T03:45:00+00:00",
-        "latest_candle_at": "2026-12-22T09:14:15+00:00",
-        "latest_candle_age_seconds_at_scan": 1.0,
+        "latest_candle_at": "2026-12-22T09:14:53+00:00",
+        "latest_candle_age_seconds_at_scan": 2.3,
         "strict_five_minute_continuity": false
       },
       "candle_intelligence": {
@@ -3810,7 +3810,7 @@
   "fetch_errors": {},
   "journal": {
     "status": "APPENDED",
-    "scan_id": "2026-12-22T09:14:15.967680+00:00",
+    "scan_id": "2026-12-22T09:14:55.313719+00:00",
     "market_date_ist": "2026-12-22",
     "instrument_count": 51,
     "candidate_count": 0,
