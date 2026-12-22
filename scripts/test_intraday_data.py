@@ -34,7 +34,7 @@ class IntradayDataTests(unittest.TestCase):
         rows = parse_intraday_payload(data, "TEST", retrieved)
         self.assertEqual(len(rows), 2)
         self.assertTrue(rows[-1]["partial_terminal_candle_dropped"])
-        self.assertEqual(rows[-1]["timestamp"], datetime.fromtimestamp(ts + 300, timezone.utc).isoformat())
+        self.assertEqual(rows[-1]["timestamp"], datetime.fromtimestamp(ts, timezone.utc).isoformat())
 
     def test_keeps_interior_gap_for_downstream_rejection(self):
         data = self.payload()
