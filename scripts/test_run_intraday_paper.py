@@ -1,6 +1,6 @@
 import unittest
 
-from run_intraday_paper import capital_affordability, extract_raw_setup
+from run_intraday_paper import capital_affordability, extract_raw_setup, timestamp_integrity
 
 
 class CapitalAffordabilityTests(unittest.TestCase):
@@ -22,6 +22,30 @@ class CapitalAffordabilityTests(unittest.TestCase):
         self.assertIn("unavailable", result["capital_note"])
 
 
+class TimestampIntegrityTests(unittest.TestCase):
+    def test_regular_five_minute_sequence_passes(self):
+        rows = [
+            {"timestamp":"2026-12-22T09:15:00+00:00"},
+            {"timestamp":"2026-12-22T09:20:00+00:00"},
+            {"timestamp":"2026-12-22T09:25:00+00:00"},
+        ]
+        result = timestamp_integrity(rows)
+        self.assertTrue(result["strict_five_minute_continuity"])
+        self.assertEqual(result["five_minute_intervals"], 2)
+        self.assertEqual(result["non_five_minute_intervals"], 0)
+
+    def test_gap_and_duplicate_are_reported_without_being_hidden(self):
+        rows = [
+            {"timestamp":"2026-12-22T09:15:00+00:00"},
+            {"timestamp":"2026-12-22T09:20:00+00:00"},
+            {"timestamp":"2026-12-22T09:20:00+00:00"},
+            {"timestamp":"2026-12-22T09:30:00+00:00"},
+        ]
+        result = timestamp_integrity(rows)
+        self.assertFalse(result["strict_five_minute_continuity"])
+        self.assertEqual(result["duplicate_intervals"], 1)
+        self.assertEqual(result["non_five_minute_intervals"], 2)
+        self.assertEqual(result["largest_gap_minutes"], 10.0)
 
 
 class RawSetupExtractionTests(unittest.TestCase):
@@ -50,6 +74,7 @@ class RawSetupExtractionTests(unittest.TestCase):
         self.assertIsNone(extract_raw_setup(
             {"decision": "WAIT", "reason": "Filters not satisfied"}, "LONG"
         ))
+
 
 if __name__ == "__main__":
     unittest.main()
