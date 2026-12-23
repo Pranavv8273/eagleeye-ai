@@ -9,7 +9,7 @@ import json
 import struct
 import threading
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 
 
 PACKET_LENGTHS = {1: 51, 2: 123, 3: 379}
@@ -230,7 +230,7 @@ class FiveMinuteTickAggregator:
         current = now.astimezone(self.timezone)
         for symbol, candle in list(self.open_candles.items()):
             start = datetime.fromisoformat(candle["timestamp"])
-            if start + __import__("datetime").timedelta(minutes=5) <= current:
+            if start + timedelta(minutes=5) <= current:
                 self.closed_candles.setdefault(symbol, []).append(candle)
                 del self.open_candles[symbol]
 
