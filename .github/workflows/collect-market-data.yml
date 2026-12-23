@@ -29,5 +29,16 @@ jobs:
           python-version: "3.12"
       - name: Run intelligence and market-data tests
         run: python -m unittest discover -s scripts -p "test_*.py" -v
+      - name: Check required read token without exposing it
+        id: read_token
+        shell: bash
+        run: |
+          if [[ -n "$EAGLEEYE_DASHBOARD_TOKEN" ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "EAGLEEYE_DASHBOARD_TOKEN is missing. Skipping collection rather than failing or re-upserting full history."
+          fi
       - name: Collect daily stock and Nifty 50 history - D1 persistence verification
+        if: steps.read_token.outputs.ready == 'true'
         run: python scripts/collect_market_data.py
