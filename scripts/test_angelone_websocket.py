@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 from angelone_websocket import (
     parse_smartapi_packet, build_subscription_payload,
-    SmartAPIWebSocketPacketError,
+    SmartAPIWebSocketPacketError, SmartAPIWebSocketClient,
 )
 
 
@@ -89,6 +89,15 @@ class SmartAPIWebSocketTests(unittest.TestCase):
     def test_invalid_exchange_is_rejected(self):
         with self.assertRaises(ValueError):
             build_subscription_payload([{"exchange":"UNKNOWN","token":"1"}])
+
+    def test_websocket_client_requires_all_authentication_tokens(self):
+        with self.assertRaises(ValueError):
+            SmartAPIWebSocketClient("", "feed", "key", "client", lambda tick: None)
+
+    def test_websocket_client_rejects_zero_duration_before_network(self):
+        client = SmartAPIWebSocketClient("jwt", "feed", "key", "client", lambda tick: None)
+        with self.assertRaises(ValueError):
+            client.run([], duration_seconds=0)
 
     def test_subscription_limit_is_enforced(self):
         instruments = [{"exchange":"NSE","token":str(i)} for i in range(1001)]
