@@ -25,3 +25,10 @@ Never put these values in source code, issues, chat messages, or the data branch
 ## Important limitation
 
 This is authenticated historical-candle polling, not a persistent WebSocket stream. It is not yet connected to the signal engine. Do not describe its output as a validated trading signal or assume it is a guaranteed real-time feed. The workflow skips safely until the four secrets are configured.
+
+
+## WebSocket implementation status
+
+A separate read-only WebSocket 2.0 client and binary decoder are also present in `scripts/angelone_websocket.py`. It supports LTP, Quote, and Snap Quote packet layouts, exchange timestamps, total buy/sell quantities, and best-five depth. It sends the documented text heartbeat every 30 seconds and enforces the 1,000-token subscription ceiling.
+
+The WebSocket client is not yet enabled in the scheduled workflow and has not been authenticated against a real Angel One account. Its parser is unit-tested using synthetic packets. Do not treat parser tests as proof of a successful live connection.
