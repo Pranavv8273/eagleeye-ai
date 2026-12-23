@@ -1,0 +1,65 @@
+name: EagleEye Angel One Read-Only Intraday Feed
+
+on:
+  schedule:
+    - cron: "*/5 3-10 * * 1-5"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/angelone_smartapi.py"
+      - "scripts/angelone_market_data.py"
+      - "scripts/test_angelone_smartapi.py"
+      - "scripts/test_angelone_market_data.py"
+      - ".github/workflows/angelone-readonly-feed.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eagleeye-angelone-readonly-feed
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ANGELONE_API_KEY: ${{ secrets.ANGELONE_API_KEY }}
+      ANGELONE_CLIENT_CODE: ${{ secrets.ANGELONE_CLIENT_CODE }}
+      ANGELONE_PIN: ${{ secrets.ANGELONE_PIN }}
+      ANGELONE_TOTP_SECRET: ${{ secrets.ANGELONE_TOTP_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run adapter and collector tests
+        run: python -m unittest scripts.test_angelone_smartapi scripts.test_angelone_market_data -v
+      - name: Check whether private credentials are configured
+        id: credentials
+        shell: bash
+        run: |
+          if [[ -n "$ANGELONE_API_KEY" && -n "$ANGELONE_CLIENT_CODE" && -n "$ANGELONE_PIN" && -n "$ANGELONE_TOTP_SECRET" ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Angel One credentials are not configured. Read-only feed safely skipped."
+          fi
+      - name: Derive runner network headers for market-data requests
+        if: steps.credentials.outputs.ready == 'true'
+        shell: bash
+        run: |
+          LOCAL_IP="$(hostname -I | awk '{print $1}')"
+          PUBLIC_IP="$(curl -4fsS --max-time 10 https://api.ipify.org)"
+          MAC_ADDRESS="$(cat /sys/class/net/eth0/address)"
+          echo "ANGELONE_LOCAL_IP=$LOCAL_IP" >> "$GITHUB_ENV"
+          echo "ANGELONE_PUBLIC_IP=$PUBLIC_IP" >> "$GITHUB_ENV"
+          echo "ANGELONE_MAC_ADDRESS=$MAC_ADDRESS" >> "$GITHUB_ENV"
+      - name: Collect authenticated completed five-minute candles
+        if: steps.credentials.outputs.ready == 'true'
+        run: python scripts/angelone_market_data.py
+      - name: Publish Angel One read-only data snapshot
+        if: steps.credentials.outputs.ready == 'true'
+        run: bash scripts/publish_data_branch.sh angelone-intraday-candles.json angelone-feed-status.json
