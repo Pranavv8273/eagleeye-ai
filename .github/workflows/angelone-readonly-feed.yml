@@ -71,6 +71,9 @@ jobs:
         run: |
           FILES=(angelone-feed-status.json)
           if [[ -f angelone-intraday-candles.json ]]; then
-            FILES+=(angelone-intraday-candles.json)
+              FILES+=(angelone-intraday-candles.json)
+          fi
+          if [[ -f angelone-paper-state.json ]]; then
+            FILES+=(angelone-paper-state.json)
           fi
           bash scripts/publish_data_branch.sh "${FILES[@]}"
