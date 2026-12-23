@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T05:12:55.778487+00:00",
+  "generated_at": "2026-12-23T05:13:13.651025+00:00",
   "market_session": "IST 09:15–15:30, weekdays",
   "mode": "PAPER_ONLY",
   "universe_name": "Official NSE NIFTY 50 constituents + curated liquid NSE extensions",
@@ -14,77 +14,77 @@
   "index_surveillance": {
     "NIFTY50": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     },
     "SENSEX": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     },
     "NIFTYBANK": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     },
     "NIFTYIT": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     },
     "NIFTYENERGY": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     },
     "NIFTYAUTO": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     },
     "NIFTYPHARMA": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     },
     "NIFTYMETAL": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     },
     "NIFTYFMCG": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     },
     "NIFTYREALTY": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     }
   },
   "sector_surveillance": {
     "NIFTY50": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     },
     "NIFTYAUTO": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     },
     "NIFTYBANK": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     },
     "NIFTYENERGY": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     },
     "NIFTYFMCG": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     },
     "NIFTYIT": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     },
     "NIFTYMETAL": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     },
     "NIFTYPHARMA": {
       "regime": "UNAVAILABLE",
-      "reason": "Insufficient current-session benchmark candles."
+      "reason": "Need at least 21 completed current-session benchmark candles."
     }
   },
   "benchmark_timestamp_integrity": {
@@ -98,7 +98,7 @@
       "first_candle_at": "2026-12-23T03:45:00+00:00",
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
       "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-      "latest_candle_age_seconds_at_scan": 175.8,
+      "latest_candle_age_seconds_at_scan": 193.7,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -112,7 +112,7 @@
       "first_candle_at": "2026-12-23T03:45:00+00:00",
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
       "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-      "latest_candle_age_seconds_at_scan": 175.8,
+      "latest_candle_age_seconds_at_scan": 193.7,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -126,7 +126,7 @@
       "first_candle_at": "2026-12-23T03:45:00+00:00",
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
       "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-      "latest_candle_age_seconds_at_scan": 175.8,
+      "latest_candle_age_seconds_at_scan": 193.7,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -140,7 +140,7 @@
       "first_candle_at": "2026-12-23T03:45:00+00:00",
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
       "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-      "latest_candle_age_seconds_at_scan": 175.8,
+      "latest_candle_age_seconds_at_scan": 193.7,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -154,7 +154,7 @@
       "first_candle_at": "2026-12-23T03:45:00+00:00",
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
       "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-      "latest_candle_age_seconds_at_scan": 175.8,
+      "latest_candle_age_seconds_at_scan": 193.7,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -168,7 +168,7 @@
       "first_candle_at": "2026-12-23T03:45:00+00:00",
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
       "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-      "latest_candle_age_seconds_at_scan": 175.8,
+      "latest_candle_age_seconds_at_scan": 193.7,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -182,7 +182,7 @@
       "first_candle_at": "2026-12-23T03:45:00+00:00",
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
       "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-      "latest_candle_age_seconds_at_scan": 175.8,
+      "latest_candle_age_seconds_at_scan": 193.7,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -196,7 +196,7 @@
       "first_candle_at": "2026-12-23T03:45:00+00:00",
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
       "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-      "latest_candle_age_seconds_at_scan": 175.8,
+      "latest_candle_age_seconds_at_scan": 193.7,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -210,7 +210,7 @@
       "first_candle_at": "2026-12-23T03:45:00+00:00",
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
       "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-      "latest_candle_age_seconds_at_scan": 175.8,
+      "latest_candle_age_seconds_at_scan": 193.7,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -220,13 +220,13 @@
       "five_minute_intervals": 14,
       "non_five_minute_intervals": 1,
       "non_five_minute_interval_examples_minutes": [
-        2.917
+        3.233
       ],
       "largest_gap_minutes": 5.0,
       "first_candle_at": "2026-12-23T03:45:00+00:00",
-      "latest_candle_at": "2026-12-23T04:57:55+00:00",
-      "latest_bar_close_at": "2026-12-23T05:02:55+00:00",
-      "latest_candle_age_seconds_at_scan": 600.8,
+      "latest_candle_at": "2026-12-23T04:58:14+00:00",
+      "latest_bar_close_at": "2026-12-23T05:03:14+00:00",
+      "latest_candle_age_seconds_at_scan": 599.7,
       "partial_terminal_candle_dropped": false,
       "strict_five_minute_continuity": false
     }
@@ -275,18 +275,18 @@
   "risk_control_limitation": "Risk limits are model-side planning rules only; they are not enforced by the broker. Record actual fills and realised P&L in the paper journal.",
   "market_regime": {
     "regime": "UNAVAILABLE",
-    "reason": "Insufficient current-session benchmark candles."
+    "reason": "Need at least 21 completed current-session benchmark candles."
   },
   "results": [
     {
       "symbol": "ADANIENT",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.345158+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.522766+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -298,7 +298,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -336,11 +336,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 2270.7,
       "max_quantity_by_capital": 0,
@@ -350,12 +350,12 @@
     {
       "symbol": "ADANIPORTS",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.343073+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.517549+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -367,7 +367,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -405,11 +405,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 1822.3,
       "max_quantity_by_capital": 0,
@@ -419,12 +419,12 @@
     {
       "symbol": "APOLLOHOSP",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.350075+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.522278+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -436,7 +436,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -474,11 +474,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 9458.5,
       "max_quantity_by_capital": 0,
@@ -488,12 +488,12 @@
     {
       "symbol": "ASIANPAINT",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.349418+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.520792+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -505,7 +505,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -543,11 +543,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 2472.8,
       "max_quantity_by_capital": 0,
@@ -557,12 +557,12 @@
     {
       "symbol": "AXISBANK",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.344798+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.531761+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -574,7 +574,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -612,11 +612,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 1399.0,
       "max_quantity_by_capital": 0,
@@ -626,12 +626,12 @@
     {
       "symbol": "BAJAJ-AUTO",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.343636+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.526423+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -643,7 +643,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -681,11 +681,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 10336.0,
       "max_quantity_by_capital": 0,
@@ -695,12 +695,12 @@
     {
       "symbol": "BAJAJFINSV",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.397228+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.577611+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -712,7 +712,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -751,11 +751,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 1820.9,
       "max_quantity_by_capital": 0,
@@ -765,12 +765,12 @@
     {
       "symbol": "BAJFINANCE",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.395072+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.571207+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -782,7 +782,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -821,11 +821,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 1070.2,
       "max_quantity_by_capital": 0,
@@ -835,12 +835,12 @@
     {
       "symbol": "BEL",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.398679+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.576907+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -852,7 +852,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -890,11 +890,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 420.55,
       "max_quantity_by_capital": 2,
@@ -904,12 +904,12 @@
     {
       "symbol": "BHARTIARTL",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.432278+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.580882+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -921,7 +921,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -959,11 +959,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 1973.3,
       "max_quantity_by_capital": 0,
@@ -973,12 +973,12 @@
     {
       "symbol": "BSE",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.403309+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.579622+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -990,7 +990,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1028,11 +1028,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 4281.6,
       "max_quantity_by_capital": 0,
@@ -1042,12 +1042,12 @@
     {
       "symbol": "CIPLA",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.403939+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.581831+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -1059,7 +1059,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1097,11 +1097,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 1541.6,
       "max_quantity_by_capital": 0,
@@ -1111,12 +1111,12 @@
     {
       "symbol": "COALINDIA",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.444844+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.625003+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -1128,7 +1128,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1166,11 +1166,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 384.0,
       "max_quantity_by_capital": 2,
@@ -1180,12 +1180,12 @@
     {
       "symbol": "DRREDDY",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.448754+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.629621+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -1197,7 +1197,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1235,11 +1235,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 1343.9,
       "max_quantity_by_capital": 0,
@@ -1249,12 +1249,12 @@
     {
       "symbol": "EICHERMOT",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.452093+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.629927+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -1266,7 +1266,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1305,11 +1305,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 8339.0,
       "max_quantity_by_capital": 0,
@@ -1319,12 +1319,12 @@
     {
       "symbol": "ETERNAL",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.453627+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.632257+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -1336,7 +1336,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1374,11 +1374,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 403.45,
       "max_quantity_by_capital": 2,
@@ -1388,12 +1388,12 @@
     {
       "symbol": "GRASIM",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.455291+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.636318+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -1405,7 +1405,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1443,11 +1443,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 3054.5,
       "max_quantity_by_capital": 0,
@@ -1457,12 +1457,12 @@
     {
       "symbol": "HCLTECH",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.516735+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.639162+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -1474,7 +1474,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1512,11 +1512,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 1434.6,
       "max_quantity_by_capital": 0,
@@ -1526,12 +1526,12 @@
     {
       "symbol": "HDFCBANK",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.498791+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.678686+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -1543,7 +1543,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1581,11 +1581,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 854.0,
       "max_quantity_by_capital": 1,
@@ -1595,12 +1595,12 @@
     {
       "symbol": "HDFCLIFE",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.501569+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.684040+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -1612,7 +1612,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1650,11 +1650,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 583.05,
       "max_quantity_by_capital": 1,
@@ -1664,12 +1664,12 @@
     {
       "symbol": "HINDALCO",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.543691+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.712868+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -1681,7 +1681,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1719,11 +1719,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 916.65,
       "max_quantity_by_capital": 1,
@@ -1733,12 +1733,12 @@
     {
       "symbol": "HINDUNILVR",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.556913+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.694419+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -1750,7 +1750,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1788,11 +1788,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 2148.7,
       "max_quantity_by_capital": 0,
@@ -1802,12 +1802,12 @@
     {
       "symbol": "ICICIBANK",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.506787+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.686851+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -1819,7 +1819,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1857,11 +1857,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 1615.7,
       "max_quantity_by_capital": 0,
@@ -1871,12 +1871,12 @@
     {
       "symbol": "INDIGO",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.552553+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.694856+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -1888,7 +1888,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1926,11 +1926,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 5336.5,
       "max_quantity_by_capital": 0,
@@ -1940,12 +1940,12 @@
     {
       "symbol": "INFY",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.557643+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.738350+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -1957,7 +1957,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1996,11 +1996,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 1106.0,
       "max_quantity_by_capital": 0,
@@ -2010,12 +2010,12 @@
     {
       "symbol": "ITC",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.558221+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.773895+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -2027,7 +2027,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2065,11 +2065,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 304.05,
       "max_quantity_by_capital": 3,
@@ -2079,12 +2079,12 @@
     {
       "symbol": "JIOFIN",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.570645+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.743285+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -2096,7 +2096,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2134,11 +2134,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 203.28,
       "max_quantity_by_capital": 4,
@@ -2148,12 +2148,12 @@
     {
       "symbol": "JSWSTEEL",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.614105+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.745832+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -2165,7 +2165,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2203,11 +2203,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 1300.8,
       "max_quantity_by_capital": 0,
@@ -2217,12 +2217,12 @@
     {
       "symbol": "KOTAKBANK",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.607790+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.753461+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -2234,7 +2234,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2272,11 +2272,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 509.6,
       "max_quantity_by_capital": 1,
@@ -2286,12 +2286,12 @@
     {
       "symbol": "LT",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.615293+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.769981+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -2303,7 +2303,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2341,11 +2341,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 4244.0,
       "max_quantity_by_capital": 0,
@@ -2355,12 +2355,12 @@
     {
       "symbol": "M&M",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.609495+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.800545+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -2372,7 +2372,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2410,11 +2410,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 3463.0,
       "max_quantity_by_capital": 0,
@@ -2424,12 +2424,12 @@
     {
       "symbol": "MARUTI",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.608353+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.799905+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -2441,7 +2441,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2479,11 +2479,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 13332.0,
       "max_quantity_by_capital": 0,
@@ -2493,12 +2493,12 @@
     {
       "symbol": "MAXHEALTH",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.623667+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.803191+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -2510,7 +2510,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2548,11 +2548,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 1118.7,
       "max_quantity_by_capital": 0,
@@ -2562,12 +2562,12 @@
     {
       "symbol": "NESTLEIND",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.662540+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.805438+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -2579,7 +2579,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2617,11 +2617,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 1306.9,
       "max_quantity_by_capital": 0,
@@ -2631,12 +2631,12 @@
     {
       "symbol": "NTPC",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.732058+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.930820+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -2648,7 +2648,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2686,11 +2686,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 319.05,
       "max_quantity_by_capital": 3,
@@ -2700,12 +2700,12 @@
     {
       "symbol": "ONGC",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.742703+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.924362+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -2717,7 +2717,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2756,11 +2756,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 216.12,
       "max_quantity_by_capital": 4,
@@ -2770,12 +2770,12 @@
     {
       "symbol": "POWERGRID",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.766959+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.931963+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -2787,7 +2787,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2825,11 +2825,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 269.25,
       "max_quantity_by_capital": 3,
@@ -2839,12 +2839,12 @@
     {
       "symbol": "RELIANCE",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.770649+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.939608+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -2856,7 +2856,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2894,11 +2894,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 1225.8,
       "max_quantity_by_capital": 0,
@@ -2908,12 +2908,12 @@
     {
       "symbol": "SBILIFE",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.776546+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.945129+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -2925,7 +2925,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2963,11 +2963,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 1743.8,
       "max_quantity_by_capital": 0,
@@ -2977,12 +2977,12 @@
     {
       "symbol": "SBIN",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.811779+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.978302+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -2994,7 +2994,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3032,11 +3032,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 1080.5,
       "max_quantity_by_capital": 0,
@@ -3046,12 +3046,12 @@
     {
       "symbol": "SHRIRAMFIN",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.795747+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.982915+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -3063,7 +3063,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3101,11 +3101,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 866.1,
       "max_quantity_by_capital": 1,
@@ -3115,12 +3115,12 @@
     {
       "symbol": "SUNPHARMA",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.836146+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.996577+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -3132,7 +3132,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3170,11 +3170,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 2157.5,
       "max_quantity_by_capital": 0,
@@ -3184,12 +3184,12 @@
     {
       "symbol": "TATACONSUM",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.825132+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.999448+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -3201,7 +3201,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3239,11 +3239,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 1132.1,
       "max_quantity_by_capital": 0,
@@ -3253,12 +3253,12 @@
     {
       "symbol": "TATASTEEL",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.824429+00:00",
+      "retrieved_at": "2026-12-23T05:13:14.998852+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -3270,7 +3270,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3308,11 +3308,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 159.83,
       "max_quantity_by_capital": 6,
@@ -3322,12 +3322,12 @@
     {
       "symbol": "TCS",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.834612+00:00",
+      "retrieved_at": "2026-12-23T05:13:15.032801+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -3339,7 +3339,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3377,11 +3377,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 2510.0,
       "max_quantity_by_capital": 0,
@@ -3391,12 +3391,12 @@
     {
       "symbol": "TECHM",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.884290+00:00",
+      "retrieved_at": "2026-12-23T05:13:15.043157+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -3408,7 +3408,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3446,11 +3446,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 927.9,
       "max_quantity_by_capital": 1,
@@ -3460,12 +3460,12 @@
     {
       "symbol": "TITAN",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.861322+00:00",
+      "retrieved_at": "2026-12-23T05:13:15.037509+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -3477,7 +3477,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3515,11 +3515,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 4796.0,
       "max_quantity_by_capital": 0,
@@ -3529,12 +3529,12 @@
     {
       "symbol": "TMPV",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.877970+00:00",
+      "retrieved_at": "2026-12-23T05:13:15.048416+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -3546,7 +3546,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3585,11 +3585,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 250.6,
       "max_quantity_by_capital": 3,
@@ -3599,12 +3599,12 @@
     {
       "symbol": "TRENT",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.876509+00:00",
+      "retrieved_at": "2026-12-23T05:13:15.052670+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -3616,7 +3616,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3654,11 +3654,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 3212.2,
       "max_quantity_by_capital": 0,
@@ -3668,12 +3668,12 @@
     {
       "symbol": "ULTRACEMCO",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.890751+00:00",
+      "retrieved_at": "2026-12-23T05:13:15.056901+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -3685,7 +3685,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3723,11 +3723,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 11735.0,
       "max_quantity_by_capital": 0,
@@ -3737,12 +3737,12 @@
     {
       "symbol": "WIPRO",
       "decision": "WAIT",
-      "reason": "Need at least 30 valid five-minute candles from the current session.",
+      "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 17,
       "latest_candle_at": "2026-12-23T05:05:00+00:00",
-      "retrieved_at": "2026-12-23T05:12:56.892603+00:00",
+      "retrieved_at": "2026-12-23T05:13:15.123027+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 17,
@@ -3754,7 +3754,7 @@
         "first_candle_at": "2026-12-23T03:45:00+00:00",
         "latest_candle_at": "2026-12-23T05:05:00+00:00",
         "latest_bar_close_at": "2026-12-23T05:10:00+00:00",
-        "latest_candle_age_seconds_at_scan": 175.8,
+        "latest_candle_age_seconds_at_scan": 193.7,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3793,11 +3793,11 @@
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Need at least 30 valid five-minute candles from the current session."
+        "reason": "Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline."
       },
       "latest_price": 187.3,
       "max_quantity_by_capital": 5,
@@ -3808,7 +3808,7 @@
   "fetch_errors": {},
   "journal": {
     "status": "APPENDED",
-    "scan_id": "2026-12-23T05:12:55.778487+00:00",
+    "scan_id": "2026-12-23T05:13:13.651025+00:00",
     "market_date_ist": "2026-12-23",
     "instrument_count": 51,
     "candidate_count": 0,
