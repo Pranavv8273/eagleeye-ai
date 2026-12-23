@@ -46,6 +46,23 @@ def bearish_context():
 
 
 class IntradayEngineTests(unittest.TestCase):
+    def test_twenty_one_completed_bars_are_enough_for_ema20_and_volume_baseline(self):
+        candles = sample_candles()[:21]
+        context = {"regime":"BULLISH","timestamp":"2026-12-19T10:55:00+05:30",
+                   "metrics":{"session_return_pct":0.0},
+                   "sector":{"regime":"BULLISH","timestamp":"2026-12-19T10:55:00+05:30"}}
+        result = evaluate_intraday(candles, "2026-12-19T11:01:00+05:30",
+                                   market_context=context, enforce_cost_gate=False)
+        self.assertNotIn("at least 21", result["reason"])
+
+    def test_twenty_bars_are_not_enough_for_twenty_bar_volume_baseline(self):
+        result = evaluate_intraday(sample_candles()[:20], "2026-12-19T10:56:00+05:30")
+        self.assertEqual(result["decision"], "WAIT")
+        self.assertIn("at least 21", result["reason"])
+
+    def test_nifty_regime_can_be_computed_after_twenty_one_completed_bars(self):
+        result = evaluate_market_regime(sample_candles()[:21], "2026-12-19T11:01:00+05:30")
+        self.assertNotEqual(result["regime"], "UNAVAILABLE")
     def test_completed_bar_freshness_is_measured_from_close_time(self):
         result = evaluate_intraday(sample_candles(), "2026-12-19T11:51:00+05:30",
                                    market_context=bullish_context(), enforce_cost_gate=False)
