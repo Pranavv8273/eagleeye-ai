@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-23T00:54:05.717678+05:30",
+  "generated_at": "2026-12-24T00:32:14.005824+05:30",
   "mode": "FIRST_TOUCH_OPENING_RANGE_FAILURE_EXECUTION_BACKTEST",
   "provider": "Yahoo Finance 5-minute history (unofficial; not exchange-licensed)",
   "symbols_configured": 25,
   "symbols_fetched": 25,
   "sessions": 60,
-  "train_through": "2026-11-26",
-  "test_from": "2026-11-27",
+  "train_through": "2026-11-27",
+  "test_from": "2026-11-30",
   "assumptions": {
     "event": "Only first opening-range boundary breach per side per session; failed means close returns inside the first 15-minute range. Two-sided sweeps excluded.",
     "entry": "Next consecutive 5-minute candle open after event candle close.",
@@ -51,20 +51,20 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 845,
+      "raw_events": 838,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 291,
-      "position_size_or_entry_blocked": 553,
+      "cost_blocked_events": 286,
+      "position_size_or_entry_blocked": 551,
       "data_gap_censored": 1,
       "blocked_reasons": {
-        "COST_BLOCKED": 291,
+        "COST_BLOCKED": 286,
         "data_gap_censored": 1,
-        "invalid_gap_entry": 11,
-        "position_size_zero": 542
+        "invalid_gap_entry": 10,
+        "position_size_zero": 541
       },
       "reward_multiple": 2.0,
       "slippage_bps_per_side": null,
-      "minimum_cost_covering_r_median": 12.75,
+      "minimum_cost_covering_r_median": 13.0,
       "minimum_cost_covering_r_p90": 18.5,
       "selected_trades": 0,
       "portfolio_rejected_events": 0,
@@ -90,8 +90,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -103,8 +103,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -116,8 +116,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -129,8 +129,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -142,8 +142,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -155,8 +155,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -202,16 +202,16 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 845,
+      "raw_events": 838,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 291,
-      "position_size_or_entry_blocked": 553,
+      "cost_blocked_events": 286,
+      "position_size_or_entry_blocked": 551,
       "data_gap_censored": 1,
       "blocked_reasons": {
-        "COST_BLOCKED": 291,
+        "COST_BLOCKED": 286,
         "data_gap_censored": 1,
-        "invalid_gap_entry": 11,
-        "position_size_zero": 542
+        "invalid_gap_entry": 10,
+        "position_size_zero": 541
       },
       "reward_multiple": 2.0,
       "slippage_bps_per_side": null,
@@ -241,8 +241,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -254,8 +254,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -267,8 +267,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -280,8 +280,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -293,8 +293,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -306,8 +306,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -353,21 +353,21 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 845,
+      "raw_events": 838,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 291,
-      "position_size_or_entry_blocked": 553,
+      "cost_blocked_events": 286,
+      "position_size_or_entry_blocked": 551,
       "data_gap_censored": 1,
       "blocked_reasons": {
-        "COST_BLOCKED": 291,
+        "COST_BLOCKED": 286,
         "data_gap_censored": 1,
-        "invalid_gap_entry": 11,
-        "position_size_zero": 542
+        "invalid_gap_entry": 10,
+        "position_size_zero": 541
       },
       "reward_multiple": 2.0,
       "slippage_bps_per_side": null,
       "minimum_cost_covering_r_median": 13.25,
-      "minimum_cost_covering_r_p90": 19.25,
+      "minimum_cost_covering_r_p90": 19.5,
       "selected_trades": 0,
       "portfolio_rejected_events": 0,
       "train": {
@@ -392,8 +392,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -405,8 +405,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -418,8 +418,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -431,8 +431,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -444,8 +444,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -457,8 +457,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -504,20 +504,20 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 845,
+      "raw_events": 838,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 291,
-      "position_size_or_entry_blocked": 553,
+      "cost_blocked_events": 286,
+      "position_size_or_entry_blocked": 551,
       "data_gap_censored": 1,
       "blocked_reasons": {
-        "COST_BLOCKED": 291,
+        "COST_BLOCKED": 286,
         "data_gap_censored": 1,
-        "invalid_gap_entry": 11,
-        "position_size_zero": 542
+        "invalid_gap_entry": 10,
+        "position_size_zero": 541
       },
       "reward_multiple": 3.0,
       "slippage_bps_per_side": null,
-      "minimum_cost_covering_r_median": 12.75,
+      "minimum_cost_covering_r_median": 13.0,
       "minimum_cost_covering_r_p90": 18.5,
       "selected_trades": 0,
       "portfolio_rejected_events": 0,
@@ -543,8 +543,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -556,8 +556,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -569,8 +569,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -582,8 +582,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -595,8 +595,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -608,8 +608,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -655,16 +655,16 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 845,
+      "raw_events": 838,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 291,
-      "position_size_or_entry_blocked": 553,
+      "cost_blocked_events": 286,
+      "position_size_or_entry_blocked": 551,
       "data_gap_censored": 1,
       "blocked_reasons": {
-        "COST_BLOCKED": 291,
+        "COST_BLOCKED": 286,
         "data_gap_censored": 1,
-        "invalid_gap_entry": 11,
-        "position_size_zero": 542
+        "invalid_gap_entry": 10,
+        "position_size_zero": 541
       },
       "reward_multiple": 3.0,
       "slippage_bps_per_side": null,
@@ -694,8 +694,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -707,8 +707,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -720,8 +720,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -733,8 +733,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -746,8 +746,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -759,8 +759,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -806,21 +806,21 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 845,
+      "raw_events": 838,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 291,
-      "position_size_or_entry_blocked": 553,
+      "cost_blocked_events": 286,
+      "position_size_or_entry_blocked": 551,
       "data_gap_censored": 1,
       "blocked_reasons": {
-        "COST_BLOCKED": 291,
+        "COST_BLOCKED": 286,
         "data_gap_censored": 1,
-        "invalid_gap_entry": 11,
-        "position_size_zero": 542
+        "invalid_gap_entry": 10,
+        "position_size_zero": 541
       },
       "reward_multiple": 3.0,
       "slippage_bps_per_side": null,
       "minimum_cost_covering_r_median": 13.25,
-      "minimum_cost_covering_r_p90": 19.25,
+      "minimum_cost_covering_r_p90": 19.5,
       "selected_trades": 0,
       "portfolio_rejected_events": 0,
       "train": {
@@ -845,8 +845,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -858,8 +858,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -871,8 +871,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -884,8 +884,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -897,8 +897,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -910,8 +910,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -957,20 +957,20 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 845,
+      "raw_events": 838,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 291,
-      "position_size_or_entry_blocked": 553,
+      "cost_blocked_events": 286,
+      "position_size_or_entry_blocked": 551,
       "data_gap_censored": 1,
       "blocked_reasons": {
-        "COST_BLOCKED": 291,
+        "COST_BLOCKED": 286,
         "data_gap_censored": 1,
-        "invalid_gap_entry": 11,
-        "position_size_zero": 542
+        "invalid_gap_entry": 10,
+        "position_size_zero": 541
       },
       "reward_multiple": 4.0,
       "slippage_bps_per_side": null,
-      "minimum_cost_covering_r_median": 12.75,
+      "minimum_cost_covering_r_median": 13.0,
       "minimum_cost_covering_r_p90": 18.5,
       "selected_trades": 0,
       "portfolio_rejected_events": 0,
@@ -996,8 +996,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1009,8 +1009,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1022,8 +1022,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1035,8 +1035,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1048,8 +1048,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1061,8 +1061,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1108,16 +1108,16 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 845,
+      "raw_events": 838,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 291,
-      "position_size_or_entry_blocked": 553,
+      "cost_blocked_events": 286,
+      "position_size_or_entry_blocked": 551,
       "data_gap_censored": 1,
       "blocked_reasons": {
-        "COST_BLOCKED": 291,
+        "COST_BLOCKED": 286,
         "data_gap_censored": 1,
-        "invalid_gap_entry": 11,
-        "position_size_zero": 542
+        "invalid_gap_entry": 10,
+        "position_size_zero": 541
       },
       "reward_multiple": 4.0,
       "slippage_bps_per_side": null,
@@ -1147,8 +1147,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1160,8 +1160,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1173,8 +1173,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1186,8 +1186,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1199,8 +1199,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1212,8 +1212,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1259,21 +1259,21 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 845,
+      "raw_events": 838,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 291,
-      "position_size_or_entry_blocked": 553,
+      "cost_blocked_events": 286,
+      "position_size_or_entry_blocked": 551,
       "data_gap_censored": 1,
       "blocked_reasons": {
-        "COST_BLOCKED": 291,
+        "COST_BLOCKED": 286,
         "data_gap_censored": 1,
-        "invalid_gap_entry": 11,
-        "position_size_zero": 542
+        "invalid_gap_entry": 10,
+        "position_size_zero": 541
       },
       "reward_multiple": 4.0,
       "slippage_bps_per_side": null,
       "minimum_cost_covering_r_median": 13.25,
-      "minimum_cost_covering_r_p90": 19.25,
+      "minimum_cost_covering_r_p90": 19.5,
       "selected_trades": 0,
       "portfolio_rejected_events": 0,
       "train": {
@@ -1298,8 +1298,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1311,8 +1311,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1324,8 +1324,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1337,8 +1337,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1350,8 +1350,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1363,8 +1363,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1410,19 +1410,19 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 84,
+      "raw_events": 83,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 33,
-      "position_size_or_entry_blocked": 51,
+      "cost_blocked_events": 34,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
-        "COST_BLOCKED": 33,
+        "COST_BLOCKED": 34,
         "invalid_gap_entry": 1,
-        "position_size_zero": 50
+        "position_size_zero": 48
       },
       "reward_multiple": 2.0,
       "slippage_bps_per_side": null,
-      "minimum_cost_covering_r_median": 14.5,
+      "minimum_cost_covering_r_median": 13.75,
       "minimum_cost_covering_r_p90": 18.25,
       "selected_trades": 0,
       "portfolio_rejected_events": 0,
@@ -1448,8 +1448,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1461,8 +1461,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1474,8 +1474,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1487,8 +1487,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1500,8 +1500,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1513,8 +1513,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1560,19 +1560,19 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 84,
+      "raw_events": 83,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 33,
-      "position_size_or_entry_blocked": 51,
+      "cost_blocked_events": 34,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
-        "COST_BLOCKED": 33,
+        "COST_BLOCKED": 34,
         "invalid_gap_entry": 1,
-        "position_size_zero": 50
+        "position_size_zero": 48
       },
       "reward_multiple": 2.0,
       "slippage_bps_per_side": null,
-      "minimum_cost_covering_r_median": 14.38,
+      "minimum_cost_covering_r_median": 13.5,
       "minimum_cost_covering_r_p90": 16.75,
       "selected_trades": 0,
       "portfolio_rejected_events": 0,
@@ -1598,8 +1598,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1611,8 +1611,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1624,8 +1624,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1637,8 +1637,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1650,8 +1650,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1663,8 +1663,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1710,15 +1710,15 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 84,
+      "raw_events": 83,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 33,
-      "position_size_or_entry_blocked": 51,
+      "cost_blocked_events": 34,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
-        "COST_BLOCKED": 33,
+        "COST_BLOCKED": 34,
         "invalid_gap_entry": 1,
-        "position_size_zero": 50
+        "position_size_zero": 48
       },
       "reward_multiple": 2.0,
       "slippage_bps_per_side": null,
@@ -1748,8 +1748,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1761,8 +1761,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1774,8 +1774,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1787,8 +1787,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1800,8 +1800,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1813,8 +1813,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1860,19 +1860,19 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 84,
+      "raw_events": 83,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 33,
-      "position_size_or_entry_blocked": 51,
+      "cost_blocked_events": 34,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
-        "COST_BLOCKED": 33,
+        "COST_BLOCKED": 34,
         "invalid_gap_entry": 1,
-        "position_size_zero": 50
+        "position_size_zero": 48
       },
       "reward_multiple": 3.0,
       "slippage_bps_per_side": null,
-      "minimum_cost_covering_r_median": 14.5,
+      "minimum_cost_covering_r_median": 13.75,
       "minimum_cost_covering_r_p90": 18.25,
       "selected_trades": 0,
       "portfolio_rejected_events": 0,
@@ -1898,8 +1898,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1911,8 +1911,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1924,8 +1924,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1937,8 +1937,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1950,8 +1950,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -1963,8 +1963,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2010,19 +2010,19 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 84,
+      "raw_events": 83,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 33,
-      "position_size_or_entry_blocked": 51,
+      "cost_blocked_events": 34,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
-        "COST_BLOCKED": 33,
+        "COST_BLOCKED": 34,
         "invalid_gap_entry": 1,
-        "position_size_zero": 50
+        "position_size_zero": 48
       },
       "reward_multiple": 3.0,
       "slippage_bps_per_side": null,
-      "minimum_cost_covering_r_median": 14.38,
+      "minimum_cost_covering_r_median": 13.5,
       "minimum_cost_covering_r_p90": 16.75,
       "selected_trades": 0,
       "portfolio_rejected_events": 0,
@@ -2048,8 +2048,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2061,8 +2061,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2074,8 +2074,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2087,8 +2087,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2100,8 +2100,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2113,8 +2113,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2160,15 +2160,15 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 84,
+      "raw_events": 83,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 33,
-      "position_size_or_entry_blocked": 51,
+      "cost_blocked_events": 34,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
-        "COST_BLOCKED": 33,
+        "COST_BLOCKED": 34,
         "invalid_gap_entry": 1,
-        "position_size_zero": 50
+        "position_size_zero": 48
       },
       "reward_multiple": 3.0,
       "slippage_bps_per_side": null,
@@ -2198,8 +2198,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2211,8 +2211,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2224,8 +2224,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2237,8 +2237,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2250,8 +2250,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2263,8 +2263,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2310,19 +2310,19 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 84,
+      "raw_events": 83,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 33,
-      "position_size_or_entry_blocked": 51,
+      "cost_blocked_events": 34,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
-        "COST_BLOCKED": 33,
+        "COST_BLOCKED": 34,
         "invalid_gap_entry": 1,
-        "position_size_zero": 50
+        "position_size_zero": 48
       },
       "reward_multiple": 4.0,
       "slippage_bps_per_side": null,
-      "minimum_cost_covering_r_median": 14.5,
+      "minimum_cost_covering_r_median": 13.75,
       "minimum_cost_covering_r_p90": 18.25,
       "selected_trades": 0,
       "portfolio_rejected_events": 0,
@@ -2348,8 +2348,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2361,8 +2361,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2374,8 +2374,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2387,8 +2387,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2400,8 +2400,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2413,8 +2413,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2460,19 +2460,19 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 84,
+      "raw_events": 83,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 33,
-      "position_size_or_entry_blocked": 51,
+      "cost_blocked_events": 34,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
-        "COST_BLOCKED": 33,
+        "COST_BLOCKED": 34,
         "invalid_gap_entry": 1,
-        "position_size_zero": 50
+        "position_size_zero": 48
       },
       "reward_multiple": 4.0,
       "slippage_bps_per_side": null,
-      "minimum_cost_covering_r_median": 14.38,
+      "minimum_cost_covering_r_median": 13.5,
       "minimum_cost_covering_r_p90": 16.75,
       "selected_trades": 0,
       "portfolio_rejected_events": 0,
@@ -2498,8 +2498,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2511,8 +2511,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2524,8 +2524,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2537,8 +2537,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2550,8 +2550,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2563,8 +2563,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2610,15 +2610,15 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 84,
+      "raw_events": 83,
       "cost_eligible_events": 0,
-      "cost_blocked_events": 33,
-      "position_size_or_entry_blocked": 51,
+      "cost_blocked_events": 34,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
-        "COST_BLOCKED": 33,
+        "COST_BLOCKED": 34,
         "invalid_gap_entry": 1,
-        "position_size_zero": 50
+        "position_size_zero": 48
       },
       "reward_multiple": 4.0,
       "slippage_bps_per_side": null,
@@ -2648,8 +2648,8 @@
       },
       "walk_forward_folds": [
         {
-          "test_from": "2026-11-09",
-          "test_through": "2026-11-16",
+          "test_from": "2026-11-11",
+          "test_through": "2026-11-17",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2661,8 +2661,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-17",
-          "test_through": "2026-11-23",
+          "test_from": "2026-11-18",
+          "test_through": "2026-11-25",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2674,8 +2674,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-11-25",
-          "test_through": "2026-12-01",
+          "test_from": "2026-11-26",
+          "test_through": "2026-12-02",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2687,8 +2687,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-02",
-          "test_through": "2026-12-08",
+          "test_from": "2026-12-03",
+          "test_through": "2026-12-09",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2700,8 +2700,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-09",
-          "test_through": "2026-12-15",
+          "test_from": "2026-12-10",
+          "test_through": "2026-12-16",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
@@ -2713,8 +2713,8 @@
           "profit_factor": null
         },
         {
-          "test_from": "2026-12-16",
-          "test_through": "2026-12-22",
+          "test_from": "2026-12-17",
+          "test_through": "2026-12-23",
           "sessions": 5,
           "trades": 0,
           "status": "NO_TRADES",
