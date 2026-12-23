@@ -62,8 +62,8 @@ def evaluate_market_regime(candles: list[dict], now: str | datetime) -> dict:
             if stamp.date() == current.date() and time(9, 15) <= stamp.time() <= time(15, 30):
                 parsed.append((stamp, close, float(row["open"])))
         parsed.sort(key=lambda item: item[0])
-        if len(parsed) < 30:
-            return {"regime": "UNAVAILABLE", "reason": "Insufficient current-session benchmark candles."}
+        if len(parsed) < 21:
+            return {"regime": "UNAVAILABLE", "reason": "Need at least 21 completed current-session benchmark candles."}
         if any(parsed[i][0] == parsed[i-1][0] for i in range(1, len(parsed))):
             return {"regime": "UNAVAILABLE", "reason": "benchmark contains duplicate five-minute timestamps."}
         if any(parsed[i][0] - parsed[i-1][0] != timedelta(minutes=5) for i in range(1, len(parsed))):
@@ -116,8 +116,8 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
         return {"decision": "WAIT", "reason": reason, "signal_valid": False,
                 "probability": None, "data_status": "unverified_until_validated"}
 
-    if not isinstance(candles, list) or len(candles) < 30:
-        return wait("Need at least 30 valid five-minute candles from the current session.")
+    if not isinstance(candles, list) or len(candles) < 21:
+        return wait("Need at least 21 valid five-minute candles from the current session to calculate EMA20 and a 20-bar volume baseline.")
     try:
         current = now if isinstance(now, datetime) else datetime.fromisoformat(now.replace("Z", "+00:00"))
         if current.tzinfo is None:
@@ -146,8 +146,8 @@ def evaluate_intraday(candles: list[dict], now: str | datetime,
     session_date = current.date()
     session = [(stamp, values) for stamp, values in parsed
                if stamp.date() == session_date and time(9, 15) <= stamp.time() <= time(15, 30)]
-    if len(session) < 30:
-        return wait("Insufficient current-session candles; historical daily bars cannot substitute.")
+    if len(session) < 21:
+        return wait("Need at least 21 completed current-session candles; historical daily bars cannot substitute.")
     if any(session[i][0] == session[i-1][0] for i in range(1, len(session))):
         return wait("Duplicate five-minute candle timestamps; refusing to evaluate.")
     if any(session[i][0] - session[i-1][0] != timedelta(minutes=5) for i in range(1, len(session))):
