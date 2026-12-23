@@ -1,6 +1,5 @@
 import unittest
 from datetime import datetime, timezone
-from market_state_transition_research import _valid_candles
 from angelone_smartapi import totp, AngelOneReadOnlyClient, SmartAPIError
 
 
