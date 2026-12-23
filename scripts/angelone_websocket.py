@@ -213,6 +213,115 @@ class SmartAPIWebSocketClient:
 
 
 
+
+class FiveMinuteTickAggregator:
+    """Build completed 5-minute OHLCV candles from exchange-timestamped SmartAPI ticks."""
+
+    def __init__(self):
+        from zoneinfo import ZoneInfo
+        self.timezone = ZoneInfo("Asia/Kolkata")
+        self.open_candles = {}
+        self.closed_candles = {}
+        self.last_tick_at = {}
+        self.last_cumulative_volume = {}
+        self.out_of_order_ticks = {}
+
+    def _close_due(self, now: datetime) -> None:
+        current = now.astimezone(self.timezone)
+        for symbol, candle in list(self.open_candles.items()):
+            start = datetime.fromisoformat(candle["timestamp"])
+            if start + __import__("datetime").timedelta(minutes=5) <= current:
+                self.closed_candles.setdefault(symbol, []).append(candle)
+                del self.open_candles[symbol]
+
+    def update(self, tick: dict) -> dict | None:
+        try:
+            symbol = str(tick["symbol"])
+            stamp = datetime.fromisoformat(str(tick["exchange_timestamp"]).replace("Z", "+00:00"))
+            if stamp.tzinfo is None:
+                raise ValueError("exchange timestamp must include a timezone")
+            stamp = stamp.astimezone(self.timezone)
+            price = float(tick["last_traded_price"])
+            if not symbol or price <= 0:
+                raise ValueError("symbol and positive last traded price are required")
+        except (KeyError, TypeError, ValueError, OverflowError) as exc:
+            raise SmartAPIWebSocketPacketError("Tick is missing valid symbol, timestamp, or price") from exc
+
+        previous_stamp = self.last_tick_at.get(symbol)
+        if previous_stamp is not None and stamp <= previous_stamp:
+            self.out_of_order_ticks[symbol] = self.out_of_order_ticks.get(symbol, 0) + 1
+            return None
+
+        self._close_due(stamp)
+        bucket = stamp.replace(minute=(stamp.minute // 5) * 5, second=0, microsecond=0)
+        volume = tick.get("volume_traded_for_day")
+        volume_delta = 0.0
+        baseline_partial = False
+        volume_reset = False
+        if volume is not None:
+            try:
+                cumulative = float(volume)
+                prior = self.last_cumulative_volume.get(symbol)
+                if prior is None:
+                    baseline_partial = True
+                elif cumulative >= prior:
+                    volume_delta = cumulative - prior
+                else:
+                    volume_reset = True
+                self.last_cumulative_volume[symbol] = cumulative
+            except (TypeError, ValueError):
+                baseline_partial = True
+        else:
+            baseline_partial = True
+
+        candle = self.open_candles.get(symbol)
+        if candle is None:
+            candle = {
+                "timestamp": bucket.isoformat(),
+                "open": price, "high": price, "low": price, "close": price,
+                "volume": volume_delta,
+                "volume_baseline_partial": baseline_partial,
+                "volume_counter_reset": volume_reset,
+                "provider": "Angel One SmartAPI WebSocket 2.0",
+            }
+            self.open_candles[symbol] = candle
+        else:
+            candle["high"] = max(candle["high"], price)
+            candle["low"] = min(candle["low"], price)
+            candle["close"] = price
+            candle["volume"] += volume_delta
+            candle["volume_baseline_partial"] = candle["volume_baseline_partial"] or baseline_partial
+            candle["volume_counter_reset"] = candle["volume_counter_reset"] or volume_reset
+
+        candle["last_tick_at"] = stamp.isoformat()
+        candle["total_buy_quantity"] = tick.get("total_buy_quantity")
+        candle["total_sell_quantity"] = tick.get("total_sell_quantity")
+        buy = tick.get("total_buy_quantity")
+        sell = tick.get("total_sell_quantity")
+        if isinstance(buy, (int, float)) and isinstance(sell, (int, float)) and buy + sell > 0:
+            candle["buy_sell_quantity_imbalance"] = round((buy - sell) / (buy + sell), 6)
+        if isinstance(tick.get("best_five_buy"), list):
+            candle["best_five_buy"] = tick["best_five_buy"]
+        if isinstance(tick.get("best_five_sell"), list):
+            candle["best_five_sell"] = tick["best_five_sell"]
+        self.last_tick_at[symbol] = stamp
+        return dict(candle)
+
+    def completed_candles(self, symbol: str, now: datetime) -> list[dict]:
+        if now.tzinfo is None:
+            raise ValueError("now must be timezone-aware")
+        self._close_due(now)
+        return [dict(row) for row in self.closed_candles.get(symbol, [])]
+
+    def diagnostics(self, symbol: str) -> dict:
+        return {
+            "out_of_order_ticks_dropped": self.out_of_order_ticks.get(symbol, 0),
+            "open_candle_present": symbol in self.open_candles,
+            "completed_candle_count": len(self.closed_candles.get(symbol, [])),
+        }
+
+
+
 def build_subscription_payload(instruments: list[dict], mode: int = 2) -> dict:
     """Group tokens by exchange type. One subscription per token/mode."""
     if mode not in (1, 2, 3):
