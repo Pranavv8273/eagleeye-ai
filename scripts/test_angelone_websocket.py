@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 from angelone_websocket import (
     parse_smartapi_packet, build_subscription_payload,
-    SmartAPIWebSocketPacketError, SmartAPIWebSocketClient,
+    SmartAPIWebSocketPacketError, SmartAPIWebSocketClient, FiveMinuteTickAggregator,
 )
 
 
@@ -72,6 +72,41 @@ class SmartAPIWebSocketTests(unittest.TestCase):
         data[0] = 9
         with self.assertRaises(SmartAPIWebSocketPacketError):
             parse_smartapi_packet(data)
+
+    def test_tick_aggregator_builds_completed_five_minute_ohlcv_and_volume_delta(self):
+        aggregator = FiveMinuteTickAggregator()
+        aggregator.update({
+            "symbol":"RELIANCE","exchange_timestamp":"2026-12-23T09:15:10+05:30",
+            "last_traded_price":100.0,"volume_traded_for_day":1000,
+            "total_buy_quantity":6000.0,"total_sell_quantity":4000.0,
+        })
+        aggregator.update({
+            "symbol":"RELIANCE","exchange_timestamp":"2026-12-23T09:16:10+05:30",
+            "last_traded_price":101.0,"volume_traded_for_day":1010,
+            "total_buy_quantity":7000.0,"total_sell_quantity":3000.0,
+        })
+        aggregator.update({
+            "symbol":"RELIANCE","exchange_timestamp":"2026-12-23T09:20:10+05:30",
+            "last_traded_price":102.0,"volume_traded_for_day":1025,
+        })
+        rows = aggregator.completed_candles("RELIANCE", datetime.fromisoformat("2026-12-23T09:20:30+05:30"))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["timestamp"], "2026-12-23T09:15:00+05:30")
+        self.assertEqual(rows[0]["open"], 100.0)
+        self.assertEqual(rows[0]["high"], 101.0)
+        self.assertEqual(rows[0]["close"], 101.0)
+        self.assertEqual(rows[0]["volume"], 10.0)
+        self.assertTrue(rows[0]["volume_baseline_partial"])
+        self.assertAlmostEqual(rows[0]["buy_sell_quantity_imbalance"], 0.4)
+
+    def test_tick_aggregator_drops_out_of_order_ticks(self):
+        aggregator = FiveMinuteTickAggregator()
+        first = {"symbol":"SBIN","exchange_timestamp":"2026-12-23T09:16:00+05:30",
+                 "last_traded_price":800.0,"volume_traded_for_day":500}
+        aggregator.update(first)
+        older = {**first,"exchange_timestamp":"2026-12-23T09:15:00+05:30","last_traded_price":799.0}
+        self.assertIsNone(aggregator.update(older))
+        self.assertEqual(aggregator.diagnostics("SBIN")["out_of_order_ticks_dropped"], 1)
 
     def test_subscription_groups_nse_and_bse_tokens_and_deduplicates(self):
         result = build_subscription_payload([
