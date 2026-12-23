@@ -190,6 +190,8 @@ def collect(now: datetime | None = None, master: list[dict] | None = None, clien
             errors[symbol] = f"{type(exc).__name__}: {str(exc)[:180]}"
         sleeper(0.55)  # Historical endpoint: documented limit is 2 requests/second.
 
+    if "NIFTY50" not in collected:
+        raise SmartAPIError("NIFTY50 benchmark candles are missing; refusing to publish a partial market feed.")
     if not collected:
         raise SmartAPIError("No instruments produced valid completed candles; refusing to publish an empty feed.")
 
