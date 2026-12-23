@@ -29,6 +29,6 @@ This is authenticated historical-candle polling, not a persistent WebSocket stre
 
 ## WebSocket implementation status
 
-A separate read-only WebSocket 2.0 client and binary decoder are also present in `scripts/angelone_websocket.py`. It supports LTP, Quote, and Snap Quote packet layouts, exchange timestamps, total buy/sell quantities, and best-five depth. It sends the documented text heartbeat every 30 seconds and enforces the 1,000-token subscription ceiling.
+A separate read-only WebSocket 2.0 client and binary decoder are also present in `scripts/angelone_websocket.py`. It supports LTP, Quote, and Snap Quote packet layouts, exchange timestamps, total buy/sell quantities, and best-five depth. It sends the documented text heartbeat every 30 seconds and enforces the 1,000-token subscription ceiling. A five-minute tick aggregator converts exchange-timestamped updates into OHLCV candles, tracks cumulative-volume deltas, records top-five depth snapshots, and rejects out-of-order ticks.
 
-The WebSocket client is not yet enabled in the scheduled workflow and has not been authenticated against a real Angel One account. Its parser is unit-tested using synthetic packets. Do not treat parser tests as proof of a successful live connection.
+The WebSocket client and tick aggregator are not yet enabled in the scheduled workflow and have not been authenticated against a real Angel One account. Their packet parsing and candle aggregation are unit-tested using synthetic packets. A live connection still requires the optional `websocket-client` Python package and the four private credentials. Do not treat parser tests as proof of a successful live connection.
