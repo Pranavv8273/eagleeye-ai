@@ -9,6 +9,8 @@ on:
       - "scripts/angelone_smartapi.py"
       - "scripts/angelone_market_data.py"
       - "scripts/angelone_paper.py"
+      - "scripts/angelone_websocket.py"
+      - "scripts/test_angelone_websocket.py"
       - "scripts/test_angelone_paper.py"
       - "scripts/test_angelone_smartapi.py"
       - "scripts/test_angelone_market_data.py"
