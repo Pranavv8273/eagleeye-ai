@@ -36,7 +36,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run adapter and collector tests
-        run: python -m unittest scripts.test_angelone_smartapi scripts.test_angelone_market_data -v
+        run: python -m unittest discover -s scripts -p "test_angelone*.py" -v
       - name: Check whether private credentials are configured
         id: credentials
         shell: bash
@@ -62,4 +62,10 @@ jobs:
         run: python scripts/angelone_market_data.py
       - name: Publish Angel One read-only data snapshot
         if: steps.credentials.outputs.ready == 'true'
-        run: bash scripts/publish_data_branch.sh angelone-intraday-candles.json angelone-feed-status.json
+        shell: bash
+        run: |
+          FILES=(angelone-feed-status.json)
+          if [[ -f angelone-intraday-candles.json ]]; then
+            FILES+=(angelone-intraday-candles.json)
+          fi
+          bash scripts/publish_data_branch.sh "${FILES[@]}"
