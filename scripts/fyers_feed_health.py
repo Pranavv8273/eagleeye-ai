@@ -12,9 +12,10 @@ import time as time_module
 from datetime import datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from urllib.request import Request, urlopen
 
 from fyers_readonly import (
-    FiveMinuteCandleBuilder, build_fyers_symbols,
+    FiveMinuteCandleBuilder, resolve_fyers_symbols,
     normalize_fyers_tick, validate_access_token, classify_stream_health,
 )
 
@@ -30,6 +31,21 @@ def _write_report(report: dict) -> None:
 def _market_open(now: datetime) -> bool:
     local = now.astimezone(IST)
     return local.weekday() < 5 and time(9, 15) <= local.time() < time(15, 30)
+
+
+def fetch_symbol_master(exchange: str) -> dict:
+    if exchange not in {"NSE_CM", "BSE_CM"}:
+        raise ValueError("Unsupported FYERS symbol-master segment")
+    url = f"https://public.fyers.in/sym_details/{exchange}_sym_master.json"
+    request = Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; EagleEyeAI/1.0; read-only market data)",
+        "Accept": "application/json",
+    })
+    with urlopen(request, timeout=20) as response:
+        payload = json.loads(response.read(12_000_000).decode("utf-8"))
+    if not isinstance(payload, dict) or not payload:
+        raise ValueError("FYERS symbol master is empty or malformed")
+    return payload
 
 
 def main() -> int:
@@ -68,7 +84,24 @@ def main() -> int:
 
     config = json.loads((ROOT / "config" / "intraday_watchlist.json").read_text(encoding="utf-8"))
     stocks = [item["symbol"] for item in config["symbols"]]
-    symbols = build_fyers_symbols(stocks, config["indices"])
+    try:
+        nse_master = fetch_symbol_master("NSE_CM")
+        bse_master = fetch_symbol_master("BSE_CM")
+        symbols, missing_symbols = resolve_fyers_symbols(stocks, config["indices"], nse_master, bse_master)
+    except Exception as exc:
+        report = {**base, "status": "BLOCKED_SYMBOL_MASTER_UNAVAILABLE",
+                  "reason": type(exc).__name__}
+        _write_report(report)
+        print(json.dumps(report, indent=2))
+        return 0
+    if len(symbols) < 5:
+        report = {**base, "status": "BLOCKED_INSUFFICIENT_VALID_SYMBOLS",
+                  "symbols_requested": len(symbols),
+                  "symbols_missing_from_master": missing_symbols,
+                  "reason": "Fewer than five requested instruments were found in the current official symbol masters."}
+        _write_report(report)
+        print(json.dumps(report, indent=2))
+        return 0
     builder = FiveMinuteCandleBuilder()
     connected = threading.Event()
     closed = threading.Event()
@@ -151,6 +184,7 @@ def main() -> int:
         "connection_established": connected.is_set(),
         "connection_closed": closed.is_set(),
         "symbols_requested": len(symbols),
+        "symbols_missing_from_master": missing_symbols,
         "unique_symbols_seen": len(builder.last_tick_at),
         "messages_received": counters["messages"],
         "usable_ticks_received": counters["ticks"],
