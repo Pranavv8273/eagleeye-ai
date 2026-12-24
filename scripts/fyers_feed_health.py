@@ -129,6 +129,8 @@ def main() -> int:
     deadline = time_module.monotonic() + duration
     while time_module.monotonic() < deadline:
         builder.finalize_due(datetime.now(IST))
+        if closed.is_set() and not connected.is_set():
+            break
         time_module.sleep(0.5)
     try:
         socket_holder["socket"].close_connection()
