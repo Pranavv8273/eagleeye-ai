@@ -1,0 +1,52 @@
+# FYERS read-only market-data path
+
+## Why this provider is preferred over Angel One for EagleEye
+
+Current FYERS Standard API terms list free market-data access and up to 100 symbols on one Data Socket. The existing EagleEye NIFTY surveillance set requires 51 stocks plus 10 indices (61 total), within that limit. FYERS says static IP is required for API order placement, not data-only access. Account opening and demat AMC are listed as ₹0.
+
+EagleEye will use FYERS only as a read-only data source. Groww remains the user's manual execution broker. The FYERS API app must be configured with Market Data permission only; do not enable order placement, modify/cancel, positions, or transaction permissions.
+
+## Daily authentication requirement
+
+FYERS access tokens expire every day at 6:30 AM. The user must complete FYERS login and 2FA each trading day after 6:30 AM. FYERS says automated login using stored PIN/TOTP is not an approved substitute for daily user authentication. Refresh-token login is disabled under the daily 2FA requirement.
+
+The current integration accepts a user-generated daily access token as a runtime secret:
+
+- `FYERS_APP_ID`
+- `FYERS_ACCESS_TOKEN`
+
+Never paste these values into ChatGPT, commit them to Git, or print them in logs. The feed-health workflow does not perform login or token generation.
+
+## Standard-plan capacity
+
+- Data Socket: 100 symbols per user across all Data Socket connections.
+- Quotes API: up to 50 symbols per request.
+- Data API limits: 5 requests/second, 50/minute, 5,000/day.
+- Intraday history: last one year on Standard.
+- 5-minute candles are available through History API; use the Data Socket for streaming live ticks.
+- Index and equity ticks are handled separately by FYERS message type.
+
+## Candle integrity
+
+The read-only adapter:
+- uses exchange feed time, falling back to last-traded time;
+- aggregates tick prices into 5-minute OHLC bars;
+- converts cumulative day volume into per-bar volume deltas;
+- marks the first observed volume baseline partial if the feed starts after the 09:15 opening bar;
+- drops out-of-order ticks;
+- never fabricates missing candles;
+- finalizes only after the five-minute interval ends;
+- never exposes a partially formed candle as completed.
+
+A successful unit test is not proof of a live connection. The manual feed-health workflow must receive a fresh token and real ticks before the provider can be marked connected.
+
+## Account and API setup
+
+1. Open a FYERS trading/demat account only if willing to use a second broker account for data access. FYERS currently lists ₹0 account opening and ₹0 AMC; verify the current terms during onboarding.
+2. Activate an individual API app in the FYERS API Dashboard.
+3. Select Market Data permission only. Do not grant order-placement permission.
+4. Complete login and 2FA daily after 6:30 AM.
+5. Store the resulting daily access token in GitHub repository Actions secrets as `FYERS_ACCESS_TOKEN`; store the app ID as `FYERS_APP_ID`.
+6. Run the manual read-only feed-health workflow. Do not use the FYERS account for order execution through EagleEye.
+
+Account creation and KYC are user actions. EagleEye does not create accounts or handle PAN, bank statements, passwords, PINs, TOTP secrets, or access tokens.
