@@ -50,20 +50,34 @@ def main() -> int:
     auth_code = os.environ.get("FYERS_AUTH_CODE", "")
     if auth_code:
         print("::add-mask::" + auth_code)
-    token = exchange_auth_code(
-        os.environ.get("FYERS_APP_ID", ""),
-        os.environ.get("FYERS_APP_SECRET", ""),
-        os.environ.get("FYERS_REDIRECT_URI", ""),
-        auth_code,
-    )
+    try:
+        token = exchange_auth_code(
+            os.environ.get("FYERS_APP_ID", ""),
+            os.environ.get("FYERS_APP_SECRET", ""),
+            os.environ.get("FYERS_REDIRECT_URI", ""),
+            auth_code,
+        )
+    except FyersAuthError as exc:
+        import json
+        from datetime import datetime
+        from pathlib import Path
+        from zoneinfo import ZoneInfo
+        report = {
+            "generated_at": datetime.now(ZoneInfo("Asia/Kolkata")).isoformat(),
+            "provider": "FYERS Data Socket",
+            "read_only": True,
+            "status": "AUTHENTICATION_FAILED",
+            "reason": str(exc),
+        }
+        Path(__file__).resolve().parents[1].joinpath("fyers-feed-status.json").write_text(
+            json.dumps(report, indent=2) + "\\n", encoding="utf-8"
+        )
+        raise
     print("::add-mask::" + token)
-    env_file = os.environ.get("GITHUB_ENV")
-    if not env_file:
-        raise FyersAuthError("This token exchange must run inside a protected workflow environment")
-    with open(env_file, "a", encoding="utf-8") as handle:
-        handle.write("FYERS_ACCESS_TOKEN=" + token + "\n")
-    print("FYERS daily access token generated and masked for this workflow job.")
-    return 0
+    os.environ["FYERS_ACCESS_TOKEN"] = token
+    print("FYERS daily access token generated and masked in process memory.")
+    from fyers_feed_health import main as feed_health_main
+    return feed_health_main()
 
 
 if __name__ == "__main__":
