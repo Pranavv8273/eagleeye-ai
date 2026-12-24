@@ -52,10 +52,12 @@ def assess_preflight(environ: dict, current_public_ip: str | None,
                 "reason": "Live feed preflight is only run during NSE cash-market hours."}
 
     missing = [key for key in REQUIRED_CREDENTIALS if not environ.get(key)]
-    if missing:
+    if not environ.get("ANGELONE_REGISTERED_STATIC_IP"):
+        missing.append("ANGELONE_REGISTERED_STATIC_IP")
+    if [key for key in missing if key in REQUIRED_CREDENTIALS]:
         return {**base, "status": "BLOCKED_MISSING_CREDENTIALS",
                 "missing_configuration": missing,
-                "reason": "Required SmartAPI credentials are not configured in repository secrets."}
+                "reason": "Required SmartAPI credentials and/or registered static-IP configuration are not complete."}
 
     registered = str(environ.get("ANGELONE_REGISTERED_STATIC_IP", "")).strip()
     if not registered:
