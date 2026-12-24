@@ -33,6 +33,9 @@ jobs:
       - name: Run full unit test suite
         run: python -m unittest discover -s scripts -p "test_*.py" -v
 
+      - name: Compile all Python scripts, including optional broker feed adapters
+        run: python -m compileall -q scripts
+
       - name: Validate dashboard JavaScript
         run: python scripts/check_dashboard.py
 
