@@ -38,6 +38,8 @@ The read-only adapter:
 - finalizes only after the five-minute interval ends;
 - never exposes a partially formed candle as completed.
 
+The health test marks a stream `HEALTHY` only when the socket connects, fresh exchange-time ticks arrive, at least five symbols are observed, and callbacks report no errors. `PARTIAL_COVERAGE`, `STALE_STREAM`, `CONNECTED_NO_TICKS` and `CONNECTION_FAILED` remain distinct failure states.
+
 A successful unit test is not proof of a live connection. The manual feed-health workflow must receive a fresh token and real ticks before the provider can be marked connected.
 
 ## Account and API setup
