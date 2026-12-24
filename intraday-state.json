@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T10:01:33.368811+00:00",
+  "generated_at": "2026-12-24T10:01:56.996636+00:00",
   "market_session": "IST 09:15–15:30, weekdays",
   "mode": "PAPER_ONLY",
   "universe_name": "Official NSE NIFTY 50 constituents + curated liquid NSE extensions",
@@ -200,7 +200,7 @@
       "first_candle_at": "2026-12-24T03:45:00+00:00",
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
       "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-      "latest_candle_age_seconds_at_scan": 93.4,
+      "latest_candle_age_seconds_at_scan": 117.0,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -214,7 +214,7 @@
       "first_candle_at": "2026-12-24T03:45:00+00:00",
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
       "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-      "latest_candle_age_seconds_at_scan": 93.4,
+      "latest_candle_age_seconds_at_scan": 117.0,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -228,7 +228,7 @@
       "first_candle_at": "2026-12-24T03:45:00+00:00",
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
       "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-      "latest_candle_age_seconds_at_scan": 93.4,
+      "latest_candle_age_seconds_at_scan": 117.0,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -242,7 +242,7 @@
       "first_candle_at": "2026-12-24T03:45:00+00:00",
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
       "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-      "latest_candle_age_seconds_at_scan": 93.4,
+      "latest_candle_age_seconds_at_scan": 117.0,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -256,7 +256,7 @@
       "first_candle_at": "2026-12-24T03:45:00+00:00",
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
       "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-      "latest_candle_age_seconds_at_scan": 93.4,
+      "latest_candle_age_seconds_at_scan": 117.0,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -270,7 +270,7 @@
       "first_candle_at": "2026-12-24T03:45:00+00:00",
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
       "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-      "latest_candle_age_seconds_at_scan": 93.4,
+      "latest_candle_age_seconds_at_scan": 117.0,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -284,7 +284,7 @@
       "first_candle_at": "2026-12-24T03:45:00+00:00",
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
       "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-      "latest_candle_age_seconds_at_scan": 93.4,
+      "latest_candle_age_seconds_at_scan": 117.0,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -298,7 +298,7 @@
       "first_candle_at": "2026-12-24T03:45:00+00:00",
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
       "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-      "latest_candle_age_seconds_at_scan": 93.4,
+      "latest_candle_age_seconds_at_scan": 117.0,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -312,7 +312,7 @@
       "first_candle_at": "2026-12-24T03:45:00+00:00",
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
       "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-      "latest_candle_age_seconds_at_scan": 93.4,
+      "latest_candle_age_seconds_at_scan": 117.0,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -326,7 +326,7 @@
       "first_candle_at": "2026-12-24T03:45:00+00:00",
       "latest_candle_at": "2026-12-24T09:45:00+00:00",
       "latest_bar_close_at": "2026-12-24T09:50:00+00:00",
-      "latest_candle_age_seconds_at_scan": 693.4,
+      "latest_candle_age_seconds_at_scan": 717.0,
       "partial_terminal_candle_dropped": false,
       "strict_five_minute_continuity": true
     }
@@ -392,7 +392,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.568840+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.775586+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -404,7 +404,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -461,7 +461,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.571775+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.796280+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -473,7 +473,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -530,7 +530,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.566508+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.776544+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -542,7 +542,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -599,7 +599,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.567962+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.777593+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -611,7 +611,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -668,7 +668,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.581235+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.806127+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -680,7 +680,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -737,7 +737,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.570681+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.774387+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -749,7 +749,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -806,7 +806,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.626919+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.833231+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -818,7 +818,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -875,7 +875,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.636433+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.823837+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -887,7 +887,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -944,7 +944,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.632096+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.845641+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -956,7 +956,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1013,7 +1013,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.629155+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.825287+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -1025,7 +1025,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -1082,7 +1082,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.633687+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.851885+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -1094,7 +1094,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -1151,7 +1151,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.649301+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.861975+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -1163,7 +1163,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1220,7 +1220,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.690365+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.873685+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -1232,7 +1232,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -1290,7 +1290,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.693687+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.872764+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -1302,7 +1302,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1359,7 +1359,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.688883+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.883916+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -1371,7 +1371,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1428,7 +1428,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.727477+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.899563+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -1440,7 +1440,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1497,7 +1497,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.691561+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.974571+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -1509,7 +1509,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1566,7 +1566,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.705993+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.910504+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -1578,7 +1578,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -1635,7 +1635,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.745844+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.920517+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -1647,7 +1647,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -1704,7 +1704,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.749151+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.918623+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -1716,7 +1716,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1774,7 +1774,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.752142+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.951342+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -1786,7 +1786,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1843,7 +1843,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.751141+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.966965+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -1855,7 +1855,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1912,7 +1912,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.762874+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.979579+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -1924,7 +1924,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -1982,7 +1982,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.786617+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.963389+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -1994,7 +1994,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -2051,7 +2051,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.804469+00:00",
+      "retrieved_at": "2026-12-24T10:01:57.986486+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -2063,7 +2063,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2120,7 +2120,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.813048+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.009093+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -2132,7 +2132,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2189,7 +2189,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.809277+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.009639+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -2201,7 +2201,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2259,7 +2259,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.808111+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.035617+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -2271,7 +2271,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2329,7 +2329,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.823192+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.028137+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -2341,7 +2341,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -2399,7 +2399,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.843702+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.024873+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -2411,7 +2411,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -2468,7 +2468,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.865230+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.031785+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -2480,7 +2480,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -2537,7 +2537,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.864094+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.055117+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -2549,7 +2549,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -2606,7 +2606,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.870962+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.066952+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -2618,7 +2618,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -2675,7 +2675,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.869961+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.077152+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -2687,7 +2687,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -2744,7 +2744,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.987354+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.166777+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -2756,7 +2756,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -2813,7 +2813,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.985064+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.177965+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -2825,7 +2825,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2884,7 +2884,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.989840+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.175576+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -2896,7 +2896,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2953,7 +2953,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:33.998362+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.224953+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -2965,7 +2965,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3022,7 +3022,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:34.029628+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.201803+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -3034,7 +3034,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3091,7 +3091,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:34.045105+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.228383+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -3103,7 +3103,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3160,7 +3160,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:34.047083+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.230137+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -3172,7 +3172,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3229,7 +3229,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:34.051101+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.244705+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -3241,7 +3241,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -3298,7 +3298,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:34.052936+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.249044+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -3310,7 +3310,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3367,7 +3367,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:34.093536+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.280681+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -3379,7 +3379,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -3436,7 +3436,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:34.109402+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.289178+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -3448,7 +3448,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": false,
         "strict_five_minute_continuity": true
       },
@@ -3505,7 +3505,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:34.106700+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.281169+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -3517,7 +3517,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3574,7 +3574,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:34.116806+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.282580+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -3586,7 +3586,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3644,7 +3644,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:34.110527+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.291964+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -3656,7 +3656,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3713,7 +3713,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:34.111341+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.295742+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -3725,7 +3725,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3782,7 +3782,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:34.154732+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.326605+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -3794,7 +3794,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3851,7 +3851,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 75,
       "latest_candle_at": "2026-12-24T09:55:00+00:00",
-      "retrieved_at": "2026-12-24T10:01:34.171375+00:00",
+      "retrieved_at": "2026-12-24T10:01:58.353002+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 75,
@@ -3863,7 +3863,7 @@
         "first_candle_at": "2026-12-24T03:45:00+00:00",
         "latest_candle_at": "2026-12-24T09:55:00+00:00",
         "latest_bar_close_at": "2026-12-24T10:00:00+00:00",
-        "latest_candle_age_seconds_at_scan": 93.4,
+        "latest_candle_age_seconds_at_scan": 117.0,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3916,7 +3916,7 @@
   "fetch_errors": {},
   "journal": {
     "status": "APPENDED",
-    "scan_id": "2026-12-24T10:01:33.368811+00:00",
+    "scan_id": "2026-12-24T10:01:56.996636+00:00",
     "market_date_ist": "2026-12-24",
     "instrument_count": 51,
     "candidate_count": 0,
