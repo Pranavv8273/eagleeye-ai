@@ -45,6 +45,13 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
     <p class="muted">Historical daily bars are stored in private Cloudflare D1 and can be loaded on demand. Source: Yahoo Finance unofficial chart endpoint. No exchange-licensed live/intraday feed is connected; no live signals are generated.</p>
   </section>
 
+  <section class="card" id="angelOneFeedCard">
+    <h2>Angel One market-data connection</h2>
+    <p id="angelOneFeedStatus" class="status" role="status">Checking latest connection status…</p>
+    <p id="angelOneFeedDetail" class="muted">This connector is read-only. Historical candle polling and continuous WebSocket streaming are reported separately.</p>
+    <p class="muted"><a href="https://raw.githubusercontent.com/Pranavv8273/eagleeye-ai/intraday-data/angelone-feed-status.json" target="_blank" rel="noopener noreferrer" style="color:#b9c9df">Open latest feed status report</a></p>
+  </section>
+
   <div class="grid">
     <section class="metric">
       <small>Historical data</small>
@@ -281,6 +288,38 @@ async function fetchDataSnapshot(filename) {
  const binary=atob(String(file.content||"").replace(/\s/g,""));
  const bytes=Uint8Array.from(binary,character=>character.charCodeAt(0));
  return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+}
+
+async function loadAngelOneFeedStatus() {
+  const statusNode=document.getElementById("angelOneFeedStatus");
+  const detailNode=document.getElementById("angelOneFeedDetail");
+  if(!statusNode||!detailNode)return;
+  try {
+    const report=await fetchDataSnapshot("angelone-feed-status.json");
+    const labels={
+      SUCCESS:"HISTORICAL DATA API CONNECTED",
+      BLOCKED_MISSING_CREDENTIALS:"NOT CONNECTED · CREDENTIALS NOT CONFIGURED",
+      BLOCKED_STATIC_IP_NOT_CONFIGURED:"BLOCKED · REGISTERED STATIC IP NOT CONFIGURED",
+      BLOCKED_STATIC_IP_MISMATCH:"BLOCKED · RUNNER STATIC IP DOES NOT MATCH",
+      BLOCKED_INVALID_REGISTERED_STATIC_IP:"BLOCKED · INVALID REGISTERED STATIC IP",
+      BLOCKED_PUBLIC_IP_UNAVAILABLE:"BLOCKED · RUNNER PUBLIC IP UNAVAILABLE",
+      BLOCKED_NETWORK_PREFLIGHT_ERROR:"BLOCKED · NETWORK PREFLIGHT FAILED",
+      MARKET_CLOSED:"MARKET CLOSED · NO LIVE TEST RUN",
+      FAILED_CLOSED:"FEED COLLECTION FAILED · CLOSED SAFELY",
+      OUTSIDE_MARKET_WINDOW:"OUTSIDE MARKET DATA COLLECTION WINDOW"
+    };
+    const state=String(report.status||"UNKNOWN");
+    statusNode.textContent=(labels[state]||state.replaceAll("_"," "))+" · "+(report.generated_at?new Date(report.generated_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}):"timestamp unavailable");
+    detailNode.textContent=(report.reason||report.error||"No detailed status was provided.")+
+      " This status does not imply a continuous WebSocket connection. The separate Yahoo Finance paper scan is unofficial and is not a licensed live feed.";
+    if(state==="SUCCESS"){
+      detailNode.textContent="Authenticated historical candles collected: "+(report.instruments_collected??"—")+
+        " instruments. This is historical API polling, not continuous WebSocket streaming. "+detailNode.textContent;
+    }
+  } catch(error) {
+    statusNode.textContent="FEED STATUS REPORT NOT YET PUBLISHED";
+    detailNode.textContent="The Angel One connector status is unavailable. This does not mean the feed is connected.";
+  }
 }
 
 const PAPER_JOURNAL_KEY = "eagleeye_manual_groww_journal_v1";
@@ -777,6 +816,7 @@ document.getElementById("refreshPaperMonitor")?.addEventListener("click", loadPa
 document.getElementById("refreshAutomatedAudit")?.addEventListener("click", loadAutomatedAudit);
 loadPaperMonitor();
 loadAutomatedAudit();
+loadAngelOneFeedStatus();
 
 async function loadStrategyBacktest() {
  const status=document.getElementById("strategyBacktestStatus"),root=document.getElementById("strategyBacktestResults");
