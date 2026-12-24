@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-24T15:20:25.055581+05:30",
+  "provider": "Angel One SmartAPI",
+  "read_only": true,
+  "session": {
+    "is_open": true,
+    "local_time": "2026-12-24T15:20:25.055581+05:30",
+    "session": "NSE_CASH"
+  },
+  "registered_static_ip_match": false,
+  "credentials_present": false,
+  "status": "BLOCKED_MISSING_CREDENTIALS",
+  "missing_configuration": [
+    "ANGELONE_API_KEY",
+    "ANGELONE_CLIENT_CODE",
+    "ANGELONE_PIN",
+    "ANGELONE_TOTP_SECRET"
+  ],
+  "reason": "Required SmartAPI credentials are not configured in repository secrets."
+}
