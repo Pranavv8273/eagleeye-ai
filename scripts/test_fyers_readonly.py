@@ -26,6 +26,14 @@ class FyersReadOnlyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "quota exceeded"):
             build_fyers_symbols(stocks, [])
 
+    def test_nifty_surveillance_universe_fits_standard_100_symbol_quota(self):
+        stocks = [f"STOCK{i}" for i in range(51)]
+        indices = ["NIFTY50", "SENSEX", "NIFTYBANK", "NIFTYIT", "NIFTYENERGY",
+                   "NIFTYAUTO", "NIFTYPHARMA", "NIFTYMETAL", "NIFTYFMCG", "NIFTYREALTY"]
+        symbols = build_fyers_symbols(stocks, indices)
+        self.assertEqual(len(symbols), 61)
+        self.assertLessEqual(len(symbols), 100)
+
     def test_unknown_index_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Unsupported FYERS index"):
             build_fyers_symbols([], ["UNKNOWN_INDEX"])
