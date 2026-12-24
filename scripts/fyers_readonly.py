@@ -60,6 +60,42 @@ def build_fyers_symbols(stock_symbols: list[str], index_symbols: list[str],
     return output
 
 
+def resolve_fyers_symbols(stock_symbols: list[str], index_symbols: list[str],
+                           nse_master: dict, bse_master: dict | None = None) -> tuple[list[str], list[str]]:
+    """Resolve requested symbols only when present in the current official symbol masters."""
+    if not isinstance(nse_master, dict) or not isinstance(bse_master or {}, dict):
+        raise ValueError("FYERS symbol masters must be JSON objects")
+    bse_master = bse_master or {}
+    resolved = []
+    missing = []
+    for symbol in stock_symbols:
+        raw = str(symbol).strip().upper()
+        if not re.fullmatch(r"[A-Z0-9&.-]{1,30}", raw):
+            raise ValueError(f"Invalid NSE equity symbol: {raw}")
+        ticker = f"NSE:{raw}-EQ"
+        if ticker in nse_master:
+            resolved.append(ticker)
+        else:
+            missing.append(ticker)
+    for name in index_symbols:
+        key = str(name).strip().upper()
+        if key not in INDEX_TICKERS:
+            raise ValueError(f"Unsupported FYERS index mapping: {key}")
+        ticker = INDEX_TICKERS[key]
+        master = bse_master if ticker.startswith("BSE:") else nse_master
+        if ticker in master:
+            resolved.append(ticker)
+        else:
+            missing.append(ticker)
+    resolved = list(dict.fromkeys(resolved))
+    missing = list(dict.fromkeys(missing))
+    if "NSE:NIFTY50-INDEX" not in resolved:
+        raise FyersFeedError("Official FYERS symbol master does not contain the NIFTY50 benchmark symbol")
+    if len(resolved) > MAX_STANDARD_SYMBOLS:
+        raise ValueError(f"FYERS symbol quota exceeded: {len(resolved)} > {MAX_STANDARD_SYMBOLS}")
+    return resolved, missing
+
+
 def validate_access_token(app_id: str, access_token: str) -> str:
     """Return the SDK auth string without logging or modifying the token."""
     app = str(app_id or "").strip()
