@@ -1,21 +1,14 @@
 {
-  "generated_at": "2026-12-24T15:22:33.184325+05:30",
+  "generated_at": "2026-12-24T22:22:52.450367+05:30",
   "provider": "Angel One SmartAPI",
   "read_only": true,
   "session": {
-    "is_open": true,
-    "local_time": "2026-12-24T15:22:33.184325+05:30",
-    "session": "NSE_CASH"
+    "is_open": false,
+    "local_time": "2026-12-24T22:22:52.450367+05:30",
+    "session": "CLOSED"
   },
   "registered_static_ip_match": false,
   "credentials_present": false,
-  "status": "BLOCKED_MISSING_CREDENTIALS",
-  "missing_configuration": [
-    "ANGELONE_API_KEY",
-    "ANGELONE_CLIENT_CODE",
-    "ANGELONE_PIN",
-    "ANGELONE_TOTP_SECRET",
-    "ANGELONE_REGISTERED_STATIC_IP"
-  ],
-  "reason": "Required SmartAPI credentials and/or registered static-IP configuration are not complete."
+  "status": "MARKET_CLOSED",
+  "reason": "Live feed preflight is only run during NSE cash-market hours."
 }
