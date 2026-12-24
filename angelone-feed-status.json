@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-24T15:20:45.223435+05:30",
+  "generated_at": "2026-12-24T15:22:17.063176+05:30",
   "provider": "Angel One SmartAPI",
   "read_only": true,
   "session": {
     "is_open": true,
-    "local_time": "2026-12-24T15:20:45.223435+05:30",
+    "local_time": "2026-12-24T15:22:17.063176+05:30",
     "session": "NSE_CASH"
   },
   "registered_static_ip_match": false,
@@ -14,7 +14,8 @@
     "ANGELONE_API_KEY",
     "ANGELONE_CLIENT_CODE",
     "ANGELONE_PIN",
-    "ANGELONE_TOTP_SECRET"
+    "ANGELONE_TOTP_SECRET",
+    "ANGELONE_REGISTERED_STATIC_IP"
   ],
-  "reason": "Required SmartAPI credentials are not configured in repository secrets."
+  "reason": "Required SmartAPI credentials and/or registered static-IP configuration are not complete."
 }
