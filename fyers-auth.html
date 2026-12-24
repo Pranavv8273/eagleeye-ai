@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action https://api-t1.fyers.in; frame-ancestors 'none'">
+  <title>EagleEye · FYERS Daily Login</title>
+  <style>
+    :root{color-scheme:dark;background:#0c1118;color:#e8edf4;font:16px system-ui,-apple-system,sans-serif}
+    body{max-width:640px;margin:0 auto;padding:28px 18px;line-height:1.5}
+    .panel{background:#151e29;border:1px solid #2b394b;border-radius:14px;padding:20px;margin:18px 0}
+    h1{font-size:1.45rem;margin:0 0 8px}h2{font-size:1.05rem;margin:0 0 12px}
+    p{color:#bac7d6}.muted{font-size:.9rem;color:#9aabba}
+    label{display:block;font-weight:600;margin:18px 0 6px}
+    input,textarea{box-sizing:border-box;width:100%;padding:12px;border-radius:9px;border:1px solid #46576b;background:#0c1118;color:#f4f7fb;font:inherit}
+    textarea{min-height:110px;resize:vertical;overflow-wrap:anywhere}
+    button{border:0;border-radius:9px;background:#dbeafe;color:#102033;font-weight:700;padding:12px 16px;margin-top:14px;font:inherit}
+    button.secondary{background:#29384a;color:#edf4ff}
+    .status{padding:12px;border-radius:9px;background:#1b2c3b;color:#dcecff;overflow-wrap:anywhere}
+    .hidden{display:none}
+    a{color:#a8caff}
+  </style>
+</head>
+<body>
+  <h1>EagleEye · FYERS daily login</h1>
+  <p>Complete FYERS login and 2FA yourself each trading day. This page only starts the official login and verifies the returned state. It does not collect your password, PIN, TOTP or app secret.</p>
+  <section class="panel" id="loginPanel">
+    <h2>Step 1 · Start official FYERS login</h2>
+    <label for="appId">FYERS App ID</label>
+    <input id="appId" autocomplete="off" autocapitalize="characters" placeholder="Example: ABC12345-100">
+    <p class="muted">The redirect URL registered in your FYERS API app must be exactly:<br><code id="redirectText"></code></p>
+    <button id="startLogin">Continue to FYERS login</button>
+  </section>
+  <section class="panel hidden" id="codePanel">
+    <h2>Step 2 · One-time authorization code</h2>
+    <p class="status" id="callbackStatus">Checking login response…</p>
+    <label for="authCode">Auth code</label>
+    <textarea id="authCode" readonly spellcheck="false"></textarea>
+    <button id="copyCode">Copy one-time auth code</button>
+    <p class="muted">Paste this code only into the protected EagleEye GitHub Actions workflow input. Do not paste it into ChatGPT, a public issue, or a source file. It is single-use and short-lived.</p>
+  </section>
+  <p class="muted"><a href="https://fyers.in/api-docs/v3/api/authentication/">FYERS official authentication documentation</a> · <a href="./">Back to EagleEye</a></p>
+  <script src="./fyers-auth.js"></script>
+</body>
+</html>
