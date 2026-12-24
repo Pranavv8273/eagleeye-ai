@@ -10,12 +10,16 @@ EagleEye will use FYERS only as a read-only data source. Groww remains the user'
 
 FYERS access tokens expire every day at 6:30 AM. The user must complete FYERS login and 2FA each trading day after 6:30 AM. FYERS says automated login using stored PIN/TOTP is not an approved substitute for daily user authentication. Refresh-token login is disabled under the daily 2FA requirement.
 
-The current integration accepts a user-generated daily access token as a runtime secret:
+The mobile callback page `https://pranavv8273.github.io/eagleeye-ai/fyers-auth.html` starts the official FYERS login, creates a random OAuth state, and verifies that the returned state matches. It displays only the one-time authorization code; it never asks for your PIN, TOTP or app secret.
+
+The manual feed-health workflow exchanges that one-time code using these repository secrets:
 
 - `FYERS_APP_ID`
-- `FYERS_ACCESS_TOKEN`
+- `FYERS_APP_SECRET`
 
-Never paste these values into ChatGPT, commit them to Git, or print them in logs. The feed-health workflow does not perform login or token generation.
+The redirect URI must exactly match the callback page URL. The workflow masks the one-time code and generated access token, keeps the access token only in the current job environment, runs a bounded read-only socket test, and publishes only a sanitized status report. It does not store the access token as a repository file or print it in logs.
+
+Do not paste the one-time code, app secret, PIN, TOTP or access token into ChatGPT, source files, public issues or commit messages.
 
 ## Standard-plan capacity
 
