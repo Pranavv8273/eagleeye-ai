@@ -1,0 +1,61 @@
+name: EagleEye FYERS Read-Only Feed Health
+
+on:
+  workflow_dispatch:
+    inputs:
+      duration_seconds:
+        description: "Bounded live Data Socket test"
+        required: true
+        type: choice
+        default: "60"
+        options:
+          - "30"
+          - "60"
+          - "120"
+          - "180"
+          - "300"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eagleeye-fyers-readonly-health
+  cancel-in-progress: false
+
+jobs:
+  feed-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      FYERS_APP_ID: ${{ secrets.FYERS_APP_ID }}
+      FYERS_ACCESS_TOKEN: ${{ secrets.FYERS_ACCESS_TOKEN }}
+      FYERS_FEED_TEST_SECONDS: ${{ inputs.duration_seconds }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FYERS Standard SDK
+        run: python -m pip install --disable-pip-version-check -r scripts/requirements-fyers.txt
+
+      - name: Run complete unit test suite
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
+
+      - name: Run bounded read-only Data Socket health test
+        run: python scripts/fyers_feed_health.py
+
+      - name: Publish sanitized FYERS connection status
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f fyers-feed-status.json ]]; then
+            bash scripts/publish_data_branch.sh fyers-feed-status.json
+          else
+            echo "No FYERS status report was generated."
+          fi
