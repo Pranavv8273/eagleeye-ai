@@ -39,6 +39,9 @@ jobs:
       - name: Validate dashboard JavaScript
         run: python scripts/check_dashboard.py
 
+      - name: Validate FYERS mobile authentication JavaScript
+        run: node --check fyers-auth.js
+
       - name: Validate Cloudflare Worker JavaScript
         run: node --input-type=module --check < cloudflare/worker.js
 
