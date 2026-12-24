@@ -4,13 +4,21 @@ from zoneinfo import ZoneInfo
 
 from fyers_readonly import (
     build_fyers_symbols, validate_access_token, normalize_fyers_tick,
-    FiveMinuteCandleBuilder, FyersFeedError,
+    FiveMinuteCandleBuilder, FyersFeedError, classify_stream_health,
 )
 
 IST = ZoneInfo("Asia/Kolkata")
 
 
 class FyersReadOnlyTests(unittest.TestCase):
+    def test_stream_health_requires_fresh_ticks_and_symbol_coverage(self):
+        self.assertEqual(classify_stream_health(False, 0, 0, None, 0)[0], "CONNECTION_FAILED")
+        self.assertEqual(classify_stream_health(True, 0, 0, None, 0)[0], "CONNECTED_NO_TICKS")
+        self.assertEqual(classify_stream_health(True, 10, 5, 12.0, 0)[0], "HEALTHY")
+        self.assertEqual(classify_stream_health(True, 10, 2, 12.0, 0)[0], "PARTIAL_COVERAGE")
+        self.assertEqual(classify_stream_health(True, 10, 8, 45.0, 0)[0], "STALE_STREAM")
+        self.assertEqual(classify_stream_health(True, 10, 8, 12.0, 1)[0], "PARTIAL_COVERAGE")
+
     def test_builds_watchlist_with_indices_and_deduplicates(self):
         symbols = build_fyers_symbols(
             ["RELIANCE", "SBIN", "RELIANCE"],
