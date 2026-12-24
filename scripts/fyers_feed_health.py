@@ -95,9 +95,13 @@ def main() -> int:
         closed.set()
 
     def on_connect():
-        connected.set()
-        socket_holder["socket"].subscribe(symbols=symbols, data_type="SymbolUpdate")
-        socket_holder["socket"].keep_running()
+        try:
+            socket_holder["socket"].subscribe(symbols=symbols, data_type="SymbolUpdate")
+            connected.set()
+            socket_holder["socket"].keep_running()
+        except Exception:
+            counters["errors"] += 1
+            closed.set()
 
     try:
         from fyers_apiv3.FyersWebsocket import data_ws
@@ -153,7 +157,7 @@ def main() -> int:
         "unique_symbols_seen": len(builder.last_tick_at),
         "messages_received": counters["messages"],
         "usable_ticks_received": counters["ticks"],
-        "completed_five_minute_bars": counters["completed_bars"] + sum(
+        "completed_five_minute_bars": sum(
             len(builder.candles(symbol)) for symbol in builder.completed
         ),
         "callback_errors": counters["errors"],
