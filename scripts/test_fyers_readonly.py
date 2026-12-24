@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from fyers_readonly import (
-    build_fyers_symbols, resolve_fyers_symbols, validate_access_token, normalize_fyers_tick,
+    build_fyers_symbols, resolve_fyers_symbols, validate_access_token, normalize_fyers_tick, INDEX_TICKERS,
     FiveMinuteCandleBuilder, FyersFeedError, classify_stream_health,
 )
 
