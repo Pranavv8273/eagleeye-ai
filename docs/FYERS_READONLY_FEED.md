@@ -33,6 +33,7 @@ Do not paste the one-time code, app secret, PIN, TOTP or access token into ChatG
 ## Candle integrity
 
 The read-only adapter:
+- resolves equities and indices against the current official NSE/BSE symbol-master JSON before subscribing; missing instruments are reported rather than guessed;
 - uses exchange feed time, falling back to last-traded time;
 - aggregates tick prices into 5-minute OHLC bars;
 - converts cumulative day volume into per-bar volume deltas;
