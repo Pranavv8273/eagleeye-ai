@@ -14,6 +14,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from urllib.request import Request, urlopen
 
+from run_intraday_paper import resolve_universe
 from fyers_readonly import (
     FiveMinuteCandleBuilder, resolve_fyers_symbols,
     normalize_fyers_tick, validate_access_token, classify_stream_health,
@@ -83,7 +84,8 @@ def main() -> int:
         return 0
 
     config = json.loads((ROOT / "config" / "intraday_watchlist.json").read_text(encoding="utf-8"))
-    stocks = [item["symbol"] for item in config["symbols"]]
+    universe, universe_source_status = resolve_universe(config)
+    stocks = [item["symbol"] for item in universe]
     try:
         nse_master = fetch_symbol_master("NSE_CM")
         bse_master = fetch_symbol_master("BSE_CM")
@@ -185,6 +187,7 @@ def main() -> int:
         "connection_closed": closed.is_set(),
         "symbols_requested": len(symbols),
         "symbols_missing_from_master": missing_symbols,
+        "universe_source_status": universe_source_status,
         "unique_symbols_seen": len(builder.last_tick_at),
         "messages_received": counters["messages"],
         "usable_ticks_received": counters["ticks"],
