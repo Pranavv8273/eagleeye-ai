@@ -19,6 +19,7 @@ class AngelOnePreflightTests(unittest.TestCase):
         result = assess_preflight({}, None, datetime(2026, 12, 24, 10, 0, tzinfo=IST))
         self.assertEqual(result["status"], "BLOCKED_MISSING_CREDENTIALS")
         self.assertFalse(result["credentials_present"])
+        self.assertIn("ANGELONE_REGISTERED_STATIC_IP", result["missing_configuration"])
 
     def test_missing_registered_static_ip_blocks(self):
         env = {key: value for key, value in BASE.items() if key != "ANGELONE_REGISTERED_STATIC_IP"}
