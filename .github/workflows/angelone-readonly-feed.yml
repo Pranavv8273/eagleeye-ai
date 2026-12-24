@@ -6,6 +6,8 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - "scripts/angelone_feed_preflight.py"
+      - "scripts/test_angelone_feed_preflight.py"
       - "scripts/angelone_smartapi.py"
       - "scripts/angelone_market_data.py"
       - "scripts/angelone_paper.py"
