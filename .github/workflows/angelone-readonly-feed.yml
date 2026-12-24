@@ -67,4 +67,11 @@ jobs:
           if [[ -f angelone-paper-state.json ]]; then
             FILES+=(angelone-paper-state.json)
           fi
-          bash scripts/publish_data_branch.sh "${FILES[@]}"
+          git fetch origin intraday-data >/dev/null 2>&1 || true
+          current_status="$(python -c 'import json; d=json.load(open("angelone-feed-status.json")); print(json.dumps({k:d.get(k) for k in ("status","missing_configuration","reason","registered_static_ip_match","error_type","error")}, sort_keys=True))')"
+          previous_status="$(git show origin/intraday-data:angelone-feed-status.json 2>/dev/null | python -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps({k:d.get(k) for k in ("status","missing_configuration","reason","registered_static_ip_match","error_type","error")}, sort_keys=True))' || true)"
+          if [[ "$current_status" != "$previous_status" || "${{ github.event_name }}" != "schedule" || "${{ steps.preflight.outputs.ready }}" == "true" ]]; then
+            bash scripts/publish_data_branch.sh "${FILES[@]}"
+          else
+            echo "Blocked feed status is unchanged; avoiding a redundant data-branch commit."
+          fi
