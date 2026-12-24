@@ -3,6 +3,10 @@ name: EagleEye FYERS Read-Only Feed Health
 on:
   workflow_dispatch:
     inputs:
+      auth_code:
+        description: "One-time code from the verified FYERS callback page (not your PIN or TOTP)"
+        required: true
+        type: string
       duration_seconds:
         description: "Bounded live Data Socket test"
         required: true
@@ -28,7 +32,9 @@ jobs:
     timeout-minutes: 8
     env:
       FYERS_APP_ID: ${{ secrets.FYERS_APP_ID }}
-      FYERS_ACCESS_TOKEN: ${{ secrets.FYERS_ACCESS_TOKEN }}
+      FYERS_APP_SECRET: ${{ secrets.FYERS_APP_SECRET }}
+      FYERS_REDIRECT_URI: "https://pranavv8273.github.io/eagleeye-ai/fyers-auth.html"
+      FYERS_AUTH_CODE: ${{ inputs.auth_code }}
       FYERS_FEED_TEST_SECONDS: ${{ inputs.duration_seconds }}
     steps:
       - name: Checkout repository
@@ -44,8 +50,19 @@ jobs:
       - name: Install FYERS Standard SDK
         run: python -m pip install --disable-pip-version-check -r scripts/requirements-fyers.txt
 
+      - name: Mask one-time auth code before processing
+        run: |
+          if [[ -z "$FYERS_AUTH_CODE" ]]; then
+            echo "::error::A one-time FYERS auth code is required."
+            exit 1
+          fi
+          echo "::add-mask::$FYERS_AUTH_CODE"
+
       - name: Run complete unit test suite
         run: python -m unittest discover -s scripts -p "test_*.py" -v
+
+      - name: Exchange verified one-time auth code
+        run: python scripts/fyers_auth_exchange.py
 
       - name: Run bounded read-only Data Socket health test
         run: python scripts/fyers_feed_health.py
