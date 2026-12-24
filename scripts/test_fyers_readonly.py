@@ -60,6 +60,17 @@ class FyersReadOnlyTests(unittest.TestCase):
         ])
         self.assertEqual(missing, ["NSE:SBIN-EQ", "NSE:NIFTYIT-INDEX"])
 
+    def test_full_51_stock_plus_10_index_universe_resolves_under_standard_quota(self):
+        stocks = [f"STOCK{i}" for i in range(51)]
+        indices = ["NIFTY50", "SENSEX", "NIFTYBANK", "NIFTYIT", "NIFTYENERGY",
+                   "NIFTYAUTO", "NIFTYPHARMA", "NIFTYMETAL", "NIFTYFMCG", "NIFTYREALTY"]
+        nse = {f"NSE:{symbol}-EQ": {} for symbol in stocks}
+        nse.update({ticker: {} for key, ticker in INDEX_TICKERS.items() if key != "SENSEX"})
+        bse = {"BSE:SENSEX-INDEX": {}}
+        resolved, missing = resolve_fyers_symbols(stocks, indices, nse, bse)
+        self.assertEqual(len(resolved), 61)
+        self.assertEqual(missing, [])
+
     def test_symbol_master_must_contain_nifty_benchmark(self):
         with self.assertRaisesRegex(Exception, "NIFTY50 benchmark"):
             resolve_fyers_symbols(["RELIANCE"], ["NIFTY50"], {"NSE:RELIANCE-EQ": {}}, {})
