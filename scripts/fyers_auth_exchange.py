@@ -70,7 +70,7 @@ def main() -> int:
             "reason": str(exc),
         }
         Path(__file__).resolve().parents[1].joinpath("fyers-feed-status.json").write_text(
-            json.dumps(report, indent=2) + "\\n", encoding="utf-8"
+            json.dumps(report, indent=2) + "\n", encoding="utf-8"
         )
         raise
     print("::add-mask::" + token)
