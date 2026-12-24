@@ -105,6 +105,21 @@ def normalize_fyers_tick(message: dict) -> dict | None:
     }
 
 
+def classify_stream_health(connected: bool, usable_ticks: int, unique_symbols: int,
+                            latest_tick_age_seconds: float | None,
+                            callback_errors: int, minimum_symbols: int = 5) -> tuple[str, str]:
+    """Classify a bounded feed test conservatively; a socket-open event alone is insufficient."""
+    if not connected:
+        return "CONNECTION_FAILED", "Data Socket did not establish a subscription."
+    if usable_ticks <= 0 or unique_symbols <= 0:
+        return "CONNECTED_NO_TICKS", "Socket connected but no usable market-data ticks arrived."
+    if latest_tick_age_seconds is None or not math.isfinite(latest_tick_age_seconds) or not (0 <= latest_tick_age_seconds <= 30):
+        return "STALE_STREAM", "Latest exchange timestamp is missing, future-dated or more than 30 seconds old."
+    if callback_errors > 0 or unique_symbols < minimum_symbols:
+        return "PARTIAL_COVERAGE", "Ticks arrived, but callback errors or low symbol coverage prevent a healthy classification."
+    return "HEALTHY", "Authenticated read-only Data Socket delivered fresh ticks across the minimum symbol coverage."
+
+
 def _finite_optional(value):
     if value is None:
         return None
