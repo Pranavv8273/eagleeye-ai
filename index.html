@@ -45,6 +45,13 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
     <p class="muted">Historical daily bars are stored in private Cloudflare D1 and can be loaded on demand. Source: Yahoo Finance unofficial chart endpoint. No exchange-licensed live/intraday feed is connected; no live signals are generated.</p>
   </section>
 
+  <section class="card" id="fyersFeedCard">
+    <h2>Preferred market-data feed · FYERS</h2>
+    <p id="fyersFeedStatus" class="status" role="status">No live FYERS test has been run.</p>
+    <p id="fyersFeedDetail" class="muted">FYERS Standard supports up to 100 Data Socket symbols. This path requires a FYERS account and a user-completed daily 2FA login. Groww remains the execution broker.</p>
+    <p class="muted"><a href="https://github.com/Pranavv8273/eagleeye-ai/blob/main/docs/FYERS_READONLY_FEED.md" target="_blank" rel="noopener noreferrer" style="color:#b9c9df">Read FYERS setup and security requirements</a></p>
+  </section>
+
   <section class="card" id="angelOneFeedCard">
     <h2>Angel One market-data connection</h2>
     <p id="angelOneFeedStatus" class="status" role="status">Checking latest connection status…</p>
@@ -319,6 +326,37 @@ async function loadAngelOneFeedStatus() {
   } catch(error) {
     statusNode.textContent="FEED STATUS REPORT NOT YET PUBLISHED";
     detailNode.textContent="The Angel One connector status is unavailable. This does not mean the feed is connected.";
+  }
+}
+
+async function loadFyersFeedStatus() {
+  const statusNode=document.getElementById("fyersFeedStatus");
+  const detailNode=document.getElementById("fyersFeedDetail");
+  if(!statusNode||!detailNode)return;
+  try {
+    const report=await fetchDataSnapshot("fyers-feed-status.json");
+    const labels={
+      HEALTHY:"FYERS DATA SOCKET HEALTHY · BOUNDED TEST",
+      CONNECTED_NO_TICKS:"SOCKET CONNECTED · NO USABLE TICKS",
+      CONNECTION_FAILED:"FYERS DATA SOCKET CONNECTION FAILED",
+      BLOCKED_MISSING_CONFIGURATION:"NOT CONNECTED · DAILY FYERS TOKEN NOT CONFIGURED",
+      BLOCKED_INVALID_CONFIGURATION:"BLOCKED · INVALID FYERS CONFIGURATION",
+      BLOCKED_SDK_UNAVAILABLE:"BLOCKED · FYERS SDK UNAVAILABLE",
+      MARKET_CLOSED:"MARKET CLOSED · NO LIVE TEST RUN"
+    };
+    const state=String(report.status||"UNKNOWN");
+    statusNode.textContent=(labels[state]||state.replaceAll("_"," "))+" · "+(report.generated_at?new Date(report.generated_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}):"timestamp unavailable");
+    if(state==="HEALTHY"){
+      detailNode.textContent=String(report.usable_ticks_received||0)+" usable ticks from "+
+        String(report.unique_symbols_seen||0)+" symbols; latest exchange tick age "+
+        String(report.latest_exchange_tick_age_seconds??"unknown")+" seconds. This was a bounded health test, not a continuous all-day stream. "+(report.reason||"");
+    } else {
+      detailNode.textContent=(report.reason||"No detailed status was provided.")+
+        " No EagleEye trading orders are sent through FYERS; Groww remains manual execution only.";
+    }
+  } catch(error) {
+    statusNode.textContent="FYERS FEED NOT YET TESTED";
+    detailNode.textContent="No sanitized FYERS feed-health report has been published. A user-generated daily access token and completed 2FA are required before testing.";
   }
 }
 
@@ -817,6 +855,7 @@ document.getElementById("refreshAutomatedAudit")?.addEventListener("click", load
 loadPaperMonitor();
 loadAutomatedAudit();
 loadAngelOneFeedStatus();
+loadFyersFeedStatus();
 
 async function loadStrategyBacktest() {
  const status=document.getElementById("strategyBacktestStatus"),root=document.getElementById("strategyBacktestResults");
