@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from fyers_readonly import (
-    build_fyers_symbols, validate_access_token, normalize_fyers_tick,
+    build_fyers_symbols, resolve_fyers_symbols, validate_access_token, normalize_fyers_tick,
     FiveMinuteCandleBuilder, FyersFeedError, classify_stream_health,
 )
 
@@ -41,6 +41,28 @@ class FyersReadOnlyTests(unittest.TestCase):
         symbols = build_fyers_symbols(stocks, indices)
         self.assertEqual(len(symbols), 61)
         self.assertLessEqual(len(symbols), 100)
+
+    def test_symbol_master_resolver_does_not_guess_missing_instruments(self):
+        nse = {
+            "NSE:RELIANCE-EQ": {},
+            "NSE:NIFTY50-INDEX": {},
+            "NSE:NIFTYBANK-INDEX": {},
+        }
+        bse = {"BSE:SENSEX-INDEX": {}}
+        resolved, missing = resolve_fyers_symbols(
+            ["RELIANCE", "SBIN"],
+            ["NIFTY50", "NIFTYBANK", "SENSEX", "NIFTYIT"],
+            nse, bse,
+        )
+        self.assertEqual(resolved, [
+            "NSE:RELIANCE-EQ", "NSE:NIFTY50-INDEX",
+            "NSE:NIFTYBANK-INDEX", "BSE:SENSEX-INDEX",
+        ])
+        self.assertEqual(missing, ["NSE:SBIN-EQ", "NSE:NIFTYIT-INDEX"])
+
+    def test_symbol_master_must_contain_nifty_benchmark(self):
+        with self.assertRaisesRegex(Exception, "NIFTY50 benchmark"):
+            resolve_fyers_symbols(["RELIANCE"], ["NIFTY50"], {"NSE:RELIANCE-EQ": {}}, {})
 
     def test_unknown_index_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Unsupported FYERS index"):
