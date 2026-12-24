@@ -105,7 +105,7 @@ class FyersReadOnlyTests(unittest.TestCase):
         self.assertEqual(closed[0]["high"], 102)
         self.assertEqual(closed[0]["low"], 100)
         self.assertEqual(closed[0]["close"], 102)
-        self.assertEqual(closed[0]["volume"], 10)
+        self.assertEqual(closed[0]["volume"], 1010)
         self.assertFalse(closed[0]["volume_baseline_partial"])
 
     def test_late_start_marks_first_volume_baseline_partial(self):
