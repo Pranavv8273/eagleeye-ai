@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 
 from fyers_readonly import (
     FiveMinuteCandleBuilder, build_fyers_symbols,
-    normalize_fyers_tick, validate_access_token,
+    normalize_fyers_tick, validate_access_token, classify_stream_health,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -140,15 +140,10 @@ def main() -> int:
 
     latest = datetime.fromisoformat(latest_tick["at"]) if latest_tick["at"] else None
     age = (datetime.now(IST) - latest).total_seconds() if latest else None
-    if connected.is_set() and counters["ticks"] > 0 and counters["errors"] == 0:
-        status = "HEALTHY"
-        reason = "Authenticated read-only Data Socket delivered market-data messages."
-    elif connected.is_set() and counters["ticks"] == 0:
-        status = "CONNECTED_NO_TICKS"
-        reason = "Socket connected but no usable market-data ticks arrived during the test."
-    else:
-        status = "CONNECTION_FAILED"
-        reason = "Data Socket did not establish a usable stream; inspect the SDK/account response privately."
+    status, reason = classify_stream_health(
+        connected.is_set(), counters["ticks"], len(builder.last_tick_at),
+        age, counters["errors"], minimum_symbols=min(5, len(symbols)),
+    )
     report = {
         **base,
         "status": status,
