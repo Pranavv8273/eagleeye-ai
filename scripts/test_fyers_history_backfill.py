@@ -22,7 +22,7 @@ class FakeHistoryClient:
         self.calls.append((symbol, start, end))
         if self.fail:
             raise RuntimeError("simulated provider failure")
-        return self.rows
+        return [{**row, "symbol": symbol} for row in self.rows]
 
 
 class FyersHistoryBackfillTests(unittest.TestCase):
@@ -37,20 +37,20 @@ class FyersHistoryBackfillTests(unittest.TestCase):
             data_path = Path(directory) / "history.json.gz"
             status_path = Path(directory) / "status.json"
             with patch("fyers_history_backfill.resolve_universe",
-                       return_value=([{"symbol": "SBIN"}], {"status": "SUCCESS"})), \
+                       return_value=([{"symbol": f"STOCK{i}"} for i in range(5)], {"status": "SUCCESS"})), \
                  patch("fyers_history_backfill.fetch_symbol_master", return_value={}), \
                  patch("fyers_history_backfill.resolve_fyers_symbols",
-                       return_value=(["NSE:SBIN-EQ"], [])):
+                       return_value=([f"NSE:STOCK{i}-EQ" for i in range(5)], [])):
                 report = run_backfill(30, "APP", "TOKEN", date(2026, 12, 25),
                                       data_path, status_path, fake)
             self.assertEqual(report["status"], "SUCCESS")
-            self.assertEqual(report["total_completed_candles"], 1)
+            self.assertEqual(report["total_completed_candles"], 5)
             with gzip.open(data_path, "rt", encoding="utf-8") as stream:
                 stored = [json.loads(line) for line in stream]
             self.assertEqual(stored[0]["symbol"], "NSE:SBIN-EQ")
             saved_status = json.loads(status_path.read_text())
             self.assertNotIn("TOKEN", json.dumps(saved_status))
-            self.assertEqual(saved_status["symbols_with_data"], 1)
+            self.assertEqual(saved_status["symbols_with_data"], 5)
 
     def test_backfill_fails_closed_when_no_symbol_returns_candles(self):
         fake = FakeHistoryClient(fail=True)
@@ -66,7 +66,7 @@ class FyersHistoryBackfillTests(unittest.TestCase):
                                       data_path, status_path, fake)
             self.assertEqual(report["status"], "FAILED")
             self.assertEqual(report["symbols_with_data"], 0)
-            self.assertIn("NSE:SBIN-EQ", report["errors_by_symbol"])
+            self.assertEqual(len(report["errors_by_symbol"]), 5)
 
 
 if __name__ == "__main__":
