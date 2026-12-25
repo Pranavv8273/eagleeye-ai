@@ -64,8 +64,9 @@ def run_backfill(days: int, app_id: str, access_token: str,
             except Exception as exc:
                 errors[symbol] = type(exc).__name__
     success_count = len(per_symbol)
-    status = "SUCCESS" if success_count == len(symbols) and not missing else (
-        "PARTIAL" if success_count else "FAILED"
+    symbols_with_data = sum(item["candles"] > 0 for item in per_symbol.values())
+    status = "SUCCESS" if symbols_with_data == len(symbols) and not missing and not errors else (
+        "PARTIAL" if symbols_with_data else "FAILED"
     )
     report = {
         "generated_at": retrieved_at.isoformat(),
@@ -75,7 +76,7 @@ def run_backfill(days: int, app_id: str, access_token: str,
         "requested_days": days,
         "symbols_requested": len(symbols) + len(missing),
         "symbols_resolved": len(symbols),
-        "symbols_with_data": sum(item["candles"] > 0 for item in per_symbol.values()),
+        "symbols_with_data": symbols_with_data,
         "symbols_missing_from_master": missing,
         "universe_source": universe_status,
         "total_completed_candles": total,
