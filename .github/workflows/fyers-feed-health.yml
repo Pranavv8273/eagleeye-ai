@@ -18,6 +18,17 @@ on:
           - "120"
           - "180"
           - "300"
+      history_days:
+        description: "Optional historical 5-minute OHLCV backfill (0 skips)"
+        required: true
+        type: choice
+        default: "0"
+        options:
+          - "0"
+          - "30"
+          - "90"
+          - "180"
+          - "365"
 
 permissions:
   contents: write
@@ -54,6 +65,7 @@ jobs:
           FYERS_REDIRECT_URI: "https://pranavv8273.github.io/eagleeye-ai/fyers-auth.html"
           FYERS_AUTH_CODE: ${{ inputs.auth_code }}
           FYERS_FEED_TEST_SECONDS: ${{ inputs.duration_seconds }}
+          FYERS_HISTORY_DAYS: ${{ inputs.history_days }}
         run: |
           if [[ -z "$FYERS_AUTH_CODE" ]]; then
             echo "::error::A one-time FYERS auth code is required."
@@ -66,8 +78,12 @@ jobs:
         if: always()
         shell: bash
         run: |
-          if [[ -f fyers-feed-status.json ]]; then
-            bash scripts/publish_data_branch.sh fyers-feed-status.json
+          files=()
+          [[ -f fyers-feed-status.json ]] && files+=(fyers-feed-status.json)
+          [[ -f fyers-history-status.json ]] && files+=(fyers-history-status.json)
+          [[ -f fyers-history.json.gz ]] && files+=(fyers-history.json.gz)
+          if (( ${#files[@]} )); then
+            bash scripts/publish_data_branch.sh "${files[@]}"
           else
-            echo "No FYERS status report was generated."
+            echo "No FYERS status or history files were generated."
           fi
