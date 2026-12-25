@@ -77,7 +77,14 @@ def main() -> int:
     os.environ["FYERS_ACCESS_TOKEN"] = token
     print("FYERS daily access token generated and masked in process memory.")
     from fyers_feed_health import main as feed_health_main
-    return feed_health_main()
+    feed_status = feed_health_main()
+    # Optional history backfill runs in this same process so the daily access
+    # token never needs to be persisted between GitHub Actions steps.
+    if os.environ.get("FYERS_HISTORY_DAYS", "0") != "0":
+        from fyers_history_backfill import main as history_backfill_main
+        history_status = history_backfill_main()
+        return history_status or feed_status
+    return feed_status
 
 
 if __name__ == "__main__":
