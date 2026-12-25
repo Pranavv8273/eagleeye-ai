@@ -57,3 +57,15 @@ A successful unit test is not proof of a live connection. The manual feed-health
 6. Run the manual read-only feed-health workflow. Do not use the FYERS account for order execution through EagleEye.
 
 Account creation and KYC are user actions. EagleEye does not create accounts or handle PAN, bank statements, passwords, PINs, TOTP secrets, or access tokens.
+
+
+## Optional historical 5-minute backfill
+
+The FYERS read-only health workflow now has a `history_days` input. Leave it at
+`0` to skip history. Select 30, 90, 180 or 365 only after the FYERS account and
+daily authentication are working. The workflow fetches the validated watchlist
+through the official History API, paces requests below the Standard-plan rate
+limit, drops incomplete terminal candles, and publishes a compressed
+`fyers-history.json.gz` NDJSON file plus `fyers-history-status.json` coverage
+report to the `intraday-data` branch. It does not submit orders or publish
+access tokens. Missing candles are reported and never imputed.
