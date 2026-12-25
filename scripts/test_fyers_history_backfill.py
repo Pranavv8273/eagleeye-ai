@@ -47,7 +47,7 @@ class FyersHistoryBackfillTests(unittest.TestCase):
             self.assertEqual(report["total_completed_candles"], 5)
             with gzip.open(data_path, "rt", encoding="utf-8") as stream:
                 stored = [json.loads(line) for line in stream]
-            self.assertEqual(stored[0]["symbol"], "NSE:SBIN-EQ")
+            self.assertEqual(stored[0]["symbol"], "NSE:STOCK0-EQ")
             saved_status = json.loads(status_path.read_text())
             self.assertNotIn("TOKEN", json.dumps(saved_status))
             self.assertEqual(saved_status["symbols_with_data"], 5)
@@ -58,10 +58,10 @@ class FyersHistoryBackfillTests(unittest.TestCase):
             data_path = Path(directory) / "history.json.gz"
             status_path = Path(directory) / "status.json"
             with patch("fyers_history_backfill.resolve_universe",
-                       return_value=([{"symbol": "SBIN"}], {"status": "SUCCESS"})), \
+                       return_value=([{"symbol": f"STOCK{i}"} for i in range(5)], {"status": "SUCCESS"})), \
                  patch("fyers_history_backfill.fetch_symbol_master", return_value={}), \
                  patch("fyers_history_backfill.resolve_fyers_symbols",
-                       return_value=(["NSE:SBIN-EQ"], [])):
+                       return_value=([f"NSE:STOCK{i}-EQ" for i in range(5)], [])):
                 report = run_backfill(30, "APP", "TOKEN", date(2026, 12, 25),
                                       data_path, status_path, fake)
             self.assertEqual(report["status"], "FAILED")
