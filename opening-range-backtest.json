@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T00:17:40.385768+05:30",
+  "generated_at": "2026-12-26T00:16:25.559894+05:30",
   "mode": "FIRST_TOUCH_OPENING_RANGE_FAILURE_EXECUTION_BACKTEST",
   "provider": "Yahoo Finance 5-minute history (unofficial; not exchange-licensed)",
   "symbols_configured": 25,
@@ -51,16 +51,16 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 839,
+      "raw_events": 838,
       "cost_eligible_events": 0,
       "cost_blocked_events": 285,
-      "position_size_or_entry_blocked": 553,
+      "position_size_or_entry_blocked": 552,
       "data_gap_censored": 1,
       "blocked_reasons": {
         "COST_BLOCKED": 285,
         "data_gap_censored": 1,
         "invalid_gap_entry": 10,
-        "position_size_zero": 543
+        "position_size_zero": 542
       },
       "reward_multiple": 2.0,
       "slippage_bps_per_side": null,
@@ -202,16 +202,16 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 839,
+      "raw_events": 838,
       "cost_eligible_events": 0,
       "cost_blocked_events": 285,
-      "position_size_or_entry_blocked": 553,
+      "position_size_or_entry_blocked": 552,
       "data_gap_censored": 1,
       "blocked_reasons": {
         "COST_BLOCKED": 285,
         "data_gap_censored": 1,
         "invalid_gap_entry": 10,
-        "position_size_zero": 543
+        "position_size_zero": 542
       },
       "reward_multiple": 2.0,
       "slippage_bps_per_side": null,
@@ -353,16 +353,16 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 839,
+      "raw_events": 838,
       "cost_eligible_events": 0,
       "cost_blocked_events": 285,
-      "position_size_or_entry_blocked": 553,
+      "position_size_or_entry_blocked": 552,
       "data_gap_censored": 1,
       "blocked_reasons": {
         "COST_BLOCKED": 285,
         "data_gap_censored": 1,
         "invalid_gap_entry": 10,
-        "position_size_zero": 543
+        "position_size_zero": 542
       },
       "reward_multiple": 2.0,
       "slippage_bps_per_side": null,
@@ -504,16 +504,16 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 839,
+      "raw_events": 838,
       "cost_eligible_events": 0,
       "cost_blocked_events": 285,
-      "position_size_or_entry_blocked": 553,
+      "position_size_or_entry_blocked": 552,
       "data_gap_censored": 1,
       "blocked_reasons": {
         "COST_BLOCKED": 285,
         "data_gap_censored": 1,
         "invalid_gap_entry": 10,
-        "position_size_zero": 543
+        "position_size_zero": 542
       },
       "reward_multiple": 3.0,
       "slippage_bps_per_side": null,
@@ -655,16 +655,16 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 839,
+      "raw_events": 838,
       "cost_eligible_events": 0,
       "cost_blocked_events": 285,
-      "position_size_or_entry_blocked": 553,
+      "position_size_or_entry_blocked": 552,
       "data_gap_censored": 1,
       "blocked_reasons": {
         "COST_BLOCKED": 285,
         "data_gap_censored": 1,
         "invalid_gap_entry": 10,
-        "position_size_zero": 543
+        "position_size_zero": 542
       },
       "reward_multiple": 3.0,
       "slippage_bps_per_side": null,
@@ -806,16 +806,16 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 839,
+      "raw_events": 838,
       "cost_eligible_events": 0,
       "cost_blocked_events": 285,
-      "position_size_or_entry_blocked": 553,
+      "position_size_or_entry_blocked": 552,
       "data_gap_censored": 1,
       "blocked_reasons": {
         "COST_BLOCKED": 285,
         "data_gap_censored": 1,
         "invalid_gap_entry": 10,
-        "position_size_zero": 543
+        "position_size_zero": 542
       },
       "reward_multiple": 3.0,
       "slippage_bps_per_side": null,
@@ -957,16 +957,16 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 839,
+      "raw_events": 838,
       "cost_eligible_events": 0,
       "cost_blocked_events": 285,
-      "position_size_or_entry_blocked": 553,
+      "position_size_or_entry_blocked": 552,
       "data_gap_censored": 1,
       "blocked_reasons": {
         "COST_BLOCKED": 285,
         "data_gap_censored": 1,
         "invalid_gap_entry": 10,
-        "position_size_zero": 543
+        "position_size_zero": 542
       },
       "reward_multiple": 4.0,
       "slippage_bps_per_side": null,
@@ -1108,16 +1108,16 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 839,
+      "raw_events": 838,
       "cost_eligible_events": 0,
       "cost_blocked_events": 285,
-      "position_size_or_entry_blocked": 553,
+      "position_size_or_entry_blocked": 552,
       "data_gap_censored": 1,
       "blocked_reasons": {
         "COST_BLOCKED": 285,
         "data_gap_censored": 1,
         "invalid_gap_entry": 10,
-        "position_size_zero": 543
+        "position_size_zero": 542
       },
       "reward_multiple": 4.0,
       "slippage_bps_per_side": null,
@@ -1259,16 +1259,16 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 839,
+      "raw_events": 838,
       "cost_eligible_events": 0,
       "cost_blocked_events": 285,
-      "position_size_or_entry_blocked": 553,
+      "position_size_or_entry_blocked": 552,
       "data_gap_censored": 1,
       "blocked_reasons": {
         "COST_BLOCKED": 285,
         "data_gap_censored": 1,
         "invalid_gap_entry": 10,
-        "position_size_zero": 543
+        "position_size_zero": 542
       },
       "reward_multiple": 4.0,
       "slippage_bps_per_side": null,
@@ -1410,15 +1410,15 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 85,
+      "raw_events": 84,
       "cost_eligible_events": 0,
       "cost_blocked_events": 35,
-      "position_size_or_entry_blocked": 50,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
         "COST_BLOCKED": 35,
         "invalid_gap_entry": 1,
-        "position_size_zero": 49
+        "position_size_zero": 48
       },
       "reward_multiple": 2.0,
       "slippage_bps_per_side": null,
@@ -1560,15 +1560,15 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 85,
+      "raw_events": 84,
       "cost_eligible_events": 0,
       "cost_blocked_events": 35,
-      "position_size_or_entry_blocked": 50,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
         "COST_BLOCKED": 35,
         "invalid_gap_entry": 1,
-        "position_size_zero": 49
+        "position_size_zero": 48
       },
       "reward_multiple": 2.0,
       "slippage_bps_per_side": null,
@@ -1710,15 +1710,15 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 85,
+      "raw_events": 84,
       "cost_eligible_events": 0,
       "cost_blocked_events": 35,
-      "position_size_or_entry_blocked": 50,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
         "COST_BLOCKED": 35,
         "invalid_gap_entry": 1,
-        "position_size_zero": 49
+        "position_size_zero": 48
       },
       "reward_multiple": 2.0,
       "slippage_bps_per_side": null,
@@ -1860,15 +1860,15 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 85,
+      "raw_events": 84,
       "cost_eligible_events": 0,
       "cost_blocked_events": 35,
-      "position_size_or_entry_blocked": 50,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
         "COST_BLOCKED": 35,
         "invalid_gap_entry": 1,
-        "position_size_zero": 49
+        "position_size_zero": 48
       },
       "reward_multiple": 3.0,
       "slippage_bps_per_side": null,
@@ -2010,15 +2010,15 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 85,
+      "raw_events": 84,
       "cost_eligible_events": 0,
       "cost_blocked_events": 35,
-      "position_size_or_entry_blocked": 50,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
         "COST_BLOCKED": 35,
         "invalid_gap_entry": 1,
-        "position_size_zero": 49
+        "position_size_zero": 48
       },
       "reward_multiple": 3.0,
       "slippage_bps_per_side": null,
@@ -2160,15 +2160,15 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 85,
+      "raw_events": 84,
       "cost_eligible_events": 0,
       "cost_blocked_events": 35,
-      "position_size_or_entry_blocked": 50,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
         "COST_BLOCKED": 35,
         "invalid_gap_entry": 1,
-        "position_size_zero": 49
+        "position_size_zero": 48
       },
       "reward_multiple": 3.0,
       "slippage_bps_per_side": null,
@@ -2310,15 +2310,15 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 85,
+      "raw_events": 84,
       "cost_eligible_events": 0,
       "cost_blocked_events": 35,
-      "position_size_or_entry_blocked": 50,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
         "COST_BLOCKED": 35,
         "invalid_gap_entry": 1,
-        "position_size_zero": 49
+        "position_size_zero": 48
       },
       "reward_multiple": 4.0,
       "slippage_bps_per_side": null,
@@ -2460,15 +2460,15 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 85,
+      "raw_events": 84,
       "cost_eligible_events": 0,
       "cost_blocked_events": 35,
-      "position_size_or_entry_blocked": 50,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
         "COST_BLOCKED": 35,
         "invalid_gap_entry": 1,
-        "position_size_zero": 49
+        "position_size_zero": 48
       },
       "reward_multiple": 4.0,
       "slippage_bps_per_side": null,
@@ -2610,15 +2610,15 @@
         ],
         "warning": "Passing this research gate only permits independent manual review; it does not authorise a live signal or guarantee profitability."
       },
-      "raw_events": 85,
+      "raw_events": 84,
       "cost_eligible_events": 0,
       "cost_blocked_events": 35,
-      "position_size_or_entry_blocked": 50,
+      "position_size_or_entry_blocked": 49,
       "data_gap_censored": 0,
       "blocked_reasons": {
         "COST_BLOCKED": 35,
         "invalid_gap_entry": 1,
-        "position_size_zero": 49
+        "position_size_zero": 48
       },
       "reward_multiple": 4.0,
       "slippage_bps_per_side": null,
