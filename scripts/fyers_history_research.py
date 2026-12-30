@@ -97,9 +97,11 @@ def build_observations(rows: list[dict]) -> list[dict]:
         stock_returns = [returns_by_key[(symbol, day, stamp)]
                          for symbol in stock_symbols
                          if (symbol, day, stamp) in returns_by_key]
+        breadth_coverage = len(stock_returns) / len(stock_symbols) if stock_symbols else 0.0
+        # Do not label the whole market from a thin or incomplete cross-section.
         breadth = (sum(value > 0 for value in stock_returns) / len(stock_returns)
-                   if stock_returns else None)
-        market_context[(day, stamp)] = (benchmark_return, breadth)
+                   if stock_returns and breadth_coverage >= 0.70 else None)
+        market_context[(day, stamp)] = (benchmark_return, breadth, breadth_coverage)
 
     for symbol, symbol_sessions in sorted(by_symbol.items()):
         prior_slot_volumes = defaultdict(list)
@@ -149,7 +151,7 @@ def build_observations(rows: list[dict]) -> list[dict]:
                                 "NORMAL" if relative_volume < 1.5 else "HIGH")
                     breakout = ("ABOVE_OR" if opening_high is not None and close > opening_high else
                                 "BELOW_OR" if opening_low is not None and close < opening_low else "INSIDE_OR")
-                    benchmark_return, breadth = market_context.get((day, stamp), (None, None))
+                    benchmark_return, breadth, breadth_coverage = market_context.get((day, stamp), (None, None, 0.0))
                     own_return = returns_by_key.get((symbol, day, stamp))
                     relative_strength = (own_return - benchmark_return
                                          if own_return is not None and benchmark_return is not None else None)
@@ -183,6 +185,7 @@ def build_observations(rows: list[dict]) -> list[dict]:
                             "relative_strength_3bar_pct": round(relative_strength, 5) if relative_strength is not None else None,
                             "market_breadth_3bar": breadth_state,
                             "market_breadth_positive_pct": round(breadth * 100, 2) if breadth is not None else None,
+                            "market_breadth_coverage_pct": round(breadth_coverage * 100, 2),
                             **future,
                         })
 
@@ -273,6 +276,7 @@ def summarize_observations(observations: list[dict]) -> dict:
             "Observations across symbols and sessions are not fully independent.",
             "Significance uses session-level sign tests and Benjamini-Hochberg correction; it is exploratory.",
             "No calibrated probability, prediction or trading signal is produced.",
+            "Market breadth is labelled only when at least 70% of tracked non-index stocks have aligned three-bar returns; otherwise it is unavailable.",
             "Benchmark and breadth context are included only when aligned three-bar data exists; unavailable context is labelled rather than imputed.",
         ],
     }
