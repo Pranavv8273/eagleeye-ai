@@ -159,29 +159,48 @@ def fetch_universe(symbols: list[str], workers: int = 6) -> tuple[dict, dict]:
     return data, errors
 
 
-def market_breadth(results: list[dict], now: datetime) -> dict:
-    returns = [item.get("session_return_pct") for item in results
-               if isinstance(item.get("session_return_pct"), (int, float))]
-    dates = []
+def market_breadth(results: list[dict], now: datetime, expected_universe: int | None = None,
+                   minimum_coverage: float = 0.70) -> dict:
+    """Calculate breadth only when enough stocks share one valid session date."""
+    expected = expected_universe if expected_universe is not None else len(results)
+    if expected <= 0 or not 0 < minimum_coverage <= 1:
+        return {"status": "UNAVAILABLE", "reason": "Invalid breadth coverage configuration.",
+                "stocks_with_return_data": 0, "expected_stocks": max(expected, 0)}
+    dated = []
     for item in results:
+        value = item.get("session_return_pct")
         try:
             stamp = datetime.fromisoformat(str(item["latest_candle_at"]).replace("Z", "+00:00"))
-            if stamp.tzinfo is not None:
-                dates.append(stamp.astimezone(IST).date().isoformat())
-        except (KeyError, TypeError, ValueError):
+            if (isinstance(value, (int, float)) and math.isfinite(float(value))
+                    and stamp.tzinfo is not None):
+                dated.append((stamp.astimezone(IST).date().isoformat(), float(value)))
+        except (KeyError, TypeError, ValueError, OverflowError):
             continue
-    as_of = max(dates) if dates else None
+    if not dated:
+        return {"status": "UNAVAILABLE", "reason": "No valid timestamped stock returns.",
+                "stocks_with_return_data": 0, "expected_stocks": expected}
+    # Use one session only; never mix stale and current-session constituents.
+    as_of = max(date for date, _ in dated)
+    returns = [value for date, value in dated if date == as_of]
+    total = len(returns)
+    coverage = total / expected
     today = now.astimezone(IST).date().isoformat()
-    status = "CURRENT_SESSION" if as_of == today else "LAST_AVAILABLE_SESSION" if as_of else "UNAVAILABLE"
+    status = "CURRENT_SESSION" if as_of == today else "LAST_AVAILABLE_SESSION"
+    if coverage < minimum_coverage:
+        return {"status": "UNAVAILABLE", "as_of_session": as_of,
+                "stocks_with_return_data": total, "expected_stocks": expected,
+                "coverage_pct": round(coverage * 100, 1),
+                "minimum_coverage_pct": round(minimum_coverage * 100, 1),
+                "reason": "Insufficient same-session stock coverage; breadth is suppressed to avoid a misleading market-wide reading."}
     up = sum(value > 0 for value in returns)
     down = sum(value < 0 for value in returns)
     flat = sum(value == 0 for value in returns)
-    total = len(returns)
     return {"status": status, "as_of_session": as_of, "stocks_with_return_data": total,
+            "expected_stocks": expected, "coverage_pct": round(coverage * 100, 1),
             "advancing": up, "declining": down, "unchanged": flat,
             "advance_decline_ratio": round(up / down, 2) if down else (None if not up else "INF"),
-            "advance_pct": round(up / total * 100, 1) if total else None,
-            "warning": "Breadth covers only successfully fetched configured stocks. It is historical last-session breadth when status is LAST_AVAILABLE_SESSION, not live NSE breadth."}
+            "advance_pct": round(up / total * 100, 1),
+            "warning": "Breadth uses one session only and requires minimum universe coverage. It is not live exchange-wide breadth."}
 
 
 def main() -> None:
@@ -268,7 +287,7 @@ def main() -> None:
 
     candidates = sorted((x for x in results if x.get("decision") in {"LONG_CANDIDATE", "SHORT_CANDIDATE"}),
                         key=lambda x: x.get("confluence_score", 0), reverse=True)
-    breadth = market_breadth(results, now)
+    breadth = market_breadth(results, now, expected_universe=len(entries))
     benchmark_diagnostics = {
         symbol: timestamp_integrity(fetched[symbol], now)
         for symbol in sorted(set(index_symbols + sector_symbols)) if symbol in fetched
