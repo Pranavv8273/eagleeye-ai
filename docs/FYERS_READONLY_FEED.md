@@ -69,3 +69,21 @@ limit, drops incomplete terminal candles, and publishes a compressed
 `fyers-history.json.gz` NDJSON file plus `fyers-history-status.json` coverage
 report to the `intraday-data` branch. It does not submit orders or publish
 access tokens. Missing candles are reported and never imputed.
+
+
+## Historical context research
+
+When a non-zero `history_days` backfill completes with any returned data, the
+same workflow runs `scripts/fyers_history_research.py`. It calculates
+past/current-bar features (EMA regime, VWAP side, relative volume, candle
+structure and opening-range position), then measures 5/10/15/30-minute
+close-to-close outcomes only where every intervening 5-minute candle exists.
+The train/test split is chronological by session. Exploratory session-level
+sign tests are adjusted with Benjamini-Hochberg across the reported cohorts.
+The workflow publishes `fyers-history-research.json`.
+
+This is an association study, not an executable strategy or a calibrated
+probability model. It does not subtract transaction costs, and cross-symbol
+observations are not fully independent. A statistically significant cohort
+must not be interpreted as a trading edge without separate cost-aware,
+walk-forward and out-of-sample validation.
