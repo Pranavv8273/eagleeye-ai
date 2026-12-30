@@ -63,77 +63,91 @@ def _valid_sessions(rows: list[dict]) -> dict[tuple[str, str], list[dict]]:
 
 
 def build_observations(rows: list[dict]) -> list[dict]:
-    """Build one observation per symbol/bar with strictly past/current features."""
+    """Build observations using current-bar features and prior-session volume baselines."""
     observations = []
-    for (symbol, day), bars in sorted(_valid_sessions(rows).items()):
-        closes, cumulative_pv, cumulative_volume = [], 0.0, 0.0
-        ema9 = ema20 = None
-        seen_up = seen_down = False
-        opening_high = opening_low = None
-        for index, bar in enumerate(bars):
-            stamp = bar["timestamp"]
-            close, volume = bar["close"], bar["volume"]
-            closes.append(close)
-            alpha9, alpha20 = 2 / 10, 2 / 21
-            ema9 = close if ema9 is None else alpha9 * close + (1 - alpha9) * ema9
-            ema20 = close if ema20 is None else alpha20 * close + (1 - alpha20) * ema20
-            typical = (bar["high"] + bar["low"] + close) / 3
-            cumulative_pv += typical * volume
-            cumulative_volume += volume
-            vwap = cumulative_pv / cumulative_volume if cumulative_volume else close
-            prior_volumes = [x["volume"] for x in bars[max(0, index - 20):index]]
-            relative_volume = volume / mean(prior_volumes) if len(prior_volumes) == 20 and mean(prior_volumes) > 0 else None
-            if index == 2:
-                opening_high = max(x["high"] for x in bars[:3])
-                opening_low = min(x["low"] for x in bars[:3])
-            if index >= 3 and opening_high is not None:
-                if bar["high"] > opening_high and not seen_up:
-                    seen_up = True
-                if bar["low"] < opening_low and not seen_down:
-                    seen_down = True
-            span = max(bar["high"] - bar["low"], 1e-9)
-            body_ratio = abs(close - bar["open"]) / span
-            if body_ratio <= 0.2:
-                candle = "SMALL_BODY"
-            elif close > bar["open"] and body_ratio >= 0.5 and (close - bar["low"]) / span >= 0.75:
-                candle = "BULL_CONTROL_CLOSE"
-            elif close < bar["open"] and body_ratio >= 0.5 and (close - bar["low"]) / span <= 0.25:
-                candle = "BEAR_CONTROL_CLOSE"
-            else:
-                candle = "MIXED"
-            if index >= 20 and ema9 is not None and ema20 is not None:
-                trend = "EMA_BULL" if ema9 > ema20 else "EMA_BEAR" if ema9 < ema20 else "EMA_FLAT"
-                vwap_side = "ABOVE_VWAP" if close > vwap else "BELOW_VWAP" if close < vwap else "AT_VWAP"
-                vol_band = ("UNKNOWN" if relative_volume is None else
-                            "LOW" if relative_volume < 0.8 else
-                            "NORMAL" if relative_volume < 1.5 else "HIGH")
-                breakout = ("ABOVE_OR" if opening_high is not None and close > opening_high else
-                            "BELOW_OR" if opening_low is not None and close < opening_low else "INSIDE_OR")
-                future = {}
-                for horizon in HORIZONS:
-                    target_index = index + horizon
-                    if target_index >= len(bars):
-                        continue
-                    window = bars[index:target_index + 1]
-                    if len(window) != horizon + 1 or any(
-                        window[j + 1]["timestamp"] - window[j]["timestamp"] != BAR
-                        for j in range(len(window) - 1)
-                    ):
-                        continue
-                    future[f"forward_{horizon}bar_return_pct"] = round(
-                        (bars[target_index]["close"] / close - 1) * 100, 6
-                    )
-                if future:
-                    observations.append({
-                        "symbol": symbol, "date": day, "timestamp": stamp.isoformat(),
-                        "trend": trend, "vwap_side": vwap_side,
-                        "relative_volume": vol_band, "candle_structure": candle,
-                        "opening_range_position": breakout,
-                        **future,
-                    })
+    sessions = _valid_sessions(rows)
+    by_symbol = defaultdict(list)
+    for (symbol, day), bars in sessions.items():
+        by_symbol[symbol].append((day, bars))
+
+    for symbol, symbol_sessions in sorted(by_symbol.items()):
+        prior_slot_volumes = defaultdict(list)
+        for day, bars in sorted(symbol_sessions, key=lambda item: item[0]):
+            cumulative_pv = 0.0
+            cumulative_volume = 0.0
+            ema9 = ema20 = None
+            opening_high = opening_low = None
+
+            for index, bar in enumerate(bars):
+                stamp = bar["timestamp"]
+                close, volume = bar["close"], bar["volume"]
+                alpha9, alpha20 = 2 / 10, 2 / 21
+                ema9 = close if ema9 is None else alpha9 * close + (1 - alpha9) * ema9
+                ema20 = close if ema20 is None else alpha20 * close + (1 - alpha20) * ema20
+
+                typical = (bar["high"] + bar["low"] + close) / 3
+                cumulative_pv += typical * volume
+                cumulative_volume += volume
+                vwap = cumulative_pv / cumulative_volume if cumulative_volume else close
+
+                slot = stamp.hour * 60 + stamp.minute - (9 * 60 + 15)
+                historical_slot = prior_slot_volumes.get(slot, [])
+                slot_baseline = median(historical_slot) if len(historical_slot) >= 5 else None
+                relative_volume = volume / slot_baseline if slot_baseline and slot_baseline > 0 else None
+
+                if index == 2:
+                    opening_high = max(x["high"] for x in bars[:3])
+                    opening_low = min(x["low"] for x in bars[:3])
+
+                span = max(bar["high"] - bar["low"], 1e-9)
+                body_ratio = abs(close - bar["open"]) / span
+                if body_ratio <= 0.2:
+                    candle = "SMALL_BODY"
+                elif close > bar["open"] and body_ratio >= 0.5 and (close - bar["low"]) / span >= 0.75:
+                    candle = "BULL_CONTROL_CLOSE"
+                elif close < bar["open"] and body_ratio >= 0.5 and (close - bar["low"]) / span <= 0.25:
+                    candle = "BEAR_CONTROL_CLOSE"
+                else:
+                    candle = "MIXED"
+
+                if index >= 20:
+                    trend = "EMA_BULL" if ema9 > ema20 else "EMA_BEAR" if ema9 < ema20 else "EMA_FLAT"
+                    vwap_side = "ABOVE_VWAP" if close > vwap else "BELOW_VWAP" if close < vwap else "AT_VWAP"
+                    vol_band = ("INSUFFICIENT_HISTORY" if relative_volume is None else
+                                "LOW" if relative_volume < 0.8 else
+                                "NORMAL" if relative_volume < 1.5 else "HIGH")
+                    breakout = ("ABOVE_OR" if opening_high is not None and close > opening_high else
+                                "BELOW_OR" if opening_low is not None and close < opening_low else "INSIDE_OR")
+                    future = {}
+                    for horizon in HORIZONS:
+                        target_index = index + horizon
+                        if target_index >= len(bars):
+                            continue
+                        window = bars[index:target_index + 1]
+                        if any(window[j + 1]["timestamp"] - window[j]["timestamp"] != BAR
+                               for j in range(len(window) - 1)):
+                            continue
+                        future[f"forward_{horizon}bar_return_pct"] = round(
+                            (bars[target_index]["close"] / close - 1) * 100, 6
+                        )
+                    if future:
+                        observations.append({
+                            "symbol": symbol, "date": day, "timestamp": stamp.isoformat(),
+                            "trend": trend, "vwap_side": vwap_side,
+                            "relative_volume": vol_band,
+                            "relative_volume_ratio": round(relative_volume, 4) if relative_volume is not None else None,
+                            "candle_structure": candle,
+                            "opening_range_position": breakout,
+                            **future,
+                        })
+
+            # Only completed prior sessions enter the next session's volume baseline.
+            for completed_bar in bars:
+                completed_stamp = completed_bar["timestamp"]
+                completed_slot = completed_stamp.hour * 60 + completed_stamp.minute - (9 * 60 + 15)
+                prior_slot_volumes[completed_slot].append(completed_bar["volume"])
+
     return observations
-
-
 def sign_test_p_value(values: list[float]) -> float | None:
     nonzero = [x for x in values if abs(x) > 1e-12]
     n = len(nonzero)
