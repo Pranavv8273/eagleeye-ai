@@ -82,6 +82,7 @@ jobs:
           [[ -f fyers-feed-status.json ]] && files+=(fyers-feed-status.json)
           [[ -f fyers-history-status.json ]] && files+=(fyers-history-status.json)
           [[ -f fyers-history.json.gz ]] && files+=(fyers-history.json.gz)
+          [[ -f fyers-history-research.json ]] && files+=(fyers-history-research.json)
           if (( ${#files[@]} )); then
             bash scripts/publish_data_branch.sh "${files[@]}"
           else
