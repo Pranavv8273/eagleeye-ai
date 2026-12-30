@@ -110,6 +110,8 @@ def main() -> int:
             "cohorts_tested": research.get("cohorts_tested", 0),
             "fdr_significant_cohorts": research.get("fdr_significant_cohorts", 0),
         }
+    report["research"] = research_summary
+    STATUS_PATH.write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
     print(json.dumps({
         "status": report["status"],
         "symbols_resolved": report["symbols_resolved"],
