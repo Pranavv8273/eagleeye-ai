@@ -65,6 +65,31 @@ class FyersHistoryResearchTests(unittest.TestCase):
         self.assertEqual(stock["relative_strength_3bar"], "OUTPERFORMING")
         self.assertEqual(stock["market_breadth_3bar"], "MIXED")
         self.assertAlmostEqual(stock["market_breadth_positive_pct"], 50.0)
+        self.assertEqual(stock["market_breadth_coverage_pct"], 100.0)
+
+    def test_market_breadth_is_unavailable_with_thin_cross_section(self):
+        rows = []
+        for symbol, slope, count in [
+            ("NSE:NIFTY50-INDEX", 0.10, 35),
+            ("NSE:STOCKA-EQ", 0.20, 35),
+            ("NSE:STOCKB-EQ", -0.05, 3),
+            ("NSE:STOCKC-EQ", 0.03, 3),
+        ]:
+            for index in range(count):
+                stamp = datetime(2026, 11, 2, 9, 15, tzinfo=IST) + timedelta(minutes=index * 5)
+                close = 100 + index * slope
+                rows.append({
+                    "symbol": symbol, "timestamp": stamp.isoformat(),
+                    "open": close - 0.01, "high": close + 0.05,
+                    "low": close - 0.05, "close": close, "volume": 1000,
+                })
+        observations = build_observations(rows)
+        stock = next(row for row in observations
+                     if row["symbol"] == "NSE:STOCKA-EQ"
+                     and row["timestamp"].endswith("11:00:00+05:30"))
+        self.assertEqual(stock["market_breadth_3bar"], "UNAVAILABLE")
+        self.assertIsNone(stock["market_breadth_positive_pct"])
+        self.assertAlmostEqual(stock["market_breadth_coverage_pct"], 100 / 3, places=1)
 
     def test_sign_test_is_bounded_and_detects_one_sided_consistency(self):
         self.assertLess(sign_test_p_value([1, 1, 1, 1, 1, 1]), 0.05)
