@@ -52,6 +52,13 @@ footer{text-align:center;color:#68778e;font-size:11px;padding:20px}
     <p class="muted"><a href="./fyers-auth.html" style="color:#b9c9df">Start daily FYERS login</a> · <a href="https://github.com/Pranavv8273/eagleeye-ai/blob/main/docs/FYERS_READONLY_FEED.md" target="_blank" rel="noopener noreferrer" style="color:#b9c9df">Read setup and security requirements</a></p>
   </section>
 
+  <section class="card" id="fyersHistoryCard">
+    <h2>FYERS historical research</h2>
+    <p id="fyersHistoryStatus" class="status" role="status">No FYERS historical backfill has been completed.</p>
+    <p id="fyersHistoryDetail" class="muted">This section reports actual historical coverage and research status. No synthetic data or inferred results are displayed.</p>
+    <p class="muted"><a href="https://raw.githubusercontent.com/Pranavv8273/eagleeye-ai/intraday-data/fyers-history-research.json" target="_blank" rel="noopener noreferrer" style="color:#b9c9df">Open historical research report</a> · <a href="https://raw.githubusercontent.com/Pranavv8273/eagleeye-ai/intraday-data/fyers-history-status.json" target="_blank" rel="noopener noreferrer" style="color:#b9c9df">Open coverage report</a></p>
+  </section>
+
   <section class="card" id="angelOneFeedCard">
     <h2>Angel One market-data connection</h2>
     <p id="angelOneFeedStatus" class="status" role="status">Checking latest connection status…</p>
@@ -326,6 +333,29 @@ async function loadAngelOneFeedStatus() {
   } catch(error) {
     statusNode.textContent="FEED STATUS REPORT NOT YET PUBLISHED";
     detailNode.textContent="The Angel One connector status is unavailable. This does not mean the feed is connected.";
+  }
+}
+
+async function loadFyersHistoryStatus() {
+  const statusNode=document.getElementById("fyersHistoryStatus");
+  const detailNode=document.getElementById("fyersHistoryDetail");
+  if(!statusNode||!detailNode)return;
+  try {
+    const report=await fetchDataSnapshot("fyers-history-status.json");
+    const research=report.research||{};
+    const generated=report.generated_at?new Date(report.generated_at):null;
+    const when=generated&&Number.isFinite(generated.getTime())
+      ?generated.toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}):"timestamp unavailable";
+    statusNode.textContent="HISTORY "+String(report.status||"UNKNOWN").replaceAll("_"," ")+" · "+when;
+    detailNode.textContent=String(report.symbols_with_data||0)+"/"+String(report.symbols_resolved||0)+
+      " resolved instruments returned data · "+String(report.total_completed_candles||0)+
+      " completed 5-minute candles · research: "+String(research.status||"not run")+
+      " · "+String(research.cohorts_tested||0)+" cohorts tested · "+
+      String(research.fdr_significant_cohorts||0)+" exploratory FDR-significant cohorts. "+
+      "Associations are not trading signals; costs and walk-forward validation remain necessary.";
+  } catch(error) {
+    statusNode.textContent="FYERS HISTORICAL DATA NOT YET DOWNLOADED";
+    detailNode.textContent="Complete a user-authorised FYERS history backfill to populate measured coverage and research results. No historical result is assumed.";
   }
 }
 
@@ -860,6 +890,7 @@ loadPaperMonitor();
 loadAutomatedAudit();
 loadAngelOneFeedStatus();
 loadFyersFeedStatus();
+loadFyersHistoryStatus();
 
 async function loadStrategyBacktest() {
  const status=document.getElementById("strategyBacktestStatus"),root=document.getElementById("strategyBacktestResults");
