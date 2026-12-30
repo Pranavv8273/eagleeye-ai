@@ -63,12 +63,43 @@ def _valid_sessions(rows: list[dict]) -> dict[tuple[str, str], list[dict]]:
 
 
 def build_observations(rows: list[dict]) -> list[dict]:
-    """Build observations using current-bar features and prior-session volume baselines."""
+    """Build current-bar features plus aligned benchmark and market-breadth context."""
     observations = []
     sessions = _valid_sessions(rows)
     by_symbol = defaultdict(list)
     for (symbol, day), bars in sessions.items():
         by_symbol[symbol].append((day, bars))
+
+    # Calculate trailing 3-bar returns from each instrument, never future bars.
+    returns_by_key = {}
+    stock_symbols = set()
+    for symbol, symbol_sessions in by_symbol.items():
+        if not symbol.endswith("-INDEX"):
+            stock_symbols.add(symbol)
+        for day, bars in symbol_sessions:
+            for index in range(3, len(bars)):
+                window = bars[index - 3:index + 1]
+                if any(window[j + 1]["timestamp"] - window[j]["timestamp"] != BAR
+                       for j in range(len(window) - 1)):
+                    continue
+                base, current = window[0]["close"], window[-1]["close"]
+                if base > 0:
+                    returns_by_key[(symbol, day, window[-1]["timestamp"])] = (current / base - 1) * 100
+
+    benchmark_symbol = "NSE:NIFTY50-INDEX"
+    market_context = {}
+    all_keys = {(day, bars[index]["timestamp"])
+                for sessions_for_symbol in by_symbol.values()
+                for day, bars in sessions_for_symbol
+                for index in range(len(bars))}
+    for day, stamp in all_keys:
+        benchmark_return = returns_by_key.get((benchmark_symbol, day, stamp))
+        stock_returns = [returns_by_key[(symbol, day, stamp)]
+                         for symbol in stock_symbols
+                         if (symbol, day, stamp) in returns_by_key]
+        breadth = (sum(value > 0 for value in stock_returns) / len(stock_returns)
+                   if stock_returns else None)
+        market_context[(day, stamp)] = (benchmark_return, breadth)
 
     for symbol, symbol_sessions in sorted(by_symbol.items()):
         prior_slot_volumes = defaultdict(list)
@@ -118,6 +149,14 @@ def build_observations(rows: list[dict]) -> list[dict]:
                                 "NORMAL" if relative_volume < 1.5 else "HIGH")
                     breakout = ("ABOVE_OR" if opening_high is not None and close > opening_high else
                                 "BELOW_OR" if opening_low is not None and close < opening_low else "INSIDE_OR")
+                    benchmark_return, breadth = market_context.get((day, stamp), (None, None))
+                    own_return = returns_by_key.get((symbol, day, stamp))
+                    relative_strength = (own_return - benchmark_return
+                                         if own_return is not None and benchmark_return is not None else None)
+                    benchmark_direction = ("UP" if benchmark_return > 0 else "DOWN" if benchmark_return < 0 else "FLAT") if benchmark_return is not None else "UNAVAILABLE"
+                    breadth_state = ("BROAD_UP" if breadth >= 0.6 else "BROAD_DOWN" if breadth <= 0.4 else "MIXED") if breadth is not None else "UNAVAILABLE"
+                    relative_strength_state = ("OUTPERFORMING" if relative_strength > 0 else "UNDERPERFORMING" if relative_strength < 0 else "INLINE") if relative_strength is not None else "UNAVAILABLE"
+
                     future = {}
                     for horizon in HORIZONS:
                         target_index = index + horizon
@@ -138,6 +177,12 @@ def build_observations(rows: list[dict]) -> list[dict]:
                             "relative_volume_ratio": round(relative_volume, 4) if relative_volume is not None else None,
                             "candle_structure": candle,
                             "opening_range_position": breakout,
+                            "benchmark_direction_3bar": benchmark_direction,
+                            "benchmark_return_3bar_pct": round(benchmark_return, 5) if benchmark_return is not None else None,
+                            "relative_strength_3bar": relative_strength_state,
+                            "relative_strength_3bar_pct": round(relative_strength, 5) if relative_strength is not None else None,
+                            "market_breadth_3bar": breadth_state,
+                            "market_breadth_positive_pct": round(breadth * 100, 2) if breadth is not None else None,
                             **future,
                         })
 
@@ -178,7 +223,7 @@ def summarize_observations(observations: list[dict]) -> dict:
         }
     split = max(1, min(len(days) - 1, int(len(days) * 0.7)))
     cutoff = days[split]
-    groups = ("trend", "vwap_side", "relative_volume", "candle_structure", "opening_range_position")
+    groups = ("trend", "vwap_side", "relative_volume", "candle_structure", "opening_range_position", "benchmark_direction_3bar", "relative_strength_3bar", "market_breadth_3bar")
     output = []
     for group in groups:
         values = sorted({row[group] for row in observations})
@@ -228,6 +273,7 @@ def summarize_observations(observations: list[dict]) -> dict:
             "Observations across symbols and sessions are not fully independent.",
             "Significance uses session-level sign tests and Benjamini-Hochberg correction; it is exploratory.",
             "No calibrated probability, prediction or trading signal is produced.",
+            "Benchmark and breadth context are included only when aligned three-bar data exists; unavailable context is labelled rather than imputed.",
         ],
     }
 
