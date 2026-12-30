@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-30T07:07:46.863803+00:00",
+  "generated_at": "2026-12-30T07:08:04.542548+00:00",
   "market_session": "IST 09:15–15:30, weekdays",
   "mode": "PAPER_ONLY",
   "universe_name": "Official NSE NIFTY 50 constituents + curated liquid NSE extensions",
   "universe_note": "NIFTY 50 constituent CSV is refreshed on each scan when NSE access succeeds; curated extensions are merged. This is not the complete NSE cash-market universe.",
   "universe_source": {
-    "status": "SUCCESS",
-    "source": "https://nsearchives.nseindia.com/content/indices/ind_nifty50list.csv",
-    "constituents": 50
+    "status": "FALLBACK_CURATED_UNIVERSE",
+    "reason": "HTTPError: HTTP Error 403: Forbidden",
+    "curated_symbols": 25
   },
-  "universe_configured": 51,
-  "universe_fetched": 51,
+  "universe_configured": 25,
+  "universe_fetched": 25,
   "index_surveillance": {
     "NIFTY50": {
       "regime": "BEARISH",
       "timestamp": "2026-12-30T12:30:00+05:30",
       "metrics": {
         "nifty_close": 25179.4,
-        "ema9": 25220.54,
-        "ema20": 25263.28,
-        "session_return_pct": -0.562
+        "ema9": 25220.5,
+        "ema20": 25263.26,
+        "session_return_pct": -0.564
       }
     },
     "SENSEX": {
@@ -32,7 +32,7 @@
       "metrics": {
         "nifty_close": 62608.75,
         "ema9": 62736.29,
-        "ema20": 62845.39,
+        "ema20": 62845.37,
         "session_return_pct": -0.673
       }
     },
@@ -113,9 +113,9 @@
       "timestamp": "2026-12-30T12:30:00+05:30",
       "metrics": {
         "nifty_close": 25179.4,
-        "ema9": 25220.54,
-        "ema20": 25263.28,
-        "session_return_pct": -0.562
+        "ema9": 25220.5,
+        "ema20": 25263.26,
+        "session_return_pct": -0.564
       }
     },
     "NIFTYAUTO": {
@@ -134,7 +134,7 @@
       "metrics": {
         "nifty_close": 62608.75,
         "ema9": 62736.29,
-        "ema20": 62845.39,
+        "ema20": 62845.37,
         "session_return_pct": -0.673
       }
     },
@@ -200,7 +200,7 @@
       "first_candle_at": "2026-12-30T03:45:00+00:00",
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
       "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-      "latest_candle_age_seconds_at_scan": 166.9,
+      "latest_candle_age_seconds_at_scan": 184.5,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -214,7 +214,7 @@
       "first_candle_at": "2026-12-30T03:45:00+00:00",
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
       "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-      "latest_candle_age_seconds_at_scan": 166.9,
+      "latest_candle_age_seconds_at_scan": 184.5,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -228,7 +228,7 @@
       "first_candle_at": "2026-12-30T03:45:00+00:00",
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
       "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-      "latest_candle_age_seconds_at_scan": 166.9,
+      "latest_candle_age_seconds_at_scan": 184.5,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -242,7 +242,7 @@
       "first_candle_at": "2026-12-30T03:45:00+00:00",
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
       "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-      "latest_candle_age_seconds_at_scan": 166.9,
+      "latest_candle_age_seconds_at_scan": 184.5,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -256,7 +256,7 @@
       "first_candle_at": "2026-12-30T03:45:00+00:00",
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
       "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-      "latest_candle_age_seconds_at_scan": 166.9,
+      "latest_candle_age_seconds_at_scan": 184.5,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -270,7 +270,7 @@
       "first_candle_at": "2026-12-30T03:45:00+00:00",
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
       "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-      "latest_candle_age_seconds_at_scan": 166.9,
+      "latest_candle_age_seconds_at_scan": 184.5,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -284,7 +284,7 @@
       "first_candle_at": "2026-12-30T03:45:00+00:00",
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
       "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-      "latest_candle_age_seconds_at_scan": 166.9,
+      "latest_candle_age_seconds_at_scan": 184.5,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -298,7 +298,7 @@
       "first_candle_at": "2026-12-30T03:45:00+00:00",
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
       "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-      "latest_candle_age_seconds_at_scan": 166.9,
+      "latest_candle_age_seconds_at_scan": 184.5,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -312,7 +312,7 @@
       "first_candle_at": "2026-12-30T03:45:00+00:00",
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
       "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-      "latest_candle_age_seconds_at_scan": 166.9,
+      "latest_candle_age_seconds_at_scan": 184.5,
       "partial_terminal_candle_dropped": true,
       "strict_five_minute_continuity": true
     },
@@ -322,13 +322,13 @@
       "five_minute_intervals": 37,
       "non_five_minute_intervals": 1,
       "non_five_minute_interval_examples_minutes": [
-        2.733
+        3.067
       ],
       "largest_gap_minutes": 5.0,
       "first_candle_at": "2026-12-30T03:45:00+00:00",
-      "latest_candle_at": "2026-12-30T06:52:44+00:00",
-      "latest_bar_close_at": "2026-12-30T06:57:44+00:00",
-      "latest_candle_age_seconds_at_scan": 602.9,
+      "latest_candle_at": "2026-12-30T06:53:04+00:00",
+      "latest_bar_close_at": "2026-12-30T06:58:04+00:00",
+      "latest_candle_age_seconds_at_scan": 600.5,
       "partial_terminal_candle_dropped": false,
       "strict_five_minute_continuity": false
     }
@@ -356,12 +356,12 @@
   "market_breadth": {
     "status": "CURRENT_SESSION",
     "as_of_session": "2026-12-30",
-    "stocks_with_return_data": 51,
-    "advancing": 17,
-    "declining": 34,
+    "stocks_with_return_data": 25,
+    "advancing": 6,
+    "declining": 19,
     "unchanged": 0,
-    "advance_decline_ratio": 0.5,
-    "advance_pct": 33.3,
+    "advance_decline_ratio": 0.32,
+    "advance_pct": 24.0,
     "warning": "Breadth covers only successfully fetched configured stocks. It is historical last-session breadth when status is LAST_AVAILABLE_SESSION, not live NSE breadth."
   },
   "ranked_candidates": [],
@@ -380,101 +380,21 @@
     "timestamp": "2026-12-30T12:30:00+05:30",
     "metrics": {
       "nifty_close": 25179.4,
-      "ema9": 25220.54,
-      "ema20": 25263.28,
-      "session_return_pct": -0.562
+      "ema9": 25220.5,
+      "ema20": 25263.26,
+      "session_return_pct": -0.564
     }
   },
   "results": [
     {
-      "symbol": "ADANIENT",
-      "decision": "WAIT",
-      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x, directional candle momentum",
-      "data_status": "unofficial_intraday_candles",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.235782+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 36.0,
-        "upper_wick_pct_of_range": 64.0,
-        "lower_wick_pct_of_range": 0.0,
-        "close_location_pct": 36.0,
-        "range_vs_prior_median": 1.19,
-        "relative_volume_vs_prior_mean": 1.37,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -8.4,
-        "buy_pressure_weight_pct": 17.7,
-        "sell_pressure_weight_pct": 26.2,
-        "last_three_candles_pressure_pct": -23.4,
-        "range_per_volume_proxy": 0.00027966,
-        "latest_close_location_pct": 36.0,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -1.449,
-      "signal_valid": false,
-      "metrics": {
-        "close": 2224.5,
-        "vwap": 2251.99,
-        "ema9": 2229.73,
-        "ema20": 2238.0,
-        "relative_volume": 1.37,
-        "atr14": 4.83,
-        "stock_session_return_pct": -1.449,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -0.887
-      },
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x, directional candle momentum"
-      },
-      "latest_price": 2224.5,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "ADANIPORTS",
+      "symbol": "RELIANCE",
       "decision": "WAIT",
       "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 40,
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.237873+00:00",
+      "retrieved_at": "2026-12-30T07:08:05.140185+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 40,
@@ -486,146 +406,7 @@
         "first_candle_at": "2026-12-30T03:45:00+00:00",
         "latest_candle_at": "2026-12-30T07:00:00+00:00",
         "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "DOJI_LIKE",
-          "SHOOTING_STAR_SHAPE"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 5.3,
-        "upper_wick_pct_of_range": 94.7,
-        "lower_wick_pct_of_range": 0.0,
-        "close_location_pct": 5.3,
-        "range_vs_prior_median": 0.73,
-        "relative_volume_vs_prior_mean": 0.8,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -13.1,
-        "buy_pressure_weight_pct": 22.5,
-        "sell_pressure_weight_pct": 35.6,
-        "last_three_candles_pressure_pct": -64.8,
-        "range_per_volume_proxy": 0.00041012,
-        "latest_close_location_pct": 5.3,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": 0.203,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 1828.7,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "APOLLOHOSP",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.236405+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 34.6,
-        "upper_wick_pct_of_range": 65.4,
-        "lower_wick_pct_of_range": 0.0,
-        "close_location_pct": 34.6,
-        "range_vs_prior_median": 0.98,
-        "relative_volume_vs_prior_mean": 0.25,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -9.0,
-        "buy_pressure_weight_pct": 30.6,
-        "sell_pressure_weight_pct": 39.7,
-        "last_three_candles_pressure_pct": -40.9,
-        "range_per_volume_proxy": 0.01080903,
-        "latest_close_location_pct": 34.6,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": 0.037,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 9460.5,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "ASIANPAINT",
-      "decision": "WAIT",
-      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), directional candle momentum",
-      "data_status": "unofficial_intraday_candles",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.236947+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
+        "latest_candle_age_seconds_at_scan": 184.5,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -637,39 +418,108 @@
           "NO_STANDARD_PATTERN"
         ],
         "direction": "BEARISH",
-        "body_pct_of_range": 22.2,
-        "upper_wick_pct_of_range": 33.3,
-        "lower_wick_pct_of_range": 44.4,
-        "close_location_pct": 44.4,
-        "range_vs_prior_median": 1.01,
-        "relative_volume_vs_prior_mean": 1.85,
+        "body_pct_of_range": 38.5,
+        "upper_wick_pct_of_range": 46.2,
+        "lower_wick_pct_of_range": 15.4,
+        "close_location_pct": 15.4,
+        "range_vs_prior_median": 0.84,
+        "relative_volume_vs_prior_mean": 0.41,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "orderflow_proxy": {
+        "status": "ohlcv_pressure_proxy",
+        "bias": "BALANCED_PRESSURE_PROXY",
+        "signed_pressure_pct": 6.8,
+        "buy_pressure_weight_pct": 24.6,
+        "sell_pressure_weight_pct": 17.8,
+        "last_three_candles_pressure_pct": -16.0,
+        "range_per_volume_proxy": 2.141e-05,
+        "latest_close_location_pct": 15.4,
+        "candles_used": 20,
+        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
+      },
+      "session_return_pct": -0.033,
+      "signal_valid": false,
+      "raw_setups": [],
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "NIFTY market regime is BEARISH; long setup blocked."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
+      },
+      "latest_price": 1221.5,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
+    },
+    {
+      "symbol": "HDFCBANK",
+      "decision": "WAIT",
+      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles)",
+      "data_status": "unofficial_intraday_candles",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 40,
+      "latest_candle_at": "2026-12-30T07:00:00+00:00",
+      "retrieved_at": "2026-12-30T07:08:04.808523+00:00",
+      "probability": null,
+      "timestamp_integrity": {
+        "valid_timestamp_count": 40,
+        "duplicate_intervals": 0,
+        "five_minute_intervals": 39,
+        "non_five_minute_intervals": 0,
+        "non_five_minute_interval_examples_minutes": [],
+        "largest_gap_minutes": 5.0,
+        "first_candle_at": "2026-12-30T03:45:00+00:00",
+        "latest_candle_at": "2026-12-30T07:00:00+00:00",
+        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
+        "latest_candle_age_seconds_at_scan": 184.5,
+        "partial_terminal_candle_dropped": true,
+        "strict_five_minute_continuity": true
+      },
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
+        "used_previous_nonzero_range_candle": false,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 87.5,
+        "upper_wick_pct_of_range": 9.4,
+        "lower_wick_pct_of_range": 3.1,
+        "close_location_pct": 3.1,
+        "range_vs_prior_median": 1.21,
+        "relative_volume_vs_prior_mean": 1.53,
         "sample_size_for_baseline": 20,
         "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "orderflow_proxy": {
         "status": "ohlcv_pressure_proxy",
         "bias": "SELLING_PRESSURE_PROXY",
-        "signed_pressure_pct": -50.4,
-        "buy_pressure_weight_pct": 7.5,
-        "sell_pressure_weight_pct": 57.9,
-        "last_three_candles_pressure_pct": -69.8,
-        "range_per_volume_proxy": 0.00093712,
-        "latest_close_location_pct": 44.4,
+        "signed_pressure_pct": -21.3,
+        "buy_pressure_weight_pct": 20.2,
+        "sell_pressure_weight_pct": 41.5,
+        "last_three_candles_pressure_pct": -58.9,
+        "range_per_volume_proxy": 5.49e-06,
+        "latest_close_location_pct": 3.1,
         "candles_used": 20,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.586,
+      "session_return_pct": -1.78,
       "signal_valid": false,
       "metrics": {
-        "close": 2424.5,
-        "vwap": 2454.68,
-        "ema9": 2435.24,
-        "ema20": 2444.78,
-        "relative_volume": 1.85,
-        "atr14": 5.04,
-        "stock_session_return_pct": -0.586,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -0.024
+        "close": 838.65,
+        "vwap": 845.31,
+        "ema9": 840.45,
+        "ema20": 841.96,
+        "relative_volume": 1.53,
+        "atr14": 1.36,
+        "stock_session_return_pct": -1.78,
+        "nifty_session_return_pct": -0.564,
+        "relative_strength_vs_nifty_pct": -1.216
       },
       "raw_setups": [],
       "long_evaluation": {
@@ -678,9 +528,169 @@
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), directional candle momentum"
+        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles)"
       },
-      "latest_price": 2424.5,
+      "latest_price": 838.65,
+      "max_quantity_by_capital": 1,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
+    },
+    {
+      "symbol": "ICICIBANK",
+      "decision": "WAIT",
+      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x",
+      "data_status": "unofficial_intraday_candles",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 40,
+      "latest_candle_at": "2026-12-30T07:00:00+00:00",
+      "retrieved_at": "2026-12-30T07:08:04.833203+00:00",
+      "probability": null,
+      "timestamp_integrity": {
+        "valid_timestamp_count": 40,
+        "duplicate_intervals": 0,
+        "five_minute_intervals": 39,
+        "non_five_minute_intervals": 0,
+        "non_five_minute_interval_examples_minutes": [],
+        "largest_gap_minutes": 5.0,
+        "first_candle_at": "2026-12-30T03:45:00+00:00",
+        "latest_candle_at": "2026-12-30T07:00:00+00:00",
+        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
+        "latest_candle_age_seconds_at_scan": 184.5,
+        "partial_terminal_candle_dropped": true,
+        "strict_five_minute_continuity": true
+      },
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
+        "used_previous_nonzero_range_candle": false,
+        "labels": [
+          "BEARISH_ENGULFING"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 67.6,
+        "upper_wick_pct_of_range": 17.6,
+        "lower_wick_pct_of_range": 14.7,
+        "close_location_pct": 14.7,
+        "range_vs_prior_median": 1.94,
+        "relative_volume_vs_prior_mean": 0.62,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "orderflow_proxy": {
+        "status": "ohlcv_pressure_proxy",
+        "bias": "SELLING_PRESSURE_PROXY",
+        "signed_pressure_pct": -32.4,
+        "buy_pressure_weight_pct": 8.5,
+        "sell_pressure_weight_pct": 41.0,
+        "last_three_candles_pressure_pct": -38.0,
+        "range_per_volume_proxy": 3.756e-05,
+        "latest_close_location_pct": 14.7,
+        "candles_used": 20,
+        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
+      },
+      "session_return_pct": -0.601,
+      "signal_valid": false,
+      "metrics": {
+        "close": 1637.1,
+        "vwap": 1647.96,
+        "ema9": 1640.29,
+        "ema20": 1642.99,
+        "relative_volume": 0.62,
+        "atr14": 1.96,
+        "stock_session_return_pct": -0.601,
+        "nifty_session_return_pct": -0.564,
+        "relative_strength_vs_nifty_pct": -0.037
+      },
+      "raw_setups": [],
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "NIFTY market regime is BEARISH; long setup blocked."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x"
+      },
+      "latest_price": 1637.1,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
+    },
+    {
+      "symbol": "SBIN",
+      "decision": "WAIT",
+      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x",
+      "data_status": "unofficial_intraday_candles",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 40,
+      "latest_candle_at": "2026-12-30T07:00:00+00:00",
+      "retrieved_at": "2026-12-30T07:08:05.173155+00:00",
+      "probability": null,
+      "timestamp_integrity": {
+        "valid_timestamp_count": 40,
+        "duplicate_intervals": 0,
+        "five_minute_intervals": 39,
+        "non_five_minute_intervals": 0,
+        "non_five_minute_interval_examples_minutes": [],
+        "largest_gap_minutes": 5.0,
+        "first_candle_at": "2026-12-30T03:45:00+00:00",
+        "latest_candle_at": "2026-12-30T07:00:00+00:00",
+        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
+        "latest_candle_age_seconds_at_scan": 184.5,
+        "partial_terminal_candle_dropped": true,
+        "strict_five_minute_continuity": true
+      },
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
+        "used_previous_nonzero_range_candle": false,
+        "labels": [
+          "BEARISH_ENGULFING"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 50.0,
+        "upper_wick_pct_of_range": 35.7,
+        "lower_wick_pct_of_range": 14.3,
+        "close_location_pct": 14.3,
+        "range_vs_prior_median": 0.85,
+        "relative_volume_vs_prior_mean": 0.55,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "orderflow_proxy": {
+        "status": "ohlcv_pressure_proxy",
+        "bias": "SELLING_PRESSURE_PROXY",
+        "signed_pressure_pct": -26.3,
+        "buy_pressure_weight_pct": 10.0,
+        "sell_pressure_weight_pct": 36.3,
+        "last_three_candles_pressure_pct": -18.7,
+        "range_per_volume_proxy": 2.438e-05,
+        "latest_close_location_pct": 14.3,
+        "candles_used": 20,
+        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
+      },
+      "session_return_pct": -0.965,
+      "signal_valid": false,
+      "metrics": {
+        "close": 1077.3,
+        "vwap": 1084.73,
+        "ema9": 1079.73,
+        "ema20": 1081.78,
+        "relative_volume": 0.55,
+        "atr14": 1.61,
+        "stock_session_return_pct": -0.965,
+        "nifty_session_return_pct": -0.564,
+        "relative_strength_vs_nifty_pct": -0.401
+      },
+      "raw_setups": [],
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "NIFTY market regime is BEARISH; long setup blocked."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x"
+      },
+      "latest_price": 1077.3,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
@@ -693,7 +703,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 40,
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.252639+00:00",
+      "retrieved_at": "2026-12-30T07:08:04.766930+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 40,
@@ -705,7 +715,7 @@
         "first_candle_at": "2026-12-30T03:45:00+00:00",
         "latest_candle_at": "2026-12-30T07:00:00+00:00",
         "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
+        "latest_candle_age_seconds_at_scan": 184.5,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -755,14 +765,14 @@
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
-      "symbol": "BAJAJ-AUTO",
+      "symbol": "KOTAKBANK",
       "decision": "WAIT",
       "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 40,
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.233494+00:00",
+      "retrieved_at": "2026-12-30T07:08:04.953285+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 40,
@@ -774,7 +784,7 @@
         "first_candle_at": "2026-12-30T03:45:00+00:00",
         "latest_candle_at": "2026-12-30T07:00:00+00:00",
         "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
+        "latest_candle_age_seconds_at_scan": 184.5,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -783,238 +793,31 @@
         "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
         "used_previous_nonzero_range_candle": false,
         "labels": [
-          "NO_STANDARD_PATTERN"
+          "BEARISH_ENGULFING"
         ],
-        "direction": "BULLISH",
+        "direction": "BEARISH",
         "body_pct_of_range": 87.5,
-        "upper_wick_pct_of_range": 12.5,
-        "lower_wick_pct_of_range": 0.0,
-        "close_location_pct": 87.5,
-        "range_vs_prior_median": 0.89,
-        "relative_volume_vs_prior_mean": 0.1,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "SELLING_PRESSURE_PROXY",
-        "signed_pressure_pct": -22.0,
-        "buy_pressure_weight_pct": 22.9,
-        "sell_pressure_weight_pct": 44.9,
-        "last_three_candles_pressure_pct": -78.8,
-        "range_per_volume_proxy": 0.0025453,
-        "latest_close_location_pct": 87.5,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": 0.326,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 10470.0,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "BAJAJFINSV",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.290088+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "OUTSIDE_BAR"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 37.8,
-        "upper_wick_pct_of_range": 43.2,
-        "lower_wick_pct_of_range": 18.9,
-        "close_location_pct": 18.9,
-        "range_vs_prior_median": 1.28,
-        "relative_volume_vs_prior_mean": 0.79,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "SELLING_PRESSURE_PROXY",
-        "signed_pressure_pct": -21.2,
-        "buy_pressure_weight_pct": 12.5,
-        "sell_pressure_weight_pct": 33.7,
-        "last_three_candles_pressure_pct": -38.1,
-        "range_per_volume_proxy": 0.00036386,
-        "latest_close_location_pct": 18.9,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": 0.248,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 1821.0,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "BAJFINANCE",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.284683+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 11.8,
-        "upper_wick_pct_of_range": 70.6,
-        "lower_wick_pct_of_range": 17.6,
-        "close_location_pct": 17.6,
-        "range_vs_prior_median": 1.0,
-        "relative_volume_vs_prior_mean": 0.78,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "SELLING_PRESSURE_PROXY",
-        "signed_pressure_pct": -29.1,
-        "buy_pressure_weight_pct": 9.6,
-        "sell_pressure_weight_pct": 38.7,
-        "last_three_candles_pressure_pct": -47.7,
-        "range_per_volume_proxy": 4.712e-05,
-        "latest_close_location_pct": 17.6,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": 0.517,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 1088.6,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "BEL",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.287352+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "OUTSIDE_BAR"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 53.3,
-        "upper_wick_pct_of_range": 43.3,
-        "lower_wick_pct_of_range": 3.3,
-        "close_location_pct": 3.3,
-        "range_vs_prior_median": 2.07,
-        "relative_volume_vs_prior_mean": 1.45,
+        "upper_wick_pct_of_range": 0.0,
+        "lower_wick_pct_of_range": 12.5,
+        "close_location_pct": 12.5,
+        "range_vs_prior_median": 0.73,
+        "relative_volume_vs_prior_mean": 0.22,
         "sample_size_for_baseline": 20,
         "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "orderflow_proxy": {
         "status": "ohlcv_pressure_proxy",
         "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -1.9,
-        "buy_pressure_weight_pct": 36.1,
-        "sell_pressure_weight_pct": 38.1,
-        "last_three_candles_pressure_pct": -83.4,
-        "range_per_volume_proxy": 5.41e-06,
-        "latest_close_location_pct": 3.3,
+        "signed_pressure_pct": 0.8,
+        "buy_pressure_weight_pct": 32.6,
+        "sell_pressure_weight_pct": 31.8,
+        "last_three_candles_pressure_pct": -34.5,
+        "range_per_volume_proxy": 5.83e-06,
+        "latest_close_location_pct": 12.5,
         "candles_used": 20,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.163,
+      "session_return_pct": 0.019,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -1025,20 +828,20 @@
         "decision": "WAIT",
         "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
       },
-      "latest_price": 399.05,
-      "max_quantity_by_capital": 2,
+      "latest_price": 518.85,
+      "max_quantity_by_capital": 1,
       "capital_affordable_whole_share": true,
       "capital_note": null
     },
     {
-      "symbol": "BHARTIARTL",
+      "symbol": "TCS",
       "decision": "WAIT",
       "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 40,
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.293237+00:00",
+      "retrieved_at": "2026-12-30T07:08:05.231140+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 40,
@@ -1050,7 +853,7 @@
         "first_candle_at": "2026-12-30T03:45:00+00:00",
         "latest_candle_at": "2026-12-30T07:00:00+00:00",
         "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
+        "latest_candle_age_seconds_at_scan": 184.5,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1059,31 +862,31 @@
         "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
         "used_previous_nonzero_range_candle": false,
         "labels": [
-          "NO_STANDARD_PATTERN"
+          "SHOOTING_STAR_SHAPE"
         ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 20.9,
-        "upper_wick_pct_of_range": 62.8,
-        "lower_wick_pct_of_range": 16.3,
-        "close_location_pct": 16.3,
-        "range_vs_prior_median": 1.34,
-        "relative_volume_vs_prior_mean": 1.85,
+        "direction": "BULLISH",
+        "body_pct_of_range": 28.6,
+        "upper_wick_pct_of_range": 67.3,
+        "lower_wick_pct_of_range": 4.1,
+        "close_location_pct": 32.7,
+        "range_vs_prior_median": 1.26,
+        "relative_volume_vs_prior_mean": 1.23,
         "sample_size_for_baseline": 20,
         "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "orderflow_proxy": {
         "status": "ohlcv_pressure_proxy",
         "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -11.2,
-        "buy_pressure_weight_pct": 21.3,
-        "sell_pressure_weight_pct": 32.5,
-        "last_three_candles_pressure_pct": -70.1,
-        "range_per_volume_proxy": 0.00010489,
-        "latest_close_location_pct": 16.3,
+        "signed_pressure_pct": -9.2,
+        "buy_pressure_weight_pct": 24.4,
+        "sell_pressure_weight_pct": 33.6,
+        "last_three_candles_pressure_pct": 20.5,
+        "range_per_volume_proxy": 0.00037368,
+        "latest_close_location_pct": 32.7,
         "candles_used": 20,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": 0.667,
+      "session_return_pct": 0.545,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -1094,20 +897,20 @@
         "decision": "WAIT",
         "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
       },
-      "latest_price": 1961.1,
+      "latest_price": 2491.7,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
-      "symbol": "BSE",
+      "symbol": "INFY",
       "decision": "WAIT",
       "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x",
       "data_status": "unofficial_intraday_candles",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 40,
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.295069+00:00",
+      "retrieved_at": "2026-12-30T07:08:04.844974+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 40,
@@ -1119,7 +922,7 @@
         "first_candle_at": "2026-12-30T03:45:00+00:00",
         "latest_candle_at": "2026-12-30T07:00:00+00:00",
         "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
+        "latest_candle_age_seconds_at_scan": 184.5,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1128,43 +931,42 @@
         "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
         "used_previous_nonzero_range_candle": false,
         "labels": [
-          "BEARISH_ENGULFING",
-          "OUTSIDE_BAR"
+          "MARUBOZU_LIKE"
         ],
         "direction": "BEARISH",
-        "body_pct_of_range": 24.7,
-        "upper_wick_pct_of_range": 54.1,
-        "lower_wick_pct_of_range": 21.2,
-        "close_location_pct": 21.2,
-        "range_vs_prior_median": 1.51,
-        "relative_volume_vs_prior_mean": 1.03,
+        "body_pct_of_range": 85.7,
+        "upper_wick_pct_of_range": 7.1,
+        "lower_wick_pct_of_range": 7.1,
+        "close_location_pct": 7.1,
+        "range_vs_prior_median": 1.0,
+        "relative_volume_vs_prior_mean": 1.28,
         "sample_size_for_baseline": 20,
         "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "orderflow_proxy": {
         "status": "ohlcv_pressure_proxy",
-        "bias": "SELLING_PRESSURE_PROXY",
-        "signed_pressure_pct": -21.8,
-        "buy_pressure_weight_pct": 16.7,
-        "sell_pressure_weight_pct": 38.5,
-        "last_three_candles_pressure_pct": -42.2,
-        "range_per_volume_proxy": 0.00023673,
-        "latest_close_location_pct": 21.2,
+        "bias": "BALANCED_PRESSURE_PROXY",
+        "signed_pressure_pct": -4.0,
+        "buy_pressure_weight_pct": 27.3,
+        "sell_pressure_weight_pct": 31.4,
+        "last_three_candles_pressure_pct": -30.8,
+        "range_per_volume_proxy": 4.534e-05,
+        "latest_close_location_pct": 7.1,
         "candles_used": 20,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -3.161,
+      "session_return_pct": -0.585,
       "signal_valid": false,
       "metrics": {
-        "close": 4071.1,
-        "vwap": 4143.42,
-        "ema9": 4084.25,
-        "ema20": 4104.84,
-        "relative_volume": 1.03,
-        "atr14": 10.52,
-        "stock_session_return_pct": -3.161,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -2.599
+        "close": 1086.8,
+        "vwap": 1092.99,
+        "ema9": 1088.32,
+        "ema20": 1089.76,
+        "relative_volume": 1.28,
+        "atr14": 1.35,
+        "stock_session_return_pct": -0.585,
+        "nifty_session_return_pct": -0.564,
+        "relative_strength_vs_nifty_pct": -0.021
       },
       "raw_setups": [],
       "long_evaluation": {
@@ -1175,20 +977,20 @@
         "decision": "WAIT",
         "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x"
       },
-      "latest_price": 4071.1,
+      "latest_price": 1086.8,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
-      "symbol": "CIPLA",
+      "symbol": "HCLTECH",
       "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
+      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x, directional candle momentum",
+      "data_status": "unofficial_intraday_candles",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 40,
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.309542+00:00",
+      "retrieved_at": "2026-12-30T07:08:04.729112+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 40,
@@ -1200,76 +1002,7 @@
         "first_candle_at": "2026-12-30T03:45:00+00:00",
         "latest_candle_at": "2026-12-30T07:00:00+00:00",
         "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "DOJI_LIKE"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 4.8,
-        "upper_wick_pct_of_range": 66.7,
-        "lower_wick_pct_of_range": 28.6,
-        "close_location_pct": 33.3,
-        "range_vs_prior_median": 0.7,
-        "relative_volume_vs_prior_mean": 2.02,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -1.9,
-        "buy_pressure_weight_pct": 20.5,
-        "sell_pressure_weight_pct": 22.5,
-        "last_three_candles_pressure_pct": -4.2,
-        "range_per_volume_proxy": 0.00012309,
-        "latest_close_location_pct": 33.3,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": 0.073,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 1511.1,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "COALINDIA",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.334915+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
+        "latest_candle_age_seconds_at_scan": 184.5,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1281,29 +1014,40 @@
           "NO_STANDARD_PATTERN"
         ],
         "direction": "BEARISH",
-        "body_pct_of_range": 53.8,
-        "upper_wick_pct_of_range": 23.1,
-        "lower_wick_pct_of_range": 23.1,
-        "close_location_pct": 23.1,
-        "range_vs_prior_median": 1.13,
-        "relative_volume_vs_prior_mean": 0.52,
+        "body_pct_of_range": 54.5,
+        "upper_wick_pct_of_range": 0.0,
+        "lower_wick_pct_of_range": 45.5,
+        "close_location_pct": 45.5,
+        "range_vs_prior_median": 0.42,
+        "relative_volume_vs_prior_mean": 0.45,
         "sample_size_for_baseline": 20,
         "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "orderflow_proxy": {
         "status": "ohlcv_pressure_proxy",
         "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -7.9,
-        "buy_pressure_weight_pct": 22.1,
-        "sell_pressure_weight_pct": 29.9,
-        "last_three_candles_pressure_pct": -72.2,
-        "range_per_volume_proxy": 5.85e-06,
-        "latest_close_location_pct": 23.1,
+        "signed_pressure_pct": -19.3,
+        "buy_pressure_weight_pct": 12.9,
+        "sell_pressure_weight_pct": 32.2,
+        "last_three_candles_pressure_pct": -26.9,
+        "range_per_volume_proxy": 7.541e-05,
+        "latest_close_location_pct": 45.5,
         "candles_used": 20,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": 0.065,
+      "session_return_pct": -0.638,
       "signal_valid": false,
+      "metrics": {
+        "close": 1402.4,
+        "vwap": 1410.35,
+        "ema9": 1403.47,
+        "ema20": 1406.85,
+        "relative_volume": 0.45,
+        "atr14": 2.94,
+        "stock_session_return_pct": -0.638,
+        "nifty_session_return_pct": -0.564,
+        "relative_strength_vs_nifty_pct": -0.074
+      },
       "raw_setups": [],
       "long_evaluation": {
         "decision": "WAIT",
@@ -1311,22 +1055,22 @@
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
+        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x, directional candle momentum"
       },
-      "latest_price": 382.4,
-      "max_quantity_by_capital": 2,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
+      "latest_price": 1402.4,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
-      "symbol": "DRREDDY",
+      "symbol": "WIPRO",
       "decision": "WAIT",
-      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x, directional candle momentum",
-      "data_status": "unofficial_intraday_candles",
+      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
+      "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 40,
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.345056+00:00",
+      "retrieved_at": "2026-12-30T07:08:05.268543+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 40,
@@ -1338,7 +1082,294 @@
         "first_candle_at": "2026-12-30T03:45:00+00:00",
         "latest_candle_at": "2026-12-30T07:00:00+00:00",
         "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
+        "latest_candle_age_seconds_at_scan": 184.5,
+        "partial_terminal_candle_dropped": true,
+        "strict_five_minute_continuity": true
+      },
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
+        "used_previous_nonzero_range_candle": false,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 19.2,
+        "upper_wick_pct_of_range": 65.4,
+        "lower_wick_pct_of_range": 15.4,
+        "close_location_pct": 15.4,
+        "range_vs_prior_median": 0.95,
+        "relative_volume_vs_prior_mean": 1.45,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "orderflow_proxy": {
+        "status": "ohlcv_pressure_proxy",
+        "bias": "SELLING_PRESSURE_PROXY",
+        "signed_pressure_pct": -25.0,
+        "buy_pressure_weight_pct": 11.1,
+        "sell_pressure_weight_pct": 36.1,
+        "last_three_candles_pressure_pct": -40.8,
+        "range_per_volume_proxy": 9.34e-06,
+        "latest_close_location_pct": 15.4,
+        "candles_used": 20,
+        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
+      },
+      "session_return_pct": -0.038,
+      "signal_valid": false,
+      "raw_setups": [],
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "NIFTY market regime is BEARISH; long setup blocked."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
+      },
+      "latest_price": 183.44,
+      "max_quantity_by_capital": 5,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
+    },
+    {
+      "symbol": "ITC",
+      "decision": "WAIT",
+      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 40,
+      "latest_candle_at": "2026-12-30T07:00:00+00:00",
+      "retrieved_at": "2026-12-30T07:08:04.891125+00:00",
+      "probability": null,
+      "timestamp_integrity": {
+        "valid_timestamp_count": 40,
+        "duplicate_intervals": 0,
+        "five_minute_intervals": 39,
+        "non_five_minute_intervals": 0,
+        "non_five_minute_interval_examples_minutes": [],
+        "largest_gap_minutes": 5.0,
+        "first_candle_at": "2026-12-30T03:45:00+00:00",
+        "latest_candle_at": "2026-12-30T07:00:00+00:00",
+        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
+        "latest_candle_age_seconds_at_scan": 184.5,
+        "partial_terminal_candle_dropped": true,
+        "strict_five_minute_continuity": true
+      },
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
+        "used_previous_nonzero_range_candle": false,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 50.0,
+        "upper_wick_pct_of_range": 50.0,
+        "lower_wick_pct_of_range": 0.0,
+        "close_location_pct": 0.0,
+        "range_vs_prior_median": 1.0,
+        "relative_volume_vs_prior_mean": 1.34,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "orderflow_proxy": {
+        "status": "ohlcv_pressure_proxy",
+        "bias": "SELLING_PRESSURE_PROXY",
+        "signed_pressure_pct": -25.8,
+        "buy_pressure_weight_pct": 10.7,
+        "sell_pressure_weight_pct": 36.6,
+        "last_three_candles_pressure_pct": -55.4,
+        "range_per_volume_proxy": 6.35e-06,
+        "latest_close_location_pct": 0.0,
+        "candles_used": 20,
+        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
+      },
+      "session_return_pct": -0.185,
+      "signal_valid": false,
+      "raw_setups": [],
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "NIFTY market regime is BEARISH; long setup blocked."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
+      },
+      "latest_price": 296.5,
+      "max_quantity_by_capital": 3,
+      "capital_affordable_whole_share": true,
+      "capital_note": null
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "decision": "WAIT",
+      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 40,
+      "latest_candle_at": "2026-12-30T07:00:00+00:00",
+      "retrieved_at": "2026-12-30T07:08:04.853688+00:00",
+      "probability": null,
+      "timestamp_integrity": {
+        "valid_timestamp_count": 40,
+        "duplicate_intervals": 0,
+        "five_minute_intervals": 39,
+        "non_five_minute_intervals": 0,
+        "non_five_minute_interval_examples_minutes": [],
+        "largest_gap_minutes": 5.0,
+        "first_candle_at": "2026-12-30T03:45:00+00:00",
+        "latest_candle_at": "2026-12-30T07:00:00+00:00",
+        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
+        "latest_candle_age_seconds_at_scan": 184.5,
+        "partial_terminal_candle_dropped": true,
+        "strict_five_minute_continuity": true
+      },
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
+        "used_previous_nonzero_range_candle": false,
+        "labels": [
+          "MARUBOZU_LIKE"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 96.6,
+        "upper_wick_pct_of_range": 1.7,
+        "lower_wick_pct_of_range": 1.7,
+        "close_location_pct": 1.7,
+        "range_vs_prior_median": 2.0,
+        "relative_volume_vs_prior_mean": 0.59,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "orderflow_proxy": {
+        "status": "ohlcv_pressure_proxy",
+        "bias": "BALANCED_PRESSURE_PROXY",
+        "signed_pressure_pct": 11.6,
+        "buy_pressure_weight_pct": 44.6,
+        "sell_pressure_weight_pct": 33.0,
+        "last_three_candles_pressure_pct": -8.6,
+        "range_per_volume_proxy": 0.00020123,
+        "latest_close_location_pct": 1.7,
+        "candles_used": 20,
+        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
+      },
+      "session_return_pct": -0.559,
+      "signal_valid": false,
+      "raw_setups": [],
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "NIFTY market regime is BEARISH; long setup blocked."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
+      },
+      "latest_price": 2133.0,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "decision": "WAIT",
+      "reason": "Filters not satisfied: relative volume >= 1.5x",
+      "data_status": "unofficial_intraday_candles",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 40,
+      "latest_candle_at": "2026-12-30T07:00:00+00:00",
+      "retrieved_at": "2026-12-30T07:08:05.202291+00:00",
+      "probability": null,
+      "timestamp_integrity": {
+        "valid_timestamp_count": 40,
+        "duplicate_intervals": 0,
+        "five_minute_intervals": 39,
+        "non_five_minute_intervals": 0,
+        "non_five_minute_interval_examples_minutes": [],
+        "largest_gap_minutes": 5.0,
+        "first_candle_at": "2026-12-30T03:45:00+00:00",
+        "latest_candle_at": "2026-12-30T07:00:00+00:00",
+        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
+        "latest_candle_age_seconds_at_scan": 184.5,
+        "partial_terminal_candle_dropped": true,
+        "strict_five_minute_continuity": true
+      },
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
+        "used_previous_nonzero_range_candle": false,
+        "labels": [
+          "MARUBOZU_LIKE"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 100.0,
+        "upper_wick_pct_of_range": 0.0,
+        "lower_wick_pct_of_range": 0.0,
+        "close_location_pct": 0.0,
+        "range_vs_prior_median": 2.36,
+        "relative_volume_vs_prior_mean": 1.16,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "orderflow_proxy": {
+        "status": "ohlcv_pressure_proxy",
+        "bias": "BALANCED_PRESSURE_PROXY",
+        "signed_pressure_pct": -7.2,
+        "buy_pressure_weight_pct": 21.8,
+        "sell_pressure_weight_pct": 29.0,
+        "last_three_candles_pressure_pct": -10.1,
+        "range_per_volume_proxy": 0.00012986,
+        "latest_close_location_pct": 0.0,
+        "candles_used": 20,
+        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
+      },
+      "session_return_pct": -0.935,
+      "signal_valid": false,
+      "metrics": {
+        "close": 2139.3,
+        "vwap": 2152.95,
+        "ema9": 2146.74,
+        "ema20": 2149.96,
+        "relative_volume": 1.16,
+        "atr14": 3.16,
+        "stock_session_return_pct": -0.935,
+        "nifty_session_return_pct": -0.564,
+        "relative_strength_vs_nifty_pct": -0.371
+      },
+      "raw_setups": [],
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "NIFTY market regime is BEARISH; long setup blocked."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Filters not satisfied: relative volume >= 1.5x"
+      },
+      "latest_price": 2139.3,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
+    },
+    {
+      "symbol": "DRREDDY",
+      "decision": "WAIT",
+      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x, directional candle momentum",
+      "data_status": "unofficial_intraday_candles",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 40,
+      "latest_candle_at": "2026-12-30T07:00:00+00:00",
+      "retrieved_at": "2026-12-30T07:08:04.733726+00:00",
+      "probability": null,
+      "timestamp_integrity": {
+        "valid_timestamp_count": 40,
+        "duplicate_intervals": 0,
+        "five_minute_intervals": 39,
+        "non_five_minute_intervals": 0,
+        "non_five_minute_interval_examples_minutes": [],
+        "largest_gap_minutes": 5.0,
+        "first_candle_at": "2026-12-30T03:45:00+00:00",
+        "latest_candle_at": "2026-12-30T07:00:00+00:00",
+        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
+        "latest_candle_age_seconds_at_scan": 184.5,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1381,8 +1412,8 @@
         "relative_volume": 0.39,
         "atr14": 3.15,
         "stock_session_return_pct": -1.104,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -0.542
+        "nifty_session_return_pct": -0.564,
+        "relative_strength_vs_nifty_pct": -0.54
       },
       "raw_setups": [],
       "long_evaluation": {
@@ -1399,14 +1430,14 @@
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
-      "symbol": "EICHERMOT",
+      "symbol": "MARUTI",
       "decision": "WAIT",
       "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 40,
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.342492+00:00",
+      "retrieved_at": "2026-12-30T07:08:04.922243+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 40,
@@ -1418,7 +1449,145 @@
         "first_candle_at": "2026-12-30T03:45:00+00:00",
         "latest_candle_at": "2026-12-30T07:00:00+00:00",
         "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
+        "latest_candle_age_seconds_at_scan": 184.5,
+        "partial_terminal_candle_dropped": true,
+        "strict_five_minute_continuity": true
+      },
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
+        "used_previous_nonzero_range_candle": false,
+        "labels": [
+          "NO_STANDARD_PATTERN"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 13.3,
+        "upper_wick_pct_of_range": 53.3,
+        "lower_wick_pct_of_range": 33.3,
+        "close_location_pct": 33.3,
+        "range_vs_prior_median": 0.62,
+        "relative_volume_vs_prior_mean": 0.21,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "orderflow_proxy": {
+        "status": "ohlcv_pressure_proxy",
+        "bias": "BALANCED_PRESSURE_PROXY",
+        "signed_pressure_pct": -7.5,
+        "buy_pressure_weight_pct": 21.9,
+        "sell_pressure_weight_pct": 29.3,
+        "last_three_candles_pressure_pct": -20.5,
+        "range_per_volume_proxy": 0.00653034,
+        "latest_close_location_pct": 33.3,
+        "candles_used": 20,
+        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
+      },
+      "session_return_pct": 0.958,
+      "signal_valid": false,
+      "raw_setups": [],
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "NIFTY market regime is BEARISH; long setup blocked."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
+      },
+      "latest_price": 13065.0,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
+    },
+    {
+      "symbol": "M&M",
+      "decision": "WAIT",
+      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 40,
+      "latest_candle_at": "2026-12-30T07:00:00+00:00",
+      "retrieved_at": "2026-12-30T07:08:04.946704+00:00",
+      "probability": null,
+      "timestamp_integrity": {
+        "valid_timestamp_count": 40,
+        "duplicate_intervals": 0,
+        "five_minute_intervals": 39,
+        "non_five_minute_intervals": 0,
+        "non_five_minute_interval_examples_minutes": [],
+        "largest_gap_minutes": 5.0,
+        "first_candle_at": "2026-12-30T03:45:00+00:00",
+        "latest_candle_at": "2026-12-30T07:00:00+00:00",
+        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
+        "latest_candle_age_seconds_at_scan": 184.5,
+        "partial_terminal_candle_dropped": true,
+        "strict_five_minute_continuity": true
+      },
+      "candle_intelligence": {
+        "status": "descriptive_features",
+        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
+        "used_previous_nonzero_range_candle": false,
+        "labels": [
+          "BEARISH_ENGULFING"
+        ],
+        "direction": "BEARISH",
+        "body_pct_of_range": 51.8,
+        "upper_wick_pct_of_range": 28.6,
+        "lower_wick_pct_of_range": 19.6,
+        "close_location_pct": 19.6,
+        "range_vs_prior_median": 1.01,
+        "relative_volume_vs_prior_mean": 0.75,
+        "sample_size_for_baseline": 20,
+        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
+      },
+      "orderflow_proxy": {
+        "status": "ohlcv_pressure_proxy",
+        "bias": "BALANCED_PRESSURE_PROXY",
+        "signed_pressure_pct": -8.7,
+        "buy_pressure_weight_pct": 12.5,
+        "sell_pressure_weight_pct": 21.3,
+        "last_three_candles_pressure_pct": -33.2,
+        "range_per_volume_proxy": 0.00053178,
+        "latest_close_location_pct": 19.6,
+        "candles_used": 20,
+        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
+      },
+      "session_return_pct": -0.538,
+      "signal_valid": false,
+      "raw_setups": [],
+      "long_evaluation": {
+        "decision": "WAIT",
+        "reason": "NIFTY market regime is BEARISH; long setup blocked."
+      },
+      "short_evaluation": {
+        "decision": "WAIT",
+        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
+      },
+      "latest_price": 3435.5,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
+    },
+    {
+      "symbol": "EICHERMOT",
+      "decision": "WAIT",
+      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
+      "data_status": "unverified_until_validated",
+      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
+      "candles_received": 40,
+      "latest_candle_at": "2026-12-30T07:00:00+00:00",
+      "retrieved_at": "2026-12-30T07:08:04.748690+00:00",
+      "probability": null,
+      "timestamp_integrity": {
+        "valid_timestamp_count": 40,
+        "duplicate_intervals": 0,
+        "five_minute_intervals": 39,
+        "non_five_minute_intervals": 0,
+        "non_five_minute_interval_examples_minutes": [],
+        "largest_gap_minutes": 5.0,
+        "first_candle_at": "2026-12-30T03:45:00+00:00",
+        "latest_candle_at": "2026-12-30T07:00:00+00:00",
+        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
+        "latest_candle_age_seconds_at_scan": 184.5,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1469,152 +1638,14 @@
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
-      "symbol": "ETERNAL",
+      "symbol": "TATASTEEL",
       "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.344245+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "INSIDE_BAR"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 37.5,
-        "upper_wick_pct_of_range": 25.0,
-        "lower_wick_pct_of_range": 37.5,
-        "close_location_pct": 75.0,
-        "range_vs_prior_median": 0.53,
-        "relative_volume_vs_prior_mean": 1.01,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": 12.5,
-        "buy_pressure_weight_pct": 27.3,
-        "sell_pressure_weight_pct": 14.8,
-        "last_three_candles_pressure_pct": -20.2,
-        "range_per_volume_proxy": 3.96e-06,
-        "latest_close_location_pct": 75.0,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": 0.352,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 413.8,
-      "max_quantity_by_capital": 2,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
-    },
-    {
-      "symbol": "GRASIM",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.350378+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 28.1,
-        "upper_wick_pct_of_range": 40.6,
-        "lower_wick_pct_of_range": 31.2,
-        "close_location_pct": 59.4,
-        "range_vs_prior_median": 0.57,
-        "relative_volume_vs_prior_mean": 0.27,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "SELLING_PRESSURE_PROXY",
-        "signed_pressure_pct": -23.8,
-        "buy_pressure_weight_pct": 13.7,
-        "sell_pressure_weight_pct": 37.6,
-        "last_three_candles_pressure_pct": -1.9,
-        "range_per_volume_proxy": 0.00072379,
-        "latest_close_location_pct": 59.4,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -0.003,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 3114.3,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "HCLTECH",
-      "decision": "WAIT",
-      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x, directional candle momentum",
+      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x",
       "data_status": "unofficial_intraday_candles",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 40,
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.358726+00:00",
+      "retrieved_at": "2026-12-30T07:08:05.198355+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 40,
@@ -1626,7 +1657,7 @@
         "first_candle_at": "2026-12-30T03:45:00+00:00",
         "latest_candle_at": "2026-12-30T07:00:00+00:00",
         "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
+        "latest_candle_age_seconds_at_scan": 184.5,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1638,39 +1669,39 @@
           "NO_STANDARD_PATTERN"
         ],
         "direction": "BEARISH",
-        "body_pct_of_range": 54.5,
-        "upper_wick_pct_of_range": 0.0,
-        "lower_wick_pct_of_range": 45.5,
-        "close_location_pct": 45.5,
-        "range_vs_prior_median": 0.42,
-        "relative_volume_vs_prior_mean": 0.45,
+        "body_pct_of_range": 28.6,
+        "upper_wick_pct_of_range": 47.6,
+        "lower_wick_pct_of_range": 23.8,
+        "close_location_pct": 23.8,
+        "range_vs_prior_median": 1.14,
+        "relative_volume_vs_prior_mean": 1.08,
         "sample_size_for_baseline": 20,
         "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "orderflow_proxy": {
         "status": "ohlcv_pressure_proxy",
         "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -19.3,
-        "buy_pressure_weight_pct": 12.9,
-        "sell_pressure_weight_pct": 32.2,
-        "last_three_candles_pressure_pct": -26.9,
-        "range_per_volume_proxy": 7.541e-05,
-        "latest_close_location_pct": 45.5,
+        "signed_pressure_pct": -2.6,
+        "buy_pressure_weight_pct": 24.1,
+        "sell_pressure_weight_pct": 26.7,
+        "last_three_candles_pressure_pct": -12.4,
+        "range_per_volume_proxy": 1.37e-06,
+        "latest_close_location_pct": 23.8,
         "candles_used": 20,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.638,
+      "session_return_pct": -0.632,
       "signal_valid": false,
       "metrics": {
-        "close": 1402.4,
-        "vwap": 1410.35,
-        "ema9": 1403.47,
-        "ema20": 1406.85,
-        "relative_volume": 0.45,
-        "atr14": 2.94,
-        "stock_session_return_pct": -0.638,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -0.076
+        "close": 157.3,
+        "vwap": 158.71,
+        "ema9": 157.59,
+        "ema20": 157.96,
+        "relative_volume": 1.08,
+        "atr14": 0.21,
+        "stock_session_return_pct": -0.632,
+        "nifty_session_return_pct": -0.564,
+        "relative_strength_vs_nifty_pct": -0.068
       },
       "raw_setups": [],
       "long_evaluation": {
@@ -1679,159 +1710,10 @@
       },
       "short_evaluation": {
         "decision": "WAIT",
-        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x, directional candle momentum"
+        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x"
       },
-      "latest_price": 1402.4,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "HDFCBANK",
-      "decision": "WAIT",
-      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles)",
-      "data_status": "unofficial_intraday_candles",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.420678+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 87.5,
-        "upper_wick_pct_of_range": 9.4,
-        "lower_wick_pct_of_range": 3.1,
-        "close_location_pct": 3.1,
-        "range_vs_prior_median": 1.21,
-        "relative_volume_vs_prior_mean": 1.53,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "SELLING_PRESSURE_PROXY",
-        "signed_pressure_pct": -21.3,
-        "buy_pressure_weight_pct": 20.2,
-        "sell_pressure_weight_pct": 41.5,
-        "last_three_candles_pressure_pct": -58.9,
-        "range_per_volume_proxy": 5.49e-06,
-        "latest_close_location_pct": 3.1,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -1.78,
-      "signal_valid": false,
-      "metrics": {
-        "close": 838.65,
-        "vwap": 845.31,
-        "ema9": 840.45,
-        "ema20": 841.96,
-        "relative_volume": 1.53,
-        "atr14": 1.36,
-        "stock_session_return_pct": -1.78,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -1.218
-      },
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles)"
-      },
-      "latest_price": 838.65,
-      "max_quantity_by_capital": 1,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
-    },
-    {
-      "symbol": "HDFCLIFE",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.401383+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "DOJI_LIKE"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 3.8,
-        "upper_wick_pct_of_range": 69.2,
-        "lower_wick_pct_of_range": 26.9,
-        "close_location_pct": 26.9,
-        "range_vs_prior_median": 0.91,
-        "relative_volume_vs_prior_mean": 0.43,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": 13.9,
-        "buy_pressure_weight_pct": 32.2,
-        "sell_pressure_weight_pct": 18.3,
-        "last_three_candles_pressure_pct": 0.8,
-        "range_per_volume_proxy": 8.134e-05,
-        "latest_close_location_pct": 26.9,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": 0.426,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 588.8,
-      "max_quantity_by_capital": 1,
+      "latest_price": 157.3,
+      "max_quantity_by_capital": 6,
       "capital_affordable_whole_share": true,
       "capital_note": null
     },
@@ -1843,7 +1725,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 40,
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.394933+00:00",
+      "retrieved_at": "2026-12-30T07:08:04.849018+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 40,
@@ -1855,7 +1737,7 @@
         "first_candle_at": "2026-12-30T03:45:00+00:00",
         "latest_candle_at": "2026-12-30T07:00:00+00:00",
         "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
+        "latest_candle_age_seconds_at_scan": 184.5,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -1898,8 +1780,8 @@
         "relative_volume": 0.58,
         "atr14": 1.45,
         "stock_session_return_pct": -1.816,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -1.254
+        "nifty_session_return_pct": -0.564,
+        "relative_strength_vs_nifty_pct": -1.252
       },
       "raw_setups": [],
       "long_evaluation": {
@@ -1916,958 +1798,6 @@
       "capital_note": null
     },
     {
-      "symbol": "HINDUNILVR",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.410188+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "MARUBOZU_LIKE"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 96.6,
-        "upper_wick_pct_of_range": 1.7,
-        "lower_wick_pct_of_range": 1.7,
-        "close_location_pct": 1.7,
-        "range_vs_prior_median": 2.0,
-        "relative_volume_vs_prior_mean": 0.59,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": 11.6,
-        "buy_pressure_weight_pct": 44.6,
-        "sell_pressure_weight_pct": 33.0,
-        "last_three_candles_pressure_pct": -8.6,
-        "range_per_volume_proxy": 0.00020123,
-        "latest_close_location_pct": 1.7,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -0.559,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 2133.0,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "ICICIBANK",
-      "decision": "WAIT",
-      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x",
-      "data_status": "unofficial_intraday_candles",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.403338+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "BEARISH_ENGULFING"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 67.6,
-        "upper_wick_pct_of_range": 17.6,
-        "lower_wick_pct_of_range": 14.7,
-        "close_location_pct": 14.7,
-        "range_vs_prior_median": 1.94,
-        "relative_volume_vs_prior_mean": 0.62,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "SELLING_PRESSURE_PROXY",
-        "signed_pressure_pct": -32.4,
-        "buy_pressure_weight_pct": 8.5,
-        "sell_pressure_weight_pct": 41.0,
-        "last_three_candles_pressure_pct": -38.0,
-        "range_per_volume_proxy": 3.756e-05,
-        "latest_close_location_pct": 14.7,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -0.601,
-      "signal_valid": false,
-      "metrics": {
-        "close": 1637.1,
-        "vwap": 1647.96,
-        "ema9": 1640.29,
-        "ema20": 1642.99,
-        "relative_volume": 0.62,
-        "atr14": 1.96,
-        "stock_session_return_pct": -0.601,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -0.039
-      },
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x"
-      },
-      "latest_price": 1637.1,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "INDIGO",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.407726+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "BEARISH_ENGULFING"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 50.0,
-        "upper_wick_pct_of_range": 45.5,
-        "lower_wick_pct_of_range": 4.5,
-        "close_location_pct": 4.5,
-        "range_vs_prior_median": 1.38,
-        "relative_volume_vs_prior_mean": 1.28,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -16.3,
-        "buy_pressure_weight_pct": 15.7,
-        "sell_pressure_weight_pct": 32.1,
-        "last_three_candles_pressure_pct": -58.0,
-        "range_per_volume_proxy": 0.00116425,
-        "latest_close_location_pct": 4.5,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -0.177,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 5352.5,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "INFY",
-      "decision": "WAIT",
-      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x",
-      "data_status": "unofficial_intraday_candles",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.443105+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "MARUBOZU_LIKE"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 85.7,
-        "upper_wick_pct_of_range": 7.1,
-        "lower_wick_pct_of_range": 7.1,
-        "close_location_pct": 7.1,
-        "range_vs_prior_median": 1.0,
-        "relative_volume_vs_prior_mean": 1.28,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -4.0,
-        "buy_pressure_weight_pct": 27.3,
-        "sell_pressure_weight_pct": 31.4,
-        "last_three_candles_pressure_pct": -30.8,
-        "range_per_volume_proxy": 4.534e-05,
-        "latest_close_location_pct": 7.1,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -0.585,
-      "signal_valid": false,
-      "metrics": {
-        "close": 1086.8,
-        "vwap": 1092.99,
-        "ema9": 1088.32,
-        "ema20": 1089.76,
-        "relative_volume": 1.28,
-        "atr14": 1.35,
-        "stock_session_return_pct": -0.585,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -0.023
-      },
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x"
-      },
-      "latest_price": 1086.8,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "ITC",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.459385+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 50.0,
-        "upper_wick_pct_of_range": 50.0,
-        "lower_wick_pct_of_range": 0.0,
-        "close_location_pct": 0.0,
-        "range_vs_prior_median": 1.0,
-        "relative_volume_vs_prior_mean": 1.34,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "SELLING_PRESSURE_PROXY",
-        "signed_pressure_pct": -25.8,
-        "buy_pressure_weight_pct": 10.7,
-        "sell_pressure_weight_pct": 36.6,
-        "last_three_candles_pressure_pct": -55.4,
-        "range_per_volume_proxy": 6.35e-06,
-        "latest_close_location_pct": 0.0,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -0.185,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 296.5,
-      "max_quantity_by_capital": 3,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
-    },
-    {
-      "symbol": "JIOFIN",
-      "decision": "WAIT",
-      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles)",
-      "data_status": "unofficial_intraday_candles",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.452874+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 48.8,
-        "upper_wick_pct_of_range": 51.2,
-        "lower_wick_pct_of_range": 0.0,
-        "close_location_pct": 0.0,
-        "range_vs_prior_median": 1.37,
-        "relative_volume_vs_prior_mean": 1.61,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "SELLING_PRESSURE_PROXY",
-        "signed_pressure_pct": -33.0,
-        "buy_pressure_weight_pct": 12.8,
-        "sell_pressure_weight_pct": 45.8,
-        "last_three_candles_pressure_pct": -86.7,
-        "range_per_volume_proxy": 1.57e-06,
-        "latest_close_location_pct": 0.0,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -2.107,
-      "signal_valid": false,
-      "metrics": {
-        "close": 198.39,
-        "vwap": 201.57,
-        "ema9": 199.45,
-        "ema20": 200.29,
-        "relative_volume": 1.61,
-        "atr14": 0.37,
-        "stock_session_return_pct": -2.107,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -1.545
-      },
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles)"
-      },
-      "latest_price": 198.39,
-      "max_quantity_by_capital": 5,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
-    },
-    {
-      "symbol": "JSWSTEEL",
-      "decision": "WAIT",
-      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x",
-      "data_status": "unofficial_intraday_candles",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.457236+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 47.4,
-        "upper_wick_pct_of_range": 47.4,
-        "lower_wick_pct_of_range": 5.3,
-        "close_location_pct": 5.3,
-        "range_vs_prior_median": 1.23,
-        "relative_volume_vs_prior_mean": 0.52,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "SELLING_PRESSURE_PROXY",
-        "signed_pressure_pct": -33.0,
-        "buy_pressure_weight_pct": 14.4,
-        "sell_pressure_weight_pct": 47.4,
-        "last_three_candles_pressure_pct": -45.2,
-        "range_per_volume_proxy": 0.0001284,
-        "latest_close_location_pct": 5.3,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -0.793,
-      "signal_valid": false,
-      "metrics": {
-        "close": 1300.9,
-        "vwap": 1316.27,
-        "ema9": 1304.14,
-        "ema20": 1308.2,
-        "relative_volume": 0.52,
-        "atr14": 2.25,
-        "stock_session_return_pct": -0.793,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -0.231
-      },
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x"
-      },
-      "latest_price": 1300.9,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "KOTAKBANK",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.458861+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "BEARISH_ENGULFING"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 87.5,
-        "upper_wick_pct_of_range": 0.0,
-        "lower_wick_pct_of_range": 12.5,
-        "close_location_pct": 12.5,
-        "range_vs_prior_median": 0.73,
-        "relative_volume_vs_prior_mean": 0.22,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": 0.8,
-        "buy_pressure_weight_pct": 32.6,
-        "sell_pressure_weight_pct": 31.8,
-        "last_three_candles_pressure_pct": -34.5,
-        "range_per_volume_proxy": 5.83e-06,
-        "latest_close_location_pct": 12.5,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": 0.019,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 518.85,
-      "max_quantity_by_capital": 1,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
-    },
-    {
-      "symbol": "LT",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.469243+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "OUTSIDE_BAR"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 55.1,
-        "upper_wick_pct_of_range": 37.7,
-        "lower_wick_pct_of_range": 7.2,
-        "close_location_pct": 7.2,
-        "range_vs_prior_median": 0.95,
-        "relative_volume_vs_prior_mean": 0.86,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -12.2,
-        "buy_pressure_weight_pct": 18.0,
-        "sell_pressure_weight_pct": 30.3,
-        "last_three_candles_pressure_pct": 14.6,
-        "range_per_volume_proxy": 0.00032136,
-        "latest_close_location_pct": 7.2,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -0.209,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 4192.2,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "M&M",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.496408+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "BEARISH_ENGULFING"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 51.8,
-        "upper_wick_pct_of_range": 28.6,
-        "lower_wick_pct_of_range": 19.6,
-        "close_location_pct": 19.6,
-        "range_vs_prior_median": 1.01,
-        "relative_volume_vs_prior_mean": 0.75,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -8.7,
-        "buy_pressure_weight_pct": 12.5,
-        "sell_pressure_weight_pct": 21.3,
-        "last_three_candles_pressure_pct": -33.2,
-        "range_per_volume_proxy": 0.00053178,
-        "latest_close_location_pct": 19.6,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -0.538,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 3435.5,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "MARUTI",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.502379+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 13.3,
-        "upper_wick_pct_of_range": 53.3,
-        "lower_wick_pct_of_range": 33.3,
-        "close_location_pct": 33.3,
-        "range_vs_prior_median": 0.62,
-        "relative_volume_vs_prior_mean": 0.21,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -7.5,
-        "buy_pressure_weight_pct": 21.9,
-        "sell_pressure_weight_pct": 29.3,
-        "last_three_candles_pressure_pct": -20.5,
-        "range_per_volume_proxy": 0.00653034,
-        "latest_close_location_pct": 33.3,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": 0.958,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 13065.0,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "MAXHEALTH",
-      "decision": "WAIT",
-      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x, directional candle momentum",
-      "data_status": "unofficial_intraday_candles",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.513939+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 38.5,
-        "upper_wick_pct_of_range": 30.8,
-        "lower_wick_pct_of_range": 30.8,
-        "close_location_pct": 30.8,
-        "range_vs_prior_median": 0.46,
-        "relative_volume_vs_prior_mean": 0.28,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -12.4,
-        "buy_pressure_weight_pct": 30.2,
-        "sell_pressure_weight_pct": 42.6,
-        "last_three_candles_pressure_pct": -55.4,
-        "range_per_volume_proxy": 0.00016261,
-        "latest_close_location_pct": 30.8,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -1.488,
-      "signal_valid": false,
-      "metrics": {
-        "close": 1092.6,
-        "vwap": 1102.99,
-        "ema9": 1094.6,
-        "ema20": 1097.44,
-        "relative_volume": 0.28,
-        "atr14": 2.51,
-        "stock_session_return_pct": -1.488,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -0.926
-      },
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x, directional candle momentum"
-      },
-      "latest_price": 1092.6,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "NESTLEIND",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.519333+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "INSIDE_BAR"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 10.0,
-        "upper_wick_pct_of_range": 75.0,
-        "lower_wick_pct_of_range": 15.0,
-        "close_location_pct": 25.0,
-        "range_vs_prior_median": 0.77,
-        "relative_volume_vs_prior_mean": 0.32,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": 12.6,
-        "buy_pressure_weight_pct": 42.3,
-        "sell_pressure_weight_pct": 29.7,
-        "last_three_candles_pressure_pct": -58.0,
-        "range_per_volume_proxy": 0.00015615,
-        "latest_close_location_pct": 25.0,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -0.116,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 1287.4,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
       "symbol": "NTPC",
       "decision": "WAIT",
       "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x",
@@ -2875,7 +1805,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 40,
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.632654+00:00",
+      "retrieved_at": "2026-12-30T07:08:05.124545+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 40,
@@ -2887,7 +1817,7 @@
         "first_candle_at": "2026-12-30T03:45:00+00:00",
         "latest_candle_at": "2026-12-30T07:00:00+00:00",
         "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
+        "latest_candle_age_seconds_at_scan": 184.5,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -2930,8 +1860,8 @@
         "relative_volume": 0.6,
         "atr14": 0.69,
         "stock_session_return_pct": -0.648,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -0.086
+        "nifty_session_return_pct": -0.564,
+        "relative_strength_vs_nifty_pct": -0.084
       },
       "raw_setups": [],
       "long_evaluation": {
@@ -2955,7 +1885,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 40,
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.619075+00:00",
+      "retrieved_at": "2026-12-30T07:08:05.162426+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 40,
@@ -2967,7 +1897,7 @@
         "first_candle_at": "2026-12-30T03:45:00+00:00",
         "latest_candle_at": "2026-12-30T07:00:00+00:00",
         "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
+        "latest_candle_age_seconds_at_scan": 184.5,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3018,14 +1948,14 @@
       "capital_note": null
     },
     {
-      "symbol": "POWERGRID",
+      "symbol": "LT",
       "decision": "WAIT",
       "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 40,
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.621176+00:00",
+      "retrieved_at": "2026-12-30T07:08:04.915487+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 40,
@@ -3037,7 +1967,7 @@
         "first_candle_at": "2026-12-30T03:45:00+00:00",
         "latest_candle_at": "2026-12-30T07:00:00+00:00",
         "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
+        "latest_candle_age_seconds_at_scan": 184.5,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3046,32 +1976,31 @@
         "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
         "used_previous_nonzero_range_candle": false,
         "labels": [
-          "DOJI_LIKE",
-          "INSIDE_BAR"
+          "OUTSIDE_BAR"
         ],
-        "direction": "NEUTRAL",
-        "body_pct_of_range": 0.0,
-        "upper_wick_pct_of_range": 75.0,
-        "lower_wick_pct_of_range": 25.0,
-        "close_location_pct": 25.0,
-        "range_vs_prior_median": 0.4,
-        "relative_volume_vs_prior_mean": 0.32,
+        "direction": "BEARISH",
+        "body_pct_of_range": 55.1,
+        "upper_wick_pct_of_range": 37.7,
+        "lower_wick_pct_of_range": 7.2,
+        "close_location_pct": 7.2,
+        "range_vs_prior_median": 0.95,
+        "relative_volume_vs_prior_mean": 0.86,
         "sample_size_for_baseline": 20,
         "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "orderflow_proxy": {
         "status": "ohlcv_pressure_proxy",
         "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -11.3,
-        "buy_pressure_weight_pct": 29.7,
-        "sell_pressure_weight_pct": 41.0,
-        "last_three_candles_pressure_pct": -95.6,
-        "range_per_volume_proxy": 5.92e-06,
-        "latest_close_location_pct": 25.0,
+        "signed_pressure_pct": -12.2,
+        "buy_pressure_weight_pct": 18.0,
+        "sell_pressure_weight_pct": 30.3,
+        "last_three_candles_pressure_pct": 14.6,
+        "range_per_volume_proxy": 0.00032136,
+        "latest_close_location_pct": 7.2,
         "candles_used": 20,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": 0.487,
+      "session_return_pct": -0.209,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -3082,20 +2011,20 @@
         "decision": "WAIT",
         "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
       },
-      "latest_price": 268.05,
-      "max_quantity_by_capital": 3,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
+      "latest_price": 4192.2,
+      "max_quantity_by_capital": 0,
+      "capital_affordable_whole_share": false,
+      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
-      "symbol": "RELIANCE",
+      "symbol": "BAJFINANCE",
       "decision": "WAIT",
       "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 40,
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.624088+00:00",
+      "retrieved_at": "2026-12-30T07:08:04.735501+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 40,
@@ -3107,7 +2036,7 @@
         "first_candle_at": "2026-12-30T03:45:00+00:00",
         "latest_candle_at": "2026-12-30T07:00:00+00:00",
         "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
+        "latest_candle_age_seconds_at_scan": 184.5,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3119,28 +2048,28 @@
           "NO_STANDARD_PATTERN"
         ],
         "direction": "BEARISH",
-        "body_pct_of_range": 38.5,
-        "upper_wick_pct_of_range": 46.2,
-        "lower_wick_pct_of_range": 15.4,
-        "close_location_pct": 15.4,
-        "range_vs_prior_median": 0.84,
-        "relative_volume_vs_prior_mean": 0.41,
+        "body_pct_of_range": 11.8,
+        "upper_wick_pct_of_range": 70.6,
+        "lower_wick_pct_of_range": 17.6,
+        "close_location_pct": 17.6,
+        "range_vs_prior_median": 1.0,
+        "relative_volume_vs_prior_mean": 0.78,
         "sample_size_for_baseline": 20,
         "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "orderflow_proxy": {
         "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": 6.8,
-        "buy_pressure_weight_pct": 24.6,
-        "sell_pressure_weight_pct": 17.8,
-        "last_three_candles_pressure_pct": -16.0,
-        "range_per_volume_proxy": 2.141e-05,
-        "latest_close_location_pct": 15.4,
+        "bias": "SELLING_PRESSURE_PROXY",
+        "signed_pressure_pct": -29.1,
+        "buy_pressure_weight_pct": 9.6,
+        "sell_pressure_weight_pct": 38.7,
+        "last_three_candles_pressure_pct": -47.7,
+        "range_per_volume_proxy": 4.712e-05,
+        "latest_close_location_pct": 17.6,
         "candles_used": 20,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
-      "session_return_pct": -0.033,
+      "session_return_pct": 0.517,
       "signal_valid": false,
       "raw_setups": [],
       "long_evaluation": {
@@ -3151,20 +2080,20 @@
         "decision": "WAIT",
         "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
       },
-      "latest_price": 1221.5,
+      "latest_price": 1088.6,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
     },
     {
-      "symbol": "SBILIFE",
+      "symbol": "BHARTIARTL",
       "decision": "WAIT",
       "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
       "data_status": "unverified_until_validated",
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 40,
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.637335+00:00",
+      "retrieved_at": "2026-12-30T07:08:04.778076+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 40,
@@ -3176,7 +2105,7 @@
         "first_candle_at": "2026-12-30T03:45:00+00:00",
         "latest_candle_at": "2026-12-30T07:00:00+00:00",
         "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
+        "latest_candle_age_seconds_at_scan": 184.5,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3187,25 +2116,25 @@
         "labels": [
           "NO_STANDARD_PATTERN"
         ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 40.0,
-        "upper_wick_pct_of_range": 26.7,
-        "lower_wick_pct_of_range": 33.3,
-        "close_location_pct": 73.3,
-        "range_vs_prior_median": 0.92,
-        "relative_volume_vs_prior_mean": 0.68,
+        "direction": "BEARISH",
+        "body_pct_of_range": 20.9,
+        "upper_wick_pct_of_range": 62.8,
+        "lower_wick_pct_of_range": 16.3,
+        "close_location_pct": 16.3,
+        "range_vs_prior_median": 1.34,
+        "relative_volume_vs_prior_mean": 1.85,
         "sample_size_for_baseline": 20,
         "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
       },
       "orderflow_proxy": {
         "status": "ohlcv_pressure_proxy",
         "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": 14.0,
-        "buy_pressure_weight_pct": 38.5,
-        "sell_pressure_weight_pct": 24.6,
-        "last_three_candles_pressure_pct": 27.9,
-        "range_per_volume_proxy": 0.0007174,
-        "latest_close_location_pct": 73.3,
+        "signed_pressure_pct": -11.2,
+        "buy_pressure_weight_pct": 21.3,
+        "sell_pressure_weight_pct": 32.5,
+        "last_three_candles_pressure_pct": -70.1,
+        "range_per_volume_proxy": 0.00010489,
+        "latest_close_location_pct": 16.3,
         "candles_used": 20,
         "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
       },
@@ -3220,537 +2149,10 @@
         "decision": "WAIT",
         "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
       },
-      "latest_price": 1736.2,
+      "latest_price": 1961.1,
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "SBIN",
-      "decision": "WAIT",
-      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x",
-      "data_status": "unofficial_intraday_candles",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.675160+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "BEARISH_ENGULFING"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 50.0,
-        "upper_wick_pct_of_range": 35.7,
-        "lower_wick_pct_of_range": 14.3,
-        "close_location_pct": 14.3,
-        "range_vs_prior_median": 0.85,
-        "relative_volume_vs_prior_mean": 0.55,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "SELLING_PRESSURE_PROXY",
-        "signed_pressure_pct": -26.3,
-        "buy_pressure_weight_pct": 10.0,
-        "sell_pressure_weight_pct": 36.3,
-        "last_three_candles_pressure_pct": -18.7,
-        "range_per_volume_proxy": 2.438e-05,
-        "latest_close_location_pct": 14.3,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -0.965,
-      "signal_valid": false,
-      "metrics": {
-        "close": 1077.3,
-        "vwap": 1084.73,
-        "ema9": 1079.73,
-        "ema20": 1081.78,
-        "relative_volume": 0.55,
-        "atr14": 1.61,
-        "stock_session_return_pct": -0.965,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -0.403
-      },
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x"
-      },
-      "latest_price": 1077.3,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "SHRIRAMFIN",
-      "decision": "WAIT",
-      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x, directional candle momentum",
-      "data_status": "unofficial_intraday_candles",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.672409+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 51.3,
-        "upper_wick_pct_of_range": 46.2,
-        "lower_wick_pct_of_range": 2.6,
-        "close_location_pct": 2.6,
-        "range_vs_prior_median": 1.13,
-        "relative_volume_vs_prior_mean": 0.66,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "SELLING_PRESSURE_PROXY",
-        "signed_pressure_pct": -24.8,
-        "buy_pressure_weight_pct": 16.6,
-        "sell_pressure_weight_pct": 41.4,
-        "last_three_candles_pressure_pct": -35.9,
-        "range_per_volume_proxy": 2.123e-05,
-        "latest_close_location_pct": 2.6,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -1.743,
-      "signal_valid": false,
-      "metrics": {
-        "close": 834.1,
-        "vwap": 843.65,
-        "ema9": 836.15,
-        "ema20": 839.35,
-        "relative_volume": 0.66,
-        "atr14": 1.95,
-        "stock_session_return_pct": -1.743,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -1.181
-      },
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x, directional candle momentum"
-      },
-      "latest_price": 834.1,
-      "max_quantity_by_capital": 1,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
-    },
-    {
-      "symbol": "SUNPHARMA",
-      "decision": "WAIT",
-      "reason": "Filters not satisfied: relative volume >= 1.5x",
-      "data_status": "unofficial_intraday_candles",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.679842+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "MARUBOZU_LIKE"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 100.0,
-        "upper_wick_pct_of_range": 0.0,
-        "lower_wick_pct_of_range": 0.0,
-        "close_location_pct": 0.0,
-        "range_vs_prior_median": 2.36,
-        "relative_volume_vs_prior_mean": 1.16,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -7.2,
-        "buy_pressure_weight_pct": 21.8,
-        "sell_pressure_weight_pct": 29.0,
-        "last_three_candles_pressure_pct": -10.1,
-        "range_per_volume_proxy": 0.00012986,
-        "latest_close_location_pct": 0.0,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -0.935,
-      "signal_valid": false,
-      "metrics": {
-        "close": 2139.3,
-        "vwap": 2152.95,
-        "ema9": 2146.74,
-        "ema20": 2149.96,
-        "relative_volume": 1.16,
-        "atr14": 3.16,
-        "stock_session_return_pct": -0.935,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -0.373
-      },
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Filters not satisfied: relative volume >= 1.5x"
-      },
-      "latest_price": 2139.3,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "TATACONSUM",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.691685+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 53.8,
-        "upper_wick_pct_of_range": 46.2,
-        "lower_wick_pct_of_range": 0.0,
-        "close_location_pct": 53.8,
-        "range_vs_prior_median": 0.74,
-        "relative_volume_vs_prior_mean": 1.65,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "SELLING_PRESSURE_PROXY",
-        "signed_pressure_pct": -29.3,
-        "buy_pressure_weight_pct": 11.7,
-        "sell_pressure_weight_pct": 40.9,
-        "last_three_candles_pressure_pct": -54.1,
-        "range_per_volume_proxy": 0.00021239,
-        "latest_close_location_pct": 53.8,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -0.23,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 1085.9,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "TATASTEEL",
-      "decision": "WAIT",
-      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x",
-      "data_status": "unofficial_intraday_candles",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.699634+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 28.6,
-        "upper_wick_pct_of_range": 47.6,
-        "lower_wick_pct_of_range": 23.8,
-        "close_location_pct": 23.8,
-        "range_vs_prior_median": 1.14,
-        "relative_volume_vs_prior_mean": 1.08,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -2.6,
-        "buy_pressure_weight_pct": 24.1,
-        "sell_pressure_weight_pct": 26.7,
-        "last_three_candles_pressure_pct": -12.4,
-        "range_per_volume_proxy": 1.37e-06,
-        "latest_close_location_pct": 23.8,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -0.632,
-      "signal_valid": false,
-      "metrics": {
-        "close": 157.3,
-        "vwap": 158.71,
-        "ema9": 157.59,
-        "ema20": 157.96,
-        "relative_volume": 1.08,
-        "atr14": 0.21,
-        "stock_session_return_pct": -0.632,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -0.07
-      },
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x"
-      },
-      "latest_price": 157.3,
-      "max_quantity_by_capital": 6,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
-    },
-    {
-      "symbol": "TCS",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.728884+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "SHOOTING_STAR_SHAPE"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 28.6,
-        "upper_wick_pct_of_range": 67.3,
-        "lower_wick_pct_of_range": 4.1,
-        "close_location_pct": 32.7,
-        "range_vs_prior_median": 1.26,
-        "relative_volume_vs_prior_mean": 1.23,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -9.2,
-        "buy_pressure_weight_pct": 24.4,
-        "sell_pressure_weight_pct": 33.6,
-        "last_three_candles_pressure_pct": 20.5,
-        "range_per_volume_proxy": 0.00037368,
-        "latest_close_location_pct": 32.7,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": 0.545,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 2491.7,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "TECHM",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.725530+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 61.0,
-        "upper_wick_pct_of_range": 3.4,
-        "lower_wick_pct_of_range": 35.6,
-        "close_location_pct": 96.6,
-        "range_vs_prior_median": 1.97,
-        "relative_volume_vs_prior_mean": 1.93,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -8.3,
-        "buy_pressure_weight_pct": 31.3,
-        "sell_pressure_weight_pct": 39.6,
-        "last_three_candles_pressure_pct": 40.7,
-        "range_per_volume_proxy": 2.113e-05,
-        "latest_close_location_pct": 96.6,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -0.121,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 905.65,
-      "max_quantity_by_capital": 1,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
     },
     {
       "symbol": "TITAN",
@@ -3760,7 +2162,7 @@
       "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
       "candles_received": 40,
       "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.726205+00:00",
+      "retrieved_at": "2026-12-30T07:08:05.235818+00:00",
       "probability": null,
       "timestamp_integrity": {
         "valid_timestamp_count": 40,
@@ -3772,7 +2174,7 @@
         "first_candle_at": "2026-12-30T03:45:00+00:00",
         "latest_candle_at": "2026-12-30T07:00:00+00:00",
         "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
+        "latest_candle_age_seconds_at_scan": 184.5,
         "partial_terminal_candle_dropped": true,
         "strict_five_minute_continuity": true
       },
@@ -3820,317 +2222,18 @@
       "max_quantity_by_capital": 0,
       "capital_affordable_whole_share": false,
       "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "TMPV",
-      "decision": "WAIT",
-      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x, directional candle momentum",
-      "data_status": "unofficial_intraday_candles",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.740148+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "INSIDE_BAR"
-        ],
-        "direction": "BULLISH",
-        "body_pct_of_range": 14.3,
-        "upper_wick_pct_of_range": 42.9,
-        "lower_wick_pct_of_range": 42.9,
-        "close_location_pct": 57.1,
-        "range_vs_prior_median": 0.88,
-        "relative_volume_vs_prior_mean": 0.66,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "SELLING_PRESSURE_PROXY",
-        "signed_pressure_pct": -36.4,
-        "buy_pressure_weight_pct": 13.4,
-        "sell_pressure_weight_pct": 49.9,
-        "last_three_candles_pressure_pct": -64.7,
-        "range_per_volume_proxy": 6.61e-06,
-        "latest_close_location_pct": 57.1,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -1.674,
-      "signal_valid": false,
-      "metrics": {
-        "close": 243.7,
-        "vwap": 247.47,
-        "ema9": 244.19,
-        "ema20": 245.04,
-        "relative_volume": 0.66,
-        "atr14": 0.4,
-        "stock_session_return_pct": -1.674,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -1.112
-      },
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x, directional candle momentum"
-      },
-      "latest_price": 243.7,
-      "max_quantity_by_capital": 4,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
-    },
-    {
-      "symbol": "TRENT",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.740608+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "BEARISH_ENGULFING",
-          "OUTSIDE_BAR"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 48.1,
-        "upper_wick_pct_of_range": 32.5,
-        "lower_wick_pct_of_range": 19.5,
-        "close_location_pct": 19.5,
-        "range_vs_prior_median": 1.19,
-        "relative_volume_vs_prior_mean": 1.29,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": -7.7,
-        "buy_pressure_weight_pct": 16.7,
-        "sell_pressure_weight_pct": 24.3,
-        "last_three_candles_pressure_pct": -6.4,
-        "range_per_volume_proxy": 0.00051057,
-        "latest_close_location_pct": 19.5,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": 0.577,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 3310.9,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "ULTRACEMCO",
-      "decision": "WAIT",
-      "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x",
-      "data_status": "unofficial_intraday_candles",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.758537+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 36.0,
-        "upper_wick_pct_of_range": 36.0,
-        "lower_wick_pct_of_range": 28.0,
-        "close_location_pct": 28.0,
-        "range_vs_prior_median": 1.14,
-        "relative_volume_vs_prior_mean": 0.37,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "BALANCED_PRESSURE_PROXY",
-        "signed_pressure_pct": 10.3,
-        "buy_pressure_weight_pct": 30.2,
-        "sell_pressure_weight_pct": 19.9,
-        "last_three_candles_pressure_pct": 54.8,
-        "range_per_volume_proxy": 0.00932043,
-        "latest_close_location_pct": 28.0,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -0.63,
-      "signal_valid": false,
-      "metrics": {
-        "close": 11677.0,
-        "vwap": 11746.39,
-        "ema9": 11689.96,
-        "ema20": 11710.58,
-        "relative_volume": 0.37,
-        "atr14": 25.07,
-        "stock_session_return_pct": -0.63,
-        "nifty_session_return_pct": -0.562,
-        "relative_strength_vs_nifty_pct": -0.068
-      },
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Filters not satisfied: fresh 15-minute opening-range breakout (within last 3 candles), relative volume >= 1.5x"
-      },
-      "latest_price": 11677.0,
-      "max_quantity_by_capital": 0,
-      "capital_affordable_whole_share": false,
-      "capital_note": "One whole share exceeds the ₹1,000 cash-capital limit."
-    },
-    {
-      "symbol": "WIPRO",
-      "decision": "WAIT",
-      "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session.",
-      "data_status": "unverified_until_validated",
-      "provider": "Yahoo Finance chart API (unofficial; not licensed live data)",
-      "candles_received": 40,
-      "latest_candle_at": "2026-12-30T07:00:00+00:00",
-      "retrieved_at": "2026-12-30T07:07:47.787784+00:00",
-      "probability": null,
-      "timestamp_integrity": {
-        "valid_timestamp_count": 40,
-        "duplicate_intervals": 0,
-        "five_minute_intervals": 39,
-        "non_five_minute_intervals": 0,
-        "non_five_minute_interval_examples_minutes": [],
-        "largest_gap_minutes": 5.0,
-        "first_candle_at": "2026-12-30T03:45:00+00:00",
-        "latest_candle_at": "2026-12-30T07:00:00+00:00",
-        "latest_bar_close_at": "2026-12-30T07:05:00+00:00",
-        "latest_candle_age_seconds_at_scan": 166.9,
-        "partial_terminal_candle_dropped": true,
-        "strict_five_minute_continuity": true
-      },
-      "candle_intelligence": {
-        "status": "descriptive_features",
-        "feature_candle_timestamp": "2026-12-30T07:00:00+00:00",
-        "used_previous_nonzero_range_candle": false,
-        "labels": [
-          "NO_STANDARD_PATTERN"
-        ],
-        "direction": "BEARISH",
-        "body_pct_of_range": 19.2,
-        "upper_wick_pct_of_range": 65.4,
-        "lower_wick_pct_of_range": 15.4,
-        "close_location_pct": 15.4,
-        "range_vs_prior_median": 0.95,
-        "relative_volume_vs_prior_mean": 1.45,
-        "sample_size_for_baseline": 20,
-        "warning": "Candle labels and ratios are descriptive, not a trade signal or probability."
-      },
-      "orderflow_proxy": {
-        "status": "ohlcv_pressure_proxy",
-        "bias": "SELLING_PRESSURE_PROXY",
-        "signed_pressure_pct": -25.0,
-        "buy_pressure_weight_pct": 11.1,
-        "sell_pressure_weight_pct": 36.1,
-        "last_three_candles_pressure_pct": -40.8,
-        "range_per_volume_proxy": 9.34e-06,
-        "latest_close_location_pct": 15.4,
-        "candles_used": 20,
-        "warning": "OHLCV-derived pressure proxy only; not true bid/ask order flow or market depth."
-      },
-      "session_return_pct": -0.038,
-      "signal_valid": false,
-      "raw_setups": [],
-      "long_evaluation": {
-        "decision": "WAIT",
-        "reason": "NIFTY market regime is BEARISH; long setup blocked."
-      },
-      "short_evaluation": {
-        "decision": "WAIT",
-        "reason": "Stock is not outperforming NIFTY for a long or not underperforming NIFTY for a short on the current session."
-      },
-      "latest_price": 183.44,
-      "max_quantity_by_capital": 5,
-      "capital_affordable_whole_share": true,
-      "capital_note": null
     }
   ],
   "fetch_errors": {},
   "journal": {
     "status": "APPENDED",
-    "scan_id": "2026-12-30T07:07:46.863803+00:00",
+    "scan_id": "2026-12-30T07:08:04.542548+00:00",
     "market_date_ist": "2026-12-30",
-    "instrument_count": 51,
+    "instrument_count": 25,
     "candidate_count": 0,
     "raw_setup_count": 0,
     "cost_blocked_setup_count": 0,
-    "wait_count": 51,
+    "wait_count": 25,
     "journal_file": "/home/runner/work/eagleeye-ai/eagleeye-ai/paper-journal/2026-12-30.jsonl",
     "warning": "Append-only scan audit; paper decisions only. No broker fills or realised P&L are inferred."
   }
