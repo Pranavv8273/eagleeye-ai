@@ -59,6 +59,41 @@ class MarketIntelligenceTests(unittest.TestCase):
         self.assertEqual(result["advancing"], 1)
         self.assertEqual(result["declining"], 1)
 
+    def test_breadth_is_suppressed_below_seventy_percent_coverage(self):
+        rows = [
+            {"session_return_pct": 1.0, "latest_candle_at": "2026-12-30T10:00:00+05:30"}
+            for _ in range(34)
+        ]
+        result = market_breadth(rows, datetime.fromisoformat("2026-12-30T12:00:00+05:30"),
+                                expected_universe=51)
+        self.assertEqual(result["status"], "UNAVAILABLE")
+        self.assertEqual(result["coverage_pct"], 66.7)
+        self.assertIn("Insufficient", result["reason"])
+
+    def test_breadth_uses_only_the_latest_common_session_date(self):
+        rows = [
+            {"session_return_pct": 1.0, "latest_candle_at": "2026-12-29T10:00:00+05:30"}
+            for _ in range(20)
+        ] + [
+            {"session_return_pct": -1.0, "latest_candle_at": "2026-12-30T10:00:00+05:30"}
+            for _ in range(36)
+        ]
+        result = market_breadth(rows, datetime.fromisoformat("2026-12-30T12:00:00+05:30"),
+                                expected_universe=51)
+        self.assertEqual(result["status"], "CURRENT_SESSION")
+        self.assertEqual(result["stocks_with_return_data"], 36)
+        self.assertEqual(result["declining"], 36)
+        self.assertEqual(result["coverage_pct"], 70.6)
+
+    def test_breadth_rejects_non_finite_returns(self):
+        rows = [
+            {"session_return_pct": float("nan"), "latest_candle_at": "2026-12-30T10:00:00+05:30"}
+            for _ in range(51)
+        ]
+        result = market_breadth(rows, datetime.fromisoformat("2026-12-30T12:00:00+05:30"),
+                                expected_universe=51)
+        self.assertEqual(result["status"], "UNAVAILABLE")
+
     def test_official_constituents_are_merged_with_curated_universe(self):
         official = ([{"symbol": f"OFFICIAL{i}", "sector_index": "NIFTY50", "industry": "test"}
                      for i in range(50)], {"status": "SUCCESS", "constituents": 50})
