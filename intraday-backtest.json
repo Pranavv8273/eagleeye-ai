@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T01:30:54.245974+05:30",
+  "generated_at": "2026-12-31T04:50:06.256916+05:30",
   "mode": "HISTORICAL_TWO_SIDED_RULE_STRATEGY_BACKTEST",
   "status": "RESEARCH_ONLY",
   "provider": "Yahoo Finance unofficial; not exchange-licensed",
@@ -36,31 +36,21 @@
     "symbols_audited": 33,
     "symbol_sessions_audited": 1980,
     "expected_bars": 148500,
-    "observed_bars": 146909,
-    "missing_slots": 1591,
+    "observed_bars": 146961,
+    "missing_slots": 1539,
     "interior_missing_slots": 1182,
-    "coverage_pct": 98.93,
+    "coverage_pct": 98.96,
     "symbols": {
       "AXISBANK": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4437,
-        "missing_slots": 63,
+        "observed_bars": 4439,
+        "missing_slots": 61,
         "interior_missing_slots": 46,
-        "coverage_pct": 98.6,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.64,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -643,6 +633,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -656,23 +656,13 @@
       "BAJFINANCE": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4439,
-        "missing_slots": 61,
+        "observed_bars": 4441,
+        "missing_slots": 59,
         "interior_missing_slots": 45,
-        "coverage_pct": 98.64,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.69,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -1255,6 +1245,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -1268,23 +1268,13 @@
       "BHARTIARTL": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4433,
-        "missing_slots": 67,
+        "observed_bars": 4435,
+        "missing_slots": 65,
         "interior_missing_slots": 48,
-        "coverage_pct": 98.51,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.56,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 72,
@@ -1867,6 +1857,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -1880,23 +1880,13 @@
       "DRREDDY": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4438,
-        "missing_slots": 62,
+        "observed_bars": 4440,
+        "missing_slots": 60,
         "interior_missing_slots": 46,
-        "coverage_pct": 98.62,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.67,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -2479,6 +2469,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -2492,23 +2492,13 @@
       "EICHERMOT": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4436,
-        "missing_slots": 64,
+        "observed_bars": 4438,
+        "missing_slots": 62,
         "interior_missing_slots": 46,
-        "coverage_pct": 98.58,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.62,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -3091,6 +3081,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -3104,23 +3104,13 @@
       "HCLTECH": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4441,
-        "missing_slots": 59,
+        "observed_bars": 4443,
+        "missing_slots": 57,
         "interior_missing_slots": 44,
-        "coverage_pct": 98.69,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.73,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -3703,6 +3693,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -3716,23 +3716,13 @@
       "HDFCBANK": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4438,
-        "missing_slots": 62,
+        "observed_bars": 4440,
+        "missing_slots": 60,
         "interior_missing_slots": 47,
-        "coverage_pct": 98.62,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.67,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -4315,6 +4305,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -4328,23 +4328,13 @@
       "HINDALCO": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4440,
-        "missing_slots": 60,
+        "observed_bars": 4442,
+        "missing_slots": 58,
         "interior_missing_slots": 43,
-        "coverage_pct": 98.67,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.71,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -4927,6 +4917,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -4940,23 +4940,13 @@
       "HINDUNILVR": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4437,
-        "missing_slots": 63,
+        "observed_bars": 4439,
+        "missing_slots": 61,
         "interior_missing_slots": 48,
-        "coverage_pct": 98.6,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.64,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -5539,6 +5529,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -5552,23 +5552,13 @@
       "ICICIBANK": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4428,
-        "missing_slots": 72,
+        "observed_bars": 4431,
+        "missing_slots": 69,
         "interior_missing_slots": 50,
-        "coverage_pct": 98.4,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.47,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 72,
-            "expected_bars": 75,
-            "missing_slots": 3,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 96.0,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -6151,6 +6141,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -6164,23 +6164,13 @@
       "INFY": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4436,
-        "missing_slots": 64,
+        "observed_bars": 4438,
+        "missing_slots": 62,
         "interior_missing_slots": 48,
-        "coverage_pct": 98.58,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.62,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 72,
@@ -6763,6 +6753,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -6776,23 +6776,13 @@
       "ITC": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4441,
-        "missing_slots": 59,
+        "observed_bars": 4443,
+        "missing_slots": 57,
         "interior_missing_slots": 43,
-        "coverage_pct": 98.69,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.73,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -7375,6 +7365,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -7388,23 +7388,13 @@
       "KOTAKBANK": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4437,
-        "missing_slots": 63,
+        "observed_bars": 4439,
+        "missing_slots": 61,
         "interior_missing_slots": 46,
-        "coverage_pct": 98.6,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.64,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -7987,6 +7977,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -8000,23 +8000,13 @@
       "LT": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4433,
-        "missing_slots": 67,
+        "observed_bars": 4435,
+        "missing_slots": 65,
         "interior_missing_slots": 51,
-        "coverage_pct": 98.51,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.56,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 72,
@@ -8599,6 +8589,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -8612,23 +8612,13 @@
       "M&M": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4439,
-        "missing_slots": 61,
+        "observed_bars": 4441,
+        "missing_slots": 59,
         "interior_missing_slots": 47,
-        "coverage_pct": 98.64,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.69,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -9218,29 +9208,29 @@
             "duplicate_timestamps": 0,
             "coverage_pct": 100.0,
             "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
           }
         ]
       },
       "MARUTI": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4432,
-        "missing_slots": 68,
+        "observed_bars": 4435,
+        "missing_slots": 65,
         "interior_missing_slots": 51,
-        "coverage_pct": 98.49,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.56,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 72,
-            "expected_bars": 75,
-            "missing_slots": 3,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 96.0,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 72,
@@ -9823,6 +9813,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -9844,16 +9844,6 @@
         "partial_sessions": 1,
         "sessions_detail": [
           {
-            "date": "2026-09-30",
-            "observed_bars": 75,
-            "expected_bars": 75,
-            "missing_slots": 0,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 100.0,
-            "quality": "COMPLETE"
-          },
-          {
             "date": "2026-10-01",
             "observed_bars": 75,
             "expected_bars": 75,
@@ -10435,6 +10425,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -10456,16 +10456,6 @@
         "partial_sessions": 1,
         "sessions_detail": [
           {
-            "date": "2026-09-30",
-            "observed_bars": 75,
-            "expected_bars": 75,
-            "missing_slots": 0,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 100.0,
-            "quality": "COMPLETE"
-          },
-          {
             "date": "2026-10-01",
             "observed_bars": 75,
             "expected_bars": 75,
@@ -11047,6 +11037,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -11068,16 +11068,6 @@
         "partial_sessions": 1,
         "sessions_detail": [
           {
-            "date": "2026-09-30",
-            "observed_bars": 75,
-            "expected_bars": 75,
-            "missing_slots": 0,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 100.0,
-            "quality": "COMPLETE"
-          },
-          {
             "date": "2026-10-01",
             "observed_bars": 75,
             "expected_bars": 75,
@@ -11659,6 +11649,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -11680,16 +11680,6 @@
         "partial_sessions": 1,
         "sessions_detail": [
           {
-            "date": "2026-09-30",
-            "observed_bars": 75,
-            "expected_bars": 75,
-            "missing_slots": 0,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 100.0,
-            "quality": "COMPLETE"
-          },
-          {
             "date": "2026-10-01",
             "observed_bars": 75,
             "expected_bars": 75,
@@ -12271,6 +12261,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -12292,16 +12292,6 @@
         "partial_sessions": 1,
         "sessions_detail": [
           {
-            "date": "2026-09-30",
-            "observed_bars": 75,
-            "expected_bars": 75,
-            "missing_slots": 0,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 100.0,
-            "quality": "COMPLETE"
-          },
-          {
             "date": "2026-10-01",
             "observed_bars": 75,
             "expected_bars": 75,
@@ -12883,6 +12873,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -12904,16 +12904,6 @@
         "partial_sessions": 1,
         "sessions_detail": [
           {
-            "date": "2026-09-30",
-            "observed_bars": 75,
-            "expected_bars": 75,
-            "missing_slots": 0,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 100.0,
-            "quality": "COMPLETE"
-          },
-          {
             "date": "2026-10-01",
             "observed_bars": 75,
             "expected_bars": 75,
@@ -13495,6 +13485,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -13516,16 +13516,6 @@
         "partial_sessions": 1,
         "sessions_detail": [
           {
-            "date": "2026-09-30",
-            "observed_bars": 75,
-            "expected_bars": 75,
-            "missing_slots": 0,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 100.0,
-            "quality": "COMPLETE"
-          },
-          {
             "date": "2026-10-01",
             "observed_bars": 75,
             "expected_bars": 75,
@@ -14107,6 +14097,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -14128,16 +14128,6 @@
         "partial_sessions": 1,
         "sessions_detail": [
           {
-            "date": "2026-09-30",
-            "observed_bars": 75,
-            "expected_bars": 75,
-            "missing_slots": 0,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 100.0,
-            "quality": "COMPLETE"
-          },
-          {
             "date": "2026-10-01",
             "observed_bars": 75,
             "expected_bars": 75,
@@ -14719,6 +14709,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -14732,23 +14732,13 @@
       "NTPC": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4435,
-        "missing_slots": 65,
+        "observed_bars": 4437,
+        "missing_slots": 63,
         "interior_missing_slots": 47,
-        "coverage_pct": 98.56,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.6,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -15331,6 +15321,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -15344,23 +15344,13 @@
       "ONGC": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4442,
-        "missing_slots": 58,
+        "observed_bars": 4444,
+        "missing_slots": 56,
         "interior_missing_slots": 42,
-        "coverage_pct": 98.71,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.76,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -15943,6 +15933,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -15956,23 +15956,13 @@
       "RELIANCE": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4442,
-        "missing_slots": 58,
+        "observed_bars": 4444,
+        "missing_slots": 56,
         "interior_missing_slots": 44,
-        "coverage_pct": 98.71,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.76,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -16555,6 +16545,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -16568,23 +16568,13 @@
       "SBIN": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4434,
-        "missing_slots": 66,
+        "observed_bars": 4436,
+        "missing_slots": 64,
         "interior_missing_slots": 49,
-        "coverage_pct": 98.53,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.58,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -17167,6 +17157,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -17180,23 +17180,13 @@
       "SUNPHARMA": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4435,
-        "missing_slots": 65,
+        "observed_bars": 4437,
+        "missing_slots": 63,
         "interior_missing_slots": 50,
-        "coverage_pct": 98.56,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.6,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -17779,6 +17769,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -17792,23 +17792,13 @@
       "TATASTEEL": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4443,
-        "missing_slots": 57,
+        "observed_bars": 4445,
+        "missing_slots": 55,
         "interior_missing_slots": 43,
-        "coverage_pct": 98.73,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.78,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -18391,6 +18381,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -18404,23 +18404,13 @@
       "TCS": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4435,
-        "missing_slots": 65,
+        "observed_bars": 4437,
+        "missing_slots": 63,
         "interior_missing_slots": 49,
-        "coverage_pct": 98.56,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.6,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 73,
@@ -19010,29 +19000,29 @@
             "duplicate_timestamps": 0,
             "coverage_pct": 100.0,
             "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
           }
         ]
       },
       "TITAN": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4429,
-        "missing_slots": 71,
+        "observed_bars": 4431,
+        "missing_slots": 69,
         "interior_missing_slots": 54,
-        "coverage_pct": 98.42,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.47,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 72,
@@ -19615,6 +19605,16 @@
           },
           {
             "date": "2026-12-29",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
             "observed_bars": 75,
             "expected_bars": 75,
             "missing_slots": 0,
@@ -19628,23 +19628,13 @@
       "WIPRO": {
         "sessions": 60,
         "expected_bars": 4500,
-        "observed_bars": 4445,
-        "missing_slots": 55,
+        "observed_bars": 4447,
+        "missing_slots": 53,
         "interior_missing_slots": 39,
-        "coverage_pct": 98.78,
-        "complete_sessions": 16,
-        "partial_sessions": 44,
+        "coverage_pct": 98.82,
+        "complete_sessions": 17,
+        "partial_sessions": 43,
         "sessions_detail": [
-          {
-            "date": "2026-09-30",
-            "observed_bars": 73,
-            "expected_bars": 75,
-            "missing_slots": 2,
-            "interior_missing_slots": 0,
-            "duplicate_timestamps": 0,
-            "coverage_pct": 97.33,
-            "quality": "PARTIAL"
-          },
           {
             "date": "2026-10-01",
             "observed_bars": 72,
@@ -20234,22 +20224,32 @@
             "duplicate_timestamps": 0,
             "coverage_pct": 100.0,
             "quality": "COMPLETE"
+          },
+          {
+            "date": "2026-12-30",
+            "observed_bars": 75,
+            "expected_bars": 75,
+            "missing_slots": 0,
+            "interior_missing_slots": 0,
+            "duplicate_timestamps": 0,
+            "coverage_pct": 100.0,
+            "quality": "COMPLETE"
           }
         ]
       }
     },
     "warning": "Coverage is measured against 75 regular-session five-minute slots (09:15\u201315:25 IST). Partial first/last sessions and provider omissions reduce coverage; this audit does not impute missing candles."
   },
-  "train_through": "2026-12-02",
-  "test_from": "2026-12-03",
-  "candidate_events": 82,
+  "train_through": "2026-12-03",
+  "test_from": "2026-12-04",
+  "candidate_events": 78,
   "data_quality_censored_candidate_events": 0,
-  "backtest_eligible_candidate_events": 82,
-  "long_candidate_events": 37,
-  "short_candidate_events": 45,
+  "backtest_eligible_candidate_events": 78,
+  "long_candidate_events": 35,
+  "short_candidate_events": 43,
   "cost_eligible_candidate_events": 0,
-  "cost_blocked_candidate_events": 82,
-  "raw_selected_trades": 42,
+  "cost_blocked_candidate_events": 78,
+  "raw_selected_trades": 41,
   "selected_trades": 0,
   "pre_cost_gate_train": {
     "trades": 27,
@@ -20257,50 +20257,50 @@
     "wins": 0,
     "losses": 27,
     "win_rate_pct": 0.0,
-    "gross_wins": 9,
-    "gross_losses": 18,
-    "gross_win_rate_pct": 33.33,
-    "gross_profit_factor": 0.822,
-    "gross_pnl_inr": -7.0,
-    "estimated_charges_inr": 327.2,
-    "estimated_slippage_inr": 9.63,
-    "total_cost_drag_inr": 336.83,
+    "gross_wins": 10,
+    "gross_losses": 17,
+    "gross_win_rate_pct": 37.04,
+    "gross_profit_factor": 0.899,
+    "gross_pnl_inr": -3.82,
+    "estimated_charges_inr": 327.17,
+    "estimated_slippage_inr": 9.6,
+    "total_cost_drag_inr": 336.77,
     "gross_max_drawdown_inr": 9.69,
-    "net_pnl_inr": -343.82,
-    "average_gross_pnl_per_trade_inr": -0.26,
-    "average_net_pnl_per_trade_inr": -12.73,
-    "average_net_r_multiple": -6.287,
+    "net_pnl_inr": -340.58,
+    "average_gross_pnl_per_trade_inr": -0.14,
+    "average_net_pnl_per_trade_inr": -12.61,
+    "average_net_r_multiple": -6.21,
     "profit_factor": 0.0,
-    "max_drawdown_inr": 343.82,
+    "max_drawdown_inr": 340.58,
     "exit_reasons": {
-      "manual_squareoff_15_15": 2,
-      "stop": 17,
+      "manual_squareoff_15_15": 3,
+      "stop": 16,
       "target": 8
     }
   },
   "pre_cost_gate_test": {
-    "trades": 15,
+    "trades": 14,
     "status": "INITIAL_SAMPLE",
     "wins": 0,
-    "losses": 15,
+    "losses": 14,
     "win_rate_pct": 0.0,
-    "gross_wins": 9,
+    "gross_wins": 8,
     "gross_losses": 6,
-    "gross_win_rate_pct": 60.0,
-    "gross_profit_factor": 1.833,
-    "gross_pnl_inr": 9.61,
-    "estimated_charges_inr": 181.73,
-    "estimated_slippage_inr": 5.29,
-    "total_cost_drag_inr": 187.02,
+    "gross_win_rate_pct": 57.14,
+    "gross_profit_factor": 1.708,
+    "gross_pnl_inr": 8.17,
+    "estimated_charges_inr": 169.61,
+    "estimated_slippage_inr": 4.94,
+    "total_cost_drag_inr": 174.55,
     "gross_max_drawdown_inr": 3.8,
-    "net_pnl_inr": -177.41,
-    "average_gross_pnl_per_trade_inr": 0.64,
-    "average_net_pnl_per_trade_inr": -11.83,
-    "average_net_r_multiple": -6.896,
+    "net_pnl_inr": -166.37,
+    "average_gross_pnl_per_trade_inr": 0.58,
+    "average_net_pnl_per_trade_inr": -11.88,
+    "average_net_r_multiple": -6.951,
     "profit_factor": 0.0,
-    "max_drawdown_inr": 177.41,
+    "max_drawdown_inr": 166.37,
     "exit_reasons": {
-      "manual_squareoff_15_15": 4,
+      "manual_squareoff_15_15": 3,
       "stop": 6,
       "target": 5
     }
@@ -20377,7 +20377,7 @@
   },
   "directional_summary": {
     "long": {
-      "candidate_events": 37,
+      "candidate_events": 35,
       "cost_eligible_candidate_events": 0,
       "selected_trades": 0,
       "train": {
@@ -20396,7 +20396,7 @@
       }
     },
     "short": {
-      "candidate_events": 45,
+      "candidate_events": 43,
       "cost_eligible_candidate_events": 0,
       "selected_trades": 0,
       "train": {
@@ -20419,9 +20419,9 @@
     {
       "fold": 1,
       "prior_sessions_available": 30,
-      "prior_history_through": "2026-11-13",
-      "test_from": "2026-11-16",
-      "test_through": "2026-11-30",
+      "prior_history_through": "2026-11-16",
+      "test_from": "2026-11-17",
+      "test_through": "2026-12-01",
       "test_sessions": 10,
       "candidate_events": 13,
       "cost_eligible_candidate_events": 0,
@@ -20436,18 +20436,18 @@
         "gross_wins": 3,
         "gross_losses": 4,
         "gross_win_rate_pct": 42.86,
-        "gross_profit_factor": 0.889,
-        "gross_pnl_inr": -1.18,
-        "estimated_charges_inr": 84.61,
-        "estimated_slippage_inr": 2.27,
-        "total_cost_drag_inr": 86.88,
-        "gross_max_drawdown_inr": 6.78,
-        "net_pnl_inr": -88.05,
-        "average_gross_pnl_per_trade_inr": -0.17,
-        "average_net_pnl_per_trade_inr": -12.58,
-        "average_net_r_multiple": -6.701,
+        "gross_profit_factor": 0.829,
+        "gross_pnl_inr": -1.96,
+        "estimated_charges_inr": 84.57,
+        "estimated_slippage_inr": 2.22,
+        "total_cost_drag_inr": 86.79,
+        "gross_max_drawdown_inr": 9.3,
+        "net_pnl_inr": -88.74,
+        "average_gross_pnl_per_trade_inr": -0.28,
+        "average_net_pnl_per_trade_inr": -12.68,
+        "average_net_r_multiple": -6.377,
         "profit_factor": 0.0,
-        "max_drawdown_inr": 88.05,
+        "max_drawdown_inr": 88.74,
         "exit_reasons": {
           "stop": 4,
           "target": 3
@@ -20464,11 +20464,11 @@
     {
       "fold": 2,
       "prior_sessions_available": 40,
-      "prior_history_through": "2026-11-30",
-      "test_from": "2026-12-01",
-      "test_through": "2026-12-14",
+      "prior_history_through": "2026-12-01",
+      "test_from": "2026-12-02",
+      "test_through": "2026-12-15",
       "test_sessions": 10,
-      "candidate_events": 14,
+      "candidate_events": 15,
       "cost_eligible_candidate_events": 0,
       "raw_selected_trades": 8,
       "selected_trades": 0,
@@ -20481,18 +20481,18 @@
         "gross_wins": 5,
         "gross_losses": 3,
         "gross_win_rate_pct": 62.5,
-        "gross_profit_factor": 1.723,
-        "gross_pnl_inr": 4.35,
-        "estimated_charges_inr": 97.01,
-        "estimated_slippage_inr": 2.92,
-        "total_cost_drag_inr": 99.93,
-        "gross_max_drawdown_inr": 4.58,
-        "net_pnl_inr": -95.59,
-        "average_gross_pnl_per_trade_inr": 0.54,
-        "average_net_pnl_per_trade_inr": -11.95,
-        "average_net_r_multiple": -6.556,
+        "gross_profit_factor": 1.421,
+        "gross_pnl_inr": 3.07,
+        "estimated_charges_inr": 97.05,
+        "estimated_slippage_inr": 2.97,
+        "total_cost_drag_inr": 100.02,
+        "gross_max_drawdown_inr": 3.8,
+        "net_pnl_inr": -96.95,
+        "average_gross_pnl_per_trade_inr": 0.38,
+        "average_net_pnl_per_trade_inr": -12.12,
+        "average_net_r_multiple": -6.351,
         "profit_factor": 0.0,
-        "max_drawdown_inr": 95.59,
+        "max_drawdown_inr": 96.95,
         "exit_reasons": {
           "manual_squareoff_15_15": 3,
           "stop": 3,
@@ -20510,38 +20510,38 @@
     {
       "fold": 3,
       "prior_sessions_available": 50,
-      "prior_history_through": "2026-12-14",
-      "test_from": "2026-12-15",
-      "test_through": "2026-12-29",
+      "prior_history_through": "2026-12-15",
+      "test_from": "2026-12-16",
+      "test_through": "2026-12-30",
       "test_sessions": 10,
-      "candidate_events": 17,
+      "candidate_events": 15,
       "cost_eligible_candidate_events": 0,
-      "raw_selected_trades": 8,
+      "raw_selected_trades": 7,
       "selected_trades": 0,
       "pre_cost_gate": {
-        "trades": 8,
+        "trades": 7,
         "status": "INITIAL_SAMPLE",
         "wins": 0,
-        "losses": 8,
+        "losses": 7,
         "win_rate_pct": 0.0,
         "gross_wins": 4,
-        "gross_losses": 4,
-        "gross_win_rate_pct": 50.0,
-        "gross_profit_factor": 1.341,
-        "gross_pnl_inr": 2.74,
-        "estimated_charges_inr": 96.83,
-        "estimated_slippage_inr": 2.72,
-        "total_cost_drag_inr": 99.55,
-        "gross_max_drawdown_inr": 3.8,
-        "net_pnl_inr": -96.8,
-        "average_gross_pnl_per_trade_inr": 0.34,
-        "average_net_pnl_per_trade_inr": -12.1,
-        "average_net_r_multiple": -7.117,
+        "gross_losses": 3,
+        "gross_win_rate_pct": 57.14,
+        "gross_profit_factor": 2.542,
+        "gross_pnl_inr": 6.54,
+        "estimated_charges_inr": 84.68,
+        "estimated_slippage_inr": 2.33,
+        "total_cost_drag_inr": 87.01,
+        "gross_max_drawdown_inr": 1.75,
+        "net_pnl_inr": -80.46,
+        "average_gross_pnl_per_trade_inr": 0.93,
+        "average_net_pnl_per_trade_inr": -11.49,
+        "average_net_r_multiple": -7.519,
         "profit_factor": 0.0,
-        "max_drawdown_inr": 96.8,
+        "max_drawdown_inr": 80.46,
         "exit_reasons": {
           "manual_squareoff_15_15": 1,
-          "stop": 4,
+          "stop": 3,
           "target": 3
         }
       },
@@ -20556,52 +20556,6 @@
   ],
   "walk_forward_method": "Fixed rule set; no parameter fitting. First 30 sessions provide initial history context, followed by non-overlapping 10-session holdout windows.",
   "raw_trades": [
-    {
-      "symbol": "SBIN",
-      "direction": "LONG",
-      "date": "2026-09-30",
-      "backtest_eligible": true,
-      "signal_time": "2026-09-30T12:30:00+05:30",
-      "entry_time": "2026-09-30T12:35:00+05:30",
-      "exit_time": "2026-09-30T13:40:00+05:30",
-      "entry": 971.4,
-      "stop": 969.66,
-      "target": 975.49,
-      "exit": 969.66,
-      "quantity": 1,
-      "planned_risk": 1.74,
-      "gross_pnl": -1.74,
-      "estimated_charges": {
-        "brokerage": 10.0,
-        "stt": 0.24,
-        "stamp_duty": 0.03,
-        "exchange": 0.06,
-        "sebi": 0.0,
-        "ipft": 0.0,
-        "gst": 1.81,
-        "total": 12.15
-      },
-      "estimated_total_charges": 12.15,
-      "estimated_slippage_1bps": 0.1941,
-      "estimated_slippage_2bps": 0.3882,
-      "estimated_slippage_inr": 0.3882,
-      "estimated_slippage_5bps": 0.9705,
-      "net_pnl_1bps": -14.08,
-      "net_pnl": -14.28,
-      "net_pnl_5bps": -14.86,
-      "worst_case_stop_net_loss": 14.28,
-      "expected_net_target_profit": -8.45,
-      "target_total_charges": 12.15,
-      "stop_total_charges": 12.15,
-      "cost_gate_pass": false,
-      "cost_gate_slippage_assumption_bps": 2.0,
-      "gross_r_multiple": -1.0,
-      "net_r_multiple": -8.206,
-      "exit_reason": "stop",
-      "relative_strength_vs_nifty_pct": 0.124,
-      "relative_volume": 3.09,
-      "split": "train"
-    },
     {
       "symbol": "BAJFINANCE",
       "direction": "SHORT",
@@ -20874,7 +20828,7 @@
       "gross_r_multiple": -1.0,
       "net_r_multiple": -7.735,
       "exit_reason": "stop",
-      "relative_strength_vs_nifty_pct": -0.773,
+      "relative_strength_vs_nifty_pct": -0.795,
       "relative_volume": 2.34,
       "split": "train"
     },
@@ -21196,7 +21150,7 @@
       "gross_r_multiple": -1.0,
       "net_r_multiple": -8.555,
       "exit_reason": "stop",
-      "relative_strength_vs_nifty_pct": 0.693,
+      "relative_strength_vs_nifty_pct": 0.767,
       "relative_volume": 1.8,
       "split": "train"
     },
@@ -21518,7 +21472,7 @@
       "gross_r_multiple": -1.0,
       "net_r_multiple": -6.815,
       "exit_reason": "stop",
-      "relative_strength_vs_nifty_pct": 0.83,
+      "relative_strength_vs_nifty_pct": 0.645,
       "relative_volume": 2.45,
       "split": "train"
     },
@@ -21748,7 +21702,7 @@
       "gross_r_multiple": -1.0,
       "net_r_multiple": -11.153,
       "exit_reason": "stop",
-      "relative_strength_vs_nifty_pct": 0.222,
+      "relative_strength_vs_nifty_pct": 0.213,
       "relative_volume": 2.52,
       "split": "train"
     },
@@ -21840,9 +21794,9 @@
       "gross_r_multiple": 0.8,
       "net_r_multiple": -6.132,
       "exit_reason": "manual_squareoff_15_15",
-      "relative_strength_vs_nifty_pct": 0.856,
+      "relative_strength_vs_nifty_pct": 0.869,
       "relative_volume": 2.54,
-      "split": "test"
+      "split": "train"
     },
     {
       "symbol": "ONGC",
@@ -21932,7 +21886,7 @@
       "gross_r_multiple": -1.0,
       "net_r_multiple": -8.206,
       "exit_reason": "stop",
-      "relative_strength_vs_nifty_pct": 0.138,
+      "relative_strength_vs_nifty_pct": 0.083,
       "relative_volume": 1.9,
       "split": "test"
     },
@@ -22024,7 +21978,7 @@
       "gross_r_multiple": 1.978,
       "net_r_multiple": -4.954,
       "exit_reason": "target",
-      "relative_strength_vs_nifty_pct": -0.751,
+      "relative_strength_vs_nifty_pct": -0.749,
       "relative_volume": 8.22,
       "split": "test"
     },
@@ -22438,7 +22392,7 @@
       "gross_r_multiple": -1.0,
       "net_r_multiple": -9.349,
       "exit_reason": "stop",
-      "relative_strength_vs_nifty_pct": -0.117,
+      "relative_strength_vs_nifty_pct": -0.104,
       "relative_volume": 1.87,
       "split": "test"
     },
@@ -22484,7 +22438,7 @@
       "gross_r_multiple": 0.439,
       "net_r_multiple": -7.155,
       "exit_reason": "manual_squareoff_15_15",
-      "relative_strength_vs_nifty_pct": -0.004,
+      "relative_strength_vs_nifty_pct": -0.202,
       "relative_volume": 2.55,
       "split": "test"
     }
