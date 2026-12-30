@@ -99,12 +99,24 @@ def main() -> int:
         os.environ.get("FYERS_APP_ID", ""),
         os.environ.get("FYERS_ACCESS_TOKEN", ""),
     )
+    research_summary = {"status": "SKIPPED"}
+    if report["symbols_with_data"]:
+        from fyers_history_research import run_research
+        research = run_research(DATA_PATH, ROOT / "fyers-history-research.json")
+        research_summary = {
+            "status": research["status"],
+            "sessions": research["sessions"],
+            "observations": research["observations"],
+            "cohorts_tested": research.get("cohorts_tested", 0),
+            "fdr_significant_cohorts": research.get("fdr_significant_cohorts", 0),
+        }
     print(json.dumps({
         "status": report["status"],
         "symbols_resolved": report["symbols_resolved"],
         "symbols_with_data": report["symbols_with_data"],
         "total_completed_candles": report["total_completed_candles"],
         "errors": len(report["errors_by_symbol"]),
+        "research": research_summary,
     }, indent=2))
     return 0 if report["status"] in {"SUCCESS", "PARTIAL"} else 1
 
