@@ -55,7 +55,7 @@ class FyersHistoryResearchTests(unittest.TestCase):
         self.assertGreater(report["cohorts_tested"], 0)
         self.assertTrue(all("test_fdr_q_value" in row or row["test_sign_p_value"] is None
                             for row in report["cohorts"]))
-        self.assertTrue(any("not an executable" in item for item in report["limitations"]))
+        self.assertTrue(any("not executable strategies" in item for item in report["limitations"]))
 
     def test_insufficient_history_does_not_report_cohorts(self):
         report = summarize_observations(build_observations(make_rows(days=5)))
